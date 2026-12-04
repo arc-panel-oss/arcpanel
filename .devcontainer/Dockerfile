@@ -1,11 +1,11 @@
-# Dev container of the panel app: PHP 8.5, Composer 2, Node.js LTS, shellcheck
+# Dev container of the panel app: PHP 8.4 (its minimum), Composer 2, Node.js LTS, shellcheck
 # (docs/features/specs/2026-11-01-002-dev-container-design.md §4). The PHP
-# extensions the panel app and its tests need are all in the php:8.5-cli image;
+# extensions the panel app and its tests need are all in the php:8.4-cli image;
 # .github/workflows/panel-tests.yml lists the same ones for setup-php.
 FROM composer:2 AS composer
 FROM node:lts-slim AS node
 
-FROM php:8.5-cli
+FROM php:8.4-cli
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates git shellcheck unzip \

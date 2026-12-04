@@ -5,7 +5,7 @@
     "description": "ArcPanel panel app (Laravel), served at the root URL of the panel.",
     "license": "GPL-3.0-or-later",
     "require": {
-        "php": "^8.5",
+        "php": "^8.4",
         "bacon/bacon-qr-code": "3.1.1",
         "divinity76/cloudflare-ip-validator": "1.0.0",
         "laravel/framework": "^13.17"
@@ -52,7 +52,7 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "platform": {
-            "php": "8.5"
+            "php": "8.4.1"
         },
         "allow-plugins": {
             "pestphp/pest-plugin": true

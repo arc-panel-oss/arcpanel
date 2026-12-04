@@ -166,7 +166,7 @@ build.js        esbuild + Lightning CSS build of the panel app assets
 | Tool           | Version                                                                                       | Used for                                              |
 | -------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Node.js + npm  | Node LTS, npm 11 (`packageManager` in `package.json`)                                         | asset build, lint, Vitest, Playwright                 |
-| PHP + Composer | PHP 8.5, Composer 2                                                                           | the panel app (`web-app/`), Pest, Pint                |
+| PHP + Composer | PHP 8.4+, Composer 2                                                                          | the panel app (`web-app/`), Pest, Pint                |
 | A test server  | Debian 12 / Ubuntu 24.04 with ArcPanel installed (VM, LXC, WSL or a Docker systemd container) | BATS, smoke test, e2e                                 |
 | Git            | any recent                                                                                    | BATS helpers are git submodules (`test/test_helper/`) |
 
@@ -174,7 +174,7 @@ build.js        esbuild + Lightning CSS build of the panel app assets
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/arc-panel-oss/arcpanel?ref=develop)
 
-The repository ships a dev container with PHP 8.5, Composer 2, Node.js LTS and shellcheck. It runs the lint, Pint, Pest and Vitest suites below; BATS, the smoke test and e2e need a test server and run in CI.
+The repository ships a dev container with PHP 8.4, Composer 2, Node.js LTS and shellcheck. It runs the lint, Pint, Pest and Vitest suites below; BATS, the smoke test and e2e need a test server and run in CI.
 
 1. Open the repository in GitHub Codespaces with the button above, or open your clone in VS Code with the Dev Containers extension and choose **Reopen in Container**.
 2. Wait for the first start to finish `npm ci`, `composer install` and the command allow-list.
