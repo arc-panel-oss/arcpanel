@@ -9,16 +9,16 @@ DOCTOR_DOCS='/docs/guides/doctor#server-inodes'
 DOCTOR_FIX_ALLOWED=''
 
 doctor_check() {
-	local out worst readonly
+	local out worst ro_mounts
 	if ! out=$(doctor_src dfi df -Pi -x tmpfs -x devtmpfs -x squashfs -x overlay 2> /dev/null); then
 		dr_skip 'The inodes could not be read.'
 		return
 	fi
 	# Read-only mounts never get new files
-	readonly=$(awk '$4 ~ /(^|,)ro(,|$)/ { print $2 }' /proc/mounts 2> /dev/null | tr '\n' ' ')
+	ro_mounts=$(awk '$4 ~ /(^|,)ro(,|$)/ { print $2 }' /proc/mounts 2> /dev/null | tr '\n' ' ')
 	# MOUNT FREE_PERCENT of each writable file system with inodes, lowest
 	# first
-	worst=$(awk -v ro=" $readonly" 'NR > 1 && $2 ~ /^[0-9]+$/ && $2 > 0 && index(ro, " " $6 " ") == 0 { printf "%s %d\n", $6, ($4 * 100) / $2 }' <<< "$out" | sort -k2,2n | head -n1)
+	worst=$(awk -v ro=" $ro_mounts" 'NR > 1 && $2 ~ /^[0-9]+$/ && $2 > 0 && index(ro, " " $6 " ") == 0 { printf "%s %d\n", $6, ($4 * 100) / $2 }' <<< "$out" | sort -k2,2n | head -n1)
 	if [ -z "$worst" ]; then
 		dr_skip 'No file system reports inodes.'
 		return
