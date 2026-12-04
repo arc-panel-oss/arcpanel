@@ -22,6 +22,8 @@ function fakeServerHealth($fake): void
 }
 
 it('shows the admin dashboard: health, services, graphs, accounts, sign-ins, certificates and updates', function () {
+    // Before the fixture certificates (Dec 19 and 30) come within 14 days
+    $this->travelTo('2026-11-01 12:00:00');
     fakeServerHealth($this->fake);
     signIn('arcadmin', 'admin');
 

@@ -61,7 +61,7 @@ final class WebDomainSsl
     {
         $expires = $this->expiresAt();
 
-        return $expires === null ? null : (int) floor(($expires->getTimestamp() - ($now ?? time())) / 86400);
+        return $expires === null ? null : (int) floor(($expires->getTimestamp() - ($now ?? now()->getTimestamp())) / 86400);
     }
 
     public function __debugInfo(): array
