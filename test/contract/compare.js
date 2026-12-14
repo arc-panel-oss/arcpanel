@@ -61,6 +61,12 @@ const ORIGIN = '{origin}';
  */
 const LEGACY_SESSION_COOKIE = 'ARCPANELSID';
 const SESSION_COOKIE = 'arcpanel_session';
+/**
+ * The two routes of the webmail clients (E50 spec §8.5): PHP's web group gives them a session
+ * cookie they never use, Rust starts no session for them. The PHP cookies are left out, so any
+ * cookie of the Rust answer is a difference.
+ */
+const WEBMAIL_ROUTE = /^\/(reset|sso)\/mail\/?(\?|$)/;
 
 export function prepare(file, record) {
 	// The origin as written, and as JSON writes it with escaped slashes (PHP's json_encode).
@@ -82,6 +88,14 @@ export function prepare(file, record) {
 	for (const [source, flags, replacement] of record.volatile) {
 		body = body.replace(new RegExp(source, flags), replacement);
 	}
+	if (/^\/_styleguide(?:\/|\?|$)/.test(record.request.path)) {
+		// Each render gives cards a fresh id. Keep the link from aria-labelledby to its heading.
+		const ids = new Map();
+		body = body.replace(/\bcard-[A-Za-z0-9]{8}\b/g, (id) => {
+			if (!ids.has(id)) ids.set(id, ids.size + 1);
+			return `card-{id-${ids.get(id)}}`;
+		});
+	}
 	const headers = {};
 	for (const [name, value] of Object.entries(record.headers)) {
 		if (COMPARED.has(name) || name.startsWith('x-pagination') || name.startsWith('x-total')) {
@@ -95,6 +109,7 @@ export function prepare(file, record) {
 		headers,
 		cookies: record.setCookie
 			.filter((line) => !line.startsWith(`${LEGACY_SESSION_COOKIE}=`))
+			.filter((line) => !(file.app === 'php' && WEBMAIL_ROUTE.test(record.request.path)))
 			.map((line) => cookieShape(line, line.startsWith(`${SESSION_COOKIE}=`)))
 			.sort(),
 		type: kind(record.headers['content-type'] ?? ''),

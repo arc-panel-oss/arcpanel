@@ -474,6 +474,9 @@ reset_enable() {
 	fi
 	"$B/v-change-sys-config-value" POLICY_SYSTEM_PASSWORD_RESET yes
 	forget_config_cache
+	if systemctl is-active --quiet arcpanel-web.service; then
+		systemctl restart arcpanel-web.service
+	fi
 }
 
 # E5: the catalog entry of the system packages spec and its package
@@ -821,6 +824,38 @@ PHP
 	port-app)
 		# The registry app of PORT of arce2edev, empty when it is free
 		grep "^PORT='${2:?port}' " "$ARCPANEL/data/ports/arce2edev.conf" 2> /dev/null | grep -oE "APP='[^']*'" | cut -d"'" -f2 || true
+		exit 0
+		;;
+	sign-in-prepare)
+		# Only the accounts and mail domain used by reset and the sign-in shell spec.
+		for user in arce2eadmin arce2euser; do
+			if "$B/v-list-user" "$user" > /dev/null 2>&1; then
+				"$B/v-delete-user" "$user" > /dev/null
+			fi
+			"$B/v-add-user" "$user" "${2:?password}" "$user@example.invalid" default > /dev/null
+		done
+		"$B/v-change-user-role" arce2eadmin admin > /dev/null
+		"$B/v-add-mail-domain" arce2euser e2e-mail.example > /dev/null
+		if [ ! -f "$STATE" ]; then
+			grep -o "^DEBUG_MODE='[a-z]*'" "$ARCPANEL/conf/arcpanel.conf" | cut -d"'" -f2 > "$STATE" || echo false > "$STATE"
+		fi
+		"$B/v-change-sys-config-value" DEBUG_MODE true
+		forget_config_cache
+		if systemctl is-active --quiet arcpanel-web.service; then
+			systemctl restart arcpanel-web.service
+		fi
+		exit 0
+		;;
+	sign-in-clean)
+		reset_clean
+		for user in arce2eadmin arce2euser; do
+			"$B/v-delete-user" "$user" > /dev/null 2>&1 || true
+		done
+		if [ -f "$STATE" ]; then
+			"$B/v-change-sys-config-value" DEBUG_MODE "$(cat "$STATE")"
+			rm -f "$STATE"
+		fi
+		forget_config_cache
 		exit 0
 		;;
 	reset-user)

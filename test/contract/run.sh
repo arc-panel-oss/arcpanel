@@ -23,6 +23,8 @@ FILTER="${1:-}"
 suites=()
 for file in "$HERE"/*.contract.js; do
 	name="$(basename "$file" .contract.js)"
+	# The default run includes the production-mode responses to the style guide.
+	[ "$name" != styleguide ] || [ "$FILTER" = styleguide ] || continue
 	if [ -z "$FILTER" ] || [ "$name" = "$FILTER" ]; then
 		suites+=("$file")
 	fi
@@ -44,20 +46,45 @@ ARCPANEL="${ARCPANEL:-/usr/local/arcpanel}"
 CONF="$ARCPANEL/conf/arcpanel.conf"
 old_system="$(grep '^API_SYSTEM=' "$CONF" | cut -d"'" -f2)"
 old_allowed="$(grep '^API_ALLOWED_IP=' "$CONF" | cut -d"'" -f2)"
-# Both apps keep the server settings for a minute: clear PHP's cache, restart arcpanel-web.
+old_reset="$(grep '^POLICY_SYSTEM_PASSWORD_RESET=' "$CONF" | cut -d"'" -f2)"
+old_debug="$(grep '^DEBUG_MODE=' "$CONF" | cut -d"'" -f2)"
+root_user="$("$ARCPANEL/bin/v-list-sys-config" json | jq -er '.config.ROOT_USER')" || exit 1
+# Both apps keep the server settings for a minute: clear PHP's cache (its rate limits with it),
+# the counters of the Rust app (panel_rate_limits) and restart arcpanel-web, so a run soon
+# after another starts both apps without limits.
 refresh_settings() {
 	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
+	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" -r '
+		$db = new PDO("sqlite:" . $argv[1]);
+		$found = $db->query("SELECT name FROM sqlite_master WHERE name = '\''panel_rate_limits'\''");
+		if ($found->fetchColumn()) { $db->exec("DELETE FROM panel_rate_limits"); }
+	' "$ARCPANEL/data/arcpanel/arcpanel.sqlite"
 	systemctl restart arcpanel-web.service
 }
 restore() {
+	"$ARCPANEL/bin/v-list-access-keys" "$root_user" json \
+		| jq -r '.[] | select(.COMMENT == "contract-full") | .ACCESS_KEY_ID' \
+		| while read -r id; do
+			"$ARCPANEL/bin/v-delete-access-key" "$id"
+		done
+	rm -f "$CONTRACT_LOGINS/root-full.key"
 	tr -d '\r' < "$HERE/setup-accounts.sh" | bash -s -- "$CONTRACT_LOGINS" --remove
 	"$ARCPANEL/bin/v-change-sys-config-value" API_SYSTEM "${old_system:-0}"
 	"$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP "$old_allowed"
+	"$ARCPANEL/bin/v-change-sys-config-value" POLICY_SYSTEM_PASSWORD_RESET "${old_reset:-no}"
+	if [ "$FILTER" = styleguide ]; then
+		"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE "${old_debug:-false}"
+	fi
 	refresh_settings
 }
 trap restore EXIT
 "$ARCPANEL/bin/v-change-sys-config-value" API_SYSTEM 2
 "$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP allow-all
+# The password reset suite needs the pages on.
+"$ARCPANEL/bin/v-change-sys-config-value" POLICY_SYSTEM_PASSWORD_RESET yes
+if [ "$FILTER" = styleguide ]; then
+	"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE true
+fi
 refresh_settings
 
 tr -d '\r' < "$HERE/setup-accounts.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null || exit 1

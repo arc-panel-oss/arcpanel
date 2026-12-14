@@ -2,6 +2,7 @@
 // and the errors of the group: no key, a bad key, an unknown path, a method it does not take.
 // Paths Rust does not serve yet are left out: they answer 404 there by design (E49 spec §6).
 // Follows: web-app/app/Http/Controllers/Api/V2/MeController.php, StatsController.php
+import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { accessKey, Browser, suiteName } from './lib/client.js';
@@ -55,3 +56,15 @@ for (const user of ['demoadmin', 'demoreseller', 'demouser']) {
 		await client.send('unknown path', 'GET', '/api/v2/no-such-route', { headers });
 	});
 }
+
+test('root administrator: me and stats with a full-access key', async () => {
+	const client = new Browser();
+	const headers = bearer('root-full');
+	const me = await client.send('me with a full-access key', 'GET', '/api/v2/me', { headers });
+	const stats = await client.send('stats with a full-access key', 'GET', '/api/v2/stats', {
+		headers,
+		volatile: STATS,
+	});
+	assert.equal(me.status, 200);
+	assert.equal(stats.status, 200);
+});

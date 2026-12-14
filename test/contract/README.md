@@ -29,8 +29,11 @@ On a server rebuilt with the demo accounts (`08-demo-seed.sh`) and Node.js 20 or
 ```bash
 # Once, and after each new build of arcpanel-rust (cargo build --release --locked)
 bash test/contract/setup-listener.sh /path/to/release-binaries
-# Every suite, or one: auth, shell, legacy, notifications, api-v2
+# Every suite, or one of auth, shell, legacy, notifications, api-v2, reset, sudo,
+# impersonation and webmail
 bash test/contract/run.sh [SUITE]
+# The style guide comparison temporarily enables debug mode on the test server.
+bash test/contract/run.sh styleguide
 ```
 
 From the Windows checkout, run CR-stripped copies of the scripts and point `CONTRACT_DIR` at the
@@ -55,5 +58,17 @@ One difference is by design: PHP keeps two session cookies (`arcpanel_session` w
 `ARCPANELSID` out, compares `arcpanel_session` without its `SameSite` attribute, and checks the
 Rust cookie's attributes on their own.
 
+The style guide comparison normalizes the generated card ids in order and preserves their
+references from `aria-labelledby`. It covers all combinations of theme, density and direction.
+
+The webmail routes run from the server loopback. The comparison omits the unused PHP session
+cookie on these routes and checks that Rust sends no cookie. The recorder redacts the webmail
+session password before writing the successful sign-on exchange.
+
 Records are kept in `/root/contract-out/<run>/{php,rust}/<suite>.json`; they hold page bodies,
 never passwords or keys.
+
+To run the browser checks for the Rust shell, set `E2E_FIXTURES=sign-in` and
+`E2E_BASE_URL=https://127.0.0.1:8093`, then run
+`npm run test:e2e -- reset.spec.js sign-in-shell.spec.js`. The focused fixture provides the
+mailbox and users these specs exercise. The same specs can run against PHP by setting port 8083.

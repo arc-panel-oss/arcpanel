@@ -14,12 +14,18 @@ const prepare = fileURLToPath(new URL('./prepare.sh', import.meta.url));
 export function runOnServer(args, name) {
 	const script = name ? fileURLToPath(new URL(`./${name}`, import.meta.url)) : prepare;
 	const source = readFileSync(script, 'utf8').replace(/\r\n/g, '\n');
-	if (process.env.E2E_LOCAL === '1' || process.platform !== 'win32') {
-		return execFileSync('bash', ['-s', '--', ...args], { input: source, encoding: 'utf8' });
-	}
 	const distro = process.env.E2E_WSL_DISTRO ?? 'arcpanel-test';
-	return execFileSync('wsl.exe', ['-d', distro, '-u', 'root', '--', 'bash', '-s', '--', ...args], {
-		input: source,
-		encoding: 'utf8',
-	});
+	const local = process.env.E2E_LOCAL === '1' || process.platform !== 'win32';
+	const command = local ? 'bash' : 'wsl.exe';
+	const prefix = local ? [] : ['-d', distro, '-u', 'root', '--', 'bash'];
+	try {
+		return execFileSync(command, [...prefix, '-s', '--', ...args], {
+			input: source,
+			encoding: 'utf8',
+			stdio: ['pipe', 'pipe', 'pipe'],
+		});
+	} catch (error) {
+		// execFileSync includes its arguments in the error message. Some carry fixture passwords.
+		throw new Error(`E2E server script failed (exit ${error.status ?? 'unknown'}).`);
+	}
 }

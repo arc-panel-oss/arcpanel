@@ -123,6 +123,8 @@ export class Browser {
 	 * @param {string} [options.body] a raw body
 	 * @param {Array<[RegExp,string]>} [options.volatile] replacements of values that differ by
 	 *   nature (timestamps of the moment), applied to the body of both records before comparing
+	 * @param {Array<[RegExp,string]>} [options.redact] replacements applied to the body before it
+	 *   is recorded, for a secret the answer carries (the session password of the webmail sign-on)
 	 * @param {boolean} [options.record]
 	 */
 	async send(step, method, path, options = {}) {
@@ -152,6 +154,10 @@ export class Browser {
 				this.cookies.set(name, value);
 			}
 		}
+		const recorded = (options.redact ?? []).reduce(
+			(body, [pattern, replacement]) => body.replace(pattern, replacement),
+			text,
+		);
 		const token = csrfToken(text);
 		if (token) {
 			this.token = token;
@@ -166,7 +172,7 @@ export class Browser {
 					[...response.headers].filter(([name]) => name !== 'set-cookie').map(([n, v]) => [n, v]),
 				),
 				setCookie: response.headers.getSetCookie(),
-				body: text,
+				body: recorded,
 				volatile: (options.volatile ?? []).map(([pattern, replacement]) => [
 					pattern.source,
 					pattern.flags,
