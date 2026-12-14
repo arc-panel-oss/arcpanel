@@ -1,0 +1,121 @@
+{
+	"about": "Shared cases of the normalized DOM of E50 spec D13 and §9.1. The Rust tests (arcpanel-pages testing::dom) and the contract suite (arcpanel/test/contract, parse5) both run them: a and b must compare equal exactly when equal is true.",
+	"cases": [
+		{
+			"name": "whitespace between elements",
+			"a": "<div><p>x</p></div>",
+			"b": "<div>\n  <p>x</p>\n</div>\n",
+			"equal": true
+		},
+		{
+			"name": "whitespace runs in text",
+			"a": "<p>a   b\n c</p>",
+			"b": "<p>a b c</p>",
+			"equal": true
+		},
+		{ "name": "text trimmed", "a": "<p>  a </p>", "b": "<p>a</p>", "equal": true },
+		{ "name": "different words", "a": "<p>a b</p>", "b": "<p>a c</p>", "equal": false },
+		{ "name": "comments dropped", "a": "<p>a<!-- note --></p>", "b": "<p>a</p>", "equal": true },
+		{
+			"name": "attribute order ignored",
+			"a": "<a href=\"/x\" class=\"b\">x</a>",
+			"b": "<a class=\"b\" href=\"/x\">x</a>",
+			"equal": true
+		},
+		{
+			"name": "attribute value exact",
+			"a": "<a href=\"/x\">x</a>",
+			"b": "<a href=\"/x \">x</a>",
+			"equal": false
+		},
+		{
+			"name": "class whitespace collapsed",
+			"a": "<i class=\" a  b \"></i>",
+			"b": "<i class=\"a b\"></i>",
+			"equal": true
+		},
+		{
+			"name": "class token order kept",
+			"a": "<i class=\"a b\"></i>",
+			"b": "<i class=\"b a\"></i>",
+			"equal": false
+		},
+		{
+			"name": "missing attribute",
+			"a": "<input type=\"text\" required>",
+			"b": "<input type=\"text\">",
+			"equal": false
+		},
+		{
+			"name": "boolean attribute forms",
+			"a": "<input disabled>",
+			"b": "<input disabled=\"\">",
+			"equal": true
+		},
+		{ "name": "void element forms", "a": "<p>a<br>b</p>", "b": "<p>a<br/>b</p>", "equal": true },
+		{
+			"name": "entity forms",
+			"a": "<p title=\"it&#039;s\">&#039;x&#039;</p>",
+			"b": "<p title=\"it&apos;s\">'x'</p>",
+			"equal": true
+		},
+		{
+			"name": "attribute quoting",
+			"a": "<div id=x></div>",
+			"b": "<div id='x'></div>",
+			"equal": true
+		},
+		{ "name": "different element", "a": "<span>x</span>", "b": "<div>x</div>", "equal": false },
+		{ "name": "extra element", "a": "<p>x</p>", "b": "<p>x</p><p></p>", "equal": false },
+		{ "name": "element order", "a": "<b>1</b><i>2</i>", "b": "<i>2</i><b>1</b>", "equal": false },
+		{ "name": "pre kept exactly", "a": "<pre>a  b</pre>", "b": "<pre>a b</pre>", "equal": false },
+		{
+			"name": "textarea kept exactly",
+			"a": "<textarea>a\n b</textarea>",
+			"b": "<textarea>a b</textarea>",
+			"equal": false
+		},
+		{
+			"name": "script lines trimmed",
+			"a": "<script>\n  let a = 1;\n\n  go(a);\n</script>",
+			"b": "<script>let a = 1;\ngo(a);</script>",
+			"equal": true
+		},
+		{
+			"name": "script content differs",
+			"a": "<script>go(1);</script>",
+			"b": "<script>go(2);</script>",
+			"equal": false
+		},
+		{
+			"name": "style lines trimmed",
+			"a": "<style>\n  a { b: c }\n</style>",
+			"b": "<style>a { b: c }</style>",
+			"equal": true
+		},
+		{
+			"name": "table rows in a fragment",
+			"a": "<tr><td>a</td></tr>",
+			"b": "<tr>\n<td>a</td>\n</tr>",
+			"equal": true
+		},
+		{
+			"name": "table rows differ",
+			"a": "<tr><td>a</td></tr>",
+			"b": "<tr><th>a</th></tr>",
+			"equal": false
+		},
+		{
+			"name": "document whitespace",
+			"a": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>T</title></head>\n<body><p>x</p></body>\n</html>\n",
+			"b": "<!DOCTYPE html><html lang=\"en\"><head><title>T</title></head><body><p>x</p></body></html>",
+			"equal": true
+		},
+		{
+			"name": "document lang differs",
+			"a": "<!DOCTYPE html><html lang=\"en\"><body></body></html>",
+			"b": "<!DOCTYPE html><html lang=\"de\"><body></body></html>",
+			"equal": false
+		}
+	]
+}

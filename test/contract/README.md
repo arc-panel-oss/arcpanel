@@ -1,0 +1,59 @@
+# Dual-run contract suite
+
+Black-box HTTP tests that run once against the PHP panel and once against the Rust panel service
+(`arcpanel-web` of [arcpanel-rust](https://github.com/arc-panel-oss/arcpanel-rust)), then compare
+the two records ([E49 spec §6 and §7](https://github.com/arc-panel-oss/docs/blob/main/features/specs/2026-12-10-001-e49-rust-panel-foundation-design.md)).
+A difference is a bug of the Rust port. Nothing here ships in a package: `src/arcpanel-build.sh`
+never copies `test/`.
+
+They run as root on the WSL test server `arcpanel-test`, never against a customer panel.
+
+## Files
+
+| File                        | What it does                                                                                                                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `setup-listener.sh`         | Installs the Rust binaries in `libexec/`, the `arcpanel-web` units, the allow-list and a test-only nginx server (port 8093) in front of the socket |
+| `run.sh`                    | One dual run: accounts, keys, REST API v2 opened for the run, both recordings, the comparison; restores what it changed                            |
+| `setup-accounts.sh`         | The throw-away accounts `ctr2fa` (2FA on) and `ctrnote` (notification tray), made again on every run                                               |
+| `setup-keys.sh`             | One `v2-read` access key per demo account                                                                                                          |
+| `*.contract.js`             | One file per route group; each exchange is recorded under a step name                                                                              |
+| `compare.js`                | The comparison of the two records                                                                                                                  |
+| `lib/dom.js`                | The normalized DOM of the E50 spec (D13, §9.1), with `parse5`                                                                                      |
+| `html-normalize-cases.json` | The cases shared with the Rust normalizer, copied from `arcpanel-rust/contracts/`; `npm run test:contract` checks them                             |
+
+## Running it
+
+On a server rebuilt with the demo accounts (`08-demo-seed.sh`) and Node.js 20 or later
+(`/opt/node/bin/node` is used when `node` is not on the path):
+
+```bash
+# Once, and after each new build of arcpanel-rust (cargo build --release --locked)
+bash test/contract/setup-listener.sh /path/to/release-binaries
+# Every suite, or one: auth, shell, legacy, notifications, api-v2
+bash test/contract/run.sh [SUITE]
+```
+
+From the Windows checkout, run CR-stripped copies of the scripts and point `CONTRACT_DIR` at the
+checkout's `test/contract`. `bash test/contract/setup-listener.sh --remove` takes the listener
+away again.
+
+## What is compared
+
+Per exchange: the status, the headers clients read (`Content-Type`, `Cache-Control`, `Expires`,
+`Pragma`, `Location`, `Allow`, `ArcPanel-Version`, the rate-limit headers, the presence of
+`X-Request-Id`), the `Set-Cookie` attributes, and the body: JSON and plain text byte for byte,
+HTML as a normalized DOM.
+
+Before comparing, each app's origin (`https://localhost:<port>`, also JSON-escaped), its CSRF
+token and its request id become placeholders. A value that differs by nature (a wait in seconds,
+live graph figures, ids the run made) is listed in its test as `volatile`, never ignored for the
+whole suite.
+
+One difference is by design: PHP keeps two session cookies (`arcpanel_session` with
+`SameSite=Lax` and the legacy `ARCPANELSID` that carries the sign-in), Rust one
+(`arcpanel_session`, always `SameSite=Strict`; E49 spec §4.2). The comparison leaves
+`ARCPANELSID` out, compares `arcpanel_session` without its `SameSite` attribute, and checks the
+Rust cookie's attributes on their own.
+
+Records are kept in `/root/contract-out/<run>/{php,rust}/<suite>.json`; they hold page bodies,
+never passwords or keys.

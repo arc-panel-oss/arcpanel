@@ -1,0 +1,77 @@
+#!/bin/bash
+# The dual-run contract suite (E49 spec §7) on the WSL test server arcpanel-test, as root: makes
+# fresh access keys and the throw-away accounts of setup-accounts.sh, opens REST API v2 to every
+# key from every address for the run (all restored afterwards), runs every *.contract.js once
+# against PHP (the panel port) and once against Rust (the test listener of setup-listener.sh),
+# then compares the two records.
+#
+# Usage: bash run.sh [FILTER]   FILTER: a suite name (auth, shell, legacy, api-v2)
+# Environment: CONTRACT_DIR (the folder of this script, when run from a CR-stripped copy),
+#   PHP_PORT (8083), RUST_PORT (8093), CONTRACT_LOGINS (/root/contract-logins, the
+#   LOGINS_DIR of 08-demo-seed.sh), CONTRACT_OUT (/root/contract-out/<run>), NODE (node or
+#   /opt/node/bin/node).
+set -uo pipefail
+HERE="${CONTRACT_DIR:-$(cd "$(dirname "$0")" && pwd)}"
+PHP_PORT="${PHP_PORT:-8083}"
+RUST_PORT="${RUST_PORT:-8093}"
+export CONTRACT_LOGINS="${CONTRACT_LOGINS:-/root/contract-logins}"
+export CONTRACT_RUN="${CONTRACT_RUN:-$(date +%s)}"
+export CONTRACT_OUT="${CONTRACT_OUT:-/root/contract-out/$CONTRACT_RUN}"
+NODE="${NODE:-$(command -v node || echo /opt/node/bin/node)}"
+FILTER="${1:-}"
+
+suites=()
+for file in "$HERE"/*.contract.js; do
+	name="$(basename "$file" .contract.js)"
+	if [ -z "$FILTER" ] || [ "$name" = "$FILTER" ]; then
+		suites+=("$file")
+	fi
+done
+[ "${#suites[@]}" -gt 0 ] || {
+	echo "no suite matches $FILTER" >&2
+	exit 1
+}
+
+# The passwords of the demo accounts, copied without being read when the seed wrote no copy.
+(umask 077 && mkdir -p "$CONTRACT_LOGINS")
+for user in demoadmin demoreseller demouser; do
+	if [ ! -s "$CONTRACT_LOGINS/$user.pass" ] && [ -s "/root/arcpanel-test-$user-pass" ]; then
+		install -m 600 "/root/arcpanel-test-$user-pass" "$CONTRACT_LOGINS/$user.pass"
+	fi
+done
+
+ARCPANEL="${ARCPANEL:-/usr/local/arcpanel}"
+CONF="$ARCPANEL/conf/arcpanel.conf"
+old_system="$(grep '^API_SYSTEM=' "$CONF" | cut -d"'" -f2)"
+old_allowed="$(grep '^API_ALLOWED_IP=' "$CONF" | cut -d"'" -f2)"
+# Both apps keep the server settings for a minute: clear PHP's cache, restart arcpanel-web.
+refresh_settings() {
+	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
+	systemctl restart arcpanel-web.service
+}
+restore() {
+	tr -d '\r' < "$HERE/setup-accounts.sh" | bash -s -- "$CONTRACT_LOGINS" --remove
+	"$ARCPANEL/bin/v-change-sys-config-value" API_SYSTEM "${old_system:-0}"
+	"$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP "$old_allowed"
+	refresh_settings
+}
+trap restore EXIT
+"$ARCPANEL/bin/v-change-sys-config-value" API_SYSTEM 2
+"$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP allow-all
+refresh_settings
+
+tr -d '\r' < "$HERE/setup-accounts.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null || exit 1
+tr -d '\r' < "$HERE/setup-keys.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null || exit 1
+
+rc=0
+for app in php rust; do
+	port="$PHP_PORT"
+	[ "$app" = rust ] && port="$RUST_PORT"
+	echo "== $app on port $port"
+	CONTRACT_APP="$app" CONTRACT_BASE="https://localhost:$port" \
+		"$NODE" --test --test-concurrency=1 --test-reporter=dot "${suites[@]}" || rc=1
+done
+echo "== compare ($CONTRACT_OUT)"
+"$NODE" --test --test-reporter=spec "$HERE/compare.js" || rc=1
+echo "CONTRACT_EXIT=$rc"
+exit "$rc"

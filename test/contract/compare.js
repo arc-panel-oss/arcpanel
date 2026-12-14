@@ -1,0 +1,180 @@
+// Compares the records of the PHP run and the Rust run (E49 spec §7): per exchange the status,
+// the headers clients read, the Set-Cookie attributes and the body, after normalizing the
+// origin, CSRF tokens, request ids and the values each test lists as volatile. JSON and plain
+// text are compared byte for byte, HTML as a normalized DOM (E50 spec D13).
+//
+// Usage: CONTRACT_OUT=<folder> node --test test/contract/compare.js
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+import { csrfToken } from './lib/csrf.js';
+import { normalize } from './lib/dom.js';
+
+const OUT = process.env.CONTRACT_OUT;
+
+/** Headers compared by value. */
+const COMPARED = new Set([
+	'allow',
+	'expires',
+	'pragma',
+	'arcpanel-version',
+	'cache-control',
+	'content-disposition',
+	'content-location',
+	'content-type',
+	'link',
+	'location',
+	'retry-after',
+	'x-ratelimit-limit',
+	'x-ratelimit-remaining',
+	'x-ratelimit-reset',
+]);
+/** The rule of the Rust session cookie (E49 spec §4.2): Secure, HttpOnly, SameSite=Strict. */
+export function sessionCookieRule(record) {
+	for (const line of record.setCookie.filter((l) => l.startsWith(`${SESSION_COOKIE}=`))) {
+		const attributes = line
+			.toLowerCase()
+			.split(';')
+			.map((part) => part.trim());
+		for (const required of ['secure', 'httponly', 'samesite=strict']) {
+			if (!attributes.includes(required)) {
+				return `${SESSION_COOKIE} lacks ${required}`;
+			}
+		}
+	}
+	return '';
+}
+
+/** Headers compared by presence: their values differ by nature. */
+const PRESENT = new Set(['x-request-id']);
+
+const ORIGIN = '{origin}';
+
+/**
+ * The session cookies, a difference of the E49 spec (§4.2, D3): PHP keeps the Laravel session
+ * (`arcpanel_session`, SameSite=Lax) and the legacy session that carries the sign-in
+ * (`ARCPANELSID`, SameSite=Strict); Rust keeps one store with one cookie, `arcpanel_session`,
+ * always SameSite=Strict. The legacy cookie is left out and the SameSite attribute of
+ * `arcpanel_session` is checked on its own (`sessionCookieRule`).
+ */
+const LEGACY_SESSION_COOKIE = 'ARCPANELSID';
+const SESSION_COOKIE = 'arcpanel_session';
+
+export function prepare(file, record) {
+	// The origin as written, and as JSON writes it with escaped slashes (PHP's json_encode).
+	const replacements = [
+		[file.origin, ORIGIN],
+		[file.origin.replaceAll('/', '\\/'), ORIGIN.replaceAll('/', '\\/')],
+	];
+	const token = csrfToken(record.body);
+	if (token) {
+		replacements.push([token, '{csrf}']);
+	}
+	const requestId = record.headers['x-request-id'];
+	if (requestId) {
+		replacements.push([requestId, '{request-id}']);
+	}
+	const clean = (value) =>
+		replacements.reduce((text, [from, to]) => text.split(from).join(to), value);
+	let body = clean(record.body);
+	for (const [source, flags, replacement] of record.volatile) {
+		body = body.replace(new RegExp(source, flags), replacement);
+	}
+	const headers = {};
+	for (const [name, value] of Object.entries(record.headers)) {
+		if (COMPARED.has(name) || name.startsWith('x-pagination') || name.startsWith('x-total')) {
+			headers[name] = clean(value);
+		} else if (PRESENT.has(name)) {
+			headers[name] = '{present}';
+		}
+	}
+	return {
+		status: record.status,
+		headers,
+		cookies: record.setCookie
+			.filter((line) => !line.startsWith(`${LEGACY_SESSION_COOKIE}=`))
+			.map((line) => cookieShape(line, line.startsWith(`${SESSION_COOKIE}=`)))
+			.sort(),
+		type: kind(record.headers['content-type'] ?? ''),
+		body,
+	};
+}
+
+/** A Set-Cookie line without its value and without the moment of its expiry. */
+export function cookieShape(line, withoutSameSite = false) {
+	const [pair, ...attributes] = line.split(';').map((part) => part.trim());
+	const name = pair.slice(0, pair.indexOf('='));
+	const value = pair.slice(pair.indexOf('=') + 1);
+	const shaped = attributes
+		.filter((attribute) => attribute !== '')
+		.filter((attribute) => !(withoutSameSite && /^samesite=/i.test(attribute)))
+		.map((attribute) => {
+			const [key, ...rest] = attribute.split('=');
+			const lower = key.toLowerCase();
+			return lower === 'expires' ? 'expires' : [lower, ...rest].join('=');
+		})
+		.sort();
+	return [`${name}=${value === '' || value === 'deleted' ? value : '{value}'}`, ...shaped].join(
+		'; ',
+	);
+}
+
+function kind(contentType) {
+	if (contentType.startsWith('text/html')) {
+		return 'html';
+	}
+	return contentType.includes('json') ? 'json' : 'bytes';
+}
+
+function load(app) {
+	const dir = join(OUT, app);
+	if (!existsSync(dir)) {
+		return new Map();
+	}
+	const suites = new Map();
+	for (const name of readdirSync(dir).filter((file) => file.endsWith('.json'))) {
+		suites.set(name.replace(/\.json$/, ''), JSON.parse(readFileSync(join(dir, name), 'utf8')));
+	}
+	return suites;
+}
+
+if (OUT) {
+	const php = load('php');
+	const rust = load('rust');
+	test('both runs recorded the same suites', () => {
+		assert.ok(php.size > 0, `no PHP records in ${OUT}/php`);
+		assert.deepEqual([...rust.keys()].sort(), [...php.keys()].sort());
+	});
+	for (const [suite, phpFile] of php) {
+		const rustFile = rust.get(suite);
+		if (!rustFile) {
+			continue;
+		}
+		test(suite, async (t) => {
+			assert.deepEqual(
+				rustFile.records.map((r) => r.step),
+				phpFile.records.map((r) => r.step),
+				'both runs made the same exchanges',
+			);
+			for (const [index, phpRecord] of phpFile.records.entries()) {
+				const rustRecord = rustFile.records[index];
+				await t.test(phpRecord.step, () => {
+					const want = prepare(phpFile, phpRecord);
+					const got = prepare(rustFile, rustRecord);
+					assert.equal(got.status, want.status, 'status');
+					assert.deepEqual(got.headers, want.headers, 'headers');
+					assert.deepEqual(got.cookies, want.cookies, 'Set-Cookie');
+					assert.equal(sessionCookieRule(rustRecord), '', 'the Rust session cookie');
+					assert.equal(got.type, want.type, 'kind of body');
+					if (want.type === 'html') {
+						assert.equal(normalize(got.body), normalize(want.body), 'normalized DOM');
+					} else {
+						assert.equal(got.body, want.body, 'body');
+					}
+				});
+			}
+		});
+	}
+}
