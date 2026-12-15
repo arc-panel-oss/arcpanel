@@ -65,6 +65,11 @@ The webmail routes run from the server loopback. The comparison omits the unused
 cookie on these routes and checks that Rust sends no cookie. The recorder redacts the webmail
 session password before writing the successful sign-on exchange.
 
+`real-sudo.sh` is no comparison: it starts a second `arcpanel-web` with a slow stand-in command
+and the real `sudo`, and checks what happens at a timeout, when a client leaves during a change
+and when the service stops during one (E51 spec §5.1). Run it from a CR-stripped copy, with the
+binary to test as its argument.
+
 Records are kept in `/root/contract-out/<run>/{php,rust}/<suite>.json`; they hold page bodies,
 never passwords or keys.
 
