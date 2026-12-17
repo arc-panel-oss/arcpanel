@@ -97,10 +97,11 @@ be exactly `["no-new-privileges:true"]`. Do not publish additional ports in
 The merged project is refused if it asks for privileged mode, added
 capabilities, devices, host namespaces, the Docker socket, named volumes,
 secrets, configs, a build, or another forbidden Compose feature. Networks must
-be non-external bridge networks, and bind mounts must stay under this app's data
-directory. The only allowed `extra_hosts` entry is
-`host.docker.internal:host-gateway`. Containers must run as the app user, drop
-all capabilities, use `no-new-privileges`, and stay in that user's cgroup.
+be non-external bridge networks, and each bind source must be exactly a declared
+volume's folder. The only allowed `extra_hosts` entry is
+`host.docker.internal:host-gateway`. The override makes every container run as
+the app user, drop all capabilities, use `no-new-privileges`, and stay in that
+user's cgroup.
 These restrictions protect the host and other hosting users; do not work around
 them in the Compose file.
 
@@ -178,9 +179,10 @@ version, the command runs these checks in order:
      `security_opt: [no-new-privileges:true]`, the app user's cgroup, and an
      image listed in the manifest.
    - Check `extra_hosts` (only `host.docker.internal:host-gateway` is allowed),
-     then allow only bind or tmpfs mounts. Bind sources must be exactly one
-     declared volume folder under the app's data directory and must not name
-     `docker.sock`.
+     then allow only bind or tmpfs mounts. Bind sources must be under the
+     app's data directory and must not name `docker.sock`. This check does not
+     catch a subfolder of a volume: the rule that a bind source is exactly one
+     declared volume folder is enforced when the app is installed.
    - Check that published ports match the manifest, then reject external or
      non-bridge networks, named volumes, secrets, and configs.
    - Finally, require each manifest port and dump to name an existing
