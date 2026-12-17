@@ -63,8 +63,11 @@ test('a user reads, acknowledges and deletes its notifications', async () => {
 });
 
 test('the logs of a user', async () => {
-	cli('v-delete-user-log', [USER]);
+	// The login-history clear can add an action-log entry. Reset it before
+	// clearing the action log, and give both runs an existing log to clear.
 	cli('v-delete-user-auth-log', [USER]);
+	cli('v-log-action', [USER, 'Info', 'Web', 'Contract log setup.']);
+	cli('v-delete-user-log', [USER]);
 	for (const n of [1, 2, 3]) {
 		cli('v-log-action', [USER, 'Info', 'Web', `Contract entry ${n}.`]);
 		const status = n === 2 ? 'failed' : 'success';
