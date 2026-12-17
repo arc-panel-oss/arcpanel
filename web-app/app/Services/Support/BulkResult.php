@@ -27,7 +27,10 @@ final class BulkResult
     /** First failure message, for single actions. */
     public function firstError(): string
     {
-        return (string) (reset($this->failed) ?: '');
+        // reset() takes its array by reference, which a readonly property refuses.
+        $failed = $this->failed;
+
+        return (string) (reset($failed) ?: '');
     }
 
     /** The "n done, m failed" toast of every list page. */
