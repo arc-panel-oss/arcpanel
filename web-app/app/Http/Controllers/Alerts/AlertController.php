@@ -62,7 +62,7 @@ final class AlertController extends Controller
                 $query->where('severity', $filters['severity']);
             }
             if (self::PERIODS[$period] !== null) {
-                $query->where('fired_at', '>=', date('Y-m-d H:i:s', time() - self::PERIODS[$period] * 86400));
+                $query->where('fired_at', '>=', now()->subSeconds(self::PERIODS[$period] * 86400)->format('Y-m-d H:i:s'));
             }
             $total = (clone $query)->count();
             $history = ['items' => $query->limit(self::PAGE_SIZE)->offset(($page - 1) * self::PAGE_SIZE)->get()->all(), 'total' => $total];
