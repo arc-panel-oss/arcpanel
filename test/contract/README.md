@@ -30,7 +30,7 @@ On a server rebuilt with the demo accounts (`08-demo-seed.sh`) and Node.js 20 or
 ```bash
 # Once, and after each new build of arcpanel-rust (cargo build --release --locked)
 bash test/contract/setup-listener.sh /path/to/release-binaries
-# Every suite, or one of auth, shell, legacy, notifications, api-v2, account-api, users-api, packages-api, keys-api, secret-store-api, tasks, cron-api, jobs,
+# Every suite, or one of auth, shell, legacy, notifications, api-v2, account-api, users-api, packages-api, keys-api, secret-store-api, logs-api, tasks, cron-api, jobs,
 # reset, sudo, impersonation and webmail
 bash test/contract/run.sh [SUITE]
 # The style guide comparison temporarily enables debug mode on the test server.
