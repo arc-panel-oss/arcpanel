@@ -57,6 +57,11 @@ it('flashes the done and failed summary', function () {
         ->and($failed->getSession()->get('error_detail'))->toBe('b: boom');
 });
 
+it('reads the first error of a failed action', function () {
+    expect((new BulkResult([], ['cron 4' => 'Error: job is locked', 'cron 5' => 'boom']))->firstError())->toBe('Error: job is locked')
+        ->and((new BulkResult(['a']))->firstError())->toBe('');
+});
+
 it('applies a plan, stops at the first failure and restarts only after success', function () {
     $this->fake->on('v-change-dns-domain-ip')->returns();
     $this->fake->on('v-change-dns-domain-ttl')->returnsExit(ExitCode::Invalid, 'Error: invalid ttl');
