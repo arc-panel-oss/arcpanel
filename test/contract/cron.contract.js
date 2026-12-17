@@ -2,8 +2,8 @@
 // reports, for the administrator, a reseller and a user, with the refusals: no token (419),
 // another tenant (404), a suspended owner (403), validation errors. Jobs are made for `ctrnote`
 // (setup-accounts.sh), which has none before and after each run.
-// Two answers of PHP are errors (500) and are left out, see the E52 spec §7.2: a single action on
-// a job that fails, and the form shown again after a list was sent for a text field.
+// One answer of PHP is an error (500) and is left out, see the E52 spec §7.2: the form shown again
+// after a list was sent for a text field.
 // Follows: web-app/app/Http/Controllers/Cron/CronController.php, CronActionController.php
 import { after, beforeEach, test } from 'node:test';
 
@@ -61,6 +61,9 @@ test('user: the empty list, a job from creation to deletion', async () => {
 	await browser.change('suspend', 'POST', `/cron/${OWNER}/1/suspend`, { page: '/cron' });
 	await browser.send('edit page of a suspended job', 'GET', `/cron/${OWNER}/1/edit`, {
 		volatile: CLOCK,
+	});
+	await browser.change('suspend it again, which fails', 'POST', `/cron/${OWNER}/1/suspend`, {
+		page: '/cron',
 	});
 	await browser.change('update a suspended job', 'POST', `/cron/${OWNER}/1/edit`, {
 		page: `/cron/${OWNER}/1/edit`,

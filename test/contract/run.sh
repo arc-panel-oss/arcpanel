@@ -5,7 +5,7 @@
 # against PHP (the panel port) and once against Rust (the test listener of setup-listener.sh),
 # then compares the two records.
 #
-# Usage: bash run.sh [FILTER]   FILTER: a suite name (auth, shell, legacy, api-v2)
+# Usage: bash run.sh [FILTER]   FILTER: a suite name (auth, shell, cron, api-v2, …; the README lists them)
 # CONTRACT_TWICE=yes records PHP twice instead and compares the two PHP records: it proves a new
 #   suite before any Rust exists (its volatile values, its setup and teardown).
 # Environment: CONTRACT_DIR (the folder of this script, when run from a CR-stripped copy),
@@ -22,7 +22,7 @@ export CONTRACT_OUT="${CONTRACT_OUT:-/root/contract-out/$CONTRACT_RUN}"
 NODE="${NODE:-$(command -v node || echo /opt/node/bin/node)}"
 FILTER="${1:-}"
 
-NOT_PORTED="cron"
+NOT_PORTED=""
 
 suites=()
 for file in "$HERE"/*.contract.js; do
