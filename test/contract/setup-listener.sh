@@ -73,6 +73,7 @@ INSTALL_DIR='$ARCPANEL'
 BIN_PATH='$ARCPANEL/bin'
 DATABASE='$ARCPANEL/data/arcpanel/arcpanel.sqlite'
 ALLOW_LIST='$ALLOW_LIST'
+REQUEST_JOURNAL='/var/lib/arcpanel-web/api-requests'
 EOF
 chown root:"$WEB_USER" "$CONF"
 chmod 640 "$CONF"
@@ -101,6 +102,9 @@ After=network.target arcpanel-web.socket
 Type=notify
 User=$WEB_USER
 Group=$WEB_USER
+# The request journal of the listener (E51 T5), apart from the PHP app's.
+StateDirectory=arcpanel-web
+StateDirectoryMode=0700
 ExecStart=$LIBEXEC/arcpanel-web $CONF
 KillMode=mixed
 TimeoutStopSec=660
@@ -118,6 +122,10 @@ systemctl restart arcpanel-web.service
 SECURITY_HEADERS=""
 if [ -f "$ARCPANEL/nginx/conf/security-headers.conf" ]; then
 	SECURITY_HEADERS="include             security-headers.conf;"
+fi
+SECURITY_HEADERS_FILES=""
+if [ -f "$ARCPANEL/nginx/conf/security-headers-files.conf" ]; then
+	SECURITY_HEADERS_FILES="include             security-headers-files.conf;"
 fi
 LISTEN_V6="# no IPv6 listener, as the panel server"
 if grep -Eq '^[[:space:]]*listen[[:space:]]+\[::\]:' "$NGINX_CONF"; then
@@ -170,6 +178,21 @@ server {
 	location @arcpanel_web {
 		proxy_pass http://arcpanel_web;
 		include    $VHOST.headers;
+	}
+
+	# The internal locations of the panel server's downloads (E51 spec §5.4), so the suite
+	# compares the bytes nginx sends for X-Accel-Redirect.
+	location ^~ /_arc_files/ {
+		internal;
+		alias $ARCPANEL/web-app/storage/app/files/downloads/;
+		$SECURITY_HEADERS_FILES
+		add_header Content-Security-Policy \$upstream_http_content_security_policy always;
+	}
+
+	location /backup/ {
+		root /;
+		internal;
+		$SECURITY_HEADERS_FILES
 	}
 
 	location ^~ /build/ {

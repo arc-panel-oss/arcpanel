@@ -1,7 +1,8 @@
 // The page part of the client (E52 spec §7.2) against a small stand-in panel: forms with their
-// CSRF token, the page a browser lands on after a change, and values an answer shows once.
+// CSRF token, the page a browser lands on after a change, and values an answer shows once; and
+// the key pool of the write suites (E51 spec §8.2).
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -162,4 +163,20 @@ test('a missing value shown once is recorded as missing and fails nothing', asyn
 		once: { secret: /<code>([^<]+)<\/code>/ },
 	});
 	assert.deepEqual(client.records[0].once, []);
+});
+
+test('the key pool hands out each key once per run, in order, and says when it is empty', () => {
+	const logins = process.env.CONTRACT_LOGINS;
+	mkdirSync(join(logins, 'pool'), { recursive: true });
+	writeFileSync(join(logins, 'pool', 'bob.write.1.key'), 'AK1:S1\n');
+	writeFileSync(join(logins, 'pool', 'bob.write.2.key'), 'AK2:S2\n');
+	writeFileSync(join(logins, 'pool', 'bob.read.1.key'), 'AKR:SR\n');
+	process.env.CONTRACT_POOL = mkdtempSync(join(tmpdir(), 'contract-pool-'));
+	assert.equal(client.poolKey('bob'), 'AK1:S1');
+	assert.equal(client.poolKey('bob', 'read'), 'AKR:SR');
+	assert.equal(client.poolKey('bob', 'write'), 'AK2:S2');
+	assert.throws(() => client.poolKey('bob'), /no write key 3 of bob: raise CONTRACT_POOL_SIZE/);
+	// The next app's run starts again from the first key.
+	process.env.CONTRACT_POOL = mkdtempSync(join(tmpdir(), 'contract-pool-'));
+	assert.equal(client.poolKey('bob'), 'AK1:S1');
 });

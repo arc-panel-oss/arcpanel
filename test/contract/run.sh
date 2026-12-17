@@ -55,7 +55,6 @@ old_allowed="$(grep '^API_ALLOWED_IP=' "$CONF" | cut -d"'" -f2)"
 old_reset="$(grep '^POLICY_SYSTEM_PASSWORD_RESET=' "$CONF" | cut -d"'" -f2)"
 old_suspended="$(grep '^POLICY_USER_VIEW_SUSPENDED=' "$CONF" | cut -d"'" -f2)"
 old_debug="$(grep '^DEBUG_MODE=' "$CONF" | cut -d"'" -f2)"
-root_user="$("$ARCPANEL/bin/v-list-sys-config" json | jq -er '.config.ROOT_USER')" || exit 1
 # Both apps keep the server settings for a minute: clear PHP's cache (its rate limits with it),
 # the counters of the Rust app (panel_rate_limits) and restart arcpanel-web, so a run soon
 # after another starts both apps without limits.
@@ -66,15 +65,13 @@ refresh_settings() {
 		$found = $db->query("SELECT name FROM sqlite_master WHERE name = '\''panel_rate_limits'\''");
 		if ($found->fetchColumn()) { $db->exec("DELETE FROM panel_rate_limits"); }
 	' "$ARCPANEL/data/arcpanel/arcpanel.sqlite"
+	# The request journals of both apps (E51 T5), so getRequest finds only this run's writes.
+	find "$ARCPANEL/web-app/storage/app/api-requests" /var/lib/arcpanel-web/api-requests \
+		-mindepth 1 -delete 2> /dev/null || true
 	systemctl restart arcpanel-web.service
 }
 restore() {
-	"$ARCPANEL/bin/v-list-access-keys" "$root_user" json \
-		| jq -r '.[] | select(.COMMENT == "contract-full") | .ACCESS_KEY_ID' \
-		| while read -r id; do
-			"$ARCPANEL/bin/v-delete-access-key" "$id"
-		done
-	rm -f "$CONTRACT_LOGINS/root-full.key"
+	tr -d '\r' < "$HERE/setup-keys.sh" | bash -s -- "$CONTRACT_LOGINS" --remove > /dev/null
 	tr -d '\r' < "$HERE/setup-accounts.sh" | bash -s -- "$CONTRACT_LOGINS" --remove
 	"$ARCPANEL/bin/v-change-sys-config-value" API_SYSTEM "${old_system:-0}"
 	"$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP "$old_allowed"
@@ -108,6 +105,8 @@ for app in php rust; do
 		if [ "${CONTRACT_TWICE:-}" = yes ]; then name=php; else port="$RUST_PORT"; fi
 	fi
 	echo "== $name on port $port"
+	export CONTRACT_POOL="$CONTRACT_OUT/pool-$app"
+	rm -rf "$CONTRACT_POOL"
 	CONTRACT_APP="$name" CONTRACT_RECORD="$app" CONTRACT_BASE="https://localhost:$port" \
 		"$NODE" --test --test-concurrency=1 --test-reporter=dot "${suites[@]}" || rc=1
 done

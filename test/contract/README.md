@@ -15,7 +15,7 @@ They run as root on the WSL test server `arcpanel-test`, never against a custome
 | `setup-listener.sh`                 | Installs the Rust binaries in `libexec/`, the `arcpanel-web` units, the allow-list and a test-only nginx server (port 8093) in front of the socket |
 | `run.sh`                            | One dual run: accounts, keys, REST API v2 opened for the run, both recordings, the comparison; restores what it changed                            |
 | `setup-accounts.sh`                 | The throw-away accounts `ctr2fa` (2FA on) and `ctrnote` (notification tray), made again on every run                                               |
-| `setup-keys.sh`                     | One `v2-read` access key per demo account                                                                                                          |
+| `setup-keys.sh`                     | One `v2-read` access key per demo account and the key pool of the write suites; `--remove` deletes them                                            |
 | `*.contract.js`                     | One file per route group; each exchange is recorded under a step name                                                                              |
 | `compare.js`                        | The comparison of the two records                                                                                                                  |
 | `client.test.js`, `compare.test.js` | Unit tests of the client and of the comparison (`npm run test:contract`, no server needed)                                                         |
@@ -61,6 +61,28 @@ CONTRACT_TWICE=yes bash test/contract/run.sh cron
 - Objects are made and removed by the suite with `cli()`, for a throw-away account of
   `setup-accounts.sh` or under names that start with `ctr`.
 - `run.sh` turns on `POLICY_USER_VIEW_SUSPENDED`, so that a suspended account can read its pages.
+
+## Suites for REST API v2 writes
+
+The rules of [E51 spec §8.2](https://github.com/arc-panel-oss/docs/blob/main/features/specs/2026-12-16-001-e51-rust-rest-api-design.md):
+
+- **Keys.** `poolKey(user, kind)` hands out a key of the pool that `setup-keys.sh` makes for each
+  demo account: `write` (`v2-write`), `read` (`v2-read`) and `area` (the single set
+  `v2-cron`, for the refusal of a plan). Each test takes its own keys, so none comes near the
+  limit of 60 requests a minute and key; both runs take them in the same order, so
+  `X-RateLimit-Remaining` is the same on both apps. `CONTRACT_POOL_SIZE` (20) and
+  `CONTRACT_POOL_AREA_SIZE` (4) set the size; limits are never raised for the tests.
+- **State.** A suite makes its objects before its first exchange and removes them after the last,
+  under names of its own (`ctr…`), so both runs start from the same state; it removes leftovers
+  of an aborted run first. A group whose objects cannot be named freely restores the old value.
+- **Volatile values** (times, generated ids and passwords, figures) are named per exchange with
+  `volatile`, never ignored for a whole suite.
+- **Tasks** are compared when they are queued and when they have finished, not in between.
+- **Downloads.** The test listener has the internal locations `/_arc_files/` and `/backup/` of the
+  panel server, so an `X-Accel-Redirect` answer is compared by the bytes nginx sends.
+- **The request journal.** Each app keeps its own (the listener's is
+  `/var/lib/arcpanel-web/api-requests`); `run.sh` empties both, so `getRequest` finds only the
+  writes of the run.
 
 ## What is compared
 

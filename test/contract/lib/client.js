@@ -9,9 +9,10 @@
 //   CONTRACT_OUT     folder of the records
 //   CONTRACT_RECORD  folder of this run in CONTRACT_OUT (the app's name by default)
 //   CONTRACT_RUN     id shared by both runs, so throw-away names are the same in both
+//   CONTRACT_POOL    folder of this app's run where poolKey() counts the keys it handed out
 import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -63,6 +64,27 @@ export function password(user) {
 /** The access key (`ID:SECRET`) setup made for a demo account; never logged or recorded. */
 export function accessKey(user) {
 	return readFileSync(join(LOGINS, `${user}.key`), 'utf8').trim();
+}
+
+/**
+ * A key (`ID:SECRET`) of the pool of setup-keys.sh: `write` (v2-write), `read` (v2-read) or
+ * `area` (one area set) of a demo account, never handed out before in this app's run. Both runs
+ * take the keys in the same order, so each key serves the same exchanges on both apps and
+ * `X-RateLimit-Remaining` is the same. Never logged or recorded.
+ * @param {string} user
+ * @param {'write' | 'read' | 'area'} kind
+ */
+export function poolKey(user, kind = 'write') {
+	const dir = env('CONTRACT_POOL');
+	mkdirSync(dir, { recursive: true });
+	const counter = join(dir, `${user}.${kind}`);
+	const used = existsSync(counter) ? Number(readFileSync(counter, 'utf8').trim()) : 0;
+	const file = join(LOGINS, 'pool', `${user}.${kind}.${used + 1}.key`);
+	if (!existsSync(file)) {
+		throw new Error(`the pool has no ${kind} key ${used + 1} of ${user}: raise CONTRACT_POOL_SIZE`);
+	}
+	writeFileSync(counter, `${used + 1}\n`);
+	return readFileSync(file, 'utf8').trim();
 }
 
 /**
