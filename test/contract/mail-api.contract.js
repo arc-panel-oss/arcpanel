@@ -93,9 +93,22 @@ test('create and update a mail domain inside the owner tree', async () => {
 	await send('duplicate domain', 'POST', domains, body);
 	await send('get domain', 'GET', path);
 	await send('get DNS records', 'GET', `${path}/dns-records`);
-	await send('change rate limit', 'PATCH', path, { rate_limit: 100 });
 	await send('user cannot rebuild', 'POST', `${path}/rebuild`);
 	await client('demoadmin')('administrator rebuilds', 'POST', `${path}/rebuild`);
+});
+
+test('only the administrator can change a domain rate limit', async () => {
+	const body = { rate_limit: 100 };
+	const refused = await client()('user cannot change domain rate', 'PATCH', path, body);
+	assert.equal(refused.status, 403);
+	const changed = await client('demoadmin')(
+		'administrator changes domain rate',
+		'PATCH',
+		path,
+		body,
+	);
+	assert.equal(changed.status, 200);
+	assert.equal(JSON.parse(changed.body).data.rate_limit, 100);
 });
 
 test('manage the TLS and SMTP settings of the mail domain', async () => {
@@ -137,7 +150,29 @@ test('manage a mail account and its password', async () => {
 	await read('get account', 'GET', account);
 	await read('cannot suspend with a read key', 'POST', `${account}/suspend`);
 	const edit = client();
-	await edit('update account', 'PATCH', account, { aliases: ['another'], rate_limit: 25 });
+	const refused = await edit('user cannot change account rate', 'PATCH', account, {
+		rate_limit: 25,
+	});
+	assert.equal(refused.status, 403);
+	const changed = await edit('replace account aliases', 'PATCH', account, { aliases: ['another'] });
+	assert.equal(changed.status, 200);
+	assert.deepEqual(JSON.parse(changed.body).data.aliases, ['another']);
+	const administrator = client('demoadmin');
+	const body = { rate_limit: 25 };
+	const preview = await administrator(
+		'account rate preview',
+		'PATCH',
+		`${account}?dry_run=1`,
+		body,
+	);
+	assert.equal(preview.status, 200);
+	assert.ok(
+		JSON.parse(preview.body).data.steps.some(
+			({ command, args }) => command === 'v-change-mail-account-rate-limit' && args.at(-1) === '25',
+		),
+	);
+	const rate = await administrator('administrator changes account rate', 'PATCH', account, body);
+	assert.equal(rate.status, 200);
 	await edit('password preview', 'PUT', `${account}/password?dry_run=1`, { password }, redact);
 	await edit('set password', 'PUT', `${account}/password`, { password }, redact);
 	await edit('suspend account', 'POST', `${account}/suspend`);
