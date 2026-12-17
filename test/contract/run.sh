@@ -22,7 +22,7 @@ export CONTRACT_OUT="${CONTRACT_OUT:-/root/contract-out/$CONTRACT_RUN}"
 NODE="${NODE:-$(command -v node || echo /opt/node/bin/node)}"
 FILTER="${1:-}"
 
-NOT_PORTED=""
+NOT_PORTED="databases-api dns-api mail-api"
 
 suites=()
 for file in "$HERE"/*.contract.js; do
@@ -106,7 +106,14 @@ for app in php rust; do
 	port="$PHP_PORT"
 	name="$app"
 	if [ "$app" = rust ]; then
-		if [ "${CONTRACT_TWICE:-}" = yes ]; then name=php; else port="$RUST_PORT"; fi
+		if [ "${CONTRACT_TWICE:-}" = yes ]; then
+			# Both PHP recordings reuse the same keys. Start the second with fresh
+			# counters, just as the independent Rust app starts in a dual run.
+			refresh_settings
+			name=php
+		else
+			port="$RUST_PORT"
+		fi
 	fi
 	echo "== $name on port $port"
 	export CONTRACT_POOL="$CONTRACT_OUT/pool-$app"

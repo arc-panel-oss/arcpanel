@@ -137,6 +137,10 @@ test('administrator: validation of an access key', async () => {
 	await create('no sets', { permissions: [] });
 	await create('a text as sets', { permissions: 'v2-read' });
 	await create('an object as sets', { permissions: { a: 'v2-read' } });
+	await create('lists written as objects', {
+		permissions: { 0: 'v2-read' },
+		allowed_ips: { 0: '203.0.113.7' },
+	});
 	await create('sets of other types', { permissions: [1, null, 'v2 read'] });
 	await create('a set twice', { permissions: ['v2-read', 'v2-read'] });
 	await create('an unknown set', { permissions: ['v2-read', 'nosuchset'] });

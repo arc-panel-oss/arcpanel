@@ -58,7 +58,7 @@ for (const user of ['demoadmin', 'demoreseller', 'demouser']) {
 
 test('administrator: a package from creation to deletion', async () => {
 	const client = new Browser();
-	const auth = headers('demoadmin');
+	let auth = headers('demoadmin');
 	const body = {
 		name: 'ctrpfull',
 		templates: { web: 'default', backend: 'default', proxy: 'default', dns: 'default' },
@@ -83,6 +83,8 @@ test('administrator: a package from creation to deletion', async () => {
 	await json(client, 'create it again', 'POST', PATH, auth, body);
 	await json(client, 'read it', 'GET', `${PATH}/ctrpfull`, auth);
 	await json(client, 'change nothing', 'PATCH', `${PATH}/ctrpfull?dry_run=1`, auth, {});
+	// Expensive writes can put PHP and Rust on different sides of a limiter window.
+	auth = headers('demoadmin');
 	await json(client, 'plan a copy', 'POST', `${PATH}/ctrpfull/copy?dry_run=1`, auth, {
 		name: 'ctrpcopy',
 	});
@@ -92,6 +94,7 @@ test('administrator: a package from creation to deletion', async () => {
 	});
 	await json(client, 'copy without a name', 'POST', `${PATH}/ctrpfull/copy`, auth, {});
 	await json(client, 'copy no package', 'POST', `${PATH}/ctrpnone/copy`, auth, { name: 'ctrpx' });
+	auth = headers('demoadmin');
 	await json(client, 'plan a rename', 'PATCH', `${PATH}/ctrpcopy?dry_run=1`, auth, {
 		name: 'ctrpnew',
 		limits: { web_domains: 4 },
@@ -102,6 +105,7 @@ test('administrator: a package from creation to deletion', async () => {
 	});
 	await json(client, 'the old name', 'GET', `${PATH}/ctrpcopy`, auth);
 	await json(client, 'rename to a name', 'PATCH', `${PATH}/ctrpnew`, auth, { name: 'default' });
+	auth = headers('demoadmin');
 	await json(client, 'plan a deletion', 'DELETE', `${PATH}/ctrpnew?dry_run=1`, auth);
 	await json(client, 'delete', 'DELETE', `${PATH}/ctrpnew`, auth);
 	await json(client, 'delete it again', 'DELETE', `${PATH}/ctrpnew`, auth);
