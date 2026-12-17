@@ -22,7 +22,7 @@ export CONTRACT_OUT="${CONTRACT_OUT:-/root/contract-out/$CONTRACT_RUN}"
 NODE="${NODE:-$(command -v node || echo /opt/node/bin/node)}"
 FILTER="${1:-}"
 
-NOT_PORTED="databases-api dns-api mail-api"
+NOT_PORTED="databases-api mail-api"
 
 suites=()
 for file in "$HERE"/*.contract.js; do
