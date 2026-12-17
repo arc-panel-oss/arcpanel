@@ -53,6 +53,7 @@ CONF="$ARCPANEL/conf/arcpanel.conf"
 old_system="$(grep '^API_SYSTEM=' "$CONF" | cut -d"'" -f2)"
 old_allowed="$(grep '^API_ALLOWED_IP=' "$CONF" | cut -d"'" -f2)"
 old_reset="$(grep '^POLICY_SYSTEM_PASSWORD_RESET=' "$CONF" | cut -d"'" -f2)"
+old_packages="$(grep '^POLICY_RESELLER_CREATE_PACKAGES=' "$CONF" | cut -d"'" -f2)"
 old_suspended="$(grep '^POLICY_USER_VIEW_SUSPENDED=' "$CONF" | cut -d"'" -f2)"
 old_debug="$(grep '^DEBUG_MODE=' "$CONF" | cut -d"'" -f2)"
 # Both apps keep the server settings for a minute: clear PHP's cache (its rate limits with it),
@@ -77,6 +78,7 @@ restore() {
 	"$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP "$old_allowed"
 	"$ARCPANEL/bin/v-change-sys-config-value" POLICY_SYSTEM_PASSWORD_RESET "${old_reset:-no}"
 	"$ARCPANEL/bin/v-change-sys-config-value" POLICY_USER_VIEW_SUSPENDED "${old_suspended:-no}"
+	"$ARCPANEL/bin/v-change-sys-config-value" POLICY_RESELLER_CREATE_PACKAGES "${old_packages:-no}"
 	if [ "$FILTER" = styleguide ]; then
 		"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE "${old_debug:-false}"
 	fi
@@ -89,6 +91,8 @@ trap restore EXIT
 "$ARCPANEL/bin/v-change-sys-config-value" POLICY_SYSTEM_PASSWORD_RESET yes
 # A suspended account may sign in and read its pages.
 "$ARCPANEL/bin/v-change-sys-config-value" POLICY_USER_VIEW_SUSPENDED yes
+# A reseller may create its own packages.
+"$ARCPANEL/bin/v-change-sys-config-value" POLICY_RESELLER_CREATE_PACKAGES yes
 if [ "$FILTER" = styleguide ]; then
 	"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE true
 fi
