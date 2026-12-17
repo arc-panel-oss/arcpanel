@@ -31,7 +31,7 @@ On a server rebuilt with the demo accounts (`08-demo-seed.sh`) and Node.js 20 or
 # Once, and after each new build of arcpanel-rust (cargo build --release --locked)
 bash test/contract/setup-listener.sh /path/to/release-binaries
 # Every suite, or one of auth, shell, legacy, notifications, api-v2, account-api, users-api, packages-api, keys-api, secret-store-api, logs-api, tasks, cron-api, jobs,
-# reset, sudo, impersonation and webmail
+# reset, sudo, impersonation, webmail, web-domains-api, web-domain-php-api and web-domain-deploy-api
 bash test/contract/run.sh [SUITE]
 # The style guide comparison temporarily enables debug mode on the test server.
 bash test/contract/run.sh styleguide
@@ -72,6 +72,8 @@ The rules of [E51 spec §8.2](https://github.com/arc-panel-oss/docs/blob/main/fe
   limit of 60 requests a minute and key; both runs take them in the same order, so
   `X-RateLimit-Remaining` is the same on both apps. `CONTRACT_POOL_SIZE` (20) and
   `CONTRACT_POOL_AREA_SIZE` (4) set the size; limits are never raised for the tests.
+  For a limiter shared by the target account, such as `php-switch`, use different owners for
+  the validation and write flows.
 - **State.** A suite makes its objects before its first exchange and removes them after the last,
   under names of its own (`ctr…`), so both runs start from the same state; it removes leftovers
   of an aborted run first. A group whose objects cannot be named freely restores the old value.
@@ -83,6 +85,9 @@ The rules of [E51 spec §8.2](https://github.com/arc-panel-oss/docs/blob/main/fe
 - **The request journal.** Each app keeps its own (the listener's is
   `/var/lib/arcpanel-web/api-requests`); `run.sh` empties both, so `getRequest` finds only the
   writes of the run.
+
+The Web domains API suites pair with the browser coverage in `web-domains.spec.js`, `php.spec.js`,
+`php-settings.spec.js` and `deploy.spec.js` under `test/e2e/`.
 
 ## What is compared
 
