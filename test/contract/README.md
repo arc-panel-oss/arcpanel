@@ -10,16 +10,17 @@ They run as root on the WSL test server `arcpanel-test`, never against a custome
 
 ## Files
 
-| File                        | What it does                                                                                                                                       |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `setup-listener.sh`         | Installs the Rust binaries in `libexec/`, the `arcpanel-web` units, the allow-list and a test-only nginx server (port 8093) in front of the socket |
-| `run.sh`                    | One dual run: accounts, keys, REST API v2 opened for the run, both recordings, the comparison; restores what it changed                            |
-| `setup-accounts.sh`         | The throw-away accounts `ctr2fa` (2FA on) and `ctrnote` (notification tray), made again on every run                                               |
-| `setup-keys.sh`             | One `v2-read` access key per demo account                                                                                                          |
-| `*.contract.js`             | One file per route group; each exchange is recorded under a step name                                                                              |
-| `compare.js`                | The comparison of the two records                                                                                                                  |
-| `lib/dom.js`                | The normalized DOM of the E50 spec (D13, §9.1), with `parse5`                                                                                      |
-| `html-normalize-cases.json` | The cases shared with the Rust normalizer, copied from `arcpanel-rust/contracts/`; `npm run test:contract` checks them                             |
+| File                                | What it does                                                                                                                                       |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `setup-listener.sh`                 | Installs the Rust binaries in `libexec/`, the `arcpanel-web` units, the allow-list and a test-only nginx server (port 8093) in front of the socket |
+| `run.sh`                            | One dual run: accounts, keys, REST API v2 opened for the run, both recordings, the comparison; restores what it changed                            |
+| `setup-accounts.sh`                 | The throw-away accounts `ctr2fa` (2FA on) and `ctrnote` (notification tray), made again on every run                                               |
+| `setup-keys.sh`                     | One `v2-read` access key per demo account                                                                                                          |
+| `*.contract.js`                     | One file per route group; each exchange is recorded under a step name                                                                              |
+| `compare.js`                        | The comparison of the two records                                                                                                                  |
+| `client.test.js`, `compare.test.js` | Unit tests of the client and of the comparison (`npm run test:contract`, no server needed)                                                         |
+| `lib/dom.js`                        | The normalized DOM of the E50 spec (D13, §9.1), with `parse5`                                                                                      |
+| `html-normalize-cases.json`         | The cases shared with the Rust normalizer, copied from `arcpanel-rust/contracts/`; `npm run test:contract` checks them                             |
 
 ## Running it
 
@@ -40,6 +41,27 @@ From the Windows checkout, run CR-stripped copies of the scripts and point `CONT
 checkout's `test/contract`. `bash test/contract/setup-listener.sh --remove` takes the listener
 away again.
 
+A new suite is written before its routes exist in Rust. It is proven against PHP alone, recorded
+twice and compared with itself; until the routes are ported it stands in `NOT_PORTED` of `run.sh`
+and runs only by name:
+
+```bash
+CONTRACT_TWICE=yes bash test/contract/run.sh cron
+```
+
+## Suites for pages
+
+- `browser.change(step, method, path, { page, form })` makes a change as a browser does: it opens
+  `page` for a fresh CSRF token, sends the form from it and opens the page the browser lands on,
+  recorded as `<step>: the page after`. `DELETE` and `PUT` go out as `POST` with `_method`; a
+  field with a list is sent once per value.
+- `once: { name: /pattern/ }` names a value the answer shows once (a webhook secret, an S3 key).
+  No record of the run keeps it: it becomes `{once:name}` there and on every later page, so a
+  value that comes back later is a difference between the apps. Both apps must show the same names.
+- Objects are made and removed by the suite with `cli()`, for a throw-away account of
+  `setup-accounts.sh` or under names that start with `ctr`.
+- `run.sh` turns on `POLICY_USER_VIEW_SUSPENDED`, so that a suspended account can read its pages.
+
 ## What is compared
 
 Per exchange: the status, the headers clients read (`Content-Type`, `Cache-Control`, `Expires`,
@@ -58,8 +80,8 @@ One difference is by design: PHP keeps two session cookies (`arcpanel_session` w
 `ARCPANELSID` out, compares `arcpanel_session` without its `SameSite` attribute, and checks the
 Rust cookie's attributes on their own.
 
-The style guide comparison normalizes the generated card ids in order and preserves their
-references from `aria-labelledby`. It covers all combinations of theme, density and direction.
+The generated ids of cards are numbered in order on every page, which keeps the reference of
+`aria-labelledby`. The style guide comparison covers all combinations of theme, density and direction.
 
 The webmail routes run from the server loopback. The comparison omits the unused PHP session
 cookie on these routes and checks that Rust sends no cookie. The recorder redacts the webmail

@@ -6,6 +6,8 @@
 # then compares the two records.
 #
 # Usage: bash run.sh [FILTER]   FILTER: a suite name (auth, shell, legacy, api-v2)
+# CONTRACT_TWICE=yes records PHP twice instead and compares the two PHP records: it proves a new
+#   suite before any Rust exists (its volatile values, its setup and teardown).
 # Environment: CONTRACT_DIR (the folder of this script, when run from a CR-stripped copy),
 #   PHP_PORT (8083), RUST_PORT (8093), CONTRACT_LOGINS (/root/contract-logins, the
 #   LOGINS_DIR of 08-demo-seed.sh), CONTRACT_OUT (/root/contract-out/<run>), NODE (node or
@@ -20,11 +22,15 @@ export CONTRACT_OUT="${CONTRACT_OUT:-/root/contract-out/$CONTRACT_RUN}"
 NODE="${NODE:-$(command -v node || echo /opt/node/bin/node)}"
 FILTER="${1:-}"
 
+NOT_PORTED="cron"
+
 suites=()
 for file in "$HERE"/*.contract.js; do
 	name="$(basename "$file" .contract.js)"
 	# The default run includes the production-mode responses to the style guide.
 	[ "$name" != styleguide ] || [ "$FILTER" = styleguide ] || continue
+	# A suite is written against PHP before its routes exist in Rust; until then it runs by name.
+	[[ " $NOT_PORTED " != *" $name "* ]] || [ "$name" = "$FILTER" ] || continue
 	if [ -z "$FILTER" ] || [ "$name" = "$FILTER" ]; then
 		suites+=("$file")
 	fi
@@ -47,6 +53,7 @@ CONF="$ARCPANEL/conf/arcpanel.conf"
 old_system="$(grep '^API_SYSTEM=' "$CONF" | cut -d"'" -f2)"
 old_allowed="$(grep '^API_ALLOWED_IP=' "$CONF" | cut -d"'" -f2)"
 old_reset="$(grep '^POLICY_SYSTEM_PASSWORD_RESET=' "$CONF" | cut -d"'" -f2)"
+old_suspended="$(grep '^POLICY_USER_VIEW_SUSPENDED=' "$CONF" | cut -d"'" -f2)"
 old_debug="$(grep '^DEBUG_MODE=' "$CONF" | cut -d"'" -f2)"
 root_user="$("$ARCPANEL/bin/v-list-sys-config" json | jq -er '.config.ROOT_USER')" || exit 1
 # Both apps keep the server settings for a minute: clear PHP's cache (its rate limits with it),
@@ -72,6 +79,7 @@ restore() {
 	"$ARCPANEL/bin/v-change-sys-config-value" API_SYSTEM "${old_system:-0}"
 	"$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP "$old_allowed"
 	"$ARCPANEL/bin/v-change-sys-config-value" POLICY_SYSTEM_PASSWORD_RESET "${old_reset:-no}"
+	"$ARCPANEL/bin/v-change-sys-config-value" POLICY_USER_VIEW_SUSPENDED "${old_suspended:-no}"
 	if [ "$FILTER" = styleguide ]; then
 		"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE "${old_debug:-false}"
 	fi
@@ -82,6 +90,8 @@ trap restore EXIT
 "$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP allow-all
 # The password reset suite needs the pages on.
 "$ARCPANEL/bin/v-change-sys-config-value" POLICY_SYSTEM_PASSWORD_RESET yes
+# A suspended account may sign in and read its pages.
+"$ARCPANEL/bin/v-change-sys-config-value" POLICY_USER_VIEW_SUSPENDED yes
 if [ "$FILTER" = styleguide ]; then
 	"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE true
 fi
@@ -93,9 +103,12 @@ tr -d '\r' < "$HERE/setup-keys.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null |
 rc=0
 for app in php rust; do
 	port="$PHP_PORT"
-	[ "$app" = rust ] && port="$RUST_PORT"
-	echo "== $app on port $port"
-	CONTRACT_APP="$app" CONTRACT_BASE="https://localhost:$port" \
+	name="$app"
+	if [ "$app" = rust ]; then
+		if [ "${CONTRACT_TWICE:-}" = yes ]; then name=php; else port="$RUST_PORT"; fi
+	fi
+	echo "== $name on port $port"
+	CONTRACT_APP="$name" CONTRACT_RECORD="$app" CONTRACT_BASE="https://localhost:$port" \
 		"$NODE" --test --test-concurrency=1 --test-reporter=dot "${suites[@]}" || rc=1
 done
 echo "== compare ($CONTRACT_OUT)"

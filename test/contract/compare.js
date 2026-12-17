@@ -32,7 +32,10 @@ const COMPARED = new Set([
 	'x-ratelimit-reset',
 ]);
 /** The rule of the Rust session cookie (E49 spec §4.2): Secure, HttpOnly, SameSite=Strict. */
-export function sessionCookieRule(record) {
+export function sessionCookieRule(record, app) {
+	if (app !== 'rust') {
+		return '';
+	}
 	for (const line of record.setCookie.filter((l) => l.startsWith(`${SESSION_COOKIE}=`))) {
 		const attributes = line
 			.toLowerCase()
@@ -45,6 +48,12 @@ export function sessionCookieRule(record) {
 		}
 	}
 	return '';
+}
+
+/** Both apps showed the same values once (E52 spec §5.2); the record holds their names only. */
+export function onceRule(rust, php) {
+	const [got, want] = [rust, php].map((record) => (record.once ?? []).join(', '));
+	return got === want ? '' : `shown once: ${got || 'nothing'}, expected ${want || 'nothing'}`;
 }
 
 /** Headers compared by presence: their values differ by nature. */
@@ -88,7 +97,7 @@ export function prepare(file, record) {
 	for (const [source, flags, replacement] of record.volatile) {
 		body = body.replace(new RegExp(source, flags), replacement);
 	}
-	if (/^\/_styleguide(?:\/|\?|$)/.test(record.request.path)) {
+	if (kind(record.headers['content-type'] ?? '') === 'html') {
 		// Each render gives cards a fresh id. Keep the link from aria-labelledby to its heading.
 		const ids = new Map();
 		body = body.replace(/\bcard-[A-Za-z0-9]{8}\b/g, (id) => {
@@ -117,7 +126,7 @@ export function prepare(file, record) {
 	};
 }
 
-/** A Set-Cookie line without its value and without the moment of its expiry. */
+/** A Set-Cookie line without its value, the moment of its expiry and the seconds of its lifetime. */
 export function cookieShape(line, withoutSameSite = false) {
 	const [pair, ...attributes] = line.split(';').map((part) => part.trim());
 	const name = pair.slice(0, pair.indexOf('='));
@@ -128,7 +137,15 @@ export function cookieShape(line, withoutSameSite = false) {
 		.map((attribute) => {
 			const [key, ...rest] = attribute.split('=');
 			const lower = key.toLowerCase();
-			return lower === 'expires' ? 'expires' : [lower, ...rest].join('=');
+			if (lower === 'expires') {
+				return 'expires';
+			}
+			// PHP derives max-age from the expiry and the clock, so a second may tick between
+			// them (7199 for 7200): lifetimes are compared to the minute.
+			if (lower === 'max-age' && /^\d+$/.test(rest.join('='))) {
+				return `max-age=${Math.round(Number(rest.join('=')) / 60) * 60}`;
+			}
+			return [lower, ...rest].join('=');
 		})
 		.sort();
 	return [`${name}=${value === '' || value === 'deleted' ? value : '{value}'}`, ...shaped].join(
@@ -181,7 +198,8 @@ if (OUT) {
 					assert.equal(got.status, want.status, 'status');
 					assert.deepEqual(got.headers, want.headers, 'headers');
 					assert.deepEqual(got.cookies, want.cookies, 'Set-Cookie');
-					assert.equal(sessionCookieRule(rustRecord), '', 'the Rust session cookie');
+					assert.equal(sessionCookieRule(rustRecord, rustFile.app), '', 'the Rust session cookie');
+					assert.equal(onceRule(rustRecord, phpRecord), '', 'values shown once');
 					assert.equal(got.type, want.type, 'kind of body');
 					if (want.type === 'html') {
 						assert.equal(normalize(got.body), normalize(want.body), 'normalized DOM');

@@ -7,6 +7,7 @@
 //   CONTRACT_LOGINS  folder with <user>.pass files of the demo accounts (08-demo-seed.sh) and
 //                    the access keys of setup (<user>.key)
 //   CONTRACT_OUT     folder of the records
+//   CONTRACT_RECORD  folder of this run in CONTRACT_OUT (the app's name by default)
 //   CONTRACT_RUN     id shared by both runs, so throw-away names are the same in both
 import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
@@ -21,11 +22,15 @@ export const BASE = env('CONTRACT_BASE').replace(/\/+$/, '');
 export const RUN = env('CONTRACT_RUN');
 const LOGINS = env('CONTRACT_LOGINS');
 const OUT = env('CONTRACT_OUT');
+const RECORD = process.env.CONTRACT_RECORD || APP;
 
 // The test server's certificate is self-signed.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
-const records = [];
+/** The exchanges recorded so far. */
+export const records = [];
+/** The values answers showed once, by value: the name their record gets instead. */
+const shownOnce = new Map();
 let suite = 'contract';
 
 /** Names the record file after the test file (`auth.contract.js` → `auth.json`). */
@@ -34,7 +39,7 @@ export function suiteName(url) {
 }
 
 process.on('exit', () => {
-	const dir = join(OUT, APP);
+	const dir = join(OUT, RECORD);
 	mkdirSync(dir, { recursive: true });
 	writeFileSync(
 		join(dir, `${suite}.json`),
@@ -105,6 +110,68 @@ function hotp(base32, counter) {
 	return String(value % 1_000_000).padStart(6, '0');
 }
 
+/**
+ * Keeps the values an answer shows once (a webhook secret, an S3 key) out of every record, this
+ * one and the later ones: each becomes `{once:<name>}`. A value that comes back on a later page
+ * is therefore a difference between the apps, not a secret in a file.
+ * @param {Record<string,RegExp>} patterns by name; the first group is the value
+ * @returns {string[]} the names found
+ */
+function keepOnce(patterns, text) {
+	const found = [];
+	for (const [name, pattern] of Object.entries(patterns)) {
+		const value = pattern.exec(text)?.[1];
+		if (value) {
+			shownOnce.set(decodeHtml(value), name);
+			found.push(name);
+		}
+	}
+	return found;
+}
+
+/** `text` without the values shown once, as text, HTML, JSON and a URL write them. */
+function mask(text) {
+	let masked = text;
+	for (const [value, name] of shownOnce) {
+		const forms = [
+			value,
+			encodeHtml(value),
+			value.replaceAll('/', '\\/'),
+			encodeURIComponent(value),
+		];
+		for (const form of new Set(forms)) {
+			masked = masked.replaceAll(form, () => `{once:${name}}`);
+		}
+	}
+	return masked;
+}
+
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+
+function encodeHtml(text) {
+	return text.replace(/[&<>"']/g, (char) => ENTITIES[char]);
+}
+
+function decodeHtml(text) {
+	return Object.entries(ENTITIES)
+		.reverse()
+		.reduce((decoded, [char, entity]) => decoded.replaceAll(entity, char), text);
+}
+
+/** A urlencoded body; a field with a list is sent once per value (`items[]`). */
+function encodeForm(fields, token) {
+	const form = new URLSearchParams();
+	for (const [name, value] of Object.entries(fields)) {
+		for (const item of Array.isArray(value) ? value : [value]) {
+			form.append(name, item);
+		}
+	}
+	if (!form.has('_token') && token) {
+		form.set('_token', token);
+	}
+	return form.toString();
+}
+
 /** A browser of one app: cookies by name, the last CSRF token seen. */
 export class Browser {
 	constructor() {
@@ -118,24 +185,23 @@ export class Browser {
 	 * @param {string} method
 	 * @param {string} path
 	 * @param {object} [options]
-	 * @param {Record<string,string>} [options.form] urlencoded body; `_token` is added unless given
+	 * @param {Record<string,string|string[]>} [options.form] urlencoded body; `_token` is added
+	 *   unless given
 	 * @param {Record<string,string>} [options.headers]
 	 * @param {string} [options.body] a raw body
 	 * @param {Array<[RegExp,string]>} [options.volatile] replacements of values that differ by
 	 *   nature (timestamps of the moment), applied to the body of both records before comparing
 	 * @param {Array<[RegExp,string]>} [options.redact] replacements applied to the body before it
 	 *   is recorded, for a secret the answer carries (the session password of the webmail sign-on)
+	 * @param {Record<string,RegExp>} [options.once] values the answer shows once, by name; the
+	 *   first group of the pattern is the value, which no record of the run keeps
 	 * @param {boolean} [options.record]
 	 */
 	async send(step, method, path, options = {}) {
 		const headers = { Accept: 'text/html,application/xhtml+xml', ...options.headers };
 		let body = options.body;
 		if (options.form) {
-			const form = new URLSearchParams(options.form);
-			if (!form.has('_token') && this.token) {
-				form.set('_token', this.token);
-			}
-			body = form.toString();
+			body = encodeForm(options.form, this.token);
 			headers['Content-Type'] = 'application/x-www-form-urlencoded';
 		}
 		if (this.cookies.size > 0) {
@@ -154,9 +220,10 @@ export class Browser {
 				this.cookies.set(name, value);
 			}
 		}
+		const once = options.once ? keepOnce(options.once, text) : undefined;
 		const recorded = (options.redact ?? []).reduce(
 			(body, [pattern, replacement]) => body.replace(pattern, replacement),
-			text,
+			mask(text),
 		);
 		const token = csrfToken(text);
 		if (token) {
@@ -166,13 +233,16 @@ export class Browser {
 		if (options.record !== false) {
 			records.push({
 				step,
-				request: { method, path, headers: requestHeaderNames(options.headers) },
+				request: { method, path: mask(path), headers: requestHeaderNames(options.headers) },
 				status: response.status,
 				headers: Object.fromEntries(
-					[...response.headers].filter(([name]) => name !== 'set-cookie').map(([n, v]) => [n, v]),
+					[...response.headers]
+						.filter(([name]) => name !== 'set-cookie')
+						.map(([n, v]) => [n, mask(v)]),
 				),
-				setCookie: response.headers.getSetCookie(),
+				setCookie: response.headers.getSetCookie().map(mask),
 				body: recorded,
+				...(once && { once }),
 				volatile: (options.volatile ?? []).map(([pattern, replacement]) => [
 					pattern.source,
 					pattern.flags,
@@ -181,6 +251,47 @@ export class Browser {
 			});
 		}
 		return answer;
+	}
+
+	/**
+	 * A change made with a form of the panel: opens `page` for a fresh token (not recorded), sends
+	 * the form from it, then opens the page the browser lands on, recorded as
+	 * `<step>: the page after`. PUT, PATCH and DELETE go out as POST with `_method`, as the
+	 * forms send them.
+	 * @param {string} step
+	 * @param {string} method
+	 * @param {string} path
+	 * @param {object} options as `send`, and:
+	 * @param {string} options.page the page with the form
+	 * @param {Array<[RegExp,string]>} [options.volatileAfter] `volatile` of the page after
+	 * @returns {Promise<{answer: object, page: object|null}>} `page` is null without a redirect
+	 *   to the panel
+	 */
+	async change(step, method, path, { page: from, volatileAfter, ...options }) {
+		await this.send('', 'GET', from, { record: false });
+		const spoofed = method === 'POST' ? {} : { _method: method };
+		const answer = await this.send(step, 'POST', path, {
+			...options,
+			headers: { Referer: `${BASE}${from}`, ...options.headers },
+			form: { ...spoofed, ...options.form },
+		});
+		const location = answer.headers.get('location');
+		if (!location || answer.status < 300 || answer.status > 399) {
+			return { answer, page: null };
+		}
+		const target = new URL(location, `${BASE}${path}`);
+		if (target.origin !== new URL(BASE).origin) {
+			return { answer, page: null };
+		}
+		const page = await this.send(
+			`${step}: the page after`,
+			'GET',
+			target.pathname + target.search,
+			{
+				volatile: volatileAfter,
+			},
+		);
+		return { answer, page };
 	}
 
 	/** Signs in with the demo account `user` through the login form; not recorded. */
