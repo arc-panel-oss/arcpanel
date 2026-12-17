@@ -256,6 +256,24 @@ it('keeps cancel and retry in the tree; a reseller or user cannot touch a server
     'user carol, bob' => ['carol', 'user', '17280000004002', 404],
 ]);
 
+it('answers a dry run of cancel and retry with the step and changes nothing', function () {
+    fakeTaskJobs($this->fake);
+    $headers = apiAs($this->fake, 'arcadmin', 'admin');
+
+    $this->postJson('/api/v2/tasks/job:17280000004002/cancel?dry_run=1', [], $headers)->assertOk()
+        ->assertExactJson(['data' => ['dry_run' => true, 'steps' => [
+            ['label' => 'Cancel the task', 'command' => 'v-cancel-job', 'args' => ['17280000004002', 'api:'.API_KEY_ID]],
+        ]]]);
+    $this->postJson('/api/v2/tasks/job:17280000005001/retry?dry_run=1', [], $headers)->assertOk()
+        ->assertJsonPath('data.steps.0.label', 'Retry the task')
+        ->assertJsonPath('data.steps.0.command', 'v-retry-job')
+        ->assertJsonPath('data.steps.0.args.2', 'json');
+    // the refusals come first, as without dry_run
+    $this->postJson('/api/v2/tasks/job:17280000004001/cancel?dry_run=1', [], $headers)->assertStatus(409);
+    $this->fake->assertRan('v-cancel-job', times: 0);
+    $this->fake->assertRan('v-retry-job', times: 0);
+});
+
 it('refuses cancel to read-only keys before any command', function () {
     fakeTaskJobs($this->fake);
     $this->postJson('/api/v2/tasks/job:17280000004002/cancel', [], apiAs($this->fake, 'bob', 'user', readOnly: true))->assertForbidden();

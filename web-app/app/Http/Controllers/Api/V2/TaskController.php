@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V2;
 use App\Api\ApiException;
 use App\Api\ErrorCode;
 use App\Api\Paginates;
+use App\Api\PlanGate;
 use App\Api\TaskId;
 use App\Api\TaskLink;
 use App\Arc\ExitCode;
@@ -18,6 +19,7 @@ use App\Services\Jobs\JobIndex;
 use App\Services\Jobs\JobStore;
 use App\Services\Tasks\TaskService;
 use App\Services\Tasks\TaskView;
+use App\Services\WebDomains\Step;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -117,12 +119,17 @@ final class TaskController extends Controller
      *
      * @monitor
      */
-    public function cancel(string $id, Principal $principal, TaskPolicy $policy, JobStore $store, JobIndex $index): JsonResponse
+    public function cancel(string $id, Principal $principal, TaskPolicy $policy, JobStore $store, JobIndex $index, PlanGate $gate): JsonResponse
     {
         $task = $this->visibleTask($id, $principal, $policy, 0);
         abort_unless($policy->manage($principal, (string) $task->user), 403);
         if ($task->finished()) {
             throw new ApiException(ErrorCode::Invalid, sprintf('The task is %s and cannot be cancelled.', $task->status), 409);
+        }
+        $step = new Step('Cancel the task', 'v-cancel-job', [self::jobId($task), JobStore::actor(self::actor($principal))]);
+        $gate->authorize([$step]);
+        if ($gate->dryRun()) {
+            return $gate->preview([$step]);
         }
         $result = $store->cancel(self::jobId($task), self::actor($principal));
         if (! $result->ok()) {
@@ -146,7 +153,7 @@ final class TaskController extends Controller
      *
      * @monitor
      */
-    public function retry(string $id, Principal $principal, TaskPolicy $policy, JobStore $store, JobIndex $index): JsonResponse
+    public function retry(string $id, Principal $principal, TaskPolicy $policy, JobStore $store, JobIndex $index, PlanGate $gate): JsonResponse
     {
         $task = $this->visibleTask($id, $principal, $policy, 0);
         abort_unless($policy->manage($principal, (string) $task->user), 403);
@@ -155,6 +162,11 @@ final class TaskController extends Controller
         }
         if (! in_array($task->status, ['failed', 'cancelled'], true)) {
             throw new ApiException(ErrorCode::Invalid, sprintf('The task is %s and cannot be retried.', $task->status), 409);
+        }
+        $step = new Step('Retry the task', 'v-retry-job', [self::jobId($task), JobStore::actor(self::actor($principal)), 'json']);
+        $gate->authorize([$step]);
+        if ($gate->dryRun()) {
+            return $gate->preview([$step]);
         }
         $result = $store->retry(self::jobId($task), self::actor($principal));
         $new = $result->ok() ? JobStore::retriedId($result) : null;
