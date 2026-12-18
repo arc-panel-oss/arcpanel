@@ -178,7 +178,7 @@ test('manage a mail account and its password', async () => {
 	await edit('suspend account', 'POST', `${account}/suspend`);
 	await edit('unsuspend account', 'POST', `${account}/unsuspend`);
 	await edit('delete account', 'DELETE', account);
-	await read('missing account', 'GET', account);
+	await client(owner, 'read')('missing account', 'GET', account);
 });
 
 test('suspend, resume and delete the mail domain', async () => {
