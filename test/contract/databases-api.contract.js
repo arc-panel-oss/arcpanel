@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { after, before, test } from 'node:test';
+import { gunzipSync } from 'node:zlib';
 
-import { Browser, cli, poolKey, suiteName } from './lib/client.js';
+import { BASE, Browser, cli, poolKey, suiteName } from './lib/client.js';
 
 suiteName(import.meta.url);
 
@@ -91,6 +92,25 @@ test('change the database user, rotate its password and plan an export', async (
 	await send('dump preview', 'POST', `${resource}/dump?dry_run=1`);
 	await send('rebuild denied to user', 'POST', `${resource}/rebuild`);
 	await client('demoadmin')('administrator rebuilds', 'POST', `${resource}/rebuild`);
+});
+
+test('download the database through the internal nginx location', async () => {
+	// The gzip archive carries the dump time, so check the downloaded bytes on both apps.
+	const response = await fetch(`${BASE}${resource}/dump`, {
+		method: 'POST',
+		headers: {
+			Accept: 'application/gzip',
+			Authorization: `Bearer ${poolKey(user)}`,
+		},
+	});
+	assert.equal(response.status, 200);
+	assert.equal(response.headers.get('content-type'), 'application/gzip');
+	assert.match(
+		response.headers.get('content-disposition') ?? '',
+		/^attachment; filename="[^"]+\.sql\.gz"$/,
+	);
+	const archive = Buffer.from(await response.arrayBuffer());
+	assert.match(gunzipSync(archive).toString('utf8'), /^-- (?:MySQL|MariaDB) dump/m);
 });
 
 test('suspend, resume and delete the database', async () => {
