@@ -67,6 +67,8 @@ refresh_settings() {
 		$found = $db->query("SELECT name FROM sqlite_master WHERE name = '\''panel_rate_limits'\''");
 		if ($found->fetchColumn()) { $db->exec("DELETE FROM panel_rate_limits"); }
 	' "$ARCPANEL/data/arcpanel/arcpanel.sqlite"
+	# The failed logins of REST API v1 that PHP counts in files (E51 T36).
+	rm -rf "$ARCPANEL/web-app/storage/framework/api-v1"
 	# The request journals of both apps (E51 T5), so getRequest finds only this run's writes.
 	find "$ARCPANEL/web-app/storage/app/api-requests" /var/lib/arcpanel-web/api-requests \
 		-mindepth 1 -delete 2> /dev/null || true
