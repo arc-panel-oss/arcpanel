@@ -56,6 +56,7 @@ old_reset="$(grep '^POLICY_SYSTEM_PASSWORD_RESET=' "$CONF" | cut -d"'" -f2)"
 old_packages="$(grep '^POLICY_RESELLER_CREATE_PACKAGES=' "$CONF" | cut -d"'" -f2)"
 old_suspended="$(grep '^POLICY_USER_VIEW_SUSPENDED=' "$CONF" | cut -d"'" -f2)"
 old_debug="$(grep '^DEBUG_MODE=' "$CONF" | cut -d"'" -f2)"
+old_malware="$(grep '^MALWARE_SCAN=' "$CONF" | cut -d"'" -f2)"
 # Both apps keep the server settings for a minute: clear PHP's cache (its rate limits with it),
 # the counters of the Rust app (panel_rate_limits) and restart arcpanel-web, so a run soon
 # after another starts both apps without limits.
@@ -82,6 +83,9 @@ restore() {
 	if [ "$FILTER" = styleguide ]; then
 		"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE "${old_debug:-false}"
 	fi
+	if [ "$FILTER" = malware-api ]; then
+		"$ARCPANEL/bin/v-change-sys-config-value" MALWARE_SCAN "${old_malware:-no}"
+	fi
 	refresh_settings
 }
 trap restore EXIT
@@ -95,6 +99,10 @@ trap restore EXIT
 "$ARCPANEL/bin/v-change-sys-config-value" POLICY_RESELLER_CREATE_PACKAGES yes
 if [ "$FILTER" = styleguide ]; then
 	"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE true
+fi
+# The malware scan routes answer 404 while the plugin is off; its key alone turns them on.
+if [ "$FILTER" = malware-api ]; then
+	"$ARCPANEL/bin/v-change-sys-config-value" MALWARE_SCAN yes
 fi
 refresh_settings
 
