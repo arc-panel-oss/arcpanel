@@ -12,13 +12,14 @@ function client(user = 'demoadmin', kind = 'read') {
 		'Content-Type': 'application/json',
 		Authorization: `Bearer ${poolKey(user, kind)}`,
 	};
-	return async (method, path, status, body) => {
+	return async (method, path, status, body, volatile) => {
 		const response = await browser.send(
 			`${method} ${path}`,
 			method,
 			`/api/v2/system/updates${path}`,
 			{
 				headers,
+				volatile,
 				...(body !== undefined && { body: JSON.stringify(body) }),
 			},
 		);
@@ -49,7 +50,9 @@ test('package updates and notification settings', async () => {
 test('update policy, history, and dry runs preserve server state', async () => {
 	const read = client();
 	const write = client('demoadmin', 'write');
-	await read('GET', '/policy', 200);
+	await read('GET', '/policy', 200, undefined, [
+		[/"checked_at":"[^"\r\n]+"/g, '"checked_at":"{manifest-checked-at}"'],
+	]);
 	await read('GET', '/history?limit=1', 200);
 	const preview = await write('PATCH', '/policy?dry_run=1', 200, {
 		window_days: ['wed', 'mon'],
@@ -68,7 +71,9 @@ test('release inventory, preflight and query validation', async () => {
 	const read = client();
 	await read('GET', '/releases?refresh=truthy', 422);
 	await read('GET', '/releases?refresh=false', [200, 404]);
-	await read('GET', '/releases/99.99.99/preflight', [200, 404]);
+	await read('GET', '/releases/99.99.99/preflight', [200, 404], undefined, [
+		[/"message":"\d+ MiB free for /g, '"message":"{free-mib} MiB free for '],
+	]);
 	await read('GET', '/releases/invalid/preflight', 404);
 });
 
