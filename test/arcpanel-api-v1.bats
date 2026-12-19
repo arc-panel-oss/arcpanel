@@ -11,12 +11,25 @@ load 'test_helper/bats-support/load'
 load 'test_helper/bats-assert/load'
 load 'test_helper/bats-file/load'
 
-PANEL="https://127.0.0.1:8083"
+PANEL_PORT="${PANEL_PORT:-8083}"
+PANEL="https://127.0.0.1:$PANEL_PORT"
 V1_ADMIN="arcbatsv1adm"
 LIMIT_DIR="/usr/local/arcpanel/web-app/storage/framework/api-v1"
 
 v1_config() {
 	v-list-sys-config json | jq -r ".config.$1"
+}
+
+reset_v1_limits() {
+	if [ "${V1_BACKEND:-php}" = rust ]; then
+		runuser -u arcpanelweb -- /usr/local/arcpanel/php/bin/php -r '
+			$db = new PDO("sqlite:/usr/local/arcpanel/data/arcpanel/arcpanel.sqlite");
+			$db->exec("PRAGMA busy_timeout = 5000");
+			$db->exec("DELETE FROM panel_rate_limits WHERE key LIKE '\''api-v1:%'\''");
+		'
+	else
+		rm -f "$LIMIT_DIR"/*
+	fi
 }
 
 # POST to API v1 at URL with an access key; prints the body, then the status
@@ -86,12 +99,12 @@ teardown_file() {
 	done
 	bash "$BATS_FILE_TMPDIR/restore-config" > /dev/null 2>&1 || true
 	v-delete-user "$V1_ADMIN" > /dev/null 2>&1 || true
-	rm -f "$LIMIT_DIR"/*
+	reset_v1_limits
 }
 
 setup() {
 	# Failed authentications of earlier cases must not reach the limiter
-	rm -f "$LIMIT_DIR"/*
+	reset_v1_limits
 	v-change-sys-config-value API_V1 yes
 }
 
@@ -117,7 +130,7 @@ setup() {
 	[ -n "$ip" ] && [ "$ip" != "127.0.0.1" ] || skip "the server has no address besides the loopback"
 	run curl -sk -X POST -H 'X-Forwarded-For: 127.0.0.1' -H 'X-Real-IP: 127.0.0.1' \
 		--data-urlencode "access_key=$SSO_KEY_ID" --data-urlencode "secret_key=$SSO_KEY_SECRET" \
-		--data-urlencode "cmd=v-delete-database-temp-user" "https://$ip:8083/api/index.php"
+		--data-urlencode "cmd=v-delete-database-temp-user" "https://$ip:$PANEL_PORT/api/index.php"
 	assert_output --partial "API v1 is disabled"
 }
 
@@ -147,7 +160,7 @@ setup() {
 	# Even the right secret is refused until the window ends
 	run v1_post "$ROOT_KEY_ID" "$ROOT_KEY_SECRET" v-list-sys-info json
 	assert_equal "${lines[-1]}" "429"
-	rm -f "$LIMIT_DIR"/*
+	reset_v1_limits
 	run v1_post "$ROOT_KEY_ID" "$ROOT_KEY_SECRET" v-list-sys-info json
 	assert_output --partial '"sysinfo"'
 }

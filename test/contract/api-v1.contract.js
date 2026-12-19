@@ -354,18 +354,19 @@ test('temporary files for both logins preserve the DNS cluster contract', async 
 		assert.equal(readFileSync(file, 'utf8'), 'old link\n');
 		chmodSync(outside, 0o777);
 		symlinkSync(outsideTarget, outsideLink);
-		await v1('key follows a link to a writable target outside tmp', 204, {
+		await v1('key refuses a target outside the permitted directories', 500, {
 			form: make(keyLogin, 'key outside', outsideLink),
 		});
-		assert.equal(readFileSync(outsideTarget, 'utf8'), 'key outside\n');
-		await v1('legacy truncates that target through the link', 200, {
+		assert.equal(existsSync(outsideTarget), false);
+		await v1('legacy refuses a target outside the permitted directories', 500, {
 			form: make(oldLogin, 'legacy outside', outsideLink),
 		});
-		assert.equal(readFileSync(outsideTarget, 'utf8'), 'legacy outside\n');
-		// fopen succeeds on /dev/full, while fwrite fails. PHP ignores its result.
+		assert.equal(existsSync(outsideTarget), false);
 		symlinkSync('/dev/full', fullLink);
-		await v1('key file write fails after open', 204, { form: make(keyLogin, 'x', fullLink) });
-		await v1('legacy file write fails after open', 200, {
+		await v1('key refuses a device outside the permitted directories', 500, {
+			form: make(keyLogin, 'x', fullLink),
+		});
+		await v1('legacy refuses a device outside the permitted directories', 500, {
 			form: make(oldLogin, 'x', fullLink),
 		});
 		writeFileSync(protectedFile, 'unchanged\n', { mode: 0o600, flag: 'wx' });

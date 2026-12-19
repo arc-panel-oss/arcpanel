@@ -10,7 +10,7 @@ fi
 load 'test_helper/bats-support/load'
 load 'test_helper/bats-assert/load'
 
-PANEL="https://127.0.0.1:8083"
+PANEL="https://127.0.0.1:${PANEL_PORT:-8083}"
 KEY_USER="arcbatskr"
 KEYS_DIR="/usr/local/arcpanel/data/access-keys"
 

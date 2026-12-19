@@ -49,6 +49,29 @@ and runs only by name:
 CONTRACT_TWICE=yes bash test/contract/run.sh cron
 ```
 
+## REST API v1 listener checks
+
+With the listener on port 8093, run these as root on the test panel:
+
+```bash
+bash test/contract/run.sh api-v1
+PANEL_PORT=8093 V1_BACKEND=rust bats test/arcpanel-api-v1.bats test/arcpanel-access-key-restrictions.bats
+bash test/contract/dns-cluster-v1.sh
+```
+
+On a disposable clone with a known fixture administrator password, run `test/api.bats`
+with `PANEL_PORT=8093` and `API_TEST_PASSWORD_FILE` pointing to the root-only fixture
+file. The suite runs the legacy password and hash flows as well as the DNS cluster check.
+
+The BATS suites default to port 8083 and the PHP counter files. The Rust mode clears
+only v1 rows from `panel_rate_limits` between v1 cases. Use the packaged PHP-FPM pool
+configuration for the dual run, including its `open_basedir` restrictions.
+
+The DNS check uses `unshare` and `dig`. A private mount namespace supplies the primary's
+zone and cluster configuration to `v-sync-dns-cluster`. The production client sends the
+zone and record file to the Rust listener over HTTPS, and the test asks the receiver's
+authoritative DNS service for the synced record.
+
 ## Suites for pages
 
 - `browser.change(step, method, path, { page, form })` makes a change as a browser does: it opens

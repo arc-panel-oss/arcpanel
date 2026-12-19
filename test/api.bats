@@ -1,151 +1,103 @@
 #!/usr/bin/env bats
+# Legacy API logins and the DNS cluster client. Run as root on a disposable panel.
+# API_TEST_PASSWORD_FILE supplies the fixture administrator's password without a newline.
 
 if [ "${PATH#*/usr/local/arcpanel/bin*}" = "$PATH" ]; then
-    . /etc/profile.d/arcpanel.sh
+	. /etc/profile.d/arcpanel.sh
 fi
 
 load 'test_helper/bats-support/load'
 load 'test_helper/bats-assert/load'
-load 'test_helper/bats-file/load'
 
+API_PORT="${PANEL_PORT:-8083}"
+API_URL="https://127.0.0.1:$API_PORT/api/index.php"
+LEGACY_USER=ctrv1legacy
+KEY_DIR=/usr/local/arcpanel/data/keys
 
-function random() {
-    head /dev/urandom | tr -dc 0-9 | head -c$1
+setup_file() {
+	local key setting
+	[ -f "${API_TEST_PASSWORD_FILE:-}" ] || fail 'Set API_TEST_PASSWORD_FILE to the fixture administrator password file'
+	for setting in API API_V1 API_SYSTEM API_ALLOWED_IP; do
+		printf 'v-change-sys-config-value %q %q\n' "$setting" \
+			"$(v-list-sys-config json | jq -r --arg key "$setting" '.config[$key]')"
+	done > "$BATS_FILE_TMPDIR/restore-config"
+	ROOT_USER=$(v-list-sys-config json | jq -r .config.ROOT_USER)
+	v-change-sys-config-value API yes
+	v-change-sys-config-value API_V1 yes
+	v-change-sys-config-value API_SYSTEM 2
+	v-change-sys-config-value API_ALLOWED_IP 127.0.0.1
+
+	LEGACY_HASH=$(openssl rand -hex 16)
+	mkdir -p "$KEY_DIR"
+	install -m 600 /dev/null "$KEY_DIR/$LEGACY_HASH"
+	key=$(v-add-access-key "$ROOT_USER" sync-dns-cluster legacy-api-bats 127.0.0.1 '' json)
+	LIMITED_KEY_ID=$(jq -r .ACCESS_KEY_ID <<< "$key")
+	LIMITED_KEY="$LIMITED_KEY_ID:$(jq -r .SECRET_ACCESS_KEY <<< "$key")"
+	STAGED_PASSWORD=$(mktemp /tmp/arc-api-bats.XXXXXX)
+	chown arcpanelweb "$STAGED_PASSWORD"
+	export ROOT_USER LEGACY_HASH LIMITED_KEY_ID LIMITED_KEY STAGED_PASSWORD
 }
 
-function setup() {
-    source /tmp/arcpanel-api-env.sh
-    source $ARCPANEL/func/main.sh
-    source $ARCPANEL/conf/arcpanel.conf
-    source $ARCPANEL/func/ip.sh
+teardown_file() {
+	if [ -f "$BATS_FILE_TMPDIR/created-user" ]; then
+		v-delete-user "$LEGACY_USER" > /dev/null 2>&1 || true
+	fi
+	[ -z "${LIMITED_KEY_ID:-}" ] || v-delete-access-key "$LIMITED_KEY_ID" > /dev/null
+	[ -z "${LEGACY_HASH:-}" ] || rm -f -- "$KEY_DIR/$LEGACY_HASH"
+	[ -z "${STAGED_PASSWORD:-}" ] || rm -f -- "$STAGED_PASSWORD"
+	if [ -f "$BATS_FILE_TMPDIR/restore-config" ]; then
+		bash "$BATS_FILE_TMPDIR/restore-config" > /dev/null
+	fi
 }
 
-@test "[Success][ Admin/password ] List users" {
-    run curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "user=admin&password=$password&returncode=no&cmd=v-list-users&arg1=plain" "https://$server:$port/api/index.php"
-    assert_success
-    assert_output --partial "admin"
+post() {
+	curl --silent --show-error --insecure --max-time 60 "$API_URL" "$@"
 }
 
-@test "[Success][ Hash ] List users" {
-    run curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "hash=$apikey&returncode=no&cmd=v-list-users&arg1=plain" "https://$server:$port/api/index.php"
-    assert_success
-    assert_output --partial "admin"
+@test "The administrator password can list users through REST API v1" {
+	run post --data-urlencode "user=$ROOT_USER" --data-urlencode "password@$API_TEST_PASSWORD_FILE" \
+		--data-urlencode cmd=v-list-users --data-urlencode arg1=plain
+	assert_success
+	assert_output --partial "$ROOT_USER"
 }
 
-@test "[Fail][ APIV2 ] Create new user" {
-    run curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "hash=$accesskey&returncode=yes&cmd=v-add-user&arg1=arcpaneltest&arg2=strongpassword&arg3=support@arcpanel.org" "https://$server:$port/api/index.php"
-    assert_success
-    assert_output --partial "don't have permission to run the command v-add-user"
+@test "A legacy hash can list users through REST API v1" {
+	run post --data-urlencode "hash=$LEGACY_HASH" --data-urlencode cmd=v-list-users --data-urlencode arg1=plain
+	assert_success
+	assert_output --partial "$ROOT_USER"
 }
 
-@test "[Success][ Hash ] Create tmp file" {
-    run curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "hash=$apikey&cmd=v-make-tmp-file&arg1=strongpassword&arg2=clusterpassword" "https://$server:$port/api/index.php"
-    assert_success
-    assert_output --partial "OK"
+@test "A DNS cluster access key cannot create users" {
+	run post --data-urlencode "hash=$LIMITED_KEY" \
+		--data-urlencode cmd=v-add-user --data-urlencode "arg1=$LEGACY_USER"
+	assert_success
+	assert_output --partial "don't have permission to run the command v-add-user"
 }
 
-@test "[Success][ Hash ] Create new user" {
-    run curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "hash=$apikey&cmd=v-add-user&arg1=arcpaneltest&arg2=/tmp/clusterpassword&arg3=support@arcpanel.org&arg4=default" "https://$server:$port/api/index.php"
-    assert_success
-    assert_output --partial "OK"
+@test "A legacy hash can stage a password, create a user, verify the password and delete the user" {
+	local password
+	password="$(openssl rand -hex 16)Aa1"
+	run post --data-urlencode "hash=$LEGACY_HASH" --data-urlencode cmd=v-make-tmp-file \
+		--data-urlencode "arg1=$password" --data-urlencode "arg2=${STAGED_PASSWORD##*/}"
+	assert_output 'OK'
+	run post --data-urlencode "hash=$LEGACY_HASH" --data-urlencode cmd=v-add-user \
+		--data-urlencode "arg1=$LEGACY_USER" --data-urlencode "arg2=$STAGED_PASSWORD" \
+		--data-urlencode "arg3=$LEGACY_USER@example.invalid" --data-urlencode arg4=default
+	rm -f -- "$STAGED_PASSWORD"
+	assert_output 'OK'
+	touch "$BATS_FILE_TMPDIR/created-user"
+	run post --data-urlencode "hash=$LEGACY_HASH" --data-urlencode cmd=v-check-user-password \
+		--data-urlencode "arg1=$LEGACY_USER" --data-urlencode "arg2=$password"
+	assert_output 'OK'
+	run post --data-urlencode "hash=$LEGACY_HASH" --data-urlencode cmd=v-delete-user \
+		--data-urlencode "arg1=$LEGACY_USER"
+	assert_output 'OK'
+	rm -f "$BATS_FILE_TMPDIR/created-user"
 }
 
-@test "[Success][ Hash ] Check password" {
-    run curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "hash=$apikey&cmd=v-check-user-password&arg1=arcpaneltest&arg2=strongpassword" "https://$server:$port/api/index.php"
-    assert_success
-    assert_output --partial "OK"
-}
-
-
-@test "[Success][ Local ] Add user" {
-    run v-add-user arcpaneltest 1234BCD support@arcpanel.org
-    assert_success
-}
-
-@test "[Success][ Local ] Add DNS domain" {
-    run v-add-dns-domain arcpaneltest ilovearcpanel.com 127.0.0.1
-    assert_success
-}
-
-@test "[Success][ APIV2 ] Add remote DNS host" {
-    run v-add-remote-dns-host $server $port "$accesskey" '' api 'arcpaneltest'
-    assert_success
-}
-
-@test "[Success][ APIV2 ] Sync DNS cluster 1" {
-    run v-sync-dns-cluster
-    assert_success
-}
-
-@test "[Success][ Local ] nslookup ilovearcpanel.com" {
-    run nslookup ilovearcpanel.com $server
-    assert_success
-    assert_output --partial "127.0.0.1"
-}
-
-@test "[Success][ Local ] Add DNS domain 2" {
-    run v-add-dns-domain arcpaneltest ilovearcpanel.org 127.0.0.1
-    assert_success
-}
-
-@test "[Success][ Local ] Add DNS record" {
-    run v-add-dns-record arcpaneltest ilovearcpanel.org test A 127.0.0.1 yes 20
-    assert_success
-}
-
-@test "[Success][ Local ] nslookup test.ilovearcpanel.org" {
-    run nslookup test.ilovearcpanel.org $server
-    assert_failure 1
-    assert_output --partial "REFUSED"
-
-    run nslookup test.ilovearcpanel.org localhost
-    assert_success
-    assert_output --partial "127.0.0.1"
-}
-
-@test "[Success][ APIV2 ] Sync DNS cluster 2" {
-    run v-sync-dns-cluster
-    assert_success
-
-    run nslookup test.ilovearcpanel.org $server
-    assert_success
-    assert_output --partial "127.0.0.1"
-}
-
-@test "[Success][ Local ] Delete DNS record" {
-    run v-delete-dns-record arcpaneltest ilovearcpanel.org 20
-    assert_success
-}
-
-@test "[Success][ Local ] nslookup test.ilovearcpanel.org 2" {
-    run nslookup test.ilovearcpanel.org $server
-    assert_success
-    assert_output --partial "127.0.0.1"
-
-    run nslookup test.ilovearcpanel.org localhost
-    assert_failure
-}
-
-@test "[Success][ APIV2 ] Sync DNS cluster 3" {
-    run v-sync-dns-cluster
-    assert_success
-
-    run nslookup test.ilovearcpanel.org $server
-    assert_failure
-}
-
-
-@test "[Success][ APIV2 ] Delete remote DNS host" {
-    run v-delete-remote-dns-host $server
-    assert_success
-}
-
-
-@test "[Success][ Local ] Delete user" {
-    run v-delete-user arcpaneltest
-    assert_success
-}
-
-@test "[Success][ Hash ] Delete user" {
-    run curl -k -s -X POST -H "Content-Type: application/x-www-form-urlencoded" -d "hash=$apikey&cmd=v-delete-user&arg1=arcpaneltest" "https://$server:$port/api/index.php"
+@test "The DNS cluster client synchronizes and removes records over REST API v1" {
+	run bash -c 'tr -d "\r" < "$1" | RUST_PORT="$2" bash' bash \
+		"$BATS_TEST_DIRNAME/contract/dns-cluster-v1.sh" "$API_PORT"
+	assert_success
+	assert_output --partial 'DNS cluster creation, update and removal passed'
 }
