@@ -213,6 +213,8 @@ export class Browser {
 	 * @param {string} [options.body] a raw body
 	 * @param {Array<[RegExp,string]>} [options.volatile] replacements of values that differ by
 	 *   nature (timestamps of the moment), applied to the body of both records before comparing
+	 * @param {string[]} [options.volatileHeaders] headers compared by presence, such as the
+	 *   seconds until a rate limit ends
 	 * @param {Array<[RegExp,string]>} [options.redact] replacements applied to the body before it
 	 *   is recorded, for a secret the answer carries (the session password of the webmail sign-on)
 	 * @param {Record<string,RegExp>} [options.once] values the answer shows once, by name; the
@@ -229,6 +231,9 @@ export class Browser {
 		if (this.cookies.size > 0) {
 			headers.Cookie = [...this.cookies].map(([name, value]) => `${name}=${value}`).join('; ');
 		}
+		// `cli()` blocks the event loop; a connection the server closed meanwhile is dropped here
+		// instead of being used again.
+		await sleep(20);
 		const response = await fetch(`${BASE}${path}`, { method, headers, body, redirect: 'manual' });
 		const text = await response.text();
 		for (const line of response.headers.getSetCookie()) {
@@ -265,6 +270,7 @@ export class Browser {
 				setCookie: response.headers.getSetCookie().map(mask),
 				body: recorded,
 				...(once && { once }),
+				...(options.volatileHeaders && { volatileHeaders: options.volatileHeaders }),
 				volatile: (options.volatile ?? []).map(([pattern, replacement]) => [
 					pattern.source,
 					pattern.flags,

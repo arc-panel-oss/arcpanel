@@ -41,3 +41,23 @@ test('a cookie lifetime read one second later is the same lifetime', () => {
 	assert.equal(shape(0), 's={value}; max-age=0; path=/');
 	assert.notEqual(shape(3600), shape(7200));
 });
+
+test('a volatile header is compared by presence', () => {
+	const answer = (seconds, volatileHeaders) => ({
+		request: { path: '/web/domains' },
+		headers: { 'retry-after': seconds, 'x-ratelimit-limit': '6' },
+		setCookie: [],
+		volatile: [],
+		volatileHeaders,
+		body: '',
+	});
+	const headers = (record) => prepare({ origin: 'https://localhost:1' }, record).headers;
+	const names = ['retry-after'];
+	assert.deepEqual(headers(answer('13', names)), headers(answer('24', names)));
+	assert.notDeepEqual(headers(answer('13')), headers(answer('24')));
+	const { 'retry-after': _, ...without } = answer('13', names).headers;
+	assert.notDeepEqual(
+		headers({ ...answer('13', names), headers: without }),
+		headers(answer('13', names)),
+	);
+});

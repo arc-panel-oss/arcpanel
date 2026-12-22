@@ -107,6 +107,10 @@ export function prepare(file, record) {
 	}
 	const headers = {};
 	for (const [name, value] of Object.entries(record.headers)) {
+		if (record.volatileHeaders?.includes(name)) {
+			headers[name] = '{present}';
+			continue;
+		}
 		if (COMPARED.has(name) || name.startsWith('x-pagination') || name.startsWith('x-total')) {
 			headers[name] = clean(value);
 		} else if (PRESENT.has(name)) {
