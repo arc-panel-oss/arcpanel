@@ -107,61 +107,33 @@ class ArcPanel_API {
 			return false;
 		}
 	}
-
-	public function get_user_ip() {
-		// Saving user IPs to the session for preventing session hijacking
-		$user_combined_ip = [];
-		if ($_SERVER["REMOTE_ADDR"] != $_SERVER["SERVER_ADDR"]) {
-			$user_combined_ip[] = $_SERVER["REMOTE_ADDR"];
-		}
-		if (isset($_SERVER["HTTP_CLIENT_IP"])) {
-			$user_combined_ip .= "|" . $_SERVER["HTTP_CLIENT_IP"];
-		}
-		if (isset($_SERVER["HTTP_X_FORWARDED_FOR"])) {
-			if ($_SERVER["REMOTE_ADDR"] != $_SERVER["HTTP_X_FORWARDED_FOR"]) {
-				$user_combined_ip[] = $_SERVER["HTTP_X_FORWARDED_FOR"];
-			}
-		}
-		if (isset($_SERVER["HTTP_FORWARDED_FOR"])) {
-			if ($_SERVER["REMOTE_ADDR"] != $_SERVER["HTTP_FORWARDED_FOR"]) {
-				$user_combined_ip[] = $_SERVER["HTTP_FORWARDED_FOR"];
-			}
-		}
-		if (isset($_SERVER["HTTP_X_FORWARDED"])) {
-			if ($_SERVER["REMOTE_ADDR"] != $_SERVER["HTTP_X_FORWARDED"]) {
-				$user_combined_ip[] = $_SERVER["HTTP_X_FORWARDED"];
-			}
-		}
-		if (isset($_SERVER["HTTP_FORWARDED"])) {
-			if ($_SERVER["REMOTE_ADDR"] != $_SERVER["HTTP_FORWARDED"]) {
-				$user_combined_ip[] = "|" . $_SERVER["HTTP_FORWARDED"];
-			}
-		}
-		if (isset($_SERVER["HTTP_CF_CONNECTING_IP"])) {
-			if (!empty($_SERVER["HTTP_CF_CONNECTING_IP"])) {
-				$user_combined_ip[] = $_SERVER["HTTP_CF_CONNECTING_IP"];
-			}
-		}
-		return implode("|", $user_combined_ip);
-	}
 }
 
-function verify_token($database, $user, $ip, $time, $token) {
-	if (!password_verify($database . $user . $ip . $time . PHPMYADMIN_KEY, $token)) {
-		if (
-			!password_verify(
-				$database . $user . $_SERVER["SERVER_ADDR"] . "|" . $ip . $time . PHPMYADMIN_KEY,
-				$token,
-			)
-		) {
-			trigger_error(
-				"Access denied: There is a security token mismatch " . $time,
-				E_USER_WARNING,
-			);
-			session_invalid();
-		}
+/* The client's address as the panel signs it. Only the address of the
+ connection counts (NGINX and Apache put the client behind a trusted proxy
+ there); a header is the client's own text. */
+function client_address() {
+	$ip = $_SERVER["REMOTE_ADDR"];
+	// IPv4-mapped IPv6 address (::ffff:1.2.3.4)
+	if (strpos($ip, ":") === 0 && strpos($ip, ".") > 0) {
+		$ip = substr($ip, strrpos($ip, ":") + 1);
 	}
-	return;
+	return $ip;
+}
+
+/* The token is an HMAC-SHA256 with PHPMYADMIN_KEY over the fields, one a line
+ (DbAdminLinks::ssoForm of the panel) */
+function verify_token($host, $database, $user, $ip, $time, $token) {
+	$fields = [$host, $database, $user, $ip, $time];
+	$text = implode("\n", $fields);
+	if (
+		PHPMYADMIN_KEY === "" ||
+		substr_count($text, "\n") !== count($fields) - 1 ||
+		!hash_equals(hash_hmac("sha256", $text, PHPMYADMIN_KEY), $token)
+	) {
+		trigger_error("Access denied: There is a security token mismatch " . $time, E_USER_WARNING);
+		session_invalid();
+	}
 }
 /* Need to have cookie visible from parent directory */
 session_set_cookie_params(0, "/", "", true, true);
@@ -237,8 +209,7 @@ if (!empty($_GET) || !empty($signOn)) {
 
 			if ($time + 60 > time()) {
 				//note: Possible issues with cloudflare due to ip obfuscation
-				$ip = $api->get_user_ip();
-				verify_token($database, $user, $ip, $time, $token);
+				verify_token($host, $database, $user, client_address(), $time, $token);
 				$id = session_id();
 				//create a new temp user
 				$data = $api->create_temp_user($database, $user, $host);
