@@ -139,9 +139,9 @@ $BIN/v-add-sys-app-processes | tee -a $LOG
 # an existing key is kept, so it is safe to run on every upgrade
 $BIN/v-add-sys-arcpanel | tee -a $LOG
 
-# phpMyAdmin single sign-on takes its token from a POST since E39 W2:
+# phpMyAdmin single sign-on checks its token with an HMAC of the key:
 # reinstall an older copy of the sign-on page
-if [ -e /usr/share/phpmyadmin/arcpanel-sso.php ] && ! grep -q 'signOn' /usr/share/phpmyadmin/arcpanel-sso.php; then
+if [ -e /usr/share/phpmyadmin/arcpanel-sso.php ] && ! grep -q 'hash_hmac' /usr/share/phpmyadmin/arcpanel-sso.php; then
 	$BIN/v-delete-sys-pma-sso quiet && $BIN/v-add-sys-pma-sso quiet | tee -a $LOG
 fi
 upgrade_restart_services | tee -a $LOG

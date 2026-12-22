@@ -13706,8 +13706,9 @@ paths:
         projects without a record or of deleted users) and disk (the data root is
         more than 85 % full). MODE repair (run every 5 minutes from cron) fixes
         them: rebuild, stop, delete the app of a missing domain (data kept), start,
-        render again, remove the orphan containers; it also prunes unused images
-        older than 7 days. The result is written to data/docker/report.json.
+        render again, remove the orphan containers; once a day, while no image is
+        being pulled, it also prunes unused images older than 7 days. The result is
+        written to data/docker/report.json.
 
         **Arguments**
 

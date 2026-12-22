@@ -60,6 +60,45 @@ docker_cmd() {
 	"${DOCKER_ENV[@]}" docker "$@"
 }
 
+# A prune drops the content of an image that is being pulled, and the pull
+# fails ("content digest … not found"). So whatever can pull holds
+# data/docker/images.lock shared and the prune takes it exclusively.
+
+# Run a function or command that can pull images; waits at most 2 minutes for
+# a running prune
+docker_pull_locked() {
+	local fd rc
+	mkdir -p "$(docker_state_dir)"
+	exec {fd}> "$(docker_state_dir)/images.lock"
+	flock -s -w 120 "$fd"
+	"$@"
+	rc=$?
+	exec {fd}>&-
+	return "$rc"
+}
+
+# Remove the unused images older than 7 days, at most once a day. While
+# something pulls nothing happens and the next call tries again.
+docker_images_prune() {
+	local stamp fd rc
+	stamp="$(docker_state_dir)/image-prune.last"
+	if [ -n "$(find "$stamp" -mmin -1440 2> /dev/null)" ]; then
+		return 0
+	fi
+	exec {fd}> "$(docker_state_dir)/images.lock"
+	if ! flock -n "$fd"; then
+		exec {fd}>&-
+		return 0
+	fi
+	docker_cmd image prune -a -f --filter 'until=168h' > /dev/null 2>&1
+	rc=$?
+	if [ "$rc" -eq 0 ]; then
+		touch "$stamp"
+	fi
+	exec {fd}>&-
+	return "$rc"
+}
+
 #----------------------------------------------------------#
 #                       Engine                             #
 #----------------------------------------------------------#
@@ -909,13 +948,17 @@ dockerapp_dc() {
 				echo "$out"
 				return "$rc"
 			fi
-			docker_compose_in "$rdir" "$(dockerapp_project "$user" "$name")" "$@"
+			docker_pull_locked docker_compose_in "$rdir" "$(dockerapp_project "$user" "$name")" "$@"
 			rc=$?
 			rm -f "$rdir/.env.run"
 			return "$rc"
 			;;
 	esac
 	rm -f "$rdir/.env.run"
+	if [ "$1" = 'pull' ]; then
+		docker_pull_locked docker_compose_in "$rdir" "$(dockerapp_project "$user" "$name")" "$@"
+		return
+	fi
 	docker_compose_in "$rdir" "$(dockerapp_project "$user" "$name")" "$@"
 }
 
