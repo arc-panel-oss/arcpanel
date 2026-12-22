@@ -101,3 +101,17 @@ it('keeps the FTP actions away from a read-only view', function () {
         ->assertDontSee("\$dispatch('ap-modal', { id: 'ftp-add' })", false)
         ->assertDontSee('id="ftp-accounts-bulk"', false);
 });
+
+it('keeps no password of a refused FTP form in the session', function () {
+    signIn('bob', 'user');
+
+    $this->post('/web/domains/bob/example.com/ftp', [
+        'new' => ['user' => 'web', 'password' => 'New-Secret-123', 'path' => 'public_html'],
+        'accounts' => [['user' => 'bob_deploy', 'password' => 'Old-Secret-123', 'path' => 'releases', 'email' => 'no address']],
+    ])->assertRedirect()->assertSessionHasErrors(['accounts.0.email'], null, 'ftp');
+
+    // The dialog reads the user and the path again
+    expect(session()->getOldInput('new'))->toBe(['user' => 'web', 'path' => 'public_html'])
+        ->and(session()->getOldInput('accounts.0.user'))->toBe('bob_deploy')
+        ->and(json_encode(session()->all()))->not->toContain('Secret-123');
+});

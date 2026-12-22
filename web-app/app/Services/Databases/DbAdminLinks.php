@@ -81,8 +81,9 @@ final class DbAdminLinks
     }
 
     /**
-     * The arcpanel-sso.php sign-on of templates/pages/list_db.php: a token over
-     * the database, its owner, the client IP and the time, valid for a minute.
+     * The arcpanel-sso.php sign-on of templates/pages/list_db.php: an HMAC with
+     * PHPMYADMIN_KEY over the host, the database, its owner, the client IP and
+     * the time, one a line, valid for a minute.
      * The fields are posted by a form, never sent in a query string, so the
      * token reaches no access log or browser history (E39 W2 spec D9).
      *
@@ -91,7 +92,7 @@ final class DbAdminLinks
     public function ssoForm(DatabaseRecord $record, string $clientIp): array
     {
         $time = time();
-        $token = password_hash($record->database.$record->user.$clientIp.$time.$this->config->get('PHPMYADMIN_KEY'), PASSWORD_DEFAULT);
+        $token = hash_hmac('sha256', implode("\n", [$record->host, $record->database, $record->user, $clientIp, $time]), $this->config->get('PHPMYADMIN_KEY'));
 
         return [
             'action' => 'https:'.$this->base('mysql').'arcpanel-sso.php',
