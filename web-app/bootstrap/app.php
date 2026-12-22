@@ -88,6 +88,11 @@ $app = Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontReport([ArcCommandException::class, ApiException::class]);
 
+        // A refused form goes back with its input, but the session keeps none of
+        // these: the relay password of the mail forms, an access token, and the
+        // passwords of the FTP tab, whose dialog edits one account at a time.
+        $exceptions->dontFlash(['relay_password', 'token', 'new.password', 'accounts.0.password']);
+
         // A change refused by the protected-administrator guard answers 404
         // under POLICY_SYSTEM_HIDE_ADMIN, on the pages and in API v2 (E39 W4 §5).
         $exceptions->map(fn (Throwable $e) => app()->resolved(ProtectedAdmin::class) ? app(ProtectedAdmin::class)->hide($e) : $e);
