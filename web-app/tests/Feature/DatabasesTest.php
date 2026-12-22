@@ -231,7 +231,7 @@ it('signs into phpMyAdmin with a short-lived token when single sign-on is set up
     preg_match_all('/<input type="hidden" name="([a-z_]+)" value="([^"]*)">/', $response->getContent(), $fields, PREG_SET_ORDER);
     $query = array_column(array_map(fn ($f) => [$f[1], html_entity_decode($f[2])], $fields), 1, 0);
     expect($query['database'])->toBe('bob_wp')->and($query['user'])->toBe('bob')
-        ->and(password_verify('bob_wp'.'bob'.'127.0.0.1'.$query['exp'].'pma-key', $query['arcpanel_token']))->toBeTrue();
+        ->and($query['arcpanel_token'])->toBe(hash_hmac('sha256', "localhost\nbob_wp\nbob\n127.0.0.1\n{$query['exp']}", 'pma-key'));
 
     // suspended databases have no sign-on
     $this->post('/db/bob/bob_shop/phpmyadmin')->assertNotFound();

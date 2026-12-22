@@ -13115,8 +13115,9 @@ paths:
         projects without a record or of deleted users) and disk (the data root is
         more than 85 % full). MODE repair (run every 5 minutes from cron) fixes
         them: rebuild, stop, delete the app of a missing domain (data kept), start,
-        render again, remove the orphan containers; it also prunes unused images
-        older than 7 days. The result is written to data/docker/report.json.
+        render again, remove the orphan containers; once a day, while no image is
+        being pulled, it also prunes unused images older than 7 days. The result is
+        written to data/docker/report.json.
 
         **Arguments**
 
@@ -39642,7 +39643,9 @@ paths:
         ArcPanel APT repository, or VERSION when given (the repository keeps every
         version, docs/features/specs/2026-10-20-005-e33-update-center-phase-1-design.md
         §6). Valid packages: arcpanel, arcpanel-nginx, arcpanel-php and
-        arcpanel-web-terminal. The output of apt-get is printed.
+        arcpanel-web-terminal. The output of apt-get is printed. It fails when the
+        ArcPanel APT source or its keyring is missing or apt cannot read the
+        repository, rather than report that nothing needs an update.
 
         **Arguments**
 
@@ -39693,7 +39696,9 @@ paths:
         packages only while no newer line is available, and announces a newer line
         to the administrator once per version (panel notification and, with
         UPGRADE_SEND_EMAIL, an e-mail). In auto mode the output goes to
-        $ARCPANEL/log/autoupdate.log and only an error is printed.
+        $ARCPANEL/log/autoupdate.log and only an error is printed. Both modes fail
+        when the ArcPanel APT source or its keyring is missing or apt cannot read the
+        repository; auto mode then also notifies the administrator once.
 
         **Arguments**
 
