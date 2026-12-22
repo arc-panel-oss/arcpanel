@@ -108,6 +108,8 @@ STATE=/root/.arcpanel-e2e-debug-mode
 
 forget_config_cache() {
 	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
+	# The Rust panel (arcpanel-rust), where it runs, keeps the configuration in memory
+	systemctl try-restart arcpanel-web.service 2> /dev/null || true
 }
 
 delete_users() {

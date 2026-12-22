@@ -7,13 +7,13 @@
 // web-app/app/Http/Controllers/CsrController.php
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { Browser, cli, suiteName } from './lib/client.js';
+import { Browser, cli, removeJobs, suiteName } from './lib/client.js';
 
 suiteName(import.meta.url);
 
@@ -31,21 +31,6 @@ const IP = Object.keys(cli('v-list-user-ips', [OWNER, 'json'], true))[0];
 
 const deploy = () => cli('v-list-web-domain-deploy', [OWNER, DOMAIN, 'json'], true)[DOMAIN];
 
-/** The panel keeps the jobs of a deleted domain, and the second app would show the first one's. */
-function removeJobs() {
-	const jobs = '/usr/local/arcpanel/data/jobs';
-	const files = readdirSync(jobs);
-	for (const file of files.filter((name) => /^\d{14}\.conf$/.test(name))) {
-		const record = readFileSync(join(jobs, file), 'utf8');
-		if (record.includes(` OBJECT='deploy:${DOMAIN}' `)) {
-			const id = `${file.slice(0, 14)}.`;
-			for (const part of files.filter((name) => name.startsWith(id))) {
-				rmSync(join(jobs, part), { force: true });
-			}
-		}
-	}
-}
-
 function reset() {
 	cli('v-unsuspend-user', [OWNER]);
 	if (DOMAIN in cli('v-list-web-domains', [OWNER, 'json'], true)) {
@@ -54,7 +39,8 @@ function reset() {
 		}
 		cli('v-delete-web-domain', [OWNER, DOMAIN]);
 	}
-	removeJobs();
+	// The panel keeps the jobs of a deleted domain, and the second app would show the first one's.
+	removeJobs(`OBJECT='deploy:${DOMAIN}'`);
 }
 
 beforeEach(() => {

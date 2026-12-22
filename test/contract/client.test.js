@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
+import { gzipSync } from 'node:zlib';
 
 const SHOWN_ONCE = 'whsec_0123456789abcdef';
 const TOKEN = 'T'.repeat(40);
@@ -24,7 +25,13 @@ before(async () => {
 		request.on('data', (chunk) => chunks.push(chunk));
 		request.on('end', () => {
 			const body = Buffer.concat(chunks).toString();
-			seen.push({ method: request.method, path: request.url, body, from: request.headers.referer });
+			seen.push({
+				method: request.method,
+				path: request.url,
+				body,
+				from: request.headers.referer,
+				token: request.headers['x-csrf-token'],
+			});
 			const answer = answers[`${request.method} ${request.url}`] ?? { status: 404, body: 'no' };
 			response.writeHead(answer.status ?? 200, {
 				'Content-Type': 'text/html; charset=UTF-8',
@@ -110,6 +117,48 @@ test('a redirect to another server is not followed', async () => {
 	});
 	assert.equal(page, null);
 	assert.equal(seen.length, 2);
+});
+
+test('an archive is recorded as the text in it', async () => {
+	answers['POST /app/dump'] = { body: gzipSync('-- dump of the 1st\nCREATE TABLE a;\n') };
+	const { answer } = await new client.Browser().change('dump', 'POST', '/app/dump', {
+		page: '/app/cron/create',
+		gunzip: true,
+	});
+	assert.equal(answer.body, '-- dump of the 1st\nCREATE TABLE a;\n');
+	assert.equal(client.records[0].body, answer.body);
+});
+
+test('a refusal instead of an archive is recorded as it is', async () => {
+	answers['POST /app/dump'] = { status: 403, body: 'Forbidden' };
+	await new client.Browser().change('dump', 'POST', '/app/dump', {
+		page: '/app/cron/create',
+		gunzip: true,
+	});
+	assert.equal(client.records[0].body, 'Forbidden');
+});
+
+test('an island sends JSON with the token of its page', async () => {
+	answers['PUT /app/api'] = { status: 200, body: '{"ok":true}' };
+	const browser = new client.Browser();
+	await browser.send('page', 'GET', '/app/cron/create');
+	const answer = await browser.json('save', 'PUT', '/app/api', { name: 'x' });
+	assert.deepEqual(answer.data, { ok: true });
+	assert.equal(seen.at(-1).body, '{"name":"x"}');
+	assert.equal(seen.at(-1).token, TOKEN);
+	assert.deepEqual(steps(), ['page', 'save']);
+});
+
+test('volatile keys are replaced in JSON and in the props of an island', () => {
+	const replace = (text) =>
+		client
+			.volatileKeys('pid', 'cpu')
+			.reduce((body, [pattern, replacement]) => body.replace(pattern, replacement), text);
+	assert.equal(replace('{"pid":"42","cpu":0.5,"id":"7"}'), '{"pid":{pid},"cpu":{cpu},"id":"7"}');
+	assert.equal(
+		replace('{&quot;pid&quot;:&quot;&quot;,&quot;cpu&quot;:-1}'),
+		'{&quot;pid&quot;:{pid},&quot;cpu&quot;:{cpu}}',
+	);
 });
 
 test('a value shown once never reaches the record, the answer keeps it', async () => {

@@ -12,9 +12,10 @@
 //   CONTRACT_POOL    folder of this app's run where poolKey() counts the keys it handed out
 import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { gunzipSync } from 'node:zlib';
 
 import { csrfToken } from './csrf.js';
 
@@ -194,6 +195,45 @@ function encodeForm(fields, token) {
 	return form.toString();
 }
 
+/**
+ * Removes the finished jobs of the server whose record holds `field`, such as `USER='ctrnote'`.
+ * The panel shows the last task of an account, and the second app would show the first one's.
+ * @param {string} field
+ */
+export function removeJobs(field) {
+	const jobs = '/usr/local/arcpanel/data/jobs';
+	const files = readdirSync(jobs);
+	for (const file of files.filter((name) => /^\d{14}\.conf$/.test(name))) {
+		if (readFileSync(join(jobs, file), 'utf8').includes(` ${field} `)) {
+			const id = file.slice(0, 15);
+			for (const part of files.filter((name) => name.startsWith(id))) {
+				rmSync(join(jobs, part), { force: true });
+			}
+		}
+	}
+}
+
+/**
+ * `volatile` pairs for the values of these keys, in JSON and in the props of an island: numbers
+ * and strings that differ by nature, such as a process id or the use of memory.
+ * @param {...string} keys
+ * @returns {Array<[RegExp,string]>}
+ */
+export function volatileKeys(...keys) {
+	const quote = '(?:"|&quot;|&#34;)';
+	return keys.map((key) => [
+		new RegExp(`(${quote}${key}${quote}:)(?:-?[\\d.]+|${quote}[^"&]*${quote})`, 'g'),
+		`$1{${key}}`,
+	]);
+}
+
+/** The text of a gzip archive; an answer that is none, such as a refusal, as it is. */
+function archived(answer) {
+	const bytes = Buffer.from(answer);
+	const gzip = bytes[0] === 0x1f && bytes[1] === 0x8b;
+	return (gzip ? gunzipSync(bytes) : bytes).toString();
+}
+
 /** A browser of one app: cookies by name, the last CSRF token seen. */
 export class Browser {
 	constructor() {
@@ -219,6 +259,7 @@ export class Browser {
 	 *   is recorded, for a secret the answer carries (the session password of the webmail sign-on)
 	 * @param {Record<string,RegExp>} [options.once] values the answer shows once, by name; the
 	 *   first group of the pattern is the value, which no record of the run keeps
+	 * @param {boolean} [options.gunzip] the answer is a gzip archive, recorded as the text in it
 	 * @param {boolean} [options.record]
 	 */
 	async send(step, method, path, options = {}) {
@@ -235,7 +276,7 @@ export class Browser {
 		// instead of being used again.
 		await sleep(20);
 		const response = await fetch(`${BASE}${path}`, { method, headers, body, redirect: 'manual' });
-		const text = await response.text();
+		const text = options.gunzip ? archived(await response.arrayBuffer()) : await response.text();
 		for (const line of response.headers.getSetCookie()) {
 			const [pair] = line.split(';');
 			const at = pair.indexOf('=');
@@ -320,6 +361,34 @@ export class Browser {
 			},
 		);
 		return { answer, page };
+	}
+
+	/**
+	 * A request of a Vue island: JSON with the CSRF token of the last page.
+	 * @param {string} step
+	 * @param {string} method
+	 * @param {string} path
+	 * @param {object} [data] the body
+	 * @param {object} [options] as `send`
+	 * @returns {Promise<object>} the answer, with its decoded body as `data`
+	 */
+	async json(step, method, path, data, options = {}) {
+		const headers = {
+			Accept: 'application/json',
+			'X-Requested-With': 'XMLHttpRequest',
+			'X-CSRF-TOKEN': this.token,
+			...(data !== undefined && { 'Content-Type': 'application/json' }),
+			...options.headers,
+		};
+		const body = data === undefined ? undefined : JSON.stringify(data);
+		const answer = await this.send(step, method, path, { ...options, headers, body });
+		let decoded = null;
+		try {
+			decoded = JSON.parse(answer.body);
+		} catch {
+			// An error page: the record shows it.
+		}
+		return { ...answer, data: decoded };
 	}
 
 	/** Signs in with the demo account `user` through the login form; not recorded. */
