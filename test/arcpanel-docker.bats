@@ -152,6 +152,57 @@ container_of() {
     docker ps -q --filter "label=top.arcpanel.user=$1" --filter "label=top.arcpanel.app=$2" | head -n1
 }
 
+# A docker in front of the real one on the PATH of the commands: writes when
+# images are pulled (compose pull and up) and pruned to $SHIM_DIR/log. While
+# $SHIM_DIR/hold-pull or hold-prune exists that step does not go on (at most
+# 60 seconds). It prunes nothing.
+SHIM=/usr/local/sbin/docker
+SHIM_DIR=/run/tdk-docker-shim
+docker_shim() {
+    mkdir -p "$SHIM_DIR"
+    : > "$SHIM_DIR/log"
+    cat > "$SHIM" << 'EOF'
+#!/bin/bash
+# tdk-docker-shim
+dir=/run/tdk-docker-shim
+step() {
+    echo "$1-start" >> "$dir/log"
+    for _ in $(seq 1 240); do
+        [ -e "$dir/hold-$1" ] || break
+        sleep 0.25
+    done
+}
+case " $* " in
+    *" image prune "*)
+        step prune
+        echo prune-end >> "$dir/log"
+        exit 0
+        ;;
+    *" compose "*" pull "* | *" compose "*" up "*)
+        step pull
+        /usr/bin/docker "$@"
+        rc=$?
+        echo pull-end >> "$dir/log"
+        exit "$rc"
+        ;;
+esac
+exec /usr/bin/docker "$@"
+EOF
+    chmod 755 "$SHIM"
+}
+
+# Number of lines STEP in the log of the shim
+shim_count() {
+    grep -c "^$1$" "$SHIM_DIR/log" || true
+}
+
+teardown() {
+    if grep -qs tdk-docker-shim "$SHIM"; then
+        rm -f "$SHIM"
+    fi
+    rm -rf "$SHIM_DIR"
+}
+
 # A nologin user gets an SFTP jail, which makes the home root-owned
 # (v-add-user-sftp-jail); a server without the jail gets that state by hand
 jail_home() {
@@ -746,6 +797,58 @@ teardown_file() {
     [ -z "$(app_field $U2 gone NAME)" ]
     [ -z "$(container_of $U2 gone)" ]
     run v-delete-docker-app $U2 wk
+    assert_success
+}
+
+@test "Prune: not during a pull, then at most once a day" {
+    stamp="$ARCPANEL/data/docker/image-prune.last"
+    docker_shim
+    touch "$SHIM_DIR/hold-pull"
+    rm -f "$stamp"
+    run v-add-docker-app $U2 worker prn
+    assert_success
+    assert_equal "$(eventually 1 shim_count pull-start)" "1"
+    run v-check-sys-docker repair
+    assert_success
+    assert_equal "$(shim_count pull-end)" "0"
+    assert_equal "$(shim_count prune-start)" "0"
+    assert_file_not_exists "$stamp"
+    rm -f "$SHIM_DIR/hold-pull"
+    assert_equal "$(wait_task $U2 prn)" "done"
+    # the next run makes up for it, the one after that has nothing to do
+    run v-check-sys-docker repair
+    assert_success
+    assert_equal "$(eventually 1 shim_count prune-end)" "1"
+    assert_equal "$(eventually yes sh -c "[ -f '$stamp' ] && echo yes")" "yes"
+    run v-check-sys-docker repair
+    assert_success
+    assert_equal "$(shim_count prune-start)" "1"
+    touch -d '25 hours ago' "$stamp"
+    run v-check-sys-docker repair
+    assert_success
+    assert_equal "$(eventually 2 shim_count prune-end)" "2"
+    run v-delete-docker-app $U2 prn
+    assert_success
+}
+
+@test "Prune: containers that start during a prune wait for its end" {
+    run v-add-docker-app $U2 worker prw
+    assert_success
+    assert_equal "$(wait_task $U2 prw)" "done"
+    docker_shim
+    touch "$SHIM_DIR/hold-prune"
+    rm -f "$ARCPANEL/data/docker/image-prune.last"
+    v-check-sys-docker repair > /dev/null 2>&1 3>&- &
+    assert_equal "$(eventually 1 shim_count prune-start)" "1"
+    v-start-docker-app $U2 prw > /dev/null 2>&1 3>&- &
+    start=$!
+    sleep 5
+    assert_equal "$(shim_count pull-start)" "0"
+    rm -f "$SHIM_DIR/hold-prune"
+    wait "$start"
+    assert_equal "$(head -n 3 "$SHIM_DIR/log" | xargs)" "prune-start prune-end pull-start"
+    assert_equal "$(eventually running app_status $U2 prw)" "running"
+    run v-delete-docker-app $U2 prw
     assert_success
 }
 
