@@ -132,6 +132,14 @@ if grep -Eq '^[[:space:]]*listen[[:space:]]+\[::\]:' "$NGINX_CONF"; then
 	LISTEN_V6="listen              [::]:$PORT ssl;"
 fi
 
+# The web terminal server behind /_shell/ accepts only the panel's own origin (E53 spec §5.5), so
+# the listener sends that one. Only this test setup rewrites an origin.
+panel_key() {
+	grep "^$1=" "$ARCPANEL/conf/arcpanel.conf" | cut -d"'" -f2
+}
+TERMINAL_PORT="$(panel_key WEB_TERMINAL_PORT)"
+PANEL_ORIGIN="https://$(hostname):$(panel_key BACKEND_PORT)"
+
 # The test-only nginx server: static files as the panel server, everything else to
 # arcpanel-web with the headers of design 16 §4 and E50 spec D9, overwriting what a client
 # sent. Host keeps the port, as HTTP_HOST does for PHP.
@@ -193,6 +201,15 @@ server {
 		root /;
 		internal;
 		$SECURITY_HEADERS_FILES
+	}
+
+	location /_shell/ {
+		proxy_pass         http://127.0.0.1:${TERMINAL_PORT:-8085};
+		proxy_http_version 1.1;
+		proxy_set_header   Upgrade \$http_upgrade;
+		proxy_set_header   Connection "Upgrade";
+		proxy_set_header   X-Real-IP \$remote_addr;
+		proxy_set_header   Origin "$PANEL_ORIGIN";
 	}
 
 	location ^~ /build/ {

@@ -252,7 +252,8 @@ export class Browser {
 	 * @param {Record<string,string>} [options.headers]
 	 * @param {string} [options.body] a raw body
 	 * @param {Array<[RegExp,string]>} [options.volatile] replacements of values that differ by
-	 *   nature (timestamps of the moment), applied to the body of both records before comparing
+	 *   nature (timestamps of the moment, ids), applied to the body and the `Location` of both
+	 *   records before comparing
 	 * @param {string[]} [options.volatileHeaders] headers compared by presence, such as the
 	 *   seconds until a rate limit ends
 	 * @param {Array<[RegExp,string]>} [options.redact] replacements applied to the body before it

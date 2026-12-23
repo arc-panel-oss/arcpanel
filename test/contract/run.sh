@@ -42,7 +42,7 @@ done
 
 # The passwords of the demo accounts, copied without being read when the seed wrote no copy.
 (umask 077 && mkdir -p "$CONTRACT_LOGINS")
-for user in demoadmin demoreseller demouser; do
+for user in demoadmin demoreseller demouser democustomer; do
 	if [ ! -s "$CONTRACT_LOGINS/$user.pass" ] && [ -s "/root/arcpanel-test-$user-pass" ]; then
 		install -m 600 "/root/arcpanel-test-$user-pass" "$CONTRACT_LOGINS/$user.pass"
 	fi
@@ -85,8 +85,11 @@ restore() {
 	if [ "$FILTER" = styleguide ]; then
 		"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE "${old_debug:-false}"
 	fi
-	if [ "$FILTER" = malware-api ]; then
+	if [ "$FILTER" = malware-api ] || [ "$FILTER" = malware-pages ]; then
 		"$ARCPANEL/bin/v-change-sys-config-value" MALWARE_SCAN "${old_malware:-no}"
+	fi
+	if [ "$FILTER" = terminal-shell ]; then
+		tr -d '\r' < "$HERE/setup-terminal.sh" | bash -s -- off
 	fi
 	refresh_settings
 }
@@ -102,9 +105,13 @@ trap restore EXIT
 if [ "$FILTER" = styleguide ]; then
 	"$ARCPANEL/bin/v-change-sys-config-value" DEBUG_MODE true
 fi
-# The malware scan routes answer 404 while the plugin is off; its key alone turns them on.
-if [ "$FILTER" = malware-api ]; then
+# The malware scan routes answer 404 while the plugin is off (malware-off-pages); its key alone
+# turns them on.
+if [ "$FILTER" = malware-api ] || [ "$FILTER" = malware-pages ]; then
 	"$ARCPANEL/bin/v-change-sys-config-value" MALWARE_SCAN yes
+fi
+if [ "$FILTER" = terminal-shell ]; then
+	tr -d '\r' < "$HERE/setup-terminal.sh" | bash -s -- on "$HERE/../../src/deb/web-terminal" || exit 1
 fi
 refresh_settings
 

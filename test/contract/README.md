@@ -31,9 +31,13 @@ On a server rebuilt with the demo accounts (`08-demo-seed.sh`) and Node.js 20 or
 # Once, and after each new build of arcpanel-rust (cargo build --release --locked)
 bash test/contract/setup-listener.sh /path/to/release-binaries
 # Every suite, or one of auth, shell, legacy, notifications, api-v2, account-api, users-api, packages-api, keys-api, secret-store-api, logs-api, tasks, cron-api, jobs,
-# reset, sudo, impersonation, webmail, web-domains-api, web-domain-php-api, web-domain-deploy-api, dns-api, mail-api, databases-api, node-api, app-processes-api, docker-apps-api, files-api, object-storage-api, backups-api, dashboard, stats-pages, two-factor, dns, mail, mail-accounts, web-domains, web-domain-tabs and api-v1
+# reset, sudo, impersonation, webmail, web-domains-api, web-domain-php-api, web-domain-deploy-api, dns-api, mail-api, databases-api, node-api, app-processes-api, docker-apps-api, files-api, object-storage-api, backups-api, dashboard, stats-pages, two-factor, dns, mail, mail-accounts, web-domains, web-domain-tabs, api-v1,
+# and the pages of E53: users-pages, packages-pages, keys-pages, secret-store-pages, audit-pages, logs-pages, services-pages, ips-pages, firewall-pages,
+# system-packages-pages, ports-pages, settings-pages, php-pages, updates-pages, terminal-pages, terminal-shell, backups-pages, backups-hub-pages,
+# doctor-pages, alerts-pages, malware-pages, malware-off-pages and job-restart
 bash test/contract/run.sh [SUITE]
-# The style guide comparison temporarily enables debug mode on the test server.
+# The style guide comparison temporarily enables debug mode on the test server, malware-pages turns the
+# scan plugin on, and terminal-shell runs the terminal server of src/deb/web-terminal (setup-terminal.sh).
 bash test/contract/run.sh styleguide
 ```
 

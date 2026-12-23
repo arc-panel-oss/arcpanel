@@ -79,10 +79,9 @@ const WEBMAIL_ROUTE = /^\/(reset|sso)\/mail\/?(\?|$)/;
 
 export function prepare(file, record) {
 	// The origin as written, and as JSON writes it with escaped slashes (PHP's json_encode).
-	const replacements = [
-		[file.origin, ORIGIN],
-		[file.origin.replaceAll('/', '\\/'), ORIGIN.replaceAll('/', '\\/')],
-	];
+	// JSON in a string of JavaScript in an attribute (Laravel's Js::from) escapes them again.
+	const origins = ['/', '\\/', '\\\\\\/'].map((slash) => file.origin.replaceAll('/', slash));
+	const replacements = origins.map((origin) => [origin, ORIGIN]);
 	const token = csrfToken(record.body);
 	if (token) {
 		replacements.push([token, '{csrf}']);
@@ -93,10 +92,12 @@ export function prepare(file, record) {
 	}
 	const clean = (value) =>
 		replacements.reduce((text, [from, to]) => text.split(from).join(to), value);
-	let body = clean(record.body);
-	for (const [source, flags, replacement] of record.volatile) {
-		body = body.replace(new RegExp(source, flags), replacement);
-	}
+	const steady = (value) =>
+		record.volatile.reduce(
+			(text, [source, flags, replacement]) => text.replace(new RegExp(source, flags), replacement),
+			clean(value),
+		);
+	let body = steady(record.body);
 	if (kind(record.headers['content-type'] ?? '') === 'html') {
 		// Each render gives cards a fresh id. Keep the link from aria-labelledby to its heading.
 		const ids = new Map();
@@ -112,7 +113,8 @@ export function prepare(file, record) {
 			continue;
 		}
 		if (COMPARED.has(name) || name.startsWith('x-pagination') || name.startsWith('x-total')) {
-			headers[name] = clean(value);
+			// A redirect names the id of the job or object the step made
+			headers[name] = name === 'location' ? steady(value) : clean(value);
 		} else if (PRESENT.has(name)) {
 			headers[name] = '{present}';
 		}

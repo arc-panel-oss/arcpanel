@@ -42,6 +42,19 @@ test('a cookie lifetime read one second later is the same lifetime', () => {
 	assert.notEqual(shape(3600), shape(7200));
 });
 
+test('the origin is masked in JSON and in JSON inside a string of JavaScript', () => {
+	const body = (origin) => {
+		const json = JSON.stringify({ url: `${origin}/a` }).replaceAll('/', '\\/');
+		return `${origin} ${json} ${json.replaceAll('\\', '\\\\').replaceAll('/', '\\/')}`;
+	};
+	const of = (origin) =>
+		prepare(
+			{ origin },
+			{ headers: {}, setCookie: [], volatile: [], request: {}, body: body(origin) },
+		).body;
+	assert.equal(of('https://localhost:1'), of('https://localhost:2'));
+});
+
 test('a volatile header is compared by presence', () => {
 	const answer = (seconds, volatileHeaders) => ({
 		request: { path: '/web/domains' },
@@ -60,4 +73,16 @@ test('a volatile header is compared by presence', () => {
 		headers({ ...answer('13', names), headers: without }),
 		headers(answer('13', names)),
 	);
+});
+
+test('a volatile value is masked in the address of a redirect too', () => {
+	const redirect = (id) => ({
+		request: { path: '/doctor' },
+		headers: { location: `https://localhost:1/jobs/${id}`, 'content-type': 'text/html' },
+		setCookie: [],
+		volatile: [['\\d{14}', 'g', '{id}']],
+		body: '',
+	});
+	const file = { origin: 'https://localhost:1' };
+	assert.equal(prepare(file, redirect('17900000000001')).headers.location, '{origin}/jobs/{id}');
 });
