@@ -336,6 +336,25 @@ setup() {
     [ "${#lines[@]}" -eq 3 ]
 }
 
+@test "list: the csv holds no formula a spreadsheet would run" {
+    local name
+    # The actor of a refused sign-in is whatever was typed
+    for name in '=HYPERLINK(1)' '+1' '-1' '@SUM(1)' 'bob'; do
+        add auth.login "$name" "$name" bob denied
+    done
+    run v-list-sys-audit "$(today)" "$(today)" '' csv
+    assert_success
+    assert_output --partial ",'=HYPERLINK(1),admin,"
+    assert_output --partial ",'+1,admin,"
+    assert_output --partial ",'-1,admin,"
+    assert_output --partial ",'@SUM(1),admin,"
+    assert_output --partial ",bob,admin,"
+    refute_output --regexp ',"?[=+@-]'
+    # The other formats keep the value
+    run v-list-sys-audit "$(today)" "$(today)" 'ACTION=auth.login' json
+    [ "$(jq -r '.EVENTS[-1].actor.user' <<< "$output")" = "=HYPERLINK(1)" ]
+}
+
 @test "list: refuses bad days, filters, formats and limits" {
     run v-list-sys-audit 2026-13-01 "$(today)"
     assert_failure 2

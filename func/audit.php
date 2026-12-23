@@ -434,6 +434,18 @@ function audit_row(array $event): array {
 	];
 }
 
+/**
+ * A row for the csv format. A spreadsheet runs a cell that starts with one of
+ * these characters as a formula, and the name of a refused sign-in is whatever
+ * somebody typed; an apostrophe in front makes it text.
+ */
+function audit_csv_row(array $event): array {
+	return array_map(
+		fn(string $cell) => $cell !== "" && str_contains("=+-@\t\r", $cell[0]) ? "'$cell" : $cell,
+		audit_row($event),
+	);
+}
+
 const AUDIT_COLUMNS = [
 	"TIME",
 	"ID",
@@ -521,7 +533,7 @@ function audit_list(string $dir, array $args): void {
 	if ($format === "csv") {
 		fputcsv($out, AUDIT_COLUMNS, ",", '"', "");
 		foreach ($events as $event) {
-			fputcsv($out, audit_row($event), ",", '"', "");
+			fputcsv($out, audit_csv_row($event), ",", '"', "");
 		}
 		return;
 	}
