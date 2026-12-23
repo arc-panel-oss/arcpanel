@@ -34,7 +34,7 @@ final class TaskPolicy
                 && Capabilities::allows($principal->actingRole(), 'tasks.manage');
         }
 
-        return Capabilities::allows($principal->actingRole(), 'tasks.manage', fn () => $this->scope->canSee($jobUser));
+        return Capabilities::allows($principal->actingRole(), 'tasks.manage', fn () => $this->scope->canManage($jobUser));
     }
 
     public function viewUser(Principal $principal, string $user): bool

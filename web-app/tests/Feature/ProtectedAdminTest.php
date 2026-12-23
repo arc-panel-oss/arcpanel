@@ -116,3 +116,24 @@ it('hides the account of the root administrator from other administrators', func
     $this->get('/users/arcadmin/edit')->assertNotFound();
     $this->get('/users/bob')->assertOk();
 });
+
+it('refuses a secondary administrator to cancel or retry a job of the root administrator', function (string $hidden, int $status) {
+    withSysConfig($this->fake, protectedAdminConfig(['POLICY_SYSTEM_HIDE_ADMIN' => $hidden]));
+    fakeJobs($this->fake, [
+        jobRecord('17280000007001', ['TYPE' => 'docker.install', 'USER' => 'arcadmin', 'OWNER' => 'arcadmin', 'OBJECT' => 'docker:arcadmin:kuma', 'STATUS' => 'running', 'EXIT' => '', 'END' => '', 'RETRYABLE' => 'yes']),
+        jobRecord('17280000006001', ['TYPE' => 'backup.user', 'USER' => 'arcadmin', 'OWNER' => 'arcadmin', 'OBJECT' => 'user:arcadmin', 'STATUS' => 'failed', 'EXIT' => '1', 'RETRYABLE' => 'yes']),
+    ]);
+    $headers = apiAs($this->fake, 'otheradmin', 'admin');
+
+    signIn('otheradmin', 'admin');
+    $this->get('/jobs/17280000007001')->assertOk()->assertDontSee('/jobs/17280000007001/cancel', false);
+    $this->post('/jobs/17280000007001/cancel')->assertStatus($status);
+    $this->post('/jobs/17280000006001/retry')->assertStatus($status);
+    $this->postJson('/api/v2/tasks/job:17280000007001/cancel', [], $headers)->assertStatus($status);
+    $this->postJson('/api/v2/tasks/job:17280000006001/retry', [], $headers)->assertStatus($status);
+    expect(changingCommands())->toBe([]);
+
+    signIn('arcadmin', 'admin');
+    $this->fake->on('v-cancel-job')->returns('');
+    $this->post('/jobs/17280000007001/cancel')->assertSessionHas('success');
+})->with(['shown' => ['no', 403], 'hidden' => ['yes', 404]]);
