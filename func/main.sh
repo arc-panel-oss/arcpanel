@@ -1136,11 +1136,14 @@ is_alias_format_valid() {
 	done
 }
 
+# The checks below give their value to PHP after "--": without it PHP reads a
+# value that starts with "-" as its own option. Only the answer "0" passes.
+
 # IP format validator
 is_ip_format_valid() {
 	object_name=${2-ip}
-	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ? 0 : 1);' "$1")
-	if [ "$valid" -ne 0 ]; then
+	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ? 0 : 1);' -- "$1")
+	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
 }
@@ -1148,31 +1151,31 @@ is_ip_format_valid() {
 # IPv6 format validator
 is_ipv6_format_valid() {
 	object_name=${2-ipv6}
-	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? 0 : 1);' "$1")
-	if [ "$valid" -ne 0 ]; then
+	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? 0 : 1);' -- "$1")
+	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
 }
 
 is_ip46_format_valid() {
-	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_IPV6) ? 0 : 1);' "$1")
-	if [ "$valid" -ne 0 ]; then
+	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_IPV6) ? 0 : 1);' -- "$1")
+	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid IP format :: $1"
 	fi
 }
 
 is_ipv4_cidr_format_valid() {
 	object_name=${2-ip}
-	valid=$($ARCPANEL_PHP -r '[$ip, $net] = [...explode("/", $argv[1]), "32"]; echo (preg_match("/^(\d{1,3}\.){3}\d{1,3}$/", $ip) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) && is_numeric($net) && $net >= 0 && $net <= 32) ? 0 : 1;' "$1")
-	if [ "$valid" -ne 0 ]; then
+	valid=$($ARCPANEL_PHP -r '[$ip, $net] = [...explode("/", $argv[1]), "32"]; echo (preg_match("/^(\d{1,3}\.){3}\d{1,3}$/", $ip) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) && is_numeric($net) && $net >= 0 && $net <= 32) ? 0 : 1;' -- "$1")
+	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
 }
 
 is_ipv6_cidr_format_valid() {
 	object_name=${2-ipv6}
-	valid=$($ARCPANEL_PHP -r '$cidr=$argv[1]; list($ip, $netmask) = [...explode("/", $cidr), 128]; echo ((filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) && $netmask <= 128) ? 0 : 1);' "$1")
-	if [ "$valid" -ne 0 ]; then
+	valid=$($ARCPANEL_PHP -r '$cidr=$argv[1]; list($ip, $netmask) = [...explode("/", $cidr), 128]; echo ((filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) && $netmask <= 128) ? 0 : 1);' -- "$1")
+	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
 }
@@ -1195,8 +1198,8 @@ is_ip_cidr_format_valid() {
 		if ($ok && $net !== null) {
 			$ok = ctype_digit($net) && (int) $net <= $max;
 		}
-		echo $ok ? 0 : 1;' "$1")
-	if [ "$valid" -ne 0 ]; then
+		echo $ok ? 0 : 1;' -- "$1")
+	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
 }
@@ -1223,7 +1226,7 @@ is_access_key_ips_format_valid() {
 				exit("1");
 			}
 		}
-		echo "0";' "$1")
+		echo "0";' -- "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid allowed IP list :: $1"
 	fi
@@ -1266,7 +1269,7 @@ is_ip_in_access_key_list() {
 				exit(0);
 			}
 		}
-		exit(1);' "$1" "$2"
+		exit(1);' -- "$1" "$2"
 }
 
 # Restrictions of an access key, after its secret was checked (E43 B6): an
@@ -1285,8 +1288,8 @@ check_access_key_restrictions() {
 
 is_netmask_format_valid() {
 	object_name=${2-netmask}
-	valid=$($ARCPANEL_PHP -r '$netmask=$argv[1]; echo (preg_match("/^(128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)/", $netmask) ? 0 : 1);' "$1")
-	if [ "$valid" -ne 0 ]; then
+	valid=$($ARCPANEL_PHP -r '$netmask=$argv[1]; echo (preg_match("/^(128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)/", $netmask) ? 0 : 1);' -- "$1")
+	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
 }
