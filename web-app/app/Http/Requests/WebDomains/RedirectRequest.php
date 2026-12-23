@@ -17,7 +17,7 @@ final class RedirectRequest extends TabRequest
         return [
             'enabled' => ['nullable', 'boolean'],
             'target' => ['nullable', Rule::in(['www', 'bare', 'custom'])],
-            'custom' => ['nullable', 'required_if:target,custom', 'string', 'max:2048', 'regex:/^\S+$/'],
+            'custom' => ['nullable', 'required_if:target,custom', 'string', 'max:2048', 'regex:/^[^\s-]\S*$/'],
             'code' => ['nullable', Rule::in(['301', '302'])],
         ];
     }
