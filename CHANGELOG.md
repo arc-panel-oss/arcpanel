@@ -6,6 +6,27 @@ All notable changes to ArcPanel are listed here. ArcPanel is based on HestiaCP 1
 
 Changes that are not released yet are in `changelog/unreleased/` of each release line.
 
+## 2.3.2 — 2026-12-23
+
+### Security
+
+- The system log and the error log no longer record the arguments of commands that Quick Install runs for a user. They could hold the password of a new database or of the application's administrator. Older entries stay in `/var/log/arcpanel/system.log` and `error.log`, which only root can read, until the logs are rotated.
+- The libraries of the panel are updated to versions without known advisories of high severity: Laravel 13.48.0, Symfony 8.2.2, Guzzle 8.8.1 and CommonMark 2.11.1 in the panel app, and html-sanitizer 8.2.2 and PHPMailer 7.4.1 in the libraries of the commands. The advisories include requests that could exhaust the memory of the panel (CVE-2026-142610, CVE-2026-142612) and uploads that could point to files of the server (CVE-2026-149603).
+- The page that signs in to phpMyAdmin from the Databases page checked its token in a way that could leave the server's key out, so a token could be forged and a database opened without signing in to the panel. The token is now an HMAC-SHA256 with the server's key over the database host, the database, its owner, the client address and the time, and the address is no longer read from request headers. Only servers with phpMyAdmin single sign-on turned on are affected; the update reinstalls the sign-on page with new keys. Until you update, turn single sign-on off under Server settings > Databases.
+- Turning off phpMyAdmin single sign-on now deletes the access key it had created. Before, the key stayed valid; on a server where the sign-on was turned off or reinstalled earlier, delete old access keys named "phpMyAdmin" under Access Keys.
+- When a command of a Quick Install failed or took longer than its limit of five minutes, the error held the whole command line, with the passwords of the new database and of the application's administrator. It was printed by `v-quick-install-app install` and `v-add-web-domain-app` and kept in the log of the install, which its page shows. The error now names the command only. If an install failed on your server, change the passwords you gave it.
+- The target of a web domain redirect and the checks of IP addresses, networks and netmasks are stricter: a value that starts with a dash is refused. Before, such a value was not handled safely by commands that run as root. Update every server that has users you do not fully trust.
+- The WebSocket library of the web terminal (`ws` 8.23.1) no longer lets a client exhaust the memory of the terminal service ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)). The fix comes with the package `arcpanel-web-terminal` 1.0.6. Only servers with the web terminal turned on are affected.
+- An update of the web terminal package now restarts the running service on every server. Before, it did so only when the administrator account was named `admin`, and other servers went on running the old version until the next restart. The restart closes the open terminal sessions.
+
+### Fixed
+
+- A single action that a command refuses (suspend a cron job, delete a database record, unban an IP address and the like) shows the command’s message instead of a server error ("Cannot indirectly modify readonly property").
+- Automatic and manual panel updates now fail with a clear error when the ArcPanel package source `/etc/apt/sources.list.d/arcpanel.list` or its key `/usr/share/keyrings/arcpanel-keyring.gpg` is missing, or when the repository cannot be read. Before, they reported that nothing needed an update, so a server without the source silently stayed on its version. The automatic update writes the reason and the line to restore in `autoupdate.log`, exits with an error and notifies the administrator once.
+- Installing, updating or starting a Docker app no longer fails now and then with "failed commit on ref" or "content digest … not found". The check that cron runs every five minutes removed unused images while the app's image was being pulled. It now removes them at most once a day, and never during a pull that the panel started.
+- The Node.js versions are listed again. Since 2026-10-29 the Node.js release index has held a pre-release (v27.0.0-alpha.0.0.0) whose version broke the list: the Install a version dialog was empty, the app wizard and `v-list-sys-node-releases` failed. Pre-releases are now left out.
+- A refused form no longer keeps an FTP password, a mail relay password or an access token in the session on the server. The forms never showed these values again.
+
 ## 2.3.1 — 2026-11-03
 
 ### Changed

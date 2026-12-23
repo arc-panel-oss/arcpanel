@@ -16,6 +16,8 @@ ARCPANEL=/usr/local/arcpanel
 QI_USER=tqiuser
 QI_OTHER=tqiother
 QI_DOMAIN=tqi-wiki.example
+QI_FAIL_DOMAIN=tqi-fail.example
+QI_SLOW_DOMAIN=tqi-slow.example
 SECRET_PASS="Qi-$(date +%s)-NeverLogged"
 
 # Local address of the domain (web.conf may hold the NAT address)
@@ -55,7 +57,9 @@ setup_file() {
         v-delete-user "$user" > /dev/null 2>&1 || true
         v-add-user "$user" "$SECRET_PASS" "$user@example.invalid" default > /dev/null
     done
-    v-add-web-domain "$QI_USER" "$QI_DOMAIN" > /dev/null
+    for domain in "$QI_DOMAIN" "$QI_FAIL_DOMAIN" "$QI_SLOW_DOMAIN"; do
+        v-add-web-domain "$QI_USER" "$domain" > /dev/null
+    done
 }
 
 # DokuWiki supports PHP 8.0 to 8.4 (v-add-web-php 8.4 on a server with 8.5 only)
@@ -197,4 +201,93 @@ qi_create_file() {
     assert_file_not_exists "/home/$QI_OTHER/qi-created.env"
     assert_equal "$(find "$uploads" -mindepth 1 -maxdepth 1 | wc -l)" "$before"
     rm -f "$file"
+}
+
+# The passwords of an application are arguments of its command line tool: an
+# error names the v-* command only. A stand-in for WP-CLI fails for one domain
+# and does not end in time for the other; nothing is downloaded.
+qi_fake_wp() {
+    local dir="/home/$QI_USER/.wp-cli"
+    mkdir -p "$dir"
+    cat > "$dir/wp" << 'PHP'
+#!/usr/bin/env php
+<?php
+if (($argv[1] ?? '') === 'config') {
+    if (str_contains(implode(' ', $argv), 'tqi-slow')) {
+        sleep(6);
+    }
+    echo 'stand-in called with ' . implode(' ', $argv) . "\n";
+    exit(1);
+}
+PHP
+    chmod 755 "$dir/wp"
+    chown -R "$QI_USER:$QI_USER" "$dir"
+}
+
+# Run a Quick Install command with a time limit of 2 seconds instead of 300
+qi_run_short() {
+    local command=$1 class="$BATS_TEST_TMPDIR/ArcPanelApp.php"
+    shift
+    sed 's/300/2/' "$ARCPANEL/lib/quickinstall/app/System/ArcPanelApp.php" > "$class"
+    "$ARCPANEL/php/bin/php" -d auto_prepend_file="$class" "$ARCPANEL/bin/$command" "$@"
+}
+
+# Options of WordPress with a database named NAME, as a file or as arguments
+qi_wp_options() {
+    options_file "{\"email\": \"a@example.invalid\", \"password\": \"$SECRET_PASS\", \"database_name\": \"$1\", \"database_user\": \"$1\", \"database_password\": \"$SECRET_PASS\"}"
+}
+qi_wp_arguments() {
+    printf '%s\n' "email=a@example.invalid" "password=$SECRET_PASS" "database_name=$1" "database_user=$1" "database_password=$SECRET_PASS"
+}
+
+# The console of v-quick-install-app wraps long lines, also inside a password
+assert_no_password() {
+    local text
+    text=$(tr -d '[:space:]' <<< "$output")
+    run cat <<< "$text"
+    refute_output --partial "$SECRET_PASS"
+    refute_output --partial 'dbpass'
+}
+
+@test "A failed command of an installer leaves no password in the job and its log" {
+    qi_fake_wp
+    file=$(qi_wp_options leakjob)
+    run v-start-user-quick-install "$QI_USER" "$QI_FAIL_DOMAIN" WordPress "$file"
+    assert_success
+    rm -f "$file"
+    run wait_task "$QI_USER"
+    assert_output 'failed'
+    run v-list-user-quick-install-task "$QI_USER" 100 json
+    assert_output --partial 'Unable to install WordPress: v-run-cli-cmd failed'
+    assert_no_password
+    run grep -rlF --include='*.log' -e "$SECRET_PASS" "$ARCPANEL/data/users/$QI_USER" "$ARCPANEL/data/jobs"
+    refute_output --partial '.log'
+}
+
+@test "A command of an installer that takes too long is named without its password" {
+    qi_fake_wp
+    file=$(qi_wp_options leakslow)
+    run qi_run_short v-add-web-domain-app "$QI_USER" "$QI_SLOW_DOMAIN" WordPress "$file"
+    rm -f "$file"
+    assert_failure 2
+    assert_output --partial 'Unable to install WordPress: v-run-cli-cmd exceeded the timeout of 2 seconds'
+    assert_no_password
+}
+
+@test "v-quick-install-app install names a failed command without its password" {
+    qi_fake_wp
+    mapfile -t arguments < <(qi_wp_arguments leakcli)
+    run v-quick-install-app install "$QI_USER" "$QI_FAIL_DOMAIN" WordPress "${arguments[@]}"
+    assert_failure
+    assert_output --partial 'v-run-cli-cmd failed'
+    assert_no_password
+}
+
+@test "v-quick-install-app install names a command that takes too long without its password" {
+    qi_fake_wp
+    mapfile -t arguments < <(qi_wp_arguments leakclislow)
+    run qi_run_short v-quick-install-app install "$QI_USER" "$QI_SLOW_DOMAIN" WordPress "${arguments[@]}"
+    assert_failure
+    assert_output --partial 'v-run-cli-cmd exceeded the timeout of 2 seconds'
+    assert_no_password
 }
