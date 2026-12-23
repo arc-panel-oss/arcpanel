@@ -12,6 +12,6 @@ final class PaletteController extends Controller
 {
     public function __invoke(Request $request, PaletteSearch $search): JsonResponse
     {
-        return response()->json(['groups' => $search->search((string) $request->query('q', ''))]);
+        return response()->json(['groups' => $search->search(is_string($request->query('q')) ? $request->query('q') : '')]);
     }
 }

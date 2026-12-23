@@ -14,7 +14,7 @@ final class SearchController extends Controller
     public function __invoke(Request $request, Principal $principal, SearchPolicy $policy, PaletteSearch $search): View
     {
         abort_unless($policy->use($principal), 403);
-        $query = trim((string) $request->query('q', ''));
+        $query = is_string($request->query('q')) ? trim($request->query('q')) : '';
 
         return view('search', [
             'query' => $query,
