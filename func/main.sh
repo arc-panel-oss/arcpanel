@@ -2428,6 +2428,14 @@ get_apis_commands() {
 	cleanup_key_permissions "$allowed_commands"
 }
 
+# Refreshes the package lists. A repository that only renames itself in its
+# Release file (Label) is accepted, else apt stops until somebody confirms it
+# by hand; a change of Origin, Suite or Codename is still refused.
+# Usage: apt_update [APT-GET OPTION]...
+apt_update() {
+	apt-get -qq -o Acquire::AllowReleaseInfoChange::Label=true "$@" update
+}
+
 # Get the position of an argument by name in a arcpanel command using the command's documentation comment.
 #
 # Return:

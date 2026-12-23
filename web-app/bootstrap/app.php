@@ -21,6 +21,7 @@ use App\Http\Middleware\RedirectIfLoggedIn;
 use App\Http\Middleware\RequirePrincipal;
 use App\Http\Middleware\RequireSysConfig;
 use App\Http\Middleware\ResolvePrincipal;
+use App\Http\Middleware\ScrubOldInput;
 use App\Http\Middleware\SetLocale;
 use App\Support\PanelHost;
 use App\View\UiPreferences;
@@ -85,6 +86,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             ResolvePrincipal::class,
             SetLocale::class,
+            ScrubOldInput::class,
         ], replace: [
             // No XSRF-TOKEN cookie for the tool ports to read (E46 spec §6.3)
             Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class => PreventRequestForgery::class,
@@ -102,12 +104,6 @@ $app = Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontReport([ArcCommandException::class, ApiException::class]);
-
-        // A refused form goes back with its input, but the session keeps none of
-        // these: the S3 secret, the relay password of the mail forms, an access
-        // token, and the passwords of the FTP tab, whose dialog edits one account
-        // at a time.
-        $exceptions->dontFlash(['s3_secret', 'relay_password', 'token', 'new.password', 'accounts.0.password']);
 
         // A change refused by the protected-administrator guard answers 404
         // under POLICY_SYSTEM_HIDE_ADMIN, on the pages and in API v2 (E39 W4 §5).
