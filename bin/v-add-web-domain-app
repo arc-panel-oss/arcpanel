@@ -79,10 +79,6 @@ foreach ($values as $key => $value) {
 }
 try {
 	$wizard->execute($options);
-} catch (\Symfony\Component\Process\Exception\ProcessFailedException $e) {
-	$line = $e->getProcess()->getCommandLine();
-	$name = preg_match('#/bin/(v-[a-z0-9-]+)#', $line, $match) === 1 ? $match[1] : "a command";
-	qi_fail(QI_E_INVALID, "Unable to install $app: $name failed");
 } catch (\Throwable $e) {
 	qi_fail(QI_E_INVALID, "Unable to install $app: " . $e->getMessage());
 }
