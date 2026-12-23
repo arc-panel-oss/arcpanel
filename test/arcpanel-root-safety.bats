@@ -28,7 +28,8 @@ setup_file() {
     v-delete-user "$RS_USER" > /dev/null 2>&1 || true
     v-delete-user "$RS_OTHER" > /dev/null 2>&1 || true
     rm -rf "$REPO_DIR/$RS_USER" "$TARGET"
-    if [ -f "$ARCPANEL/conf/restic.conf" ]; then
+    # Since 2.6 the host is the job of snapshots (E48)
+    if v-list-backup-jobs json | jq -e '[.[] | select(.ENGINE == "snapshot")] | length > 0' > /dev/null; then
         echo existing > "$STATE"
     else
         echo created > "$STATE"
@@ -241,12 +242,21 @@ m2_objects() {
 # Stages the configuration, lets CHANGE (a function name) edit ~/backup as
 # an attacker would, then takes the snapshot and prints its short ID
 crafted_snapshot() {
-    local repo
     v-backup-user-config "$RS_USER" > /dev/null
     [ -n "$1" ] && "$1"
-    repo=$(. "$ARCPANEL/conf/restic.conf"; echo "${REPO%/}")
-    restic --repo "$repo/$RS_USER" --password-file "$ARCPANEL/data/users/$RS_USER/restic.conf" \
-        backup "/home/$RS_USER" --json 2> /dev/null | jq -r 'select(.message_type == "summary") | .snapshot_id' | cut -c 1-8
+    # The repository of the user's snapshot destination (E48), opened as the
+    # commands do; its own shell, so that the libraries leave the traps of bats alone
+    bash -s -- "$RS_USER" << 'EOF' | jq -r 'select(.message_type == "summary") | .snapshot_id' | cut -c 1-8
+source /etc/arcpanel/arcpanel.conf
+source "$ARCPANEL/func/main.sh"
+source "$ARCPANEL/func/secret.sh"
+source "$ARCPANEL/func/backup-driver.sh"
+source "$ARCPANEL/func/backup-job.sh"
+source_conf "$ARCPANEL/conf/arcpanel.conf"
+bd_session
+restic_select "$1" > /dev/null
+restic backup "/home/$1" --json 2> /dev/null
+EOF
 }
 
 @test "v-backup-user-config stages in root's folder and leaves ~/backup to the user" {
@@ -306,6 +316,7 @@ evil_index() {
     local snapshot
     m2_objects
     snapshot=$(crafted_snapshot evil_index)
+    [ -n "$snapshot" ]
     run v-restore-dns-domain-restic "$RS_USER" "$snapshot" '*'
     assert_success
     assert_output --partial 'Skipped DNS domain ../evil: invalid name'
@@ -321,6 +332,7 @@ lowercase_index() {
     local snapshot
     m2_objects
     snapshot=$(crafted_snapshot lowercase_index)
+    [ -n "$snapshot" ]
     run v-restore-dns-domain-restic "$RS_USER" "$snapshot" '*'
     assert_failure 12
     assert_dir_exist /etc/cron.d
@@ -342,6 +354,7 @@ evil_records() {
     m2_objects
     shadow=$(grep '^root:' /etc/shadow)
     snapshot=$(crafted_snapshot evil_records)
+    [ -n "$snapshot" ]
     v-delete-mail-domain "$RS_USER" "$RS_MAIL" > /dev/null
     v-delete-dns-domain "$RS_USER" "$RS_DNS" > /dev/null
     v-delete-web-domain "$RS_USER" "$RS_WEB" > /dev/null
@@ -371,6 +384,7 @@ evil_records() {
     local snapshot
     m2_objects
     snapshot=$(crafted_snapshot)
+    [ -n "$snapshot" ]
     mkdir -p "$TARGET"
     mv "/home/$RS_USER/tmp" "/home/$RS_USER/tmp.saved"
     ln -s "$TARGET" "/home/$RS_USER/tmp"
@@ -387,6 +401,7 @@ evil_records() {
     local snapshot
     m2_objects
     snapshot=$(crafted_snapshot)
+    [ -n "$snapshot" ]
     run v-list-user-backup-restic "$RS_USER" "$snapshot" json
     assert_success
     run jq -r '.snapshot.DNS' <<< "$output"
