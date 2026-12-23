@@ -30,7 +30,8 @@ SP_LOCK="$ARCPANEL/data/sys-packages.lock"
 
 # Clean environment of every apt call
 SP_APT_ENV=(env DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8 NEEDRESTART_MODE=a)
-SP_APT_OPTS=(-o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+# The new Label of a repository is accepted, as in apt_update of main.sh
+SP_APT_OPTS=(-o Acquire::AllowReleaseInfoChange::Label=true -o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
 
 #----------------------------------------------------------#
 #                       Catalog                            #

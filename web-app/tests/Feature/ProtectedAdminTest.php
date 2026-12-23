@@ -104,3 +104,15 @@ it('hides the page refusal as 404 under POLICY_SYSTEM_HIDE_ADMIN', function (str
 
     $this->{$method}($uri, $body)->assertNotFound();
 })->with('page changes');
+
+it('hides the account of the root administrator from other administrators', function () {
+    withSysConfig($this->fake, protectedAdminConfig(['POLICY_SYSTEM_HIDE_ADMIN' => 'yes']));
+
+    $this->getJson('/api/v2/users/arcadmin', apiAs($this->fake, 'otheradmin', 'admin'))->assertNotFound();
+    $this->getJson('/api/v2/users/arcadmin', apiAs($this->fake, 'arcadmin', 'admin'))->assertOk();
+
+    signIn('otheradmin', 'admin');
+    $this->get('/users/arcadmin')->assertNotFound();
+    $this->get('/users/arcadmin/edit')->assertNotFound();
+    $this->get('/users/bob')->assertOk();
+});
