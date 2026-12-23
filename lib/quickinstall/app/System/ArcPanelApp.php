@@ -6,7 +6,7 @@ namespace ArcPanel\System;
 
 use Exception;
 use RuntimeException;
-use Symfony\Component\Process\Exception\ProcessFailedException;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 
 use function _;
@@ -34,7 +34,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-add-fs-directory', [$path]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(sprintf('Failed to add directory "%s"', $path));
         }
     }
@@ -43,7 +43,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-copy-fs-directory', [$fromPath, $toPath]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(
                 sprintf('Failed to copy directory "%s" to "%s"', $fromPath, $toPath),
             );
@@ -54,7 +54,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-delete-fs-directory', [$path]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(sprintf('Failed to remove directory "%s"', $path));
         }
     }
@@ -69,7 +69,7 @@ class ArcPanelApp
             $result = $this->runUser('v-run-cli-cmd', ['ls', '-A', $path]);
 
             return array_filter(explode("\n", $result->output));
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException('Cannot list domain files');
         }
     }
@@ -80,7 +80,7 @@ class ArcPanelApp
             $result = $this->runUser('v-open-fs-file', [$path]);
 
             return $result->output;
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(sprintf('Failed to remove directory "%s"', $path));
         }
     }
@@ -125,7 +125,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-move-fs-file', [$fromPath, $toPath]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(
                 sprintf('Failed to move file "%s" to "%s"', $fromPath, $toPath),
             );
@@ -136,7 +136,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-change-fs-file-permission', [$filePath, $permission]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(
                 sprintf('Failed to change file "%s" permissions to "%s"', $filePath, $permission),
             );
@@ -147,7 +147,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-delete-fs-file', [$filePath]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(sprintf('Failed to delete file "%s"', $filePath));
         }
     }
@@ -166,7 +166,7 @@ class ArcPanelApp
             $this->runUser('v-extract-fs-archive', [$filePath, $extractDirectoryPath, '', 1]);
 
             unlink($filePath);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(sprintf('Failed to extract "%s"', $filePath));
         }
     }
@@ -193,7 +193,7 @@ class ArcPanelApp
 
             // Fallback on guessed result
             return $path . '/' . basename($url);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(
                 sprintf('Failed to download "%s" to path "%s"', $url, $path),
             );
@@ -257,7 +257,7 @@ class ArcPanelApp
             $this->runUser('v-list-web-domain', [$domain, 'json']);
 
             return true;
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             return false;
         }
     }
@@ -269,7 +269,7 @@ class ArcPanelApp
     {
         try {
             $result = $this->run('v-list-database-hosts', ['json']);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException('Failed to list database hosts');
         }
 
@@ -295,7 +295,7 @@ class ArcPanelApp
             $used  = (int) $userInfo['U_DATABASES'];
 
             return ($limit - $used) > 0;
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException('Unable to check database limit');
         }
     }
@@ -316,7 +316,7 @@ class ArcPanelApp
 
         try {
             $this->runUser('v-add-database', [$name, $user, $passwordFile, $type, $host, $charset]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(_('Unable to add database!'));
         } finally {
             unlink($passwordFile);
@@ -327,7 +327,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-change-web-domain-tpl', [$domain, $template]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(sprintf('Failed to change to template "%s"', $template));
         }
     }
@@ -336,7 +336,7 @@ class ArcPanelApp
     {
         try {
             $this->runUser('v-change-web-domain-backend-tpl', [$domain, $template]);
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException(
                 sprintf('Failed to change backend template to "%s"', $template),
             );
@@ -357,7 +357,7 @@ class ArcPanelApp
             sort($installedPHPVersions);
 
             return $installedPHPVersions;
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new RuntimeException('Failed to load installed PHP versions');
         }
     }
@@ -373,7 +373,7 @@ class ArcPanelApp
                 filter_var($result->getOutputJson()[$domainName]['IP'], FILTER_VALIDATE_IP),
                 $result->getOutputJson()[$domainName]['SSL'] === 'yes',
             );
-        } catch (ProcessFailedException) {
+        } catch (CommandFailedException) {
             throw new Exception('Cannot find domain for user');
         }
     }
@@ -403,16 +403,7 @@ class ArcPanelApp
     ): ArcPanelCommandResult {
         $phpCommand = ['/usr/bin/php' . $phpVersion, $command, ...$arguments];
 
-        try {
-            return $this->runUser('v-run-cli-cmd', $phpCommand);
-        } catch (ProcessFailedException $exception) {
-            throw new RuntimeException(
-                sprintf(
-                    'Failed to run php command "%s"',
-                    $exception->getProcess()->getCommandLine(),
-                ),
-            );
-        }
+        return $this->runUser('v-run-cli-cmd', $phpCommand);
     }
 
     private function runUser(string $cmd, array $arguments): ArcPanelCommandResult
@@ -431,13 +422,20 @@ class ArcPanelApp
         $process = new Process($command);
         // Increase the timeout from the default 60 seconds to 5 minutes to handle long install processes
         $process->setTimeout(300);
-        $process->run();
 
-        if (!$process->isSuccessful()) {
+        // The arguments and the output of a command may hold passwords, and the
+        // exceptions of Symfony print both: an error names the command only
+        try {
+            $process->run();
+            $error = $process->isSuccessful() ? null : $cmd . ' failed';
+        } catch (ProcessTimedOutException) {
+            $error = sprintf('%s exceeded the timeout of %d seconds', $cmd, $process->getTimeout());
+        }
+
+        if ($error !== null) {
             //log error message in nginx-error.log
-            trigger_error($process->getCommandLine() . ' | ' . $process->getOutput());
-            //throw exception if command fails
-            throw new ProcessFailedException($process);
+            trigger_error(ARCPANEL_DIR_BIN . $error);
+            throw new CommandFailedException($error);
         }
 
         return new ArcPanelCommandResult(
