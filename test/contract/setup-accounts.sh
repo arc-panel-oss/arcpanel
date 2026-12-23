@@ -28,8 +28,11 @@ fi
 umask 077
 mkdir -p "$DIR"
 for user in ctr2fa ctrnote; do
+	# The name users-pages.contract.js gives ctrnote: with another one every page with the
+	# account switcher would differ between the first run and the second.
+	name=$([ "$user" = ctrnote ] && echo "Contract Owner" || true)
 	head -c 64 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c 20 > "$DIR/$user.pass"
-	"$BIN/v-add-user" "$user" "$(cat "$DIR/$user.pass")" "$user@example.invalid" default > /dev/null
+	"$BIN/v-add-user" "$user" "$(cat "$DIR/$user.pass")" "$user@example.invalid" default "$name" > /dev/null
 done
 
 # The code of the pending secret, as the 2FA BATS suite computes it (RobThree, never a QR code).

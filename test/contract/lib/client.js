@@ -152,9 +152,16 @@ function keepOnce(patterns, text) {
 	return found;
 }
 
-/** `text` without the values shown once, as text, HTML, JSON and a URL write them. */
+/** A private key with its body, such as those of the certificates in a downloaded backup. */
+const PRIVATE_KEY =
+	/-----BEGIN ([A-Z ]*)PRIVATE KEY-----[\sA-Za-z0-9+/=]+-----END \1PRIVATE KEY-----/g;
+
+/**
+ * `text` without the values shown once, as text, HTML, JSON and a URL write them, and without
+ * private keys.
+ */
 function mask(text) {
-	let masked = text;
+	let masked = text.replace(PRIVATE_KEY, '{private key}');
 	for (const [value, name] of shownOnce) {
 		const forms = [
 			value,

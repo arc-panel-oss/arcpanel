@@ -129,6 +129,19 @@ test('an archive is recorded as the text in it', async () => {
 	assert.equal(client.records[0].body, answer.body);
 });
 
+test('no record keeps a private key of a downloaded backup', async () => {
+	const line = (word) => `-----${word} PRIVATE KEY-----`;
+	const key = `${line('BEGIN')}\nTUlJRXZR+abc/=\n${line('END')}`;
+	answers['GET /backup'] = { body: `ssl/a.key\0${key}\n\0web/index.html` };
+	answers['GET /form'] = { body: `<textarea placeholder="${line('BEGIN')}"></textarea>` };
+	const browser = new client.Browser();
+	const answer = await browser.send('backup', 'GET', '/backup');
+	await browser.send('form', 'GET', '/form');
+	assert.ok(answer.body.includes(key));
+	assert.equal(client.records[0].body, 'ssl/a.key\0{private key}\n\0web/index.html');
+	assert.equal(client.records[1].body, answers['GET /form'].body);
+});
+
 test('a refusal instead of an archive is recorded as it is', async () => {
 	answers['POST /app/dump'] = { status: 403, body: 'Forbidden' };
 	await new client.Browser().change('dump', 'POST', '/app/dump', {

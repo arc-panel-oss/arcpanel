@@ -25,7 +25,7 @@ function reset() {
 
 before(() => {
 	reset();
-	// The account of the last test starts every run with the same name; setup-accounts.sh sets none.
+	// The account of the last test starts every run with the name setup-accounts.sh gives it.
 	cli('v-change-user-name', ['ctrnote', 'Contract Owner']);
 });
 after(reset);
