@@ -18,6 +18,12 @@ clicmd=$2
 source /etc/arcpanel/arcpanel.conf
 # shellcheck source=/usr/local/arcpanel/func/main.sh
 source $ARCPANEL/func/main.sh
+# The arguments of the command may hold passwords (WP-CLI and other installers
+# take them there): the log names the user and the program only
+ARGUMENTS=" '$user' '$clicmd'"
+if [ "$#" -gt 2 ]; then
+	ARGUMENTS="$ARGUMENTS '******'"
+fi
 # load config file
 source_conf "$ARCPANEL/conf/arcpanel.conf"
 

@@ -206,6 +206,9 @@ it('validates each tab into its own error bag', function () {
         ->assertSessionHasErrors(['certificate', 'key'], errorBag: 'ssl');
     $this->post('/web/domains/bob/example.com/redirect', ['enabled' => '1', 'target' => 'custom', 'custom' => ''])
         ->assertSessionHasErrors(['custom'], errorBag: 'redirect');
+    $this->post('/web/domains/bob/example.com/redirect', ['enabled' => '1', 'target' => 'custom', 'custom' => '-target.example'])
+        ->assertSessionHasErrors(['custom'], errorBag: 'redirect');
+    $this->fake->assertNotRan('v-add-web-domain-redirect');
 });
 
 it('saves the SSL tab', function () {
