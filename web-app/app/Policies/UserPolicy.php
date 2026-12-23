@@ -29,7 +29,8 @@ final class UserPolicy
 
     public function view(Principal $principal, string $user): bool
     {
-        return Capabilities::allows($principal->actingRole(), 'users.view', fn () => $this->scope->canSeeAccount($user));
+        return ! $this->isHiddenAdmin($principal, $user)
+            && Capabilities::allows($principal->actingRole(), 'users.view', fn () => $this->scope->canSeeAccount($user));
     }
 
     public function create(Principal $principal): bool
@@ -131,6 +132,14 @@ final class UserPolicy
             'delete' => $this->delete($principal, $user),
             'impersonate' => ! $principal->isImpersonating() && $impersonation->start($principal, $user),
         ];
+    }
+
+    /** POLICY_SYSTEM_HIDE_ADMIN: the user lists leave ROOT_USER out for other administrators, so its page does not answer either. */
+    private function isHiddenAdmin(Principal $principal, string $user): bool
+    {
+        return $user === $this->config->get('ROOT_USER')
+            && $principal->loginUser !== $user
+            && $this->config->is('POLICY_SYSTEM_HIDE_ADMIN');
     }
 
     private function isSelf(Principal $principal, string $user): bool
