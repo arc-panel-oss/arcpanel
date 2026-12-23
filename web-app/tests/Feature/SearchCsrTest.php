@@ -32,6 +32,14 @@ it('searches a user\'s own objects only', function () {
     $this->fake->assertNotRan('v-search-object');
 });
 
+it('takes a list in place of the text as an empty search', function () {
+    signIn('bob', 'user');
+
+    $this->get('/search?q[]=example')->assertOk()->assertSee('Type at least 2 characters');
+    $this->getJson('/_palette?q[]=example')->assertOk();
+    $this->fake->assertNotRan('v-search-user-object');
+});
+
 it('links the palette to the search page', function () {
     signIn('bob', 'user');
 
