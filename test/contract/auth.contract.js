@@ -19,6 +19,25 @@ test('the login page as a guest', async () => {
 	await browser.send('HEAD of the login page', 'HEAD', '/login');
 });
 
+test('a forged host name is refused before anything else', async () => {
+	const forged = { Host: 'forged.example' };
+	for (const path of ['/login', '/users', '/no-such-page', '/_health', '/api/v2/me']) {
+		const guest = new Browser();
+		await guest.send(`${path} for another host`, 'GET', path, { headers: forged });
+		await guest.send(`${path} for another host as JSON`, 'GET', path, {
+			headers: { ...forged, Accept: 'application/json' },
+		});
+	}
+	const guest = new Browser();
+	await guest.send('a sign-in for another host', 'POST', '/login', {
+		headers: forged,
+		form: { user: NOBODY, password: 'x' },
+	});
+	for (const host of ['localhost', '127.0.0.1', '192.0.2.99', 'localhost.forged.example']) {
+		await guest.send(`the login page of ${host}`, 'GET', '/login', { headers: { Host: host } });
+	}
+});
+
 test('a form without the CSRF token answers 419', async () => {
 	const browser = new Browser();
 	await browser.send('login page', 'GET', '/login', { record: false });
