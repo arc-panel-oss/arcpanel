@@ -588,6 +588,19 @@ new_key() {
     assert_not_exist "/home/$RS_USER/tmp/a"
 }
 
+@test "v-run-cli-cmd keeps the arguments of the command out of the logs" {
+    local name="Rs-$RANDOM$RANDOM-NeverLogged"
+    run v-run-cli-cmd "$RS_USER" mkdir "/home/$RS_USER/tmp/$name"
+    assert_success
+    assert_dir_exist "/home/$RS_USER/tmp/$name"
+    run v-run-cli-cmd "$RS_USER" bash "$name"
+    assert_failure
+    run grep -hF -e "$name" "$ARCPANEL/log/system.log" "$ARCPANEL/log/error.log"
+    assert_output ''
+    run tail -n 20 "$ARCPANEL/log/system.log"
+    assert_output --partial "v-run-cli-cmd  '$RS_USER' 'mkdir' '******'"
+}
+
 @test "password files are read only when root or the panel wrote them" {
     printf 'from-root\n' > /tmp/arcbats-pw-root
     printf 'from-user\n' > /tmp/arcbats-pw-user
