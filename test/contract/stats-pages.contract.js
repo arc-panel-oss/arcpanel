@@ -64,6 +64,7 @@ for (const user of ['demoadmin', 'demoreseller', 'demouser']) {
 		for (const [name, query] of [
 			['no query', ''],
 			['empty query', '?q='],
+			['a list in place of the text', '?q[]=demo'],
 			['one character', '?q=d'],
 			['one character with spaces', '?q=%20d%20'],
 			['two characters of one letter each', '?q=%C3%A9%C3%A9'],
