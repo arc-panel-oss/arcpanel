@@ -20,8 +20,6 @@ const volatile = [
 	[/load [\d.]+ on/g, 'load {load} on'],
 	// The evaluator of the server writes the changed thresholds into its open alerts
 	[/(data-col="count"[^>]*>)\s*\d+/g, '$1{count}'],
-	// PHP compares the id of a channel as a number and checks none (E53 spec §6.2)
-	[/(name="channels\[\]" value="[^"]*")\s*(?:checked)?/g, '$1'],
 	[/\d+% \(warning \d+%, critical \d+%\)/g, '{usage}'],
 ];
 const scopes = [
