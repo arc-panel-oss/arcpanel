@@ -669,11 +669,14 @@ teardown_file() {
 #         M3: updates, backups and convergence             #
 #----------------------------------------------------------#
 
-@test "Cron: the check and the dumps 15 minutes before the backup" {
-    grep -q "^\*/5 \* \* \* \* sudo /usr/local/arcpanel/bin/v-check-sys-docker repair" /var/spool/cron/crontabs/arcpanelweb
-    backup=$(grep -m1 -E "^[0-9]+ [0-9]+ .*v-backup-users" /var/spool/cron/crontabs/arcpanelweb | awk '{ print $1 * 1 + $2 * 60 }')
-    dumps=$(grep -m1 "v-backup-docker-apps all" /var/spool/cron/crontabs/arcpanelweb | awk '{ print $1 * 1 + $2 * 60 }')
-    assert_equal "$(((backup - dumps + 1440) % 1440))" "15"
+@test "Cron: the check of the engine; the backup jobs dump the apps" {
+    local crontab=/var/spool/cron/crontabs/arcpanelweb
+    grep -q "^\*/5 \* \* \* \* sudo /usr/local/arcpanel/bin/v-check-sys-docker repair" "$crontab"
+    # Since 2.6 a run of a backup job dumps the apps first (E48)
+    grep -q "bin/v-update-backup-jobs" "$crontab"
+    run grep -cE "v-backup-users|v-backup-docker-apps" "$crontab"
+    assert_output 0
+    grep -q "v-backup-docker-apps" "$ARCPANEL/bin/v-run-backup-job"
 }
 
 @test "Update: to a newer version with a snapshot of the data" {
