@@ -588,6 +588,85 @@ new_key() {
     assert_not_exist "/home/$RS_USER/tmp/a"
 }
 
+@test "v-run-cli-cmd keeps the arguments of the command out of the logs" {
+    local name="Rs-$RANDOM$RANDOM-NeverLogged"
+    run v-run-cli-cmd "$RS_USER" mkdir "/home/$RS_USER/tmp/$name"
+    assert_success
+    assert_dir_exist "/home/$RS_USER/tmp/$name"
+    run v-run-cli-cmd "$RS_USER" bash "$name"
+    assert_failure
+    run grep -hF -e "$name" "$ARCPANEL/log/system.log" "$ARCPANEL/log/error.log"
+    assert_output ''
+    run tail -n 20 "$ARCPANEL/log/system.log"
+    assert_output --partial "v-run-cli-cmd  '$RS_USER' 'mkdir' '******'"
+}
+
+# PHP takes a value that starts with "-" as its own option unless "--" comes
+# first. The proof loads nothing: the path does not exist, and PHP would only
+# complain about it.
+@test "format checks refuse values that look like options of PHP" {
+    local check value
+    for check in is_ip_format_valid is_ipv6_format_valid is_ip46_format_valid is_ipv4_cidr_format_valid \
+        is_ipv6_cidr_format_valid is_ip_cidr_format_valid is_access_key_ips_format_valid is_netmask_format_valid; do
+        for value in -h -v -dextension=/nonexistent/none.so; do
+            run lib "$check $value"
+            assert_failure 2
+            refute_output --partial 'dynamic library'
+        done
+    done
+    for value in -h -v -dextension=/nonexistent/none.so; do
+        run lib "is_ip_in_access_key_list $value 192.0.2.1"
+        assert_failure 1
+        refute_output --partial 'dynamic library'
+    done
+}
+
+@test "format checks refuse an answer that is not a number" {
+    local check
+    for check in is_ip_format_valid is_ipv6_format_valid is_ip46_format_valid is_ipv4_cidr_format_valid \
+        is_ipv6_cidr_format_valid is_ip_cidr_format_valid is_access_key_ips_format_valid is_netmask_format_valid; do
+        run lib "ARCPANEL_PHP='echo usage'; $check 192.0.2.1"
+        assert_failure 2
+        run lib "ARCPANEL_PHP=true; $check 192.0.2.1"
+        assert_failure 2
+    done
+}
+
+@test "format checks still accept valid addresses" {
+    run lib 'is_ip_format_valid 192.0.2.1; is_ipv6_format_valid 2001:db8::1; is_ip46_format_valid 192.0.2.1; is_ip46_format_valid 2001:db8::1
+        is_ipv4_cidr_format_valid 192.0.2.0/24; is_ipv6_cidr_format_valid 2001:db8::/32; is_ip_cidr_format_valid 192.0.2.0/24
+        is_ip_cidr_format_valid 2001:db8::/32; is_access_key_ips_format_valid 192.0.2.1,2001:db8::/32; is_netmask_format_valid 255.255.255.0
+        is_ip_in_access_key_list 192.0.2.7 192.0.2.0/24 && echo accepted'
+    assert_success
+    assert_output accepted
+}
+
+@test "v-add-web-domain-redirect refuses a target that starts with a dash" {
+    local domain=arcbats-rs.example value
+    v-add-web-domain "$RS_USER" "$domain" > /dev/null
+    for value in -h -dextension=/nonexistent/none.so '-dextension=/nonexistent/none.so?http://x.example'; do
+        run v-add-web-domain-redirect "$RS_USER" "$domain" "$value" 301
+        assert_failure 2
+        assert_output --partial 'Invalid redirect'
+        refute_output --partial 'dynamic library'
+    done
+    run v-add-web-domain-redirect "$RS_USER" "$domain" https://target.example:8443/path 302
+    assert_success
+    run v-list-web-domain "$RS_USER" "$domain" json
+    assert_output --partial '"REDIRECT": "https://target.example:8443/path"'
+    run v-add-web-domain-redirect "$RS_USER" "$domain" www.target.example 301
+    assert_success
+    run v-list-web-domain "$RS_USER" "$domain" json
+    assert_output --partial '"REDIRECT": "www.target.example"'
+    v-delete-web-domain "$RS_USER" "$domain" > /dev/null
+}
+
+@test "every inline PHP call of the commands separates its values with --" {
+    run perl -0777 -ne "while (/(?:PHP|php)\"? -r '[^']*' (?!-- )[\"\\\$][^\\n]*/g) { print \"\$ARGV: \$&\\n\" }" "$ARCPANEL"/bin/v-* "$ARCPANEL"/func/*.sh
+    assert_success
+    assert_output ''
+}
+
 @test "password files are read only when root or the panel wrote them" {
     printf 'from-root\n' > /tmp/arcbats-pw-root
     printf 'from-user\n' > /tmp/arcbats-pw-user
