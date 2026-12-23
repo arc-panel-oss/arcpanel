@@ -1,6 +1,6 @@
 {
-	"version": "2.3.2",
-	"security": true,
+	"version": "2.3.3",
+	"security": false,
 	"attention": false,
 	"attention_items": [],
 	"min_from": null
