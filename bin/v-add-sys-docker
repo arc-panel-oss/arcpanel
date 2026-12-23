@@ -72,7 +72,7 @@ if ! dpkg-query -W -f='${Status}' docker-ce 2> /dev/null | grep -q 'ok installed
 	out=$(docker_repo_add ${os})
 	check_result $? "$out"
 	echo "Installing Docker Engine and the Compose plugin"
-	apt-get -qq update > /dev/null 2>&1
+	apt_update > /dev/null 2>&1
 	DEBIAN_FRONTEND=noninteractive apt-get -y -qq -o Dpkg::Options::=--force-confold install \
 		docker-ce docker-ce-cli containerd.io docker-compose-plugin > /dev/null
 	check_result $? "Docker Engine could not be installed" "$E_UPDATE"
