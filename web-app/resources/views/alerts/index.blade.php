@@ -253,7 +253,7 @@
                         <legend class="ap-label">{{ __('Channels') }}</legend>
                         @foreach ($channels as $id => $channel)
                             <label class="ap-check">
-                                <input type="checkbox" name="channels[]" value="{{ $id }}" @checked(in_array($id, $selected, true))>
+                                <input type="checkbox" name="channels[]" value="{{ $id }}" @checked(in_array((string) $id, $selected, true))>
                                 <span>{{ $channel['NAME'] }} <span class="subtle">{{ $types[$channel['TYPE']] ?? $channel['TYPE'] }}</span></span>
                             </label>
                         @endforeach

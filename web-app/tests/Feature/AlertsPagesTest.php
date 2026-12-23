@@ -4,6 +4,7 @@ use App\Arc\ExitCode;
 use App\Policies\Capabilities;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 // The Alerts pages (E16 spec §7). hostco owns bob, resb owns carol and dave;
 // arcadmin is the root administrator. Channel secrets never come back.
@@ -67,6 +68,16 @@ it('changes a rule with all of its values', function () {
     $this->fake->on('v-change-alert-rule')->returnsExit(ExitCode::Invalid, 'Error: the critical threshold must not be below the warning threshold');
     $this->put('/server/alerts/rules/disk.usage', ['enabled' => '1', 'warning' => '95', 'critical' => '90', 'cooldown' => '60'])
         ->assertSessionHas('error', 'the critical threshold must not be below the warning threshold');
+});
+
+it('checks the channels a rule has in its dialog, so saving keeps them', function () {
+    signIn('arcadmin', 'admin');
+    $rule = collect(alertRuleRows('system'))->firstWhere(fn (array $row) => str_contains($row['CHANNELS'], '1790'));
+    $page = $this->get('/server/alerts')->assertOk()->getContent();
+
+    $dialog = Str::betweenFirst($page, 'id="rule-form-'.str_replace('.', '-', $rule['RULE']).'"', '</fieldset>');
+    preg_match_all('/name="channels\[\]" value="(\w+)"\s+checked/', $dialog, $checked);
+    expect($checked[1])->toEqualCanonicalizing(explode(',', $rule['CHANNELS']));
 });
 
 it('adds a channel with its secret in a file and never keeps the secret', function () {
