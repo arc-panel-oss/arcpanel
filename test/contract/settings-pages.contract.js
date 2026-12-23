@@ -185,7 +185,12 @@ test('ssl', async () => {
 	const browser = await new Browser().signIn('demoadmin');
 	const post = poster(browser, 'ssl');
 	await post('no certificate', 'ssl', {});
-	await post('no PEM', 'ssl', { certificate: 'nope', key: 'nope' });
+	// PHP shows the refused key again; Rust keeps no private key (E53 spec §4.2)
+	await browser.change('no PEM', 'POST', `${PAGE}/ssl`, {
+		page: `${PAGE}/ssl`,
+		form: { certificate: 'nope', key: 'nope' },
+		volatileAfter: [...volatile, [/(<textarea[^>]*name="key"[^>]*>)nope(?=<)/g, '$1']],
+	});
 	await post('a request without a domain', 'ssl/csr', {});
 });
 
