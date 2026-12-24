@@ -100,6 +100,7 @@ teardown_file() {
 	bash "$BATS_FILE_TMPDIR/restore-config" > /dev/null 2>&1 || true
 	v-delete-user "$V1_ADMIN" > /dev/null 2>&1 || true
 	reset_v1_limits
+	rm -f /usr/local/arcpanel/data/api/arcbatsv1php
 }
 
 setup() {
@@ -183,6 +184,29 @@ setup() {
 	run v-add-access-key "$V1_ADMIN" billing v1-bats json
 	assert_failure
 	assert_output --partial "Only the admin can run this API"
+}
+
+@test "A key is held to its user for commands written in PHP too" {
+	# Their options line starts with //#. No set of ArcPanel holds them; one of
+	# an administrator may.
+	local set="/usr/local/arcpanel/data/api/arcbatsv1php" key id secret command
+	printf "ROLE='user'\nCOMMANDS='v-list-quick-install-app-options,v-add-web-domain-app,v-quick-install-app'\n" > "$set"
+	key="$(new_key "$V1_ADMIN" arcbatsv1php)"
+	id="$(echo "$key" | jq -r .ACCESS_KEY_ID)"
+	secret="$(echo "$key" | jq -r .SECRET_ACCESS_KEY)"
+
+	for command in v-list-quick-install-app-options v-add-web-domain-app "v-quick-install-app install"; do
+		# The second one has its user after the action
+		run v1_post "$id" "$secret" $command "$ROOT_USER" arcbats.example WordPress
+		assert_output --partial "doesn't match the key's user"
+		assert_equal "${lines[-1]}" 401
+	done
+	run v1_post "$id" "$secret" v-list-quick-install-app-options "$V1_ADMIN" arcbats.example WordPress
+	refute_output --partial "doesn't match"
+	assert_output --partial "arcbats.example"
+
+	v-delete-access-key "$id" > /dev/null
+	rm -f "$set"
 }
 
 @test "API v1 gives a user key no way to write a line break into a key file (E39 W5 L11)" {
