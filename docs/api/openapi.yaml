@@ -28,7 +28,7 @@ info:
     2. **Access key in one field:** `hash` set to `ACCESS_KEY:SECRET_KEY`.
     3. **Legacy, deprecated:** `user` (the admin user) and `password`, or `hash` set to a legacy API key of `v-generate-api-key`.
 
-    An access key of the admin without permission sets may run every command. Any other key runs only the commands of its permission sets (`PERMISSIONS` of the key). For the key of a user other than the admin, the user argument of the command must be the key's user (`x-arcpanel-user-arg` names its position; commands written in PHP have none).
+    An access key of the admin without permission sets may run every command. Any other key runs only the commands of its permission sets (`PERMISSIONS` of the key). For the key of a user other than the admin, the user argument of the command must be the key's user (`x-arcpanel-user-arg` names its position).
 
     ## Responses
 
@@ -6014,6 +6014,9 @@ paths:
         | `arg2` | `DOMAIN` | yes |
         | `arg3` | `APP` | yes |
         | `arg4` | `OPTIONS_FILE` | yes |
+
+        **User argument:** with the access key of a user other than the admin, `arg1` must be the key's user.
+      x-arcpanel-user-arg: 1
       requestBody:
         required: true
         content:
@@ -25574,6 +25577,9 @@ paths:
         | `arg2` | `DOMAIN` | yes |
         | `arg3` | `APP` | yes |
         | `arg4` | `FORMAT` | no |
+
+        **User argument:** with the access key of a user other than the admin, `arg1` must be the key's user.
+      x-arcpanel-user-arg: 1
       requestBody:
         required: true
         content:
@@ -25613,8 +25619,8 @@ paths:
         - Quick Install
       summary: List the Quick Install applications (E7 batch 2)
       description: |-
-        This function lists the installers of lib/quickinstall/app/WebApp/Installers:
-        NAME, GROUP, VERSION, THUMBNAIL (a file next to the installer),
+        This function lists the applications of Quick Install: NAME, GROUP, VERSION,
+        THUMBNAIL (a file of its folder in lib/quickinstall/app/WebApp/Installers),
         PHP_VERSIONS (supported and installed) and INSTALLABLE (yes when one PHP
         version fits).
 
@@ -32823,6 +32829,9 @@ paths:
         | `arg3` | `domain` | no |
         | `arg4` | `app` | no |
         | `arg5`…`arg13` | `options` | no |
+
+        **User argument:** with the access key of a user other than the admin, `arg2` must be the key's user.
+      x-arcpanel-user-arg: 2
       requestBody:
         required: true
         content:
@@ -35855,7 +35864,7 @@ paths:
         This function is started by v-add-fs-fetch (through the queue) and
         downloads the URL of the fetch into its folder as the user: curl runs in a
         transient unit in the user's slice, pinned to an address that
-        func/fetch.php allowed, for at most 6 requests (5 redirects). The file is
+        the address checks allowed, for at most 6 requests (5 redirects). The file is
         written as a hidden partial file and renamed when complete, with the
         conflict rule of the fetch. Then the next queued fetch of the user starts.
         Not meant to be called directly.
@@ -36519,7 +36528,7 @@ paths:
       description: |-
         This function scans the public_html folder of one web domain, or of every
         web domain of the user when DOMAIN is empty, with the malware scanner
-        (func/malware-scan.php) running as the user under nice and ionice. MODE is
+        (arcpanel-tool) running as the user under nice and ionice. MODE is
         full (default) or incremental (only new and changed files since the last
         scan with the same rules). TRIGGER is manual (default) or nightly.
 

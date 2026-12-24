@@ -1,46 +1,25 @@
-#!/usr/local/arcpanel/php/bin/php
-<?php
-//# info: list the Quick Install applications (E7 batch 2)
-//# options: [FORMAT]
-//#
-//# example: v-list-quick-install-apps json
-//#
-//# This function lists the installers of lib/quickinstall/app/WebApp/Installers:
-//# NAME, GROUP, VERSION, THUMBNAIL (a file next to the installer),
-//# PHP_VERSIONS (supported and installed) and INSTALLABLE (yes when one PHP
-//# version fits).
+#!/bin/bash
+# info: list the Quick Install applications (E7 batch 2)
+# options: [FORMAT]
+#
+# example: v-list-quick-install-apps json
+#
+# This function lists the applications of Quick Install: NAME, GROUP, VERSION,
+# THUMBNAIL (a file of its folder in lib/quickinstall/app/WebApp/Installers),
+# PHP_VERSIONS (supported and installed) and INSTALLABLE (yes when one PHP
+# version fits).
 
-require_once __DIR__ . "/../func/quickinstall.php";
+#----------------------------------------------------------#
+#                Variables & Functions                     #
+#----------------------------------------------------------#
 
-$format = $argv[1] ?? "shell";
-if (!in_array($format, ["json", "shell", "plain"], true)) {
-	qi_fail(QI_E_INVALID, "invalid format :: $format");
-}
+# Includes; func/main.sh would only cost time here
+# shellcheck source=/etc/arcpanel/arcpanel.conf
+source /etc/arcpanel/arcpanel.conf
 
-qi_session();
-qi_quiet_errors();
-$arcpanel = new QiArcPanelApp();
+#----------------------------------------------------------#
+#                       Action                             #
+#----------------------------------------------------------#
 
-$apps = [];
-foreach (qi_apps() as $app) {
-	$info = qi_installer($app, $arcpanel)->getInfo();
-	$apps[$app] = [
-		"NAME" => $info->name,
-		"GROUP" => $info->group,
-		"VERSION" => $info->version,
-		"THUMBNAIL" => $info->thumbnail,
-		"PHP_VERSIONS" => implode(",", $info->supportedPHPVersions),
-		"INSTALLABLE" => $info->isInstallable() ? "yes" : "no",
-	];
-}
-
-if ($format === "json") {
-	qi_print_json((object) $apps);
-	exit(0);
-}
-if ($format === "shell") {
-	echo "NAME\tGROUP\tVERSION\tINSTALLABLE\n";
-}
-foreach ($apps as $row) {
-	echo "{$row["NAME"]}\t{$row["GROUP"]}\t{$row["VERSION"]}\t{$row["INSTALLABLE"]}\n";
-}
+# The tool checks FORMAT itself
+exec "$ARCPANEL/libexec/arcpanel-tool" quick-install apps "$@"

@@ -18,6 +18,7 @@ QI_OTHER=tqiother
 QI_DOMAIN=tqi-wiki.example
 QI_FAIL_DOMAIN=tqi-fail.example
 QI_SLOW_DOMAIN=tqi-slow.example
+QI_SLOW_CLI_DOMAIN=tqi-slow-cli.example
 SECRET_PASS="Qi-$(date +%s)-NeverLogged"
 
 # Local address of the domain (web.conf may hold the NAT address)
@@ -57,7 +58,7 @@ setup_file() {
         v-delete-user "$user" > /dev/null 2>&1 || true
         v-add-user "$user" "$SECRET_PASS" "$user@example.invalid" default > /dev/null
     done
-    for domain in "$QI_DOMAIN" "$QI_FAIL_DOMAIN" "$QI_SLOW_DOMAIN"; do
+    for domain in "$QI_DOMAIN" "$QI_FAIL_DOMAIN" "$QI_SLOW_DOMAIN" "$QI_SLOW_CLI_DOMAIN"; do
         v-add-web-domain "$QI_USER" "$domain" > /dev/null
     done
 }
@@ -105,6 +106,17 @@ teardown_file() {
     assert_failure 3
     run v-list-quick-install-app-options "$QI_USER" "$QI_DOMAIN" '../x' json
     assert_failure
+}
+
+# API v1 compares the user argument of a command with the user of the access key;
+# it finds the argument in the header of the command
+@test "API v1 knows the user argument of the Quick Install commands" {
+    position() {
+        bash -c 'source /etc/arcpanel/arcpanel.conf; source "$ARCPANEL/func/main.sh"; search_command_arg_position "$1" USER' _ "$1"
+    }
+    assert_equal "$(position v-add-web-domain-app)" 1
+    assert_equal "$(position v-list-quick-install-app-options)" 1
+    assert_equal "$(position v-quick-install-app)" 2
 }
 
 @test "v-start-user-quick-install refuses bad options files" {
@@ -173,10 +185,7 @@ teardown_file() {
 # Installers write files through the panel's staging tree and v-add-fs-upload,
 # never through /tmp (E34 batch 5, D53)
 qi_create_file() {
-    "$ARCPANEL/php/bin/php" -r '
-        require "/usr/local/arcpanel/func/quickinstall.php";
-        qi_session($argv[1]);
-        (new QiArcPanelApp())->createFile($argv[2], $argv[3]);' "$QI_USER" "$1" "$2"
+    printf '%s' "$2" | "$ARCPANEL/libexec/arcpanel-tool" quick-install write-file "$QI_USER" "$1"
 }
 
 @test "Installers create files as the user and keep the mode of an existing file" {
@@ -205,7 +214,7 @@ qi_create_file() {
 
 # The passwords of an application are arguments of its command line tool: an
 # error names the v-* command only. A stand-in for WP-CLI fails for one domain
-# and does not end in time for the other; nothing is downloaded.
+# and does not end in time for the two others; nothing is downloaded.
 qi_fake_wp() {
     local dir="/home/$QI_USER/.wp-cli"
     mkdir -p "$dir"
@@ -214,7 +223,7 @@ qi_fake_wp() {
 <?php
 if (($argv[1] ?? '') === 'config') {
     if (str_contains(implode(' ', $argv), 'tqi-slow')) {
-        sleep(6);
+        sleep(330);
     }
     echo 'stand-in called with ' . implode(' ', $argv) . "\n";
     exit(1);
@@ -224,12 +233,32 @@ PHP
     chown -R "$QI_USER:$QI_USER" "$dir"
 }
 
-# Run a Quick Install command with a time limit of 2 seconds instead of 300
-qi_run_short() {
-    local command=$1 class="$BATS_TEST_TMPDIR/ArcPanelApp.php"
+# The limit of 300 seconds cannot be changed from outside, so the two commands that
+# run into it do so at the same time: the first case that needs one starts both.
+qi_start_slow() {
+    local file=$BATS_FILE_TMPDIR/slow.json arguments
+    [ ! -e "$file" ] || return 0
+    qi_fake_wp
+    mapfile -t arguments < <(qi_wp_arguments leakclislow)
+    mv "$(qi_wp_options leakslow)" "$file"
+    qi_in_background job v-add-web-domain-app "$QI_USER" "$QI_SLOW_DOMAIN" WordPress "$file"
+    qi_in_background cli v-quick-install-app install "$QI_USER" "$QI_SLOW_CLI_DOMAIN" WordPress "${arguments[@]}"
+}
+qi_in_background() {
+    local out=$BATS_FILE_TMPDIR/slow-$1
     shift
-    sed 's/300/2/' "$ARCPANEL/lib/quickinstall/app/System/ArcPanelApp.php" > "$class"
-    "$ARCPANEL/php/bin/php" -d auto_prepend_file="$class" "$ARCPANEL/bin/$command" "$@"
+    (
+        code=0
+        "$@" > "$out" 2>&1 || code=$?
+        echo "$code" > "$out.code"
+    ) 3>&- < /dev/null &
+}
+# Print the output of the slow command NAME once it ended; its exit code
+qi_slow() {
+    local out=$BATS_FILE_TMPDIR/slow-$1
+    timeout 360 bash -c "until [ -s '$out.code' ]; do sleep 1; done" || return 99
+    cat "$out"
+    return "$(cat "$out.code")"
 }
 
 # Options of WordPress with a database named NAME, as a file or as arguments
@@ -265,12 +294,10 @@ assert_no_password() {
 }
 
 @test "A command of an installer that takes too long is named without its password" {
-    qi_fake_wp
-    file=$(qi_wp_options leakslow)
-    run qi_run_short v-add-web-domain-app "$QI_USER" "$QI_SLOW_DOMAIN" WordPress "$file"
-    rm -f "$file"
+    qi_start_slow
+    run qi_slow job
     assert_failure 2
-    assert_output --partial 'Unable to install WordPress: v-run-cli-cmd exceeded the timeout of 2 seconds'
+    assert_output --partial 'Unable to install WordPress: v-run-cli-cmd exceeded the timeout of 300 seconds'
     assert_no_password
 }
 
@@ -284,10 +311,9 @@ assert_no_password() {
 }
 
 @test "v-quick-install-app install names a command that takes too long without its password" {
-    qi_fake_wp
-    mapfile -t arguments < <(qi_wp_arguments leakclislow)
-    run qi_run_short v-quick-install-app install "$QI_USER" "$QI_SLOW_DOMAIN" WordPress "${arguments[@]}"
+    qi_start_slow
+    run qi_slow cli
     assert_failure
-    assert_output --partial 'v-run-cli-cmd exceeded the timeout of 2 seconds'
+    assert_output --partial 'v-run-cli-cmd exceeded the timeout of 300 seconds'
     assert_no_password
 }

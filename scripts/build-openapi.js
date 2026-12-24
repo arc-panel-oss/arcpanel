@@ -263,7 +263,7 @@ export function parseHeader(text) {
 /**
  * Position of the USER argument as the API computes it (search_command_arg_position in
  * func/main.sh): words of the "# options:" lines, brackets stripped, case-insensitive, last match.
- * PHP commands ("//# options:") answer 0, so the API checks no user argument for them.
+ * A header in another form ("//# options:") answers 0, so the API would check no user argument.
  *
  * @param {string} text
  * @returns {number}
@@ -505,7 +505,7 @@ function overview(permissionSets, v2Sets) {
 			'3. **Legacy, deprecated:** `user` (the admin user) and `password`, or `hash` set to a legacy API key of `v-generate-api-key`.',
 		'An access key of the admin without permission sets may run every command. Any other key runs only the commands of its permission sets ' +
 			"(`PERMISSIONS` of the key). For the key of a user other than the admin, the user argument of the command must be the key's user " +
-			'(`x-arcpanel-user-arg` names its position; commands written in PHP have none).',
+			'(`x-arcpanel-user-arg` names its position).',
 		'## Responses',
 		'With an access key, a command that succeeds answers `200` with its output (`application/json` when the output is JSON) or `204` without output; ' +
 			'a command that fails answers the HTTP status of its exit code, with the error message as `text/plain`. ' +
