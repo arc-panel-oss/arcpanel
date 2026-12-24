@@ -14,8 +14,10 @@ answer holds the time. HEX = True writes every file and answer as hex, so that n
 the recordings for what their samples show. MASK names the keys of the JSON answer whose numbers
 belong to the run, such as an inode; they are recorded as 0. MAIL names the files that hold a
 message, which the replay compares by its headers and decoded parts, and canonical(result) gives
-what --compare looks at besides the answer. around(root) gives a context manager for each run, whose value is added to the
-environment of the PHP program and not recorded. A file is its text, or a dict with text or
+what --compare looks at besides the answer. JSON = True says that the answer is JSON whose
+keys may stand in any order, and that an empty list is an empty object, since PHP has one for both.
+around(root) gives a context manager for each run, whose value is added
+to the environment of the PHP program and not recorded. A file is its text, or a dict with text or
 hex, mode and mtime; {"dir": True} is an empty folder, {"link": TARGET} a symbolic link.
 """
 
@@ -155,6 +157,14 @@ def answer(result, masked):
     }
 
 
+def ordered(text):
+    """JSON with its keys in order and `{}` for `[]`; any other text as it is."""
+    try:
+        return json.dumps(json.loads(text), sort_keys=True).replace("[]", "{}")
+    except (TypeError, ValueError):
+        return text
+
+
 def clock(suite):
     return getattr(suite, "CLOCK", True)
 
@@ -232,6 +242,7 @@ def record(name, out):
         "php": version,
         "tool": suite.TOOL,
         **({"mask": suite.MASK} if hasattr(suite, "MASK") else {}),
+        **({"json": suite.JSON} if hasattr(suite, "JSON") else {}),
         **({"mail": suite.MAIL} if hasattr(suite, "MAIL") else {}),
         **({"shared": shared} if shared else {}),
         "cases": cases,
@@ -258,6 +269,8 @@ def compare(name, tool):
         both = pool.map(lambda case: run_pair(command, own, case, suite), todo)
         for case, (php, rust) in zip(todo, both):
             masked = case.get("differs", [])
+            if getattr(suite, "JSON", False):
+                php["stdout"], rust["stdout"] = (ordered(one["stdout"]) for one in (php, rust))
             if answer(php, masked) == answer(rust, masked) and more(php) == more(rust):
                 continue
             different += 1

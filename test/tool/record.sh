@@ -27,7 +27,7 @@ work=$(mktemp -d /root/arcpanel-tool-record.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 git=(git -c safe.directory='*' -c core.autocrlf=false -C "$SRC")
 commit=$("${git[@]}" rev-parse HEAD)
-"${git[@]}" archive "$commit" bin func lib install/common | tar -x -C "$work"
+"${git[@]}" archive "$commit" bin func lib web-app/app/I18n install/common | tar -x -C "$work"
 # The libraries of the lock files of that commit, not those of the installed panel
 for dir in lib lib/quickinstall; do
 	cache=/root/.cache/arcpanel-tool-record/$(sha256sum "$work/$dir/composer.lock" | cut -c1-16)
