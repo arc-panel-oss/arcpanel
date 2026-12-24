@@ -15,7 +15,8 @@ set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SRC=${SRC:-$(cd "$here/../.." && pwd)}
 ARCPANEL=${ARCPANEL:-/usr/local/arcpanel}
-COMPOSER=${COMPOSER:-$(command -v composer || echo "$ARCPANEL/bin/composer")}
+# Not COMPOSER, which names the composer.json for Composer itself
+COMPOSER_PHAR=${COMPOSER_PHAR:-$(command -v composer || echo "$ARCPANEL/bin/composer")}
 
 if [ "$(id -u)" -ne 0 ] || [ $# -lt 1 ]; then
 	echo "usage (as root): record.sh OUT_DIR [SUITE...] | record.sh --compare TOOL [SUITE...]" >&2
@@ -33,7 +34,7 @@ for dir in lib lib/quickinstall; do
 	if [ ! -f "$cache/vendor/autoload.php" ]; then
 		mkdir -p "$cache"
 		cp "$work/$dir"/composer.{json,lock} "$cache/"
-		COMPOSER_ALLOW_SUPERUSER=1 "$ARCPANEL/php/bin/php" "$COMPOSER" install --quiet --no-dev \
+		COMPOSER_ALLOW_SUPERUSER=1 "$ARCPANEL/php/bin/php" "$COMPOSER_PHAR" install --quiet --no-dev \
 			--no-scripts --ignore-platform-reqs --working-dir="$cache"
 	fi
 	# A copy: the autoloader names files next to its folder

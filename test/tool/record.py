@@ -9,10 +9,12 @@ files, and differs: what the tool answers in another way on purpose (stdout, std
 name of a file), with the reason. `{dir}` in args, env, stdin
 and file contents is the folder that holds the files. SHARED holds the files that every case of a
 suite has, prepare(src) changes the copy of the sources for it, and CLOCK = False says that no
-answer holds the time. A file is its text, or a dict with text or
+answer holds the time. around(root) gives a context manager for each run, whose value is added to
+the environment of the PHP program and not recorded. A file is its text, or a dict with text or
 hex, mode and mtime; {"dir": True} is an empty folder, {"link": TARGET} a symbolic link.
 """
 
+import contextlib
 import importlib
 import json
 import os
@@ -105,14 +107,16 @@ def run(command, case, suite):
             stdin = case.get("stdin", "")
             stdin = stdin(start) if callable(stdin) else stdin
             env = {"PATH": PATH, **{k: fill(v) for k, v in case.get("env", {}).items()}}
-            done = subprocess.run(
-                command([fill(arg) for arg in case["args"]]),
-                input=fill(stdin),
-                env=env,
-                capture_output=True,
-                timeout=60,
-                check=False,
-            )
+            around = getattr(suite, "around", lambda _: contextlib.nullcontext({}))
+            with around(root) as more:
+                done = subprocess.run(
+                    command([fill(arg) for arg in case["args"]]),
+                    input=fill(stdin),
+                    env={**env, **more},
+                    capture_output=True,
+                    timeout=60,
+                    check=False,
+                )
             if clock(suite) and int(time.time()) != start:
                 continue
             # The copy of the sources stands for the installed panel
