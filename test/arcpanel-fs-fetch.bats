@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # ArcPanel upload from URL (E3,
 # docs/features/specs/2026-10-22-001-e3-upload-from-url-design.md): the
-# address checks and file names of func/fetch.php, and the fetch commands
+# address checks and file names of arcpanel-tool, and the fetch commands
 # against a local PHP server on 127.0.0.1 (reached with PRIVATE=yes, refused
 # without it). Run as root on a server installed with the ArcPanel installer.
 
@@ -15,7 +15,7 @@ load 'test_helper/bats-file/load'
 
 ARCPANEL=/usr/local/arcpanel
 PHP=$ARCPANEL/php/bin/php
-HELPER=$ARCPANEL/func/fetch.php
+TOOL=$ARCPANEL/libexec/arcpanel-tool
 PASS="Tff-Pass-4815162342"
 U1=tffu1
 H1=/home/$U1
@@ -154,72 +154,72 @@ count() {
 }
 
 #----------------------------------------------------------#
-#                   func/fetch.php                         #
+#                 arcpanel-tool fetch                      #
 #----------------------------------------------------------#
 
 @test "Helper: private, local, special and own addresses are refused; public ones pass" {
     for url in http://127.0.0.1/ http://10.1.2.3/ http://172.16.0.1/ http://192.168.1.1/ http://169.254.169.254/latest \
         http://100.64.0.1/ http://0.0.0.0/ http://224.0.0.1/ http://[::1]/ http://[fe80::1]/ http://[fd00::1]/ \
         http://[::ffff:127.0.0.1]/ http://[64:ff9b::a00:1]/ http://[2002:c0a8:101::1]/ http://localhost/; do
-        FETCH_URL=$url run "$PHP" "$HELPER" check no
+        FETCH_URL=$url run "$TOOL" fetch check no
         assert_failure 4
     done
-    FETCH_URL=http://93.184.215.14:8080/x run "$PHP" "$HELPER" check no
+    FETCH_URL=http://93.184.215.14:8080/x run "$TOOL" fetch check no
     assert_success
     assert_output "http 93.184.215.14 8080 93.184.215.14"
-    FETCH_URL=https://[2606:4700::1111]/ run "$PHP" "$HELPER" check no
+    FETCH_URL=https://[2606:4700::1111]/ run "$TOOL" fetch check no
     assert_success
     assert_output "https 2606:4700::1111 443 [2606:4700::1111]"
     # The server's own public address
-    FETCH_URL=http://93.184.215.14/ run "$PHP" "$HELPER" check no 10.0.0.5/24 93.184.215.14/32
+    FETCH_URL=http://93.184.215.14/ run "$TOOL" fetch check no 10.0.0.5/24 93.184.215.14/32
     assert_failure 4
     # An administrator may allow private addresses
-    FETCH_URL=http://127.0.0.1:8083/ run "$PHP" "$HELPER" check yes
+    FETCH_URL=http://127.0.0.1:8083/ run "$TOOL" fetch check yes
     assert_success
     assert_output "http 127.0.0.1 8083 127.0.0.1"
 }
 
 @test "Helper: only http(s) URLs without user information; unknown hosts fail as dns" {
     for url in ftp://example.com/x file:///etc/passwd gopher://x/ 'http://user:pw@example.com/' http:///x 'http://exa mple.com/'; do
-        FETCH_URL=$url run "$PHP" "$HELPER" check no
+        FETCH_URL=$url run "$TOOL" fetch check no
         assert_failure 2
     done
-    FETCH_URL=http://arcpanel-test-nothing.invalid/ run "$PHP" "$HELPER" check no
+    FETCH_URL=http://arcpanel-test-nothing.invalid/ run "$TOOL" fetch check no
     assert_failure 3
 }
 
 @test "Helper: redirect locations, display URLs and file names" {
-    FETCH_URL=https://a.example/x/y?z=1 FETCH_LOCATION=/b run "$PHP" "$HELPER" location
+    FETCH_URL=https://a.example/x/y?z=1 FETCH_LOCATION=/b run "$TOOL" fetch location
     assert_output https://a.example/b
-    FETCH_URL=https://a.example/x/y FETCH_LOCATION=c/d run "$PHP" "$HELPER" location
+    FETCH_URL=https://a.example/x/y FETCH_LOCATION=c/d run "$TOOL" fetch location
     assert_output https://a.example/x/c/d
-    FETCH_URL=https://a.example/x/y FETCH_LOCATION=//b.example/e run "$PHP" "$HELPER" location
+    FETCH_URL=https://a.example/x/y FETCH_LOCATION=//b.example/e run "$TOOL" fetch location
     assert_output https://b.example/e
-    FETCH_URL=https://a.example/x FETCH_LOCATION=ftp://b.example/ run "$PHP" "$HELPER" location
+    FETCH_URL=https://a.example/x FETCH_LOCATION=ftp://b.example/ run "$TOOL" fetch location
     assert_failure 2
 
-    FETCH_URL='https://a.example:8443/p/q.zip?sig=SECRET#frag' run "$PHP" "$HELPER" display
+    FETCH_URL='https://a.example:8443/p/q.zip?sig=SECRET#frag' run "$TOOL" fetch display
     assert_output 'https://a.example:8443/p/q.zip?…'
 
     printf 'HTTP/1.1 200 OK\r\nContent-Disposition: attachment; filename="a b.zip"\r\n\r\n' > "$REQ"
-    FETCH_URL=https://a.example/x run "$PHP" "$HELPER" name "$REQ"
+    FETCH_URL=https://a.example/x run "$TOOL" fetch name "$REQ"
     assert_output 'a b.zip'
     printf 'HTTP/1.1 200 OK\r\n\r\n' > "$REQ"
-    FETCH_URL='https://a.example/dl/r%C3%A9sum%C3%A9.pdf?x=1' run "$PHP" "$HELPER" name "$REQ"
+    FETCH_URL='https://a.example/dl/r%C3%A9sum%C3%A9.pdf?x=1' run "$TOOL" fetch name "$REQ"
     assert_output 'résumé.pdf'
-    FETCH_URL='https://a.example/' run "$PHP" "$HELPER" name "$REQ"
+    FETCH_URL='https://a.example/' run "$TOOL" fetch name "$REQ"
     assert_output download
-    FETCH_URL='https://a.example/a%2F..%2F..%2Fetc' run "$PHP" "$HELPER" name "$REQ"
+    FETCH_URL='https://a.example/a%2F..%2F..%2Fetc' run "$TOOL" fetch name "$REQ"
     assert_output etc
 }
 
 @test "Helper: the request file is validated, and credentials go only to the request's host" {
     req 'url https://a.example/f' 'header X-Test: one' 'header Accept: */*' 'bearer tok"en'
-    run "$PHP" "$HELPER" validate "$REQ"
+    run "$TOOL" fetch validate "$REQ"
     assert_success
-    FETCH_URL=https://a.example/g run "$PHP" "$HELPER" config "$REQ"
+    FETCH_URL=https://a.example/g run "$TOOL" fetch config "$REQ"
     assert_output "$(printf '%s\n' 'url = "https://a.example/g"' 'header = "X-Test: one"' 'header = "Accept: */*"' 'oauth2-bearer = "tok\"en"')"
-    FETCH_URL=https://b.example/g run "$PHP" "$HELPER" config "$REQ"
+    FETCH_URL=https://b.example/g run "$TOOL" fetch config "$REQ"
     assert_output 'url = "https://b.example/g"'
 
     for bad in 'name x' 'url ftp://a.example/' 'url https://a.example/ x' $'url https://a.example/\nurl https://b.example/' \
@@ -227,7 +227,7 @@ count() {
         $'url https://a.example/\nbasic nocolon' $'url https://a.example/\nbasic a:b\nbearer t' \
         $'url https://a.example/\nname ../x' $'url https://a.example/\nproxy http://x'; do
         printf '%s\n' "$bad" > "$REQ"
-        run "$PHP" "$HELPER" validate "$REQ"
+        run "$TOOL" fetch validate "$REQ"
         assert_failure 2
     done
 }

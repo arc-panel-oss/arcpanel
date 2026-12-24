@@ -69,7 +69,7 @@ if [[ ! "$last_step" =~ ^[0-9]+$ ]]; then
 fi
 
 # Check the token; the secret goes to the helper on stdin, not in argv
-result=$(printf '%s\n%s\n%s\n' "$TWOFA" "$token" "$last_step" | $ARCPANEL_PHP $ARCPANEL/lib/2fa/check.php)
+result=$(printf '%s\n%s\n%s\n' "$TWOFA" "$token" "$last_step" | "$ARCPANEL_TOOL" totp)
 if [[ ! "$result" =~ ^ok\ ([0-9]+)$ ]]; then
 	token_mismatch
 fi

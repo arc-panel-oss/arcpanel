@@ -225,7 +225,5 @@ enrol() {
 }
 
 @test "the TOTP helper names no QR code service (E39 W5 N18)" {
-    run grep -c 'QRServerProvider' "$ARCPANEL/lib/2fa/check.php"
-    assert_output 0
-    [ ! -e "$ARCPANEL/lib/2fa/secret.php" ]
+    [ ! -e "$ARCPANEL/lib/2fa" ]
 }

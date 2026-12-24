@@ -130,13 +130,14 @@ ARCPANEL_DIR="/usr/local/arcpanel"
 @test "web/ is gone and lib/ holds the libraries" {
 	assert_not_exists "$ARCPANEL_DIR/web"
 	assert_file_exists "$ARCPANEL_DIR/lib/vendor/autoload.php"
-	assert_file_exists "$ARCPANEL_DIR/lib/quickinstall/vendor/autoload.php"
-	assert_file_executable "$ARCPANEL_DIR/lib/mail-wrapper.php"
+	assert_file_exists "$ARCPANEL_DIR/lib/quickinstall/app/WebApp/Installers/WordPress/wordpress-logo.svg"
+	assert_not_exists "$ARCPANEL_DIR/lib/quickinstall/vendor"
+	assert_file_executable "$ARCPANEL_DIR/func/internal/mail-wrapper"
 	run grep -c "web/rrd\|web/inc\|web/css" "$ARCPANEL_DIR/func/main.sh"
 	assert_output "0"
 }
 
-@test "2FA: v-change-user-2fa and v-check-user-2fa work from lib/2fa" {
+@test "2FA: v-change-user-2fa and v-check-user-2fa work" {
 	run v-add-user-2fa "$E8_USER" json
 	assert_success
 	secret="$(jq -r .SECRET <<< "$output")"
@@ -317,8 +318,7 @@ FAKE
 	e8_fake_sendmail
 	app_name="$(v-list-sys-config json | jq -r .config.APP_NAME)"
 	from="$(v-list-sys-config json | jq -r .config.FROM_EMAIL)"
-	printf 'Line one\nLine <b>two</b> & three\n' | "$ARCPANEL_DIR/php/bin/php" -d sendmail_path="$BATS_FILE_TMPDIR/sendmail -t -i" \
-		"$ARCPANEL_DIR/lib/mail-wrapper.php" -s "E8 subject" e8@example.invalid
+	printf 'Line one\nLine <b>two</b> & three\n' | "$ARCPANEL_DIR/libexec/arcpanel-tool" mail --sendmail "$BATS_FILE_TMPDIR/sendmail" -s "E8 subject" e8@example.invalid
 	run cat "$BATS_FILE_TMPDIR/mail/message"
 	assert_output --partial "To: e8@example.invalid"
 	assert_output --partial "Subject: E8 subject"
@@ -332,10 +332,9 @@ FAKE
 
 @test "The mail wrapper skips NOTIFY=no and checks its arguments" {
 	e8_fake_sendmail
-	echo body | "$ARCPANEL_DIR/php/bin/php" -d sendmail_path="$BATS_FILE_TMPDIR/sendmail -t -i" \
-		"$ARCPANEL_DIR/lib/mail-wrapper.php" -s "E8 subject" e8@example.invalid no
+	echo body | "$ARCPANEL_DIR/libexec/arcpanel-tool" mail --sendmail "$BATS_FILE_TMPDIR/sendmail" -s "E8 subject" e8@example.invalid no
 	assert_not_exists "$BATS_FILE_TMPDIR/mail/message"
-	run "$ARCPANEL_DIR/lib/mail-wrapper.php"
+	run "$ARCPANEL_DIR/func/internal/mail-wrapper"
 	assert_equal "$status" 3
 	assert_output --partial "USAGE: mail-wrapper.php -s SUBJECT EMAIL [NOTIFY]"
 }

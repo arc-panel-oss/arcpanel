@@ -122,9 +122,9 @@ jobs:
           npm audit --omit=dev --audit-level=high
           (cd src/deb/web-terminal && npm audit --omit=dev --audit-level=high)
 
-      - name: composer audit of the panel app, lib and Quick Install
+      - name: composer audit of the panel app and lib
         run: |
-          for dir in web-app lib lib/quickinstall; do
+          for dir in web-app lib; do
             (cd "$dir" && composer audit --locked --no-interaction --ignore-severity=low --ignore-severity=medium)
           done
 

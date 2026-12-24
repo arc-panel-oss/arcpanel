@@ -57,7 +57,7 @@ if [ "$mode" = 'start' ]; then
 	audit_system_event 'audit.start' "$version"
 	exit
 fi
-audit_php update "$AUDIT_DIR" "$(audit_retention)"
+audit_tool update "$AUDIT_DIR" "$(audit_retention)"
 audit_check_rc
 audit_system_event 'audit.purge' "${AUDIT_OUT:-0}"
 

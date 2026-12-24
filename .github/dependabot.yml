@@ -14,7 +14,6 @@ updates:
     directories:
       - /web-app
       - /lib
-      - /lib/quickinstall
     schedule:
       interval: weekly
     target-branch: develop

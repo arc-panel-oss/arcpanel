@@ -66,7 +66,7 @@ fs_check_writable_parent "$FS_REAL/."
 if [ ! -f "$request_file" ] || [ -L "$request_file" ]; then
 	check_result "$E_NOTEXIST" "the request file doesn't exist"
 fi
-if ! reason=$(fetch_php validate "$request_file" 2>&1 > /dev/null); then
+if ! reason=$(fetch_tool validate "$request_file" 2>&1 > /dev/null); then
 	check_result "$E_INVALID" "${reason:-invalid request}"
 fi
 
@@ -94,9 +94,9 @@ while [ -e "$dir/$id.conf" ]; do
 done
 install -m 600 /dev/null "$dir/$id.request"
 cat -- "$request_file" > "$dir/$id.request"
-url=$(fetch_php get "$dir/$id.request" url)
-display=$(FETCH_URL="$url" fetch_php display)
-fetch_set "$user" "$id" "ID=$id" "URL=$display" "DIR=$FS_REAL" "NAME=$(fetch_php get "$dir/$id.request" name)" \
+url=$(fetch_tool get "$dir/$id.request" url)
+display=$(FETCH_URL="$url" fetch_tool display)
+fetch_set "$user" "$id" "ID=$id" "URL=$display" "DIR=$FS_REAL" "NAME=$(fetch_tool get "$dir/$id.request" name)" \
 	"ON_CONFLICT=$on_conflict" "PRIVATE=$private" STATUS=queued BYTES=0 "CREATED=$(fetch_now)"
 flock -u "$lock"
 exec {lock}>&-

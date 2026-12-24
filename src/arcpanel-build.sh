@@ -945,8 +945,8 @@ if [ "$ARCPANEL_B" = true ]; then
 			# Set permissions
 			find $BUILD_DIR_ARCPANEL/usr/local/arcpanel/ -type f -exec chmod -x {} \;
 
-			# Allow send email via /usr/local/arcpanel/lib/mail-wrapper.php via cli
-			chmod +x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/lib/mail-wrapper.php
+			# Allow send email via /usr/local/arcpanel/func/internal/mail-wrapper via cli
+			chmod +x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/func/internal/mail-wrapper
 			# Allow the executable to be executed
 			chmod +x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/bin/*
 			find $BUILD_DIR_ARCPANEL/usr/local/arcpanel/install/ \( -name '*.sh' \) -exec chmod +x {} \;

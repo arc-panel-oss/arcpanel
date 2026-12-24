@@ -22,7 +22,6 @@ MODE=$1
 user="$ROOT_USER"
 
 PM_INSTALL_DIR="$ARCPANEL/lib"
-QUICK_INSTALL_DIR="$ARCPANEL/lib/quickinstall"
 COMPOSER_BIN="$HOMEDIR/$user/.composer/composer"
 
 #----------------------------------------------------------#
@@ -86,32 +85,8 @@ if [ $? -ne 0 ]; then
 	exit 1
 fi
 
-cd "$QUICK_INSTALL_DIR"
-rm --recursive --force ${QUICK_INSTALL_DIR}/vendor
-mkdir -p ${QUICK_INSTALL_DIR}/vendor
-chown $user: -R ${QUICK_INSTALL_DIR}/vendor
-
-if [ -z "$openssl_installed" ]; then
-	COMPOSER_HOME="$HOMEDIR/$user/.config/composer" user_exec /usr/bin/php $COMPOSER_BIN --quiet --no-dev install
-else
-	COMPOSER_HOME="$HOMEDIR/$user/.config/composer" user_exec $ARCPANEL_PHP $COMPOSER_BIN --quiet --no-dev install
-fi
-
-# Check if installation was successful, if not abort script and throw error message notification and clean-up
-if [ $? -ne 0 ]; then
-	echo "ERROR: Quick install dependencies installation failed!"
-	echo "Please report this to our development team:"
-	echo "https://github.com/arc-panel-oss/arcpanel/issues"
-	$BIN/v-add-user-notification "$ROOT_USER" 'ArcPanel Quick Install dependencies installation failed!' '<p>Please <a href="https://github.com/arc-panel-oss/arcpanel/issues" target="_blank">open an issue on GitHub</a> to report this to our development team.</p>'
-	# Installation failed, clean up files
-	rm --recursive --force ${QUICK_INSTALL_DIR}/vendor
-	$BIN/v-log-action "system" "Error" "Plugins" "Quick Install dependencies installation failed"
-	exit 1
-fi
-
 # Set permissions
 chown root: -R "${PM_INSTALL_DIR}/vendor"
-chown root: -R "${QUICK_INSTALL_DIR}/vendor"
 
 #----------------------------------------------------------#
 #                       Logging                            #

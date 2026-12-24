@@ -52,7 +52,7 @@ esac
 #                       Action                             #
 #----------------------------------------------------------#
 
-audit_php check "$AUDIT_DIR" "$from" "$to" "$(audit_keep_from)" "$format"
+audit_tool check "$AUDIT_DIR" "$from" "$to" "$(audit_keep_from)" "$format"
 if [ -n "$AUDIT_OUT" ]; then
 	echo "$AUDIT_OUT"
 fi

@@ -28,7 +28,7 @@ source $ARCPANEL/func/backup-job.sh
 source_conf "$ARCPANEL/conf/arcpanel.conf"
 
 runs() {
-	bj_schedule_php next "$schedule" "$(date +%s)" "$count"
+	bj_schedule_tool next "$schedule" "$(date +%s)" "$count"
 }
 
 #----------------------------------------------------------#

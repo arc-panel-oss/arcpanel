@@ -3,15 +3,13 @@
 #===========================================================================#
 #                                                                           #
 # ArcPanel cross-user lists (E43 B2): the objects of one kind of every     #
-# user, or of a reseller and its customers, read by func/sys-list.php in   #
+# user, or of a reseller and its customers, read by arcpanel-tool in       #
 # one process, so that REST API v2 indexes a server with one sudo call per #
 # kind. See                                                                #
 # docs/features/specs/2026-10-16-004-e43-api-v2-fleet-additions-design.md  #
 # §5.                                                                      #
 #                                                                           #
 #===========================================================================#
-
-SYS_LIST_READER="$ARCPANEL/func/sys-list.php"
 
 # sys_list_print KIND OWNER UPDATED_SINCE FORMAT: the command body of
 # v-list-sys-<kind>. json prints the reader's answer; plain, csv and shell
@@ -32,7 +30,7 @@ sys_list_print() {
 		*) check_result "$E_INVALID" "invalid format :: $format" ;;
 	esac
 
-	json=$("$ARCPANEL_PHP" "$SYS_LIST_READER" "$kind" "$ARCPANEL/data/users" "$HOMEDIR" "$owner" "$since")
+	json=$("$ARCPANEL_TOOL" sys-list "$kind" "$ARCPANEL/data/users" "$HOMEDIR" "$owner" "$since")
 	check_result $? "the $kind lists could not be read" "$E_PARSING"
 
 	local rows='.OBJECTS | to_entries[] | .key as $user | .value | to_entries[] | [$user, .key, .value.DATE, .value.TIME]'

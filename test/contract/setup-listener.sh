@@ -34,7 +34,7 @@ if [ "${1:-}" = "--remove" ]; then
 	rm -f "$UNITS/arcpanel-web.socket" "$UNITS/arcpanel-web.service"
 	systemctl daemon-reload
 	sed -i "\#include $VHOST;#d" "$NGINX_CONF"
-	rm -f "$VHOST" "$CONF" "$ALLOW_LIST" "$LIBEXEC/arcpanel-web" "$LIBEXEC/arcpanel-tool"
+	rm -f "$VHOST" "$CONF" "$ALLOW_LIST" "$LIBEXEC/arcpanel-web"
 	reload_nginx
 	echo "removed"
 	exit 0

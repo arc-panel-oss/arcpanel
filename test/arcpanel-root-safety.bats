@@ -630,9 +630,8 @@ new_key() {
     assert_output --partial "v-run-cli-cmd  '$RS_USER' 'mkdir' '******'"
 }
 
-# PHP takes a value that starts with "-" as its own option unless "--" comes
-# first. The proof loads nothing: the path does not exist, and PHP would only
-# complain about it.
+# The PHP of 3.x took a value that starts with "-" as its own option unless "--"
+# came first; the tool has no options. The path does not exist, so nothing loads.
 @test "format checks refuse values that look like options of PHP" {
     local check value
     for check in is_ip_format_valid is_ipv6_format_valid is_ip46_format_valid is_ipv4_cidr_format_valid \
@@ -654,9 +653,9 @@ new_key() {
     local check
     for check in is_ip_format_valid is_ipv6_format_valid is_ip46_format_valid is_ipv4_cidr_format_valid \
         is_ipv6_cidr_format_valid is_ip_cidr_format_valid is_access_key_ips_format_valid is_netmask_format_valid; do
-        run lib "ARCPANEL_PHP='echo usage'; $check 192.0.2.1"
+        run lib "ARCPANEL_TOOL='echo usage'; $check 192.0.2.1"
         assert_failure 2
-        run lib "ARCPANEL_PHP=true; $check 192.0.2.1"
+        run lib "ARCPANEL_TOOL=true; $check 192.0.2.1"
         assert_failure 2
     done
 }

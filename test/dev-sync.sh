@@ -31,6 +31,12 @@ for arg in "$@"; do
 	esac
 done
 
+# The commands call arcpanel-tool (E54), a binary that this checkout does not hold
+if [ ! -x "$ARCPANEL/libexec/arcpanel-tool" ]; then
+	echo "dev-sync: $ARCPANEL/libexec/arcpanel-tool is missing; install a build of arcpanel-rust first" >&2
+	exit 1
+fi
+
 echo "dev-sync: $SRC -> $ARCPANEL"
 
 CHANGED=$(mktemp)
@@ -64,9 +70,9 @@ sync_tree --delete \
 sync_tree --ignore-existing "$SRC/web-app/storage/" "$ARCPANEL/web-app/storage/"
 
 # Libraries of the commands (E8): mirror the source, keep the vendor
-# directories that Composer installs on the server.
+# directory that Composer installs on the server.
 mkdir -p "$ARCPANEL/lib"
-sync_tree --delete --exclude '/vendor/' --exclude '/quickinstall/vendor/' "$SRC/lib/" "$ARCPANEL/lib/"
+sync_tree --delete --exclude '/vendor/' "$SRC/lib/" "$ARCPANEL/lib/"
 # CLI and installer files: overwrite, never delete.
 sync_tree "$SRC/bin/" "$ARCPANEL/bin/"
 sync_tree "$SRC/func/" "$ARCPANEL/func/"
@@ -74,7 +80,7 @@ sync_tree "$SRC/install/" "$ARCPANEL/install/"
 # The Docker app catalog (E4) mirrors the checkout: removed apps go away
 mkdir -p "$ARCPANEL/install/common/apps"
 sync_tree --delete "$SRC/install/common/apps/" "$ARCPANEL/install/common/apps/"
-chmod 755 "$ARCPANEL"/bin/* "$ARCPANEL/web-app/artisan" "$ARCPANEL/lib/mail-wrapper.php"
+chmod 755 "$ARCPANEL"/bin/* "$ARCPANEL/web-app/artisan" "$ARCPANEL/func/internal/mail-wrapper"
 find "$ARCPANEL/install" -name '*.sh' -exec chmod 755 {} +
 chmod 644 "$ARCPANEL"/install/*.sh
 
@@ -103,11 +109,9 @@ if [ "$composer_step" = yes ]; then
 	# Dev dependencies are kept so the test suite can run on the server.
 	composer install --working-dir="$ARCPANEL/web-app" --no-interaction --no-progress --quiet
 fi
-for dir in "$ARCPANEL/lib" "$ARCPANEL/lib/quickinstall"; do
-	if [ "$composer_step" = yes ] || [ ! -d "$dir/vendor" ]; then
-		COMPOSER_ALLOW_SUPERUSER=1 composer install --working-dir="$dir" --no-dev --no-interaction --no-progress --quiet
-	fi
-done
+if [ "$composer_step" = yes ] || [ ! -d "$ARCPANEL/lib/vendor" ]; then
+	COMPOSER_ALLOW_SUPERUSER=1 composer install --working-dir="$ARCPANEL/lib" --no-dev --no-interaction --no-progress --quiet
+fi
 
 "$ARCPANEL/bin/v-add-sys-arcpanel"
 "$ARCPANEL/bin/v-add-sys-tenancy"

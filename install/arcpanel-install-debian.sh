@@ -2846,7 +2846,7 @@ The ArcPanel development team
 
 " >> $tmpfile
 
-send_mail="$ARCPANEL/lib/mail-wrapper.php"
+send_mail="$ARCPANEL/func/internal/mail-wrapper"
 sed "s|^\(\s*Password:\s*\).*|\1(not sent by e-mail)|" "$tmpfile" > "$mailfile"
 $send_mail -s "ArcPanel" $email < "$mailfile"
 rm -f "$mailfile"

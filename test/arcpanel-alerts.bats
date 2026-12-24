@@ -178,7 +178,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1', int(sys.argv[2])), H).serve_foreve
 EOF
     cat > "$STUB/mail.sh" << 'EOF'
 #!/bin/bash
-# mail-wrapper.php -s SUBJECT EMAIL: records the mail; says ERROR when told
+# mail-wrapper -s SUBJECT EMAIL: records the mail; says ERROR when told
 { echo "TO $3 SUBJECT $2"; cat; echo "--"; } >> /root/arcpanel-alerts-test-stub/mail.log
 if [ -f /root/arcpanel-alerts-test-stub/mail-fail ]; then
     echo "ERROR: mail not sent: stub refused" >&2
