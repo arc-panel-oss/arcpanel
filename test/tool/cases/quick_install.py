@@ -10,7 +10,6 @@ import http.server
 import json
 import os
 import pathlib
-import shutil
 import threading
 
 HERE = pathlib.Path(__file__).resolve().parent.parent / "quick_install"
@@ -18,10 +17,6 @@ SRC = pathlib.Path(os.environ["RECORD_SRC"])
 INSTALLERS = "lib/quickinstall/app/WebApp/Installers"
 TOOL = ["quick-install"]
 CLOCK = False
-# The applications arcpanel-tool has; the others are taken out of the copy of the sources
-PORTED = [
-    "ClassicPress", "ConcreteCMS", "DokuWiki", "Drupal", "Flarum", "Grav", "Joomla", "Laravel", "MediaWiki", "NamelessMC", "Nextcloud", "Vvveb", "WordPress",
-]
 PROGRAMS = {
     b"apps": "v-list-quick-install-apps",
     b"options": "v-list-quick-install-app-options",
@@ -39,16 +34,14 @@ ROOT = "home/alice/web/example.com/public_html"
 
 
 def prepare(src):
-    """The data of the case in place of that of the panel, and the ported applications only."""
+    """The data of the case in place of that of the panel."""
     for path in [pathlib.Path(src, "func/quickinstall.php"), *(pathlib.Path(src, "bin", name) for name in PROGRAMS.values())]:
         path.write_text(path.read_text().replace('"/usr/local/arcpanel/data/', 'ARCPANEL_DIR_BIN . "../data/'))
     # This one names the folder of the commands itself, in lines the prepended file stands for
     path = pathlib.Path(src, "bin/v-quick-install-app")
     path.write_text("".join(line for line in path.read_text().splitlines(True) if not line.startswith('define("ARCPANEL_')))
     for folder in pathlib.Path(src, INSTALLERS).iterdir():
-        if folder.name not in PORTED:
-            shutil.rmtree(folder)
-        elif (folder / ".htaccess").is_file():
+        if (folder / ".htaccess").is_file():
             SHARED[f"{INSTALLERS}/{folder.name}/.htaccess"] = (folder / ".htaccess").read_text()
 
 
@@ -68,7 +61,8 @@ def around(root):
             with open(root / "calls", "a", encoding="utf-8") as log:
                 log.write(f"{self.command} {self.path}\n")
                 log.writelines(f"  {name}: {self.headers[name]}\n" for name in names)
-                log.write(f"  [{body}]\n")
+                # The recorder knows the folder in clear text only
+                log.write("  [" + body.replace(str(root).replace("/", "%2F"), str(root)) + "]\n")
             left = root / "redirects"
             count = int(left.read_text()) if left.exists() else 0
             if count:
@@ -132,7 +126,7 @@ def app_cases():
 
 def option_cases():
     alice = ["options", "alice", "example.com"]
-    for app in PORTED:
+    for app in APPS:
         yield {"name": f"options of {app} json", "args": [*alice, app, "json"], "files": tree()}
         yield {"name": f"options of {app}", "args": [*alice, app], "files": tree()}
         yield {"name": f"options of {app} with one PHP", "args": [*alice, app, "json"], "files": tree(php=("8.3",))}
@@ -228,7 +222,6 @@ APPS = {
     ),
     "Vvveb": ({"vvveb_account_email": "alice@example.com", "vvveb_account_password": "pa55 word"}, {"latest.zip": "archive\n"}),
 }
-APPS = {app: APPS[app] for app in PORTED}
 # Applications that finish over HTTP
 WITH_REQUEST = ["ClassicPress", "DokuWiki", "Dolibarr", "Flarum", "osTicket", "WordPress"]
 # A step that fails in each application: a command and a part of its arguments
@@ -287,8 +280,10 @@ def instead(app, values, https):
         changes.append(("memory_limit=512M\\r\\n", "memory_limit=512M\r\n", FIXED_LINE))
     if app == "MediaWiki" and values.get("database_user"):
         changes.append(("--dbuser=alice_shop]", "--dbuser=alice_shopuser]", "PHP gives MediaWiki the name of the database as its user"))
-    if app == "Drupal" and values.get("database_password"):
-        changes.append((":d b'\"$pw@", ":d%20b%27%22%24pw@", "PHP puts the password in the address as it is, where Drupal decodes it"))
+    if app == "Dolibarr":
+        changes.append(("sleep 10\n", "", "A test does not wait, so the tool has nothing to log"))
+    if app in ("Drupal", "Shopware") and values.get("database_password"):
+        changes.append((":d b'\"$pw@", ":d%20b%27%22%24pw@", "PHP puts the password in the address as it is, where the application decodes it"))
     if app == "Grav" and values.get("full_name"):
         changes.append(('fullname: "Al "Ace" \\ B"', 'fullname: "Al \\"Ace\\" \\\\ B"', "PHP writes YAML that Grav cannot read"))
     if app == "Dolibarr" or app == "ClassicPress" and values.get("language", "en_US") != "en_US":
@@ -324,13 +319,15 @@ def run_cases():
         words = {"stdout": "The message is that of curl, whose words depend on its version"}
         yield install(app, "TLS", domain={"SSL": "yes"}, differs=words if app in WITH_REQUEST else None)
         for step in FAILS[app]:
-            yield install(app, f"{step} fails", fail=f"{step}\n", differs=OTHERWISE.get(step))
+            differs = OTHERWISE.get(step)
+            if app == "PrestaShop" and step in ("v-run-cli-cmd index_cli.php", "v-delete-fs-directory"):
+                differs = {f"{ROOT}/prestashop.zip": "PHP has deleted it already, as root in the home folder"}
+            yield install(app, f"{step} fails", fail=f"{step}\n", differs=differs)
     yield install("ClassicPress", "in German", {"language": "de_DE", "search_engine_indexing": "Discourage", "disable_XML-RPC?": "No"})
     yield install("Grav", "quotes in the name", {"full_name": 'Al "Ace" \\ B'})
-    if "Shopware" in APPS:
-        for locale in ("de-DE", "vi-VN"):
-            yield install("Shopware", f"in {locale}", {"shop_locale": locale, "shop_currency": "EUR"})
-        yield install("Shopware", "the language pack fails", {"shop_locale": "vi-VN"}, fail="v-run-cli-cmd translation:install\n")
+    for locale in ("de-DE", "vi-VN"):
+        yield install("Shopware", f"in {locale}", {"shop_locale": locale, "shop_currency": "EUR"})
+    yield install("Shopware", "the language pack fails", {"shop_locale": "vi-VN"}, fail="v-run-cli-cmd translation:install\n")
     # The archive does not have the folder that the installer looks for
     for app, folder in (("ClassicPress", "ClassicPress-2.0"), ("ConcreteCMS", "concrete-cms-9")):
         case = install(app, "without its folder", differs={name: "PHP copies the folder it runs in" for name in ("stdout", "code", "files")})
