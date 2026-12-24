@@ -55,6 +55,8 @@ case "$name" in
 		;;
 	v-open-fs-file) exec cat "$2" ;;
 	v-add-fs-upload) inside "$3" && install -D -m "$4" "$2" "$3" ;;
+	v-add-fs-directory) inside "$2" && mkdir -p "$2" ;;
+	v-change-fs-file-permission) inside "$2" && [ -e "$2" ] && chmod "$3" "$2" ;;
 	v-delete-fs-file) inside "$2" && rm -f "$2" ;;
 	v-delete-fs-directory) inside "$2" && rm -rf "$2" ;;
 	v-move-fs-file) inside "$2" && inside "$3" && [ -e "$2" ] && mv "$2" "$3" ;;

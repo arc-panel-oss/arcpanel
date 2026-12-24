@@ -12,6 +12,8 @@ namespace ArcTest {
 
 	final class Counter {
 		private static int $next = 0;
+		/** How the next request finds the site */
+		public static string $resolve = "no resolve";
 
 		public static function bytes(int $length): string {
 			$bytes = "";
@@ -50,12 +52,14 @@ namespace ArcPanel\System {
 
 	function curl_setopt($ch, int $option, mixed $value): bool {
 		if ($option === CURLOPT_RESOLVE) {
-			\ArcTest\log_line("resolve " . implode(" ", $value));
+			\ArcTest\Counter::$resolve = "resolve " . implode(" ", $value);
 		}
 		return \curl_setopt($ch, $option, $value);
 	}
 
 	function curl_exec($ch): mixed {
+		\ArcTest\log_line(\ArcTest\Counter::$resolve);
+		\ArcTest\Counter::$resolve = "no resolve";
 		\curl_setopt($ch, CURLOPT_CONNECT_TO, ["::127.0.0.1:" . getenv("ARC_PORT")]);
 		return \curl_exec($ch);
 	}
@@ -64,6 +68,18 @@ namespace ArcPanel\System {
 namespace ArcPanel\WebApp {
 	function random_bytes(int $length): string {
 		return \ArcTest\Counter::bytes($length);
+	}
+}
+
+namespace ArcPanel\WebApp\Installers\Grav {
+	/** With a salt of the counter, in the base64 of bcrypt */
+	function password_hash(string $password): string {
+		$salt = strtr(
+			rtrim(base64_encode(\ArcTest\Counter::bytes(16)), "="),
+			"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+			"./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+		);
+		return crypt($password, '$2y$12$' . $salt);
 	}
 }
 

@@ -19,7 +19,9 @@ INSTALLERS = "lib/quickinstall/app/WebApp/Installers"
 TOOL = ["quick-install"]
 CLOCK = False
 # The applications arcpanel-tool has; the others are taken out of the copy of the sources
-PORTED = ["DokuWiki", "Laravel", "WordPress"]
+PORTED = [
+    "ClassicPress", "ConcreteCMS", "DokuWiki", "Drupal", "Flarum", "Grav", "Joomla", "Laravel", "MediaWiki", "NamelessMC", "Nextcloud", "Vvveb", "WordPress",
+]
 PROGRAMS = {
     b"apps": "v-list-quick-install-apps",
     b"options": "v-list-quick-install-app-options",
@@ -169,9 +171,66 @@ APPS = {
     ),
     "Laravel": ({}, {".env": {"text": LARAVEL_ENV, "mode": "0640"}, "database/database.sqlite": ""}),
     "WordPress": ({"site_name": "Alice Blog", "email": "alice@example.com", "password": "$(id) `x` \\ \u4e00"}, {}),
+    "Castopod": ({}, {
+        "castopod-1.15.5.zip": "archive\n", "castopod/index.php": "<?php\n",
+        ".env.example": (
+            'app.baseURL="https://YOUR_DOMAIN_NAME/"\nmedia.baseURL="https://YOUR_MEDIA_DOMAIN_NAME/"\nadmin.gateway="cp-admin"\nauth.gateway="cp-auth"\n'
+            'analytics.salt="RANDOM_STRING_OF_64_CHARACTERS"\ndatabase.default.hostname="localhost"\ndatabase.default.database="castopod"\n'
+            'database.default.username="root"\ndatabase.default.password="****"\ncache.handler="file"\n'
+        ),
+    }),
+    "ClassicPress": (
+        {"site_name": "Alice & Bob", "email": "alice@example.com", "password": "pa55 word"},
+        {"latest.zip": "archive\n", "ClassicPress-2.0/index.php": "<?php\n", "ClassicPress-readme": "no folder\n"},
+    ),
+    "ConcreteCMS": ({"email": "alice@example.com", "password": "pa55 word"}, {"latest.zip": "archive\n", "concrete-cms-9.4/index.php": "<?php\n", "concrete-cms-9.5/index.php": "<?php\n"}),
+    "Dolibarr": ({"password": "pa55 word"}, {"24.0.1.zip": "archive\n", "dolibarr-24.0.1/htdocs/index.php": "<?php\n", "htdocs/conf/conf.php.example": "<?php\n"}),
+    "Drupal": ({"password": "pa55 word", "email": "alice@example.com"}, {}),
+    "Flarum": ({"admin_email": "alice@example.com", "admin_password": "pa55 word"}, {".htaccess": {"text": "# old\n", "mode": "0600"}}),
+    "Grav": ({"full_name": "Alice \u00c9xample", "password": "pa55 w\u00f6rd", "email": "alice@example.com"}, {"grav-admin-v2.0.24.zip": "archive\n", "grav-admin/index.php": "<?php\n"}),
+    "Joomla": (
+        {"admin_user": "Alice Example", "password": "pa55 word", "email": "alice@example.com"},
+        {"Joomla_6-1-3-Stable-Full_Package.zip?format=zip": "archive\n", "htaccess.txt": "# rules\n"},
+    ),
+    "MediaWiki": ({"admin_password": "pa55 word"}, {"mediawiki-1.46.0.zip": "archive\n", "mediawiki-1.46.0/index.php": "<?php\n"}),
+    "NamelessMC": ({}, {"nameless-deps-dist.zip": "archive\n"}),
+    "Nextcloud": ({"password": "pa55 word"}, {"latest.tar.bz2": "archive\n", ".user.ini": {"text": "mbstring.func_overload=0\n", "mode": "0600"}}),
+    "OpenCart": (
+        {"email": "alice@example.com", "password": "pa55 word"},
+        {
+            "tmp-opencart/opencart-4.1.0.4.zip": "archive\n", "tmp-opencart/upload/index.php": "<?php\n", "tmp-opencart/upload/config-dist.php": "<?php\n",
+            "tmp-opencart/upload/admin/config-dist.php": "<?php\n", "tmp-opencart/upload/.htaccess.txt": "# rules\n", "install/cli_install.php": "<?php\n",
+        },
+    ),
+    "osTicket": (
+        {"email": "help@example.com", "first_name": "Alice", "last_name": "Example", "admin_email": "alice@example.com", "password": "pa55 word"},
+        {"osTicket-v1.18.4.zip": "archive\n", "upload/include/ost-sampleconfig.php": "<?php\n", "setup/install.php": "<?php\n"},
+    ),
+    "PrestaShop": (
+        {"first_name": "Alice", "last_name": "Example", "email": "alice@example.com", "password": "pa55 word"},
+        {
+            "prestashop_edition_classic_version_9.1.5-5.0.zip?source=hestiacp": "archive\n", "prestashop.zip": "archive\n", "index.php": "<?php\n",
+            "Install_PrestaShop.html": "<p>\n", "install/index_cli.php": "<?php\n",
+        },
+    ),
+    "QloApps": (
+        {"first_name": "Alice", "last_name": "Example", "email": "alice@example.com", "password": "pa55 word"},
+        {"qloapps-1.7.0.zip": "archive\n", "qloapps-1.7.0/install/index_cli.php": "<?php\n"},
+    ),
+    "Shopware": (
+        {"shop_email": "shop@example.com", "first_name": "Alice", "last_name": "Example", "email": "alice@example.com", "password": "pa55 word"},
+        {".env": "APP_ENV=prod\nAPP_URL=http://127.0.0.1:8000\nDATABASE_URL=mysql://root:root@localhost/shopware\n"},
+    ),
+    "Symfony": ({}, {}),
+    "ThirtyBees": (
+        {"first_name": "Alice", "last_name": "Example", "email": "alice@example.com", "password": "pa55 word"},
+        {"thirtybees-v1.7.0-php7.4.zip": "archive\n", "install/index_cli.php": "<?php\n"},
+    ),
+    "Vvveb": ({"vvveb_account_email": "alice@example.com", "vvveb_account_password": "pa55 word"}, {"latest.zip": "archive\n"}),
 }
+APPS = {app: APPS[app] for app in PORTED}
 # Applications that finish over HTTP
-WITH_REQUEST = ["DokuWiki", "WordPress"]
+WITH_REQUEST = ["ClassicPress", "DokuWiki", "Dolibarr", "Flarum", "osTicket", "WordPress"]
 # A step that fails in each application: a command and a part of its arguments
 FAILS = {
     "DokuWiki": [
@@ -183,6 +242,27 @@ FAILS = {
         "v-run-cli-cmd migrate", "v-delete-fs-file database.sqlite", "v-list-database-hosts", "v-list-sys-config",
     ],
     "WordPress": ["v-add-user-wp-cli", "v-run-cli-cmd download", "v-run-cli-cmd config"],
+    "Castopod": ["v-copy-fs-directory", "v-add-fs-upload .htaccess", "v-move-fs-file", "v-open-fs-file", "v-add-fs-upload .env", "v-run-cli-cmd spark", "v-delete-fs-directory"],
+    "ClassicPress": ["v-copy-fs-directory", "v-run-cli-cmd config", "v-run-cli-cmd disable_xml_rpc", "v-delete-fs-directory"],
+    "ConcreteCMS": ["v-copy-fs-directory", "v-run-cli-cmd c5:install", "v-delete-fs-directory"],
+    "Dolibarr": [
+        "v-copy-fs-directory", "v-move-fs-file", "v-change-fs-file-permission 666", "v-add-fs-directory", "v-add-fs-upload", "v-change-fs-file-permission 400", "v-delete-fs-directory",
+    ],
+    "Drupal": ["v-run-cli-cmd create-project", "v-add-fs-upload", "v-run-cli-cmd drush/drush", "v-run-cli-cmd site-install"],
+    "Flarum": ["v-run-cli-cmd create-project", "v-add-fs-upload"],
+    "Grav": ["v-copy-fs-directory", "v-add-fs-upload", "v-delete-fs-directory"],
+    "Joomla": ["v-move-fs-file", "v-run-cli-cmd joomla.php"],
+    "MediaWiki": ["v-copy-fs-directory", "v-run-cli-cmd install.php", "v-delete-fs-directory"],
+    "NamelessMC": ["v-extract-fs-archive"],
+    "Nextcloud": ["v-run-cli-cmd maintenance:install", "v-run-cli-cmd config:system:set", "v-open-fs-file", "v-add-fs-upload"],
+    "OpenCart": ["v-run-cli-cmd wget", "v-copy-fs-directory", "v-move-fs-file admin/config", "v-run-cli-cmd cli_install.php", "v-delete-fs-directory install", "v-delete-fs-directory tmp-opencart"],
+    "osTicket": ["v-copy-fs-directory", "v-move-fs-file", "v-delete-fs-directory upload", "v-delete-fs-directory setup"],
+    "PrestaShop": ["v-delete-fs-file index.php", "v-delete-fs-file Install_PrestaShop.html", "v-extract-fs-archive /prestashop.zip", "v-run-cli-cmd index_cli.php", "v-delete-fs-directory"],
+    "QloApps": ["v-copy-fs-directory", "v-run-cli-cmd index_cli.php", "v-delete-fs-directory install", "v-delete-fs-directory qloapps"],
+    "Shopware": ["v-add-fs-upload .htaccess", "v-open-fs-file", "v-add-fs-upload .env", "v-run-cli-cmd system:install", "v-run-cli-cmd user:create"],
+    "Symfony": ["v-add-fs-upload", "v-run-cli-cmd allow-contrib", "v-run-cli-cmd webapp", "v-run-cli-cmd apache-pack"],
+    "ThirtyBees": ["v-run-cli-cmd index_cli.php", "v-delete-fs-directory"],
+    "Vvveb": ["v-run-cli-cmd cli.php"],
 }
 
 
@@ -194,6 +274,29 @@ OTHERWISE = {
 }
 
 
+# Texts of PHP in the files of a case, `calls` included, and what the tool has in their place
+FIXED_LINE = "PHP writes the characters of the line break"
+
+
+def instead(app, values, https):
+    """What the tool writes in another way in an installation that gets that far."""
+    changes = []
+    if app == "Nextcloud":
+        # The stand-in logs a file without its last line feed
+        changes.append(("memory_limit=512M\\r\\n>", "memory_limit=512M\r>", FIXED_LINE))
+        changes.append(("memory_limit=512M\\r\\n", "memory_limit=512M\r\n", FIXED_LINE))
+    if app == "MediaWiki" and values.get("database_user"):
+        changes.append(("--dbuser=alice_shop]", "--dbuser=alice_shopuser]", "PHP gives MediaWiki the name of the database as its user"))
+    if app == "Drupal" and values.get("database_password"):
+        changes.append((":d b'\"$pw@", ":d%20b%27%22%24pw@", "PHP puts the password in the address as it is, where Drupal decodes it"))
+    if app == "Grav" and values.get("full_name"):
+        changes.append(('fullname: "Al "Ace" \\ B"', 'fullname: "Al \\"Ace\\" \\\\ B"', "PHP writes YAML that Grav cannot read"))
+    if app == "Dolibarr" or app == "ClassicPress" and values.get("language", "en_US") != "en_US":
+        port = 443 if https else 80
+        changes.append(("no resolve\n", f"resolve example.com:{port}:192.0.2.10\n", "PHP pins the address of the domain in some requests only"))
+    return [dict(zip(("from", "to", "why"), change)) for change in changes]
+
+
 def install(app, name, values=None, differs=None, given=None, **server):
     """An installation: the fields of APPS with the changes `values`, on a server with `server`."""
     fields, left = APPS[app]
@@ -203,6 +306,7 @@ def install(app, name, values=None, differs=None, given=None, **server):
         "name": f"run {app}: {name}",
         "args": ["run", "alice", "example.com", app, "{dir}/options.json"],
         "files": tree(**{"options.json": given, **files, **server}),
+        "instead": instead(app, values or {}, server.get("domain", {}).get("SSL") == "yes"),
         **({"differs": differs} if differs else {}),
     }
 
@@ -221,6 +325,16 @@ def run_cases():
         yield install(app, "TLS", domain={"SSL": "yes"}, differs=words if app in WITH_REQUEST else None)
         for step in FAILS[app]:
             yield install(app, f"{step} fails", fail=f"{step}\n", differs=OTHERWISE.get(step))
+    yield install("ClassicPress", "in German", {"language": "de_DE", "search_engine_indexing": "Discourage", "disable_XML-RPC?": "No"})
+    yield install("Grav", "quotes in the name", {"full_name": 'Al "Ace" \\ B'})
+    if "Shopware" in APPS:
+        for locale in ("de-DE", "vi-VN"):
+            yield install("Shopware", f"in {locale}", {"shop_locale": locale, "shop_currency": "EUR"})
+        yield install("Shopware", "the language pack fails", {"shop_locale": "vi-VN"}, fail="v-run-cli-cmd translation:install\n")
+    # The archive does not have the folder that the installer looks for
+    for app, folder in (("ClassicPress", "ClassicPress-2.0"), ("ConcreteCMS", "concrete-cms-9")):
+        case = install(app, "without its folder", differs={name: "PHP copies the folder it runs in" for name in ("stdout", "code", "files")})
+        yield {**case, "files": {name: file for name, file in case["files"].items() if f"/{folder}" not in name}}
     # The options file
     for name, given in {
         "no JSON": "{", "empty": "", "a list": '["a"]', "a list in an object": '{"0": "a"}', "a word": '"a"', "null": "null", "no fields": "{}",
@@ -278,6 +392,7 @@ def cli_cases():
     given = {app: [f"{key}={value}" for key, value in fields.items()] for app, (fields, _) in APPS.items()}
     for app in APPS:
         yield cli("the defaults", app, *given[app], differs=notices)
+    for app in ("DokuWiki", "Laravel", "WordPress"):
         yield cli("other options", app, *given[app], "php_version=8.3", "install_directory=/", "unknown=x", differs=notices)
         yield cli("a database of its own", app, *given[app], "database_name=shop", "database_user=shopuser", "database_password=pw", differs=notices)
         yield cli("an existing database", app, *given[app], "database_create=", "database_name=shop", "database_user=shopuser", "database_password=pw", "database_host=db2.example", differs=existing if app != "DokuWiki" else notices)

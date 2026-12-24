@@ -6,7 +6,8 @@ stands inside a Bash file has command(args) in place of COMMAND, which gives the
 
 A case is a dict: name, args, and optionally stdin (or a function of the time that gives it), env,
 files, and differs: what the tool answers in another way on purpose (stdout, stderr, code or the
-name of a file), with the reason. `{dir}` in args, env, stdin
+name of a file, or `files` for all), with the reason; instead: texts of PHP in the files after
+the run and what the tool has in their place (from, to, why). `{dir}` in args, env, stdin
 and file contents is the folder that holds the files. SHARED holds the files that every case of a
 suite has, prepare(src) changes the copy of the sources for it, and CLOCK = False says that no
 answer holds the time. around(root) gives a context manager for each run, whose value is added to
@@ -206,7 +207,7 @@ def record(name, out):
             entry["after"] = own(first["after"])
         if gone := sorted(set(shared) - set(first["after"])):
             entry["gone"] = gone
-        for key in ("varies", "differs"):
+        for key in ("varies", "differs", "instead"):
             if case.get(key):
                 entry[key] = case[key]
         return entry
