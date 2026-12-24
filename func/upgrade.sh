@@ -222,7 +222,7 @@ upgrade_send_notification_to_email() {
 	if [ "$UPGRADE_SEND_EMAIL" = "true" ]; then
 		# Retrieve admin email address, sendmail path, and message temp file path
 		admin_email=$($BIN/v-list-user "$ROOT_USER" json | grep "CONTACT" | cut -d'"' -f4)
-		send_mail="$ARCPANEL/lib/mail-wrapper.php"
+		send_mail="$ARCPANEL/func/internal/mail-wrapper"
 		message_tmp_file="/tmp/arcpanel-upgrade-complete.txt"
 
 		# Create temporary file
@@ -262,7 +262,7 @@ upgrade_send_notification_to_email() {
 upgrade_send_log_to_email() {
 	if [ "$UPGRADE_SEND_EMAIL_LOG" = "true" ]; then
 		admin_email=$($BIN/v-list-user $ROOT_USER json | grep "CONTACT" | cut -d'"' -f4)
-		send_mail="$ARCPANEL/lib/mail-wrapper.php"
+		send_mail="$ARCPANEL/func/internal/mail-wrapper"
 		cat $LOG | $send_mail -s "ArcPanel Update Installation Log - v$new_version" $admin_email
 	fi
 }

@@ -6,7 +6,7 @@
 #
 # This function scans the public_html folder of one web domain, or of every
 # web domain of the user when DOMAIN is empty, with the malware scanner
-# (func/malware-scan.php) running as the user under nice and ionice. MODE is
+# (arcpanel-tool) running as the user under nice and ionice. MODE is
 # full (default) or incremental (only new and changed files since the last
 # scan with the same rules). TRIGGER is manual (default) or nightly.
 #

@@ -74,10 +74,10 @@ fi
 
 err=$(mktemp)
 if [ "$format" = 'shell' ]; then
-	"$ARCPANEL_PHP" "$AUDIT_HELPER" list "$AUDIT_DIR" "$from" "$to" "$filters" shell "$limit" "$offset" "$tree" 2> "$err" | column -t -s $'\t'
+	"$ARCPANEL_TOOL" audit list "$AUDIT_DIR" "$from" "$to" "$filters" shell "$limit" "$offset" "$tree" 2> "$err" | column -t -s $'\t'
 	rc=${PIPESTATUS[0]}
 else
-	"$ARCPANEL_PHP" "$AUDIT_HELPER" list "$AUDIT_DIR" "$from" "$to" "$filters" "$format" "$limit" "$offset" "$tree" 2> "$err"
+	"$ARCPANEL_TOOL" audit list "$AUDIT_DIR" "$from" "$to" "$filters" "$format" "$limit" "$offset" "$tree" 2> "$err"
 	rc=$?
 fi
 AUDIT_RC=$rc

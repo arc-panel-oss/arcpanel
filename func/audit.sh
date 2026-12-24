@@ -4,13 +4,12 @@
 #                                                                           #
 # ArcPanel audit log (E23): one append-only, hash-chained JSONL file per    #
 # UTC day in data/audit/, root only, written and read through               #
-# func/audit.php. See                                                       #
+# arcpanel-tool audit. See                                                  #
 # docs/features/specs/2026-10-23-002-e23-audit-log-design.md.               #
 #                                                                           #
 #===========================================================================#
 
 AUDIT_DIR="$ARCPANEL/data/audit"
-AUDIT_HELPER="$ARCPANEL/func/audit.php"
 AUDIT_DEFAULT_RETENTION=180
 
 # Create data/audit/ (root:root 0700)
@@ -62,18 +61,18 @@ audit_syslog() {
 	fi
 }
 
-# Run func/audit.php with ARGS: stdout in AUDIT_OUT, the exit code in
+# Run arcpanel-tool audit with ARGS: stdout in AUDIT_OUT, the exit code in
 # AUDIT_RC and the first 300 bytes of stderr in AUDIT_MSG
-audit_php() {
+audit_tool() {
 	local err
 	err=$(mktemp)
-	AUDIT_OUT=$("$ARCPANEL_PHP" "$AUDIT_HELPER" "$@" 2> "$err")
+	AUDIT_OUT=$("$ARCPANEL_TOOL" audit "$@" 2> "$err")
 	AUDIT_RC=$?
 	AUDIT_MSG=$(head -c 300 "$err")
 	rm -f "$err"
 }
 
-# Exit with the command's code for the AUDIT_RC of func/audit.php
+# Exit with the command's code for the AUDIT_RC of arcpanel-tool audit
 audit_check_rc() {
 	case "$AUDIT_RC" in
 		0) return 0 ;;
@@ -86,7 +85,7 @@ audit_check_rc() {
 # Append the event of FILE; exits on an invalid event
 audit_append_file() {
 	audit_dir_init
-	audit_php append "$AUDIT_DIR" "$1"
+	audit_tool append "$AUDIT_DIR" "$1"
 	audit_check_rc
 	audit_syslog "$AUDIT_OUT"
 }
@@ -95,7 +94,7 @@ audit_append_file() {
 # the object's name
 audit_system_event() {
 	audit_dir_init
-	audit_php system "$AUDIT_DIR" "$1" "$2"
+	audit_tool system "$AUDIT_DIR" "$1" "$2"
 	audit_check_rc
 	audit_syslog "$AUDIT_OUT"
 }

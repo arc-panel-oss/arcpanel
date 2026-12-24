@@ -49,7 +49,7 @@ mail_admin() {
 	fi
 	admin_email=$($BIN/v-list-user "${ROOT_USER:-admin}" json | grep '"CONTACT"' | cut -d'"' -f4)
 	if [ -n "$admin_email" ]; then
-		$ARCPANEL/lib/mail-wrapper.php -s "$subject" "$admin_email" > /dev/null 2>&1
+		$ARCPANEL/func/internal/mail-wrapper -s "$subject" "$admin_email" > /dev/null 2>&1
 	fi
 }
 
