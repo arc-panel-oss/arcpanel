@@ -24,6 +24,7 @@ PROGRAMS = {
     b"apps": "v-list-quick-install-apps",
     b"options": "v-list-quick-install-app-options",
     b"run": "v-add-web-domain-app",
+    b"cli": "v-quick-install-app",
 }
 COMMANDS = [
     "v-add-database", "v-add-fs-directory", "v-add-fs-upload", "v-add-user-composer", "v-add-user-wp-cli",
@@ -39,6 +40,9 @@ def prepare(src):
     """The data of the case in place of that of the panel, and the ported applications only."""
     for path in [pathlib.Path(src, "func/quickinstall.php"), *(pathlib.Path(src, "bin", name) for name in PROGRAMS.values())]:
         path.write_text(path.read_text().replace('"/usr/local/arcpanel/data/', 'ARCPANEL_DIR_BIN . "../data/'))
+    # This one names the folder of the commands itself, in lines the prepended file stands for
+    path = pathlib.Path(src, "bin/v-quick-install-app")
+    path.write_text("".join(line for line in path.read_text().splitlines(True) if not line.startswith('define("ARCPANEL_')))
     for folder in pathlib.Path(src, INSTALLERS).iterdir():
         if folder.name not in PORTED:
             shutil.rmtree(folder)
@@ -258,7 +262,41 @@ def run_cases():
     yield without
 
 
+def cli_cases():
+    """v-quick-install-app. Its lists of applications and options end with an error in PHP."""
+    notices = {"stderr": "PHP prints its warnings"}
+    errors = {"stderr": "PHP prints the exception", "stdout": "The tool names the command that failed"}
+    # A test of the tool compares these with the case of v-add-web-domain-app
+    existing = {name: "PHP takes an empty database_create for a missing one" for name in ("stdout", "stderr", "code", "files")}
+
+    def cli(name, app, *options, differs=None, **server):
+        case = install(app, name, given="", differs=differs, **server)
+        # Which lists it reads, and how often, is up to each program
+        files = {**case["files"], "changes-only": ""}
+        return {**case, "name": f"cli install {app}: {name}", "args": ["cli", "install", "alice", "example.com", app, *options], "files": files}
+
+    given = {app: [f"{key}={value}" for key, value in fields.items()] for app, (fields, _) in APPS.items()}
+    for app in APPS:
+        yield cli("the defaults", app, *given[app], differs=notices)
+        yield cli("other options", app, *given[app], "php_version=8.3", "install_directory=/", "unknown=x", differs=notices)
+        yield cli("a database of its own", app, *given[app], "database_name=shop", "database_user=shopuser", "database_password=pw", differs=notices)
+        yield cli("an existing database", app, *given[app], "database_create=", "database_name=shop", "database_user=shopuser", "database_password=pw", "database_host=db2.example", differs=existing if app != "DokuWiki" else notices)
+        yield cli("Apache", app, *given[app], config={"WEB_SYSTEM": "apache2"}, differs=notices)
+        yield cli("no options", app, differs=notices)
+        yield cli("no database left", app, *given[app], user={"DATABASES": "2"}, differs=errors)
+        yield cli("the templates fail", app, *given[app], fail="v-change-web-domain-tpl\n", differs=errors)
+        yield cli("no PHP version fits", app, *given[app], php=("5.6",), differs={**errors, "code": "PHP ends with a fatal error"})
+    yield cli("an existing database without a name", "Laravel", "database_create=", differs={"stdout": "PHP takes an empty database_create for a missing one"})
+    yield cli("an existing database without a password", "Laravel", "database_create=0", "database_name=a", "database_user=b", differs={"stdout": "PHP takes an empty database_create for a missing one"})
+    yield cli("an option without a value", "WordPress", *given["WordPress"], "username", differs=notices)
+    yield cli("an empty option", "WordPress", *given["WordPress"], "username=", differs=notices)
+    yield cli("a password with =", "DokuWiki", *given["DokuWiki"], "password=a=b", differs={**notices, "calls": "PHP cuts the value at its second ="})
+    for user, domain, app in (("alice", "other.example", "Laravel"), ("alice", "example.com", "laravel"), ("bob", "example.com", "Laravel")):
+        yield {"name": f"cli install {user} {domain} {app}", "args": ["cli", "install", user, domain, app], "files": tree(**{"changes-only": ""}), "differs": errors}
+
+
 def cases():
+    yield from cli_cases()
     yield from app_cases()
     yield from option_cases()
     yield from run_cases()

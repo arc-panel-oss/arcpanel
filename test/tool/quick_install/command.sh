@@ -8,6 +8,10 @@ bin=$(cd "$(dirname "$0")" && pwd)
 root=${bin%/bin}
 name=${0##*/}
 
+# With the file `changes-only`, the commands that only read are not written down
+calls="$root/calls"
+[[ -f "$root/changes-only" && $name == v-list-* ]] && calls=/dev/null
+
 {
 	echo "$name"
 	for arg; do
@@ -23,7 +27,7 @@ name=${0##*/}
 			*) printf '  [%s]\n' "$arg" ;;
 		esac
 	done
-} >> "$root/calls"
+} >> "$calls"
 
 # Lines of `fail`: a command and a part of its arguments
 if [ -f "$root/fail" ]; then
