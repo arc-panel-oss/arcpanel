@@ -153,6 +153,112 @@ def option_cases():
     yield {"name": "options without the folder of the site", "args": [*alice, "WordPress"], "files": gone, "differs": hidden}
 
 
+LARAVEL_ENV = (
+    "APP_NAME=Laravel\nDB_CONNECTION=sqlite\n# DB_HOST=127.0.0.1\n# DB_PORT=3306\n# DB_DATABASE=laravel\n"
+    "# DB_USERNAME=root\n# DB_PASSWORD=\nMAIL_HOST=127.0.0.1\n"
+)
+# What a user fills in, and what the download leaves in the document root
+APPS = {
+    "DokuWiki": (
+        {"wiki_name": "Alice's Wiki & more", "superuser": "wikiadmin", "real_name": "Alice \u00c9xample", "email": "alice@example.com", "password": "pa55 word+%~\"'"},
+        {"dokuwiki-stable.tgz": "archive\n", ".htaccess.dist": "# rules\n", "install.php": "<?php\n"},
+    ),
+    "Laravel": ({}, {".env": {"text": LARAVEL_ENV, "mode": "0640"}, "database/database.sqlite": ""}),
+    "WordPress": ({"site_name": "Alice Blog", "email": "alice@example.com", "password": "$(id) `x` \\ \u4e00"}, {}),
+}
+# Applications that finish over HTTP
+WITH_REQUEST = ["DokuWiki", "WordPress"]
+# A step that fails in each application: a command and a part of its arguments
+FAILS = {
+    "DokuWiki": [
+        "v-delete-fs-file robots.txt", "v-delete-fs-file index.html", "v-run-cli-cmd wget", "v-extract-fs-archive", "v-delete-fs-file dokuwiki-stable.tgz",
+        "v-change-web-domain-tpl", "v-change-web-domain-backend-tpl", "v-move-fs-file", "v-delete-fs-file install.php", "v-log-action", "v-list-database-hosts",
+    ],
+    "Laravel": [
+        "v-add-user-composer", "v-run-cli-cmd create-project", "v-list-user", "v-add-database", "v-add-fs-upload", "v-open-fs-file", "v-run-cli-cmd key:generate",
+        "v-run-cli-cmd migrate", "v-delete-fs-file database.sqlite", "v-list-database-hosts", "v-list-sys-config",
+    ],
+    "WordPress": ["v-add-user-wp-cli", "v-run-cli-cmd download", "v-run-cli-cmd config"],
+}
+
+
+# What the tool does in another way when a step fails
+OTHERWISE = {
+    "v-open-fs-file": {"stdout": "PHP says that it failed to remove a directory"},
+    "v-list-database-hosts": {"stderr": "PHP hides the exception"},
+    "v-delete-fs-file dokuwiki-stable.tgz": {f"{ROOT}/dokuwiki-stable.tgz": "PHP has deleted it already, as root in the home folder"},
+}
+
+
+def install(app, name, values=None, differs=None, given=None, **server):
+    """An installation: the fields of APPS with the changes `values`, on a server with `server`."""
+    fields, left = APPS[app]
+    given = json.dumps({**fields, **(values or {})}) if given is None else given
+    files = {f"{ROOT}/{path}": content for path, content in left.items()}
+    return {
+        "name": f"run {app}: {name}",
+        "args": ["run", "alice", "example.com", app, "{dir}/options.json"],
+        "files": tree(**{"options.json": given, **files, **server}),
+        **({"differs": differs} if differs else {}),
+    }
+
+
+def run_cases():
+    apache = {"WEB_SYSTEM": "apache2", "PROXY_SYSTEM": "nginx", "WEB_BACKEND": "php-fpm"}
+    database = {"database_name": "shop", "database_user": "shopuser", "database_password": "d b'\"$pw"}
+    for app in APPS:
+        yield install(app, "the defaults")
+        yield install(app, "Apache", config=apache)
+        yield install(app, "without a PHP backend", config={"WEB_SYSTEM": "nginx"})
+        yield install(app, "another PHP", {"php_version": "8.3"})
+        yield install(app, "a database of its own", {**database, "database_create": True})
+        yield install(app, "an existing database", {**database, "database_create": False, "database_host": "db2.example"})
+        words = {"stdout": "The message is that of curl, whose words depend on its version"}
+        yield install(app, "TLS", domain={"SSL": "yes"}, differs=words if app in WITH_REQUEST else None)
+        for step in FAILS[app]:
+            yield install(app, f"{step} fails", fail=f"{step}\n", differs=OTHERWISE.get(step))
+    # The options file
+    for name, given in {
+        "no JSON": "{", "empty": "", "a list": '["a"]', "a list in an object": '{"0": "a"}', "a word": '"a"', "null": "null", "no fields": "{}",
+        "an empty list": "[]", "invalid text": b'{"a": "\xff"}', "too large": " " * 65535 + "{}", "just not too large": " " * 65534 + "{}",
+    }.items():
+        yield install("Laravel", f"options file: {name}", given=given)
+        yield install("DokuWiki", f"options file: {name}", given=given)
+    for path in ("{dir}/none", "{dir}/data", ""):
+        yield {"name": f"run with options file {path!r}", "args": ["run", "alice", "example.com", "Laravel", path], "files": tree()}
+    for args in ([], ["alice"], ["bob", "example.com", "Laravel", "x"], ["alice", "a..b", "Laravel", "x"], ["alice", "example.com", "laravel", "x"], ["alice", "other.example", "Laravel", "{dir}/options.json"]):
+        yield {"name": f"run {args}", "args": ["run", *args], "files": tree(**{"options.json": "{}"})}
+    yield install("Laravel", "no PHP version fits", php=("7.4",))
+    # The values
+    for value in (7, 0, -3, 1.5, 0.1, 1.0, 1e25, 1e-7, 123456789012345678901, True, False, None, [], ["a"], {"a": 1}, "", "0", "  padded \t\n", "\u00a0x"):
+        yield install("DokuWiki", f"superuser {value!r}", {"superuser": value})
+    for value in (True, "true", "false", "0", 0, 1, "", False, None):
+        yield install("Laravel", f"database_create {value!r}", {"database_create": value})
+    yield install("Laravel", "a new database without a name", {"database_name": "", "database_user": "0", "database_password": ""})
+    yield install("Laravel", "the name holds the prefix of the user", {"database_name": "alice_shop", "database_user": "alice_shop"}, differs={
+        name: "PHP creates the database alice_shop and gives the application the name alice_alice_shop" for name in ("calls", f"{ROOT}/.env")
+    })
+    yield install("Laravel", "a field that is none", {"other": "x", "webapp_php_version": "7.4"})
+    yield install("Laravel", "a PHP version that is none", {"php_version": "9.9; id"})
+    for app in ("Laravel", "WordPress"):
+        yield install(app, "no database left", user={"DATABASES": "2"})
+    yield install("Laravel", "unlimited databases", user={"DATABASES": "unlimited"})
+    # The site
+    yield install("DokuWiki", "an address behind NAT", domain={"IP": "203.0.113.7"}, **{"data/ips/192.0.2.10": "NAT='203.0.113.7'\n", "data/ips/192.0.2.9": "NAT='203.0.113.77'\n"})
+    yield install("DokuWiki", "an address the panel does not know", domain={"IP": "203.0.113.7"})
+    for count in (1, 3, 4):
+        yield install("WordPress", f"{count} redirects", redirects=str(count))
+        yield install("DokuWiki", f"{count} redirects", redirects=str(count), differs={"calls": "PHP sends a Content-Type with the GET after a redirect, which has no content"})
+    yield install("DokuWiki", "the download has another name", **{
+        "answers/wget": '2026-01-02 URL:https://a.example/x [12/12] -> "{dir}/' + ROOT + '/dokuwiki-stable.tgz.1" [1]\n', f"{ROOT}/dokuwiki-stable.tgz.1": "archive\n",
+    })
+    yield install("DokuWiki", "the download is not there", **{"answers/wget": '2026-01-02 URL:https://a.example/x [12/12] -> "{dir}/gone" [1]\n'})
+    without = install("Laravel", "without the upload folder")
+    del without["files"]["web-app/storage/app/files/uploads"]
+    yield without
+
+
 def cases():
     yield from app_cases()
     yield from option_cases()
+    yield from run_cases()
