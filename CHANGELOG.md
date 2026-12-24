@@ -6,6 +6,16 @@ All notable changes to ArcPanel are listed here. ArcPanel is based on HestiaCP 1
 
 Changes that are not released yet are in `changelog/unreleased/` of each release line.
 
+## 2.3.3 — 2026-12-24
+
+### Fixed
+
+- Adding a PHP version, Docker, the web terminal or a system package works again when an APT repository changes the label it publishes, as the PHP repository of Ondřej Surý for Ubuntu did.
+- A refused or failed form no longer keeps a two-factor key, the value of a stored secret or a private key in the session on the server.
+- With "Hide the system administrator" on, the account page of the system administrator and `GET /api/v2/users/{user}` answer 404 to other administrators. The lists already left the account out.
+- The malware scan reports every finding of a domain again. A PHP file with an octal escape above 255, such as `\545`, hid the findings of all files of its domain while the scan still ended as done.
+- The search page and the search of the command palette no longer answer with a server error when the address holds a list in place of the text.
+
 ## 2.3.2 — 2026-12-23
 
 ### Security
