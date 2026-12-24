@@ -12,8 +12,10 @@ and file contents is the folder that holds the files. SHARED holds the files tha
 suite has, prepare(src) changes the copy of the sources for it, and CLOCK = False says that no
 answer holds the time. HEX = True writes every file and answer as hex, so that no antivirus takes
 the recordings for what their samples show. MASK names the keys of the JSON answer whose numbers
-belong to the run, such as an inode; they are recorded as 0. around(root) gives a context manager for each run, whose value is added
-to the environment of the PHP program and not recorded. A file is its text, or a dict with text or
+belong to the run, such as an inode; they are recorded as 0. MAIL names the files that hold a
+message, which the replay compares by its headers and decoded parts, and canonical(result) gives
+what --compare looks at besides the answer. around(root) gives a context manager for each run, whose value is added to the
+environment of the PHP program and not recorded. A file is its text, or a dict with text or
 hex, mode and mtime; {"dir": True} is an empty folder, {"link": TARGET} a symbolic link.
 """
 
@@ -230,6 +232,7 @@ def record(name, out):
         "php": version,
         "tool": suite.TOOL,
         **({"mask": suite.MASK} if hasattr(suite, "MASK") else {}),
+        **({"mail": suite.MAIL} if hasattr(suite, "MAIL") else {}),
         **({"shared": shared} if shared else {}),
         "cases": cases,
     }
@@ -243,21 +246,25 @@ def compare(name, tool):
     suite = importlib.import_module(f"cases.{name}")
     if not hasattr(suite, "generated"):
         return 0
+    if hasattr(suite, "prepare"):
+        suite.prepare(SRC)
     seed = int(os.environ.get("RECORD_SEED", time.time()))
     command = php_command(suite)
     todo = list(suite.generated(random.Random(seed)))
     count, different = len(todo), 0
     with ThreadPoolExecutor(WORKERS) as pool:
         own = lambda args: [tool, *suite.TOOL, *args]
+        more = getattr(suite, "canonical", lambda _: None)
         both = pool.map(lambda case: run_pair(command, own, case, suite), todo)
         for case, (php, rust) in zip(todo, both):
             masked = case.get("differs", [])
-            if answer(php, masked) == answer(rust, masked):
+            if answer(php, masked) == answer(rust, masked) and more(php) == more(rust):
                 continue
             different += 1
             if different <= 20:
-                found = {"case": case, "php": answer(php, []), "rust": answer(rust, [])}
-                print(json.dumps(found, default=repr)[:2000])
+                shown_case = {key: value for key, value in case.items() if key != "files"} if more(php) else case
+                found = {"case": shown_case, "php": [answer(php, []), more(php)], "rust": [answer(rust, []), more(rust)]}
+                print(json.dumps(found, default=repr)[:3000])
     print(f"{name}: seed {seed}, {count} generated cases, {different} different")
     return different
 
