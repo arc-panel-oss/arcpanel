@@ -28,7 +28,7 @@ info:
     2. **Access key in one field:** `hash` set to `ACCESS_KEY:SECRET_KEY`.
     3. **Legacy, deprecated:** `user` (the admin user) and `password`, or `hash` set to a legacy API key of `v-generate-api-key`.
 
-    An access key of the admin without permission sets may run every command. Any other key runs only the commands of its permission sets (`PERMISSIONS` of the key). For the key of a user other than the admin, the user argument of the command must be the key's user (`x-arcpanel-user-arg` names its position; commands written in PHP have none).
+    An access key of the admin without permission sets may run every command. Any other key runs only the commands of its permission sets (`PERMISSIONS` of the key). For the key of a user other than the admin, the user argument of the command must be the key's user (`x-arcpanel-user-arg` names its position).
 
     ## Responses
 
@@ -5604,6 +5604,9 @@ paths:
         | `arg2` | `DOMAIN` | yes |
         | `arg3` | `APP` | yes |
         | `arg4` | `OPTIONS_FILE` | yes |
+
+        **User argument:** with the access key of a user other than the admin, `arg1` must be the key's user.
+      x-arcpanel-user-arg: 1
       requestBody:
         required: true
         content:
@@ -22705,6 +22708,9 @@ paths:
         | `arg2` | `DOMAIN` | yes |
         | `arg3` | `APP` | yes |
         | `arg4` | `FORMAT` | no |
+
+        **User argument:** with the access key of a user other than the admin, `arg1` must be the key's user.
+      x-arcpanel-user-arg: 1
       requestBody:
         required: true
         content:
@@ -29321,6 +29327,9 @@ paths:
         | `arg3` | `domain` | no |
         | `arg4` | `app` | no |
         | `arg5`…`arg13` | `options` | no |
+
+        **User argument:** with the access key of a user other than the admin, `arg2` must be the key's user.
+      x-arcpanel-user-arg: 2
       requestBody:
         required: true
         content:
