@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # The bash fast path of parse_object_kv_list (func/main.sh) loads the same
-# variables as the PHP parser for the object lines the commands write, and
-# leaves every other line to the PHP parser. Run as root on a test server.
+# variables as the strict parser for the object lines the commands write, and
+# leaves every other line to the strict parser. Run as root on a test server.
 
 if [ "${PATH#*/usr/local/arcpanel/bin*}" = "$PATH" ]; then
     . /etc/profile.d/arcpanel.sh
@@ -26,7 +26,7 @@ loaded() {
     )
 }
 
-@test "simple lines load the same variables as the PHP parser" {
+@test "simple lines load the same variables as the strict parser" {
     local line
     for line in \
         "DOMAIN='example.com' IP='192.0.2.1' ALIAS='www.example.com mail.example.com' SSL='no' SUSPENDED=''" \
@@ -36,19 +36,19 @@ loaded() {
         "LANGVAL='é ü 中'"; do
         run _parse_object_kv_list_simple "$line"
         assert_success
-        assert_equal "$(loaded _parse_object_kv_list_simple "$line")" "$(loaded _parse_object_kv_list_php "$line")"
+        assert_equal "$(loaded _parse_object_kv_list_simple "$line")" "$(loaded _parse_object_kv_list_strict "$line")"
     done
 }
 
-@test "reserved keys are skipped and BACKUP stays allowed, as in the PHP parser" {
+@test "reserved keys are skipped and BACKUP stays allowed, as in the strict parser" {
     local line="PATH='/tmp/evil' IFS='x' BASH_FUNC_x='y' BACKUP='u.2026.tar' KEEP='1'"
-    assert_equal "$(loaded _parse_object_kv_list_simple "$line")" "$(loaded _parse_object_kv_list_php "$line")"
+    assert_equal "$(loaded _parse_object_kv_list_simple "$line")" "$(loaded _parse_object_kv_list_strict "$line")"
     run bash -c "export ARCPANEL=$ARCPANEL; source \$ARCPANEL/func/main.sh; _parse_object_kv_list_simple \"$line\"; echo \"\$PATH|\$BACKUP|\$KEEP\""
     refute_output --partial '/tmp/evil'
     assert_output --partial '|u.2026.tar|1'
 }
 
-@test "lines outside the simple form go to the PHP parser" {
+@test "lines outside the simple form go to the strict parser" {
     local line
     for line in "K=abc" "K='a'b" "K=a\ b" "1K='x'" "K='open" "__kv_rest='x'" "LC_ALL='C' N='1'" "K='a'	L='b'"$'\n'"M='c'"; do
         if [[ "$line" == "K='a'	L='b'"* ]]; then
@@ -60,6 +60,6 @@ loaded() {
         run _parse_object_kv_list_simple "$line"
         assert_failure 1
     done
-    # parse_object_kv_list still accepts them through PHP
+    # parse_object_kv_list still accepts them through the strict parser
     assert_equal "$(loaded parse_object_kv_list "K=a\ b")" "K=a b"
 }

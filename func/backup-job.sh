@@ -15,7 +15,6 @@
 BJ_DIR="$ARCPANEL/data/backup/jobs"
 BJ_RUNS="$ARCPANEL/data/backup/runs"
 BJ_SLOTS="$ARCPANEL/data/backup/slots"
-BJ_SCHEDULE_HELPER="$ARCPANEL/func/backup-schedule.php"
 
 # A whole run starts as a job (E15)
 # shellcheck source=/usr/local/arcpanel/func/job.sh
@@ -120,17 +119,17 @@ bj_tz() {
 	echo "${tz:-UTC}"
 }
 
-bj_schedule_php() {
-	ARC_TZ="$(bj_tz)" "$ARCPANEL_PHP" "$BJ_SCHEDULE_HELPER" "$@"
+bj_schedule_tool() {
+	ARC_TZ="$(bj_tz)" "$ARCPANEL_TOOL" backup-schedule "$@"
 }
 
 bj_schedule_valid() {
-	[[ "$1" =~ ^[a-z]+:[0-9\ \*,/:-]{1,120}$ ]] && bj_schedule_php valid "$1" 2> /dev/null
+	[[ "$1" =~ ^[a-z]+:[0-9\ \*,/:-]{1,120}$ ]] && bj_schedule_tool valid "$1" 2> /dev/null
 }
 
 # bj_next SCHEDULE FROM: the epoch of the first run after FROM
 bj_next() {
-	bj_schedule_php next "$1" "$2" 1 2> /dev/null | cut -f1
+	bj_schedule_tool next "$1" "$2" 1 2> /dev/null | cut -f1
 }
 
 # Exit unless SCOPE is all, packages:A,B or users:X,Y of existing objects

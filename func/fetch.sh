@@ -7,7 +7,7 @@
 #                                                                           #
 # A fetch downloads one URL into a folder of a user's home. curl runs as    #
 # the user, so permissions and the disk quota apply; the address of every   #
-# hop is checked first (func/fetch.php) and curl is pinned to it. Records:  #
+# hop is checked first (arcpanel-tool) and curl is pinned to it. Records:   #
 #   $ARCPANEL/data/users/USER/fetches/ID.conf      the state, one line      #
 #   $ARCPANEL/data/users/USER/fetches/ID.request   URL, headers and         #
 #                                                 credentials (root, 0600) #
@@ -15,7 +15,6 @@
 #                                                                           #
 #===========================================================================#
 
-FETCH_HELPER="$ARCPANEL/func/fetch.php"
 FETCH_KEYS="ID URL DIR NAME ON_CONFLICT PRIVATE STATUS BYTES TOTAL ERROR HTTP CREATED START END UNIT PID TEMP JOB"
 # Fetches that run at once per account, and that wait or run at most (D8)
 FETCH_RUNNING_MAX=3
@@ -153,8 +152,8 @@ fetch_bytes() {
 	esac
 }
 
-fetch_php() {
-	"$ARCPANEL_PHP" "$FETCH_HELPER" "$@"
+fetch_tool() {
+	"$ARCPANEL_TOOL" fetch "$@"
 }
 
 # Addresses of the server itself, refused like private ones (§6.4)

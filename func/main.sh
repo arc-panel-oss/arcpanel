@@ -37,7 +37,7 @@
 if [[ -z "${ARCPANEL_RESERVED_CONF_KEYS+x}" ]]; then
 	ARCPANEL_RESERVED_CONF_KEYS=' PATH IFS CDPATH ENV BASH_ENV PS1 PS2 PS3 PS4 PROMPT_COMMAND LD_PRELOAD LD_LIBRARY_PATH LD_AUDIT TMPDIR SHELLOPTS BASHOPTS BASH_XTRACEFD GLOBIGNORE FIGNORE HISTFILE'
 	ARCPANEL_RESERVED_CONF_KEYS+=' ARCPANEL BIN HOMEDIR BACKUP USER_DATA WEBTPL MAILTPL DNSTPL RRD SENDMAIL'
-	ARCPANEL_RESERVED_CONF_KEYS+=' ARCPANEL_INSTALL_DIR ARCPANEL_COMMON_DIR ARCPANEL_BACKUP ARCPANEL_PHP ARCPANEL_GIT_REPO'
+	ARCPANEL_RESERVED_CONF_KEYS+=' ARCPANEL_INSTALL_DIR ARCPANEL_COMMON_DIR ARCPANEL_BACKUP ARCPANEL_PHP ARCPANEL_TOOL ARCPANEL_GIT_REPO'
 	ARCPANEL_RESERVED_CONF_KEYS+=' ARCPANEL_THEMES ARCPANEL_THEMES_CUSTOM SCRIPT CHECK_RESULT_CALLBACK user'
 	ARCPANEL_RESERVED_CONF_KEYS+=' OK E_ARGS E_INVALID E_NOTEXIST E_EXISTS E_SUSPENDED E_UNSUSPENDED E_INUSE'
 	ARCPANEL_RESERVED_CONF_KEYS+=' E_LIMIT E_PASSWORD E_FORBIDEN E_DISABLED E_PARSING E_DISK E_LA E_CONNECT'
@@ -106,6 +106,8 @@ ARCPANEL_INSTALL_DIR="$ARCPANEL/install/deb"
 ARCPANEL_COMMON_DIR="$ARCPANEL/install/common"
 ARCPANEL_BACKUP="/root/arcpanel_backups/$(date +%d%m%Y%H%M)"
 ARCPANEL_PHP="$ARCPANEL/php/bin/php"
+# Helpers of the commands (E54); a binary of the arcpanel package
+ARCPANEL_TOOL="$ARCPANEL/libexec/arcpanel-tool"
 USER_DATA=$ARCPANEL/data/users/$user
 WEBTPL=$ARCPANEL/data/templates/web
 MAILTPL=$ARCPANEL/data/templates/mail
@@ -490,162 +492,15 @@ parse_object_kv_list_non_eval() {
 	IFS="$OLD_IFS"
 }
 
-# Check if a object string with key values pairs has the correct format and load it afterwards
-_parse_object_kv_list_php() {
+# Check if a object string with key values pairs has the correct format and load it afterwards.
+# The strict parser is `arcpanel-tool parse-conf`: it knows quoted, bare and escaped values.
+_parse_object_kv_list_strict() {
 	local str check_status validated_output
 	local IFS=$'\n'
 
 	str=${@//$'\n'/ }
 	validated_output=$(
-		"$ARCPANEL_PHP" -- "$str" "$ARCPANEL_RESERVED_CONF_KEYS" "$ARCPANEL_OBJECT_KEY_EXCEPTIONS" << 'EOPHP'
-<?php
-declare(strict_types=1);
-
-// Supported syntax:
-//   KEY1='value1' KEY2='value with spaces' KEY3=''
-//   KEY=value
-//   KEY=value\ with\ spaces
-//   KEY=ab\ c'de f'ghi
-//   KEY=
-//   KEY= KEY2=value
-//   KEY='abc'def
-//   KEY=abc''
-//   KEY=\'
-//   KEY=\\
-//
-// Notes:
-// - Key names must match: [a-zA-Z][a-zA-Z0-9_]*
-// - Inside single quotes, every character is literal except the closing single quote.
-// - Outside single quotes, backslash escapes the next character.
-function fail(string $message): never
-{
-    fwrite(STDERR, $message . PHP_EOL);
-    exit(2);
-}
-
-if ($argc < 2) {
-    fail('Usage: php '.$argv[0].' "KEY=\'value\' KEY2=value"');
-}
-
-$unparsed = ($argv[1]);
-$reserved = preg_split('/\s+/', trim($argv[2] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
-$exceptions = preg_split('/\s+/', trim($argv[3] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
-if (!is_array($reserved)) {
-    $reserved = [];
-}
-if (!is_array($exceptions)) {
-    $exceptions = [];
-}
-$result = [];
-
-while ($unparsed !== '') {
-    $unparsed = ltrim($unparsed);
-    if ($unparsed === '') {
-        break;
-    }
-
-    $key_name_extracted = preg_match('/^([a-zA-Z][a-zA-Z0-9_]*)=/', $unparsed, $m);
-
-    if ($key_name_extracted !== 1) {
-		// example: `eval(code)=123`
-        fail('Invalid key value format. Could not extract key name from: ' . $unparsed);
-    }
-
-    $key_name = $m[1];
-    $unparsed = substr($unparsed, strlen($m[0]));
-    $skip_reserved = !in_array($key_name, $exceptions, true)
-        && (in_array($key_name, $reserved, true) || strpos($key_name, 'BASH_FUNC_') === 0);
-
-    $key_value = '';
-    $is_in_quote = false;
-
-    while (true) {
-        if ($is_in_quote) {
-            // Inside single quotes, only a single quote is special.
-            $pos = strpos($unparsed, "'");
-
-            if ($pos === false) {
-				// example: `KEY='value` (missing closing quote)
-                fail('Invalid key value format. No closing quote for key: ' . $key_name . ' in: ' . $unparsed);
-            }
-
-            $key_value .= substr($unparsed, 0, $pos);
-            $unparsed = substr($unparsed, $pos + 1);
-            $is_in_quote = false;
-
-            if ($unparsed === '') {
-				// parsing complete
-                break;
-            }
-            continue;
-        }
-
-        // Outside single quotes, whitespace, single quote, and backslash are special.
-        $match = preg_match('/\s|\'|\\\\/u', $unparsed, $m, PREG_OFFSET_CAPTURE);
-        if ($match !== 1) {
-            // No more special chars; rest of string is the value.
-            $key_value .= $unparsed;
-            $unparsed = '';
-            break;
-        }
-
-        $matched_char = $m[0][0];
-        $pos = $m[0][1];
-
-        // Add everything before the matched special character.
-        $key_value .= substr($unparsed, 0, $pos);
-		$unparsed = substr($unparsed, $pos + strlen($matched_char));
-
-        if ($matched_char === "'") {
-            if ($unparsed === '') {
-				// example: `KEY='` - missing closing quote. nearest legal alternative is `KEY=''`
-                fail('Invalid key value format. No closing quote for key: ' . $key_name);
-            }
-            $is_in_quote = true;
-            continue;
-        }
-        if ($matched_char === '\\') {
-			if($unparsed === '') {
-				// example: `KEY=foo\`
-                fail('Invalid key value format. Escape character cannot be the last character in value for key: ' . $key_name . ' in: ' . $unparsed);
-            }
-
-            // Backslash escapes the next character verbatim
-			$next_char = mb_substr($unparsed, 0, 1, 'UTF-8'); // remember multi-byte unicode support, æøåÆØÅ
-			$key_value .= $next_char;
-			$unparsed = substr($unparsed, strlen($next_char));
-            continue;
-        }
-
-        // Matched whitespace: end of this key-value pair.
-        $unparsed = ltrim($unparsed);
-        break;
-    }
-    if ($skip_reserved) {
-        continue;
-    }
-    if (array_key_exists($key_name, $result)) {
-        $msg = 'Warning: Duplicate key name: ' . $key_name . '. ';
-
-        if ($result[$key_name] === $key_value) {
-            $msg .= 'value is identical.';
-        } else {
-            $msg .= var_export([
-                'old_value' => $result[$key_name],
-                'new_value' => $key_value,
-            ], true);
-        }
-        fwrite(STDERR, $msg . PHP_EOL);
-    }
-    $result[$key_name] = $key_value;
-}
-$assignments = [];
-foreach ($result as $k => $v) {
-    $v_quoted = "'" . strtr($v, ["'" => "'\\''"]) . "'";
-    $assignments[] = "$k=$v_quoted";
-}
-echo implode(' ', $assignments);
-EOPHP
+		"$ARCPANEL_TOOL" parse-conf "$str" "$ARCPANEL_RESERVED_CONF_KEYS" "$ARCPANEL_OBJECT_KEY_EXCEPTIONS"
 	)
 	check_status=$?
 	check_result "$check_status" "Invalid object format: ${str}" "$E_INVALID"
@@ -655,9 +510,9 @@ EOPHP
 # Fast path of parse_object_kv_list for the lines the v-* commands write:
 # only KEY='value' pairs (no quote in a value, no backslash escapes) separated
 # by blanks. The pairs are checked first and loaded only when the whole line
-# matches, with the reserved-key rules of the PHP parser; any other line
-# returns 1 and goes to the PHP parser. A PHP process per object made lists
-# of records cost ~15 ms a row.
+# matches, with the reserved-key rules of the strict parser; any other line
+# returns 1 and goes to the strict parser. No process is started per object, so
+# that lists of records stay fast.
 _parse_object_kv_list_simple() {
 	local LC_ALL=C
 	local __kv_rest __kv_i __kv_key __kv_blank=$' \t'
@@ -667,7 +522,7 @@ _parse_object_kv_list_simple() {
 	while [[ -n "${__kv_rest//[${__kv_blank}]/}" ]]; do
 		[[ "$__kv_rest" =~ $__kv_re ]] || return 1
 		__kv_key=${BASH_REMATCH[1]}
-		# Keys that would land in this function's own variables go to PHP
+		# Keys that would land in this function's own variables go to the strict parser
 		if [[ "$__kv_key" == __kv_* || "$__kv_key" == LC_ALL ]]; then
 			return 1
 		fi
@@ -686,7 +541,7 @@ _parse_object_kv_list_simple() {
 }
 
 parse_object_kv_list() {
-	_parse_object_kv_list_simple "$@" || _parse_object_kv_list_php "$@"
+	_parse_object_kv_list_simple "$@" || _parse_object_kv_list_strict "$@"
 }
 
 # Check if object is supended
@@ -1156,13 +1011,13 @@ is_alias_format_valid() {
 	done
 }
 
-# The checks below give their value to PHP after "--": without it PHP reads a
-# value that starts with "-" as its own option. Only the answer "0" passes.
+# The checks below ask arcpanel-tool, which prints 0 for a valid value and 1
+# for another. Only the answer "0" passes, so a missing answer is a refusal.
 
 # IP format validator
 is_ip_format_valid() {
 	object_name=${2-ip}
-	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ? 0 : 1);' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check ip4 "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
@@ -1171,14 +1026,14 @@ is_ip_format_valid() {
 # IPv6 format validator
 is_ipv6_format_valid() {
 	object_name=${2-ipv6}
-	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) ? 0 : 1);' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check ip6 "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
 }
 
 is_ip46_format_valid() {
-	valid=$($ARCPANEL_PHP -r '$ip=$argv[1]; echo (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_IPV6) ? 0 : 1);' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check ip "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid IP format :: $1"
 	fi
@@ -1186,7 +1041,7 @@ is_ip46_format_valid() {
 
 is_ipv4_cidr_format_valid() {
 	object_name=${2-ip}
-	valid=$($ARCPANEL_PHP -r '[$ip, $net] = [...explode("/", $argv[1]), "32"]; echo (preg_match("/^(\d{1,3}\.){3}\d{1,3}$/", $ip) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) && is_numeric($net) && $net >= 0 && $net <= 32) ? 0 : 1;' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check ip4-cidr "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
@@ -1194,7 +1049,7 @@ is_ipv4_cidr_format_valid() {
 
 is_ipv6_cidr_format_valid() {
 	object_name=${2-ipv6}
-	valid=$($ARCPANEL_PHP -r '$cidr=$argv[1]; list($ip, $netmask) = [...explode("/", $cidr), 128]; echo ((filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) && $netmask <= 128) ? 0 : 1);' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check ip6-cidr "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
@@ -1204,21 +1059,7 @@ is_ipv6_cidr_format_valid() {
 # and bans)
 is_ip_cidr_format_valid() {
 	object_name=${2-ip}
-	valid=$($ARCPANEL_PHP -r '
-		$parts = explode("/", $argv[1]);
-		if (count($parts) > 2) { exit("1"); }
-		[$ip, $net] = [$parts[0], $parts[1] ?? null];
-		if (str_contains($ip, ":")) {
-			$max = 128;
-			$ok = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false;
-		} else {
-			$max = 32;
-			$ok = preg_match("/^(\d{1,3}\.){3}\d{1,3}$/", $ip) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false;
-		}
-		if ($ok && $net !== null) {
-			$ok = ctype_digit($net) && (int) $net <= $max;
-		}
-		echo $ok ? 0 : 1;' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check ip-cidr "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
@@ -1230,23 +1071,7 @@ is_access_key_ips_format_valid() {
 	if [ -z "$1" ]; then
 		return 0
 	fi
-	valid=$($ARCPANEL_PHP -r '
-		$list = explode(",", $argv[1]);
-		if (count($list) > 20 || count($list) !== count(array_unique($list))) {
-			exit("1");
-		}
-		foreach ($list as $entry) {
-			$parts = explode("/", $entry);
-			$ip = filter_var($parts[0], FILTER_VALIDATE_IP);
-			if (count($parts) > 2 || $ip === false) {
-				exit("1");
-			}
-			$max = str_contains($ip, ":") ? 128 : 32;
-			if (count($parts) === 2 && (! ctype_digit($parts[1]) || (int) $parts[1] > $max)) {
-				exit("1");
-			}
-		}
-		echo "0";' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check key-ips "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid allowed IP list :: $1"
 	fi
@@ -1268,28 +1093,7 @@ is_access_key_expiry_valid() {
 # Whether the address IP is in LIST, a comma list of addresses and CIDR
 # networks of an access key (E43 B6)
 is_ip_in_access_key_list() {
-	$ARCPANEL_PHP -r '
-		$ip = @inet_pton($argv[1]);
-		if ($ip === false) {
-			exit(1);
-		}
-		foreach (explode(",", $argv[2]) as $entry) {
-			$parts = explode("/", trim($entry), 2);
-			$net = @inet_pton($parts[0]);
-			if ($net === false || strlen($net) !== strlen($ip)) {
-				continue;
-			}
-			$bits = isset($parts[1]) ? (int) $parts[1] : strlen($net) * 8;
-			$bytes = intdiv($bits, 8);
-			$rest = $bits % 8;
-			if (substr($ip, 0, $bytes) !== substr($net, 0, $bytes)) {
-				continue;
-			}
-			if ($rest === 0 || ((ord($ip[$bytes]) ^ ord($net[$bytes])) & (0xff << (8 - $rest)) & 0xff) === 0) {
-				exit(0);
-			}
-		}
-		exit(1);' -- "$1" "$2"
+	"$ARCPANEL_TOOL" check in-key-list "$1" "$2"
 }
 
 # Restrictions of an access key, after its secret was checked (E43 B6): an
@@ -1308,7 +1112,7 @@ check_access_key_restrictions() {
 
 is_netmask_format_valid() {
 	object_name=${2-netmask}
-	valid=$($ARCPANEL_PHP -r '$netmask=$argv[1]; echo (preg_match("/^(128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)\.(0|128|192|224|240|248|252|254|255)/", $netmask) ? 0 : 1);' -- "$1")
+	valid=$("$ARCPANEL_TOOL" check netmask "$1")
 	if [ "$valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid $object_name :: $1"
 	fi
@@ -1505,42 +1309,33 @@ is_dbuser_format_valid() {
 
 # DNS record type validator
 is_dns_type_format_valid() {
-	is_valid=$(
-		$ARCPANEL_PHP -- "$1" << 'EOPHP'
-	<?php
-	$type = $argv[1];
-	$known_types = array("A","AAAA","NS","CNAME","MX","TXT","SRV","DNSKEY",
-	"KEY","IPSECKEY","PTR","SPF","TLSA","CAA","DS");
-	echo in_array($type, $known_types, true) ? "0" : "1";
-EOPHP
-	)
-	if [ "$is_valid" -ne 0 ]; then
+	is_valid=$("$ARCPANEL_TOOL" check dns-type "$1")
+	if [ "$is_valid" != "0" ]; then
 		check_result "$E_INVALID" "invalid dns record type format :: $1"
 	fi
 }
 
 # DNS record validator
 is_dns_record_format_valid() {
+	local verdict
 	is_no_new_line_format "$1"
 
-	json_from_php=$(
-		$ARCPANEL_PHP "$ARCPANEL/func/internal/dns_record_validator.php" "$1" "$rtype" "$priority"
-	)
+	verdict=$("$ARCPANEL_TOOL" check-dns "$1" "$rtype" "$priority")
 	check_result $? "dns record validation failed :: $1" "$E_INVALID"
 
-	is_valid=$(jq -er '.valid' <<< "$json_from_php")
+	is_valid=$(jq -er '.valid' <<< "$verdict")
 	if [ $? -ne 0 ]; then
 		check_result "$E_INVALID" "dns record validation failed :: $1"
 	fi
 	if [ "$is_valid" != 'true' ]; then
-		error_message=$(jq -r '.error_message // "invalid dns record format"' <<< "$json_from_php")
+		error_message=$(jq -r '.error_message // "invalid dns record format"' <<< "$verdict")
 		check_result "$E_INVALID" "$error_message :: $1"
 	fi
-	cleaned_record=$(jq -r '.cleaned_record // empty' <<< "$json_from_php")
+	cleaned_record=$(jq -r '.cleaned_record // empty' <<< "$verdict")
 	if [ -n "$cleaned_record" ]; then
 		dvalue="$cleaned_record"
 	fi
-	updated_priority=$(jq -r '.new_priority // empty' <<< "$json_from_php")
+	updated_priority=$(jq -r '.new_priority // empty' <<< "$verdict")
 	if [ -n "$updated_priority" ]; then
 		priority="$updated_priority"
 	fi
@@ -1647,8 +1442,8 @@ is_notification_topic_valid() {
 
 # User notification body validator. NOTICE is rendered client-side with
 # Alpine's x-html (raw HTML), and its actual sanitization is done by
-# func/internal/sanitize_html.php (Symfony HtmlSanitizer allow-list) before
-# it's stored. This just guards the flat-file notifications.conf format,
+# arcpanel-tool sanitize-html (an allow-list of elements and attributes)
+# before it's stored. This just guards the flat-file notifications.conf format,
 # which breaks if a value spans multiple lines or is unreasonably large.
 is_notification_notice_valid() {
 	local str="$1"

@@ -24,7 +24,7 @@ source_conf "$ARCPANEL/conf/arcpanel.conf"
 
 # NOTICE is rendered client-side as raw HTML, so it's run through an
 # allow-list sanitizer before anything else touches it.
-notice=$("$ARCPANEL_PHP" "$ARCPANEL/func/internal/sanitize_html.php" "$3" | sed "s/'/%quote%/g")
+notice=$("$ARCPANEL_TOOL" sanitize-html "$3" | sed "s/'/%quote%/g")
 
 #----------------------------------------------------------#
 #                    Verifications                         #
