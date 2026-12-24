@@ -10,8 +10,10 @@ name of a file, or `files` for all), with the reason; instead: texts of PHP in t
 the run and what the tool has in their place (from, to, why). `{dir}` in args, env, stdin
 and file contents is the folder that holds the files. SHARED holds the files that every case of a
 suite has, prepare(src) changes the copy of the sources for it, and CLOCK = False says that no
-answer holds the time. around(root) gives a context manager for each run, whose value is added to
-the environment of the PHP program and not recorded. A file is its text, or a dict with text or
+answer holds the time. HEX = True writes every file and answer as hex, so that no antivirus takes
+the recordings for what their samples show. MASK names the keys of the JSON answer whose numbers
+belong to the run, such as an inode; they are recorded as 0. around(root) gives a context manager for each run, whose value is added
+to the environment of the PHP program and not recorded. A file is its text, or a dict with text or
 hex, mode and mtime; {"dir": True} is an empty folder, {"link": TARGET} a symbolic link.
 """
 
@@ -21,6 +23,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -46,9 +49,11 @@ def raw(value):
     return value.encode()
 
 
-def shown(data):
+def shown(data, suite=None):
     """Bytes as text, or as hex when they are no UTF-8."""
     try:
+        if data and getattr(suite, "HEX", False):
+            return {"hex": data.hex()}
         return data.decode()
     except UnicodeDecodeError:
         return {"hex": data.hex()}
@@ -77,7 +82,7 @@ def write_files(root, files):
         os.utime(path, (mtime, mtime))
 
 
-def read_files(root):
+def read_files(root, suite=None):
     found = {}
     for path in sorted(root.rglob("*")):
         name = str(path.relative_to(root))
@@ -90,7 +95,7 @@ def read_files(root):
             entry["dir"] = True
         else:
             data = path.read_bytes().replace(str(root).encode(), MARK.encode())
-            text = shown(data)
+            text = shown(data, suite)
             entry.update(text if isinstance(text, dict) else {"text": text})
         found[name] = entry
     return found
@@ -103,7 +108,7 @@ def run(command, case, suite):
         try:
             fill = lambda value: raw(value).replace(MARK.encode(), str(root).encode())
             write_files(root, {**getattr(suite, "SHARED", {}), **case.get("files", {})})
-            before = read_files(root)
+            before = read_files(root, suite)
             start = int(time.time())
             stdin = case.get("stdin", "")
             stdin = stdin(start) if callable(stdin) else stdin
@@ -122,8 +127,11 @@ def run(command, case, suite):
                 continue
             # The copy of the sources stands for the installed panel
             hide = lambda data: shown(
-                data.replace(str(root).encode(), MARK.encode()).replace(SRC.encode(), b"/usr/local/arcpanel")
+                data.replace(str(root).encode(), MARK.encode()).replace(SRC.encode(), b"/usr/local/arcpanel"),
+                suite,
             )
+            for key in getattr(suite, "MASK", []):
+                done.stdout = re.sub(rf'"{key}":\d+'.encode(), f'"{key}":0'.encode(), done.stdout)
             return {
                 "now": start,
                 "stdin": stdin,
@@ -131,7 +139,7 @@ def run(command, case, suite):
                 "stdout": hide(done.stdout),
                 "stderr": hide(done.stderr),
                 "code": done.returncode,
-                "after": read_files(root),
+                "after": read_files(root, suite),
             }
         finally:
             shutil.rmtree(root)
@@ -175,7 +183,7 @@ def record(name, out):
     if hasattr(suite, "SHARED"):
         with tempfile.TemporaryDirectory(prefix="arc-tool-") as folder:
             write_files(pathlib.Path(folder), suite.SHARED)
-            shared = read_files(pathlib.Path(folder))
+            shared = read_files(pathlib.Path(folder), suite)
 
     def own(files):
         """The files that are not those of every case; their times do not count."""
@@ -198,7 +206,7 @@ def record(name, out):
         entry = {"name": case["name"], "args": [shown(raw(arg)) for arg in case["args"]]}
         for key, value in (("stdin", first["stdin"]), ("env", case.get("env"))):
             if value:
-                entry[key] = value if isinstance(value, dict) else shown(raw(value))
+                entry[key] = value if isinstance(value, dict) else shown(raw(value), suite)
         entry["now"] = first["now"]
         if first["before"]:
             entry["files"] = own(first["before"])
@@ -221,6 +229,7 @@ def record(name, out):
         "commit": os.environ["RECORD_COMMIT"],
         "php": version,
         "tool": suite.TOOL,
+        **({"mask": suite.MASK} if hasattr(suite, "MASK") else {}),
         **({"shared": shared} if shared else {}),
         "cases": cases,
     }
@@ -242,7 +251,8 @@ def compare(name, tool):
         own = lambda args: [tool, *suite.TOOL, *args]
         both = pool.map(lambda case: run_pair(command, own, case, suite), todo)
         for case, (php, rust) in zip(todo, both):
-            if answer(php, case.get("differs", [])) == answer(rust, case.get("differs", [])):
+            masked = case.get("differs", [])
+            if answer(php, masked) == answer(rust, masked):
                 continue
             different += 1
             if different <= 20:
