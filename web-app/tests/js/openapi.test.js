@@ -109,8 +109,10 @@ describe('userArgPosition', () => {
 		expect(userArgPosition('#!/bin/bash\n# options: [FORMAT]\n')).toBe(0);
 	});
 
-	it('ignores the //# header of PHP commands, as the API does', () => {
-		expect(userArgPosition('<?php\n//# options: USER DOMAIN\n')).toBe(0);
+	it('reads the //# header of PHP commands, as the API does', () => {
+		expect(userArgPosition('<?php\n//# options: USER DOMAIN\n')).toBe(1);
+		expect(userArgPosition('<?php\n//# options: action [user] [domain]\n')).toBe(2);
+		expect(userArgPosition('<?php\n//# options: [FORMAT]\n')).toBe(0);
 	});
 });
 
