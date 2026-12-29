@@ -69,6 +69,14 @@ sync_tree --delete \
 	"$SRC/web-app/" "$ARCPANEL/web-app/"
 sync_tree --ignore-existing "$SRC/web-app/storage/" "$ARCPANEL/web-app/storage/"
 
+# The files the panel serves: mirror the build (npm run build)
+if [ ! -f "$SRC/panel/public/build/manifest.json" ]; then
+	echo "dev-sync: panel/public/build is missing; run npm run build first" >&2
+	exit 1
+fi
+mkdir -p "$ARCPANEL/panel/public"
+sync_tree --delete "$SRC/panel/public/" "$ARCPANEL/panel/public/"
+
 # Libraries of the commands (E8): mirror the source, keep the vendor
 # directory that Composer installs on the server.
 mkdir -p "$ARCPANEL/lib"

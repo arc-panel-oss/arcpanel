@@ -1,5 +1,5 @@
 // Translations for scripts: <x-ap-i18n> prints the keys listed in
-// resources/js/i18n-keys.json for the current locale as a JSON data block
+// SCRIPT_KEYS (arcpanel-pages) for the current locale as a JSON data block
 // (#ap-i18n; the CSP runs no inline script, E39 W5 §9.2), read once into
 // window.__ap.i18n.
 

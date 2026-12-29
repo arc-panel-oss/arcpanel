@@ -424,10 +424,10 @@ teardown_file() {
 }
 
 @test "Panel app build ships hashed assets and fonts" {
-    run cat /usr/local/arcpanel/web-app/public/build/manifest.json
+    run cat /usr/local/arcpanel/panel/public/build/manifest.json
     assert_success
     assert_output --regexp '"app.css": "app\.[0-9a-f]{10}\.css"'
-    assert_file_exists /usr/local/arcpanel/web-app/public/build/fonts/inter-latin-400-normal.woff2
+    assert_file_exists /usr/local/arcpanel/panel/public/build/fonts/inter-latin-400-normal.woff2
 }
 
 @test "The services list shows the panel's own unit" {

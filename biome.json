@@ -14,6 +14,7 @@
 			"!**/vendor",
 			"!**/node_modules",
 			"!**/test-results",
+			"!test/contract/recorded",
 			"!**/test/test_helper",
 			"!**/install/deb/pga/phppgadmin",
 			"!**/templates/nocturne",

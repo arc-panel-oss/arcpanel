@@ -4,7 +4,7 @@
 import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const cssDir = new URL('../web-app/resources/css/', import.meta.url);
+const cssDir = new URL('../panel/resources/css/', import.meta.url);
 const checkedFiles = ['base.css', 'components.css'];
 
 const colourPattern =

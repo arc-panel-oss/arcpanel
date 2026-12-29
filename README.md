@@ -151,7 +151,8 @@ func/           shell libraries; ArcPanel adds tenancy.sh, ports.sh, hooks.sh, n
 install/        installers, default packages, templates, API permission sets, upgrade steps
 src/deb/        Debian packaging of the panel stack (arcpanel, arcpanel-nginx, arcpanel-php, web terminal)
 lib/            libraries of the commands: Quick Install, 2FA, mail wrapper, API script, locales, logos (moved from web/ in 2.0)
-web-app/        Laravel 13 panel app: ArcCommand, auth bridge, policies, services, Blade + Alpine, Vue islands, Pest and Vitest tests
+web-app/        Laravel 13 panel app: ArcCommand, auth bridge, policies, services, Blade, Pest tests
+panel/          Front-end sources of the panel (CSS, Alpine modules, Vue islands), their Vitest tests, and the files the panel serves
 test/           BATS suites, smoke script, Playwright e2e, dev-sync.sh (deploy a checkout to a test server)
 docs/api/       generated REST API documents (v1, v2) and their Swagger UI; user documentation is on arcpanel.org/docs
 build.js        esbuild + Lightning CSS build of the panel app assets

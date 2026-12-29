@@ -1,5 +1,5 @@
 /*
- * Stylesheet of the panel app (web-app/), built by build.js into
+ * Stylesheet of the panel app (panel/), built by build.js into
  * public/build/app.[hash].css (docs/design/05 §7).
  */
 @import "fonts.css";
