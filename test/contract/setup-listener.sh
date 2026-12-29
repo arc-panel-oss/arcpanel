@@ -4,7 +4,8 @@
 # Installs the arcpanel-web and arcpanel-tool binaries of a local arcpanel-rust build in
 # libexec/, the arcpanel-web.socket and arcpanel-web.service units, the plain allow-list, and a
 # second panel nginx server on a test-only port that sends every panel request to the socket of
-# arcpanel-web. The panel port keeps serving PHP. No package installs or enables any of this.
+# arcpanel-web. The panel port keeps serving PHP. The package holds the binaries and the units
+# too (E49 P3) but enables nothing; the units of this script in /etc win over them.
 #
 # Usage (as root): bash setup-listener.sh BIN_DIR [PORT]
 #   BIN_DIR  folder with the release binaries arcpanel-web and arcpanel-tool
@@ -17,7 +18,8 @@ set -euo pipefail
 ARCPANEL="${ARCPANEL:-/usr/local/arcpanel}"
 LIBEXEC="$ARCPANEL/libexec"
 CONF="$LIBEXEC/arcpanel-web.conf"
-ALLOW_LIST="$ARCPANEL/data/arcpanel/allow-list"
+PANEL="$ARCPANEL/panel"
+ALLOW_LIST="$PANEL/allow-list"
 NGINX_CONF="$ARCPANEL/nginx/conf/nginx.conf"
 VHOST="$ARCPANEL/nginx/conf/contract-listener.conf"
 INCLUDE_LINE="	include $VHOST; # E49 test listener"
@@ -34,7 +36,8 @@ if [ "${1:-}" = "--remove" ]; then
 	rm -f "$UNITS/arcpanel-web.socket" "$UNITS/arcpanel-web.service"
 	systemctl daemon-reload
 	sed -i "\#include $VHOST;#d" "$NGINX_CONF"
-	rm -f "$VHOST" "$CONF" "$ALLOW_LIST" "$LIBEXEC/arcpanel-web"
+	rm -f "$VHOST" "$CONF" "$ALLOW_LIST"
+	dpkg -S "$LIBEXEC/arcpanel-web" > /dev/null 2>&1 || rm -f "$LIBEXEC/arcpanel-web"
 	reload_nginx
 	echo "removed"
 	exit 0
@@ -52,18 +55,30 @@ install -d -m 755 "$LIBEXEC"
 install -o root -g root -m 755 "$BIN_DIR/arcpanel-web" "$LIBEXEC/arcpanel-web"
 install -o root -g root -m 755 "$BIN_DIR/arcpanel-tool" "$LIBEXEC/arcpanel-tool"
 
-# The allow-list as artisan arcpanel:allow-list builds it (BuildAllowList.php): every v-*
-# script of bin/ less the root-only commands, sorted; one name per line for arcpanel-web.
+[ -f "$PANEL/public/build/manifest.json" ] || {
+	echo "no built files in $PANEL/public (npm run build, then dev-sync.sh)" >&2
+	exit 1
+}
+
+# The translations, which the package brings from 4.0 on (E55 spec D12).
+rm -rf "$PANEL/lang"
+install -d -m 755 "$PANEL/lang"
+tmp="$(mktemp)"
+"$LIBEXEC/arcpanel-tool" i18n --locale-dir="$ARCPANEL/lib/locale" > "$tmp"
+for lang in $(jq -r 'keys[]' "$tmp"); do
+	jq --arg l "$lang" '.[$l]' "$tmp" > "$PANEL/lang/$lang.json"
+done
+chmod 644 "$PANEL"/lang/*.json
+rm -f "$tmp"
+
+# The allow-list: every v-* script of bin/ less the root-only commands, one name per line.
 ROOT_ONLY="$ARCPANEL/install/common/sudo/root-only"
 [ -f "$ROOT_ONLY" ] || {
 	echo "no list of root-only commands at $ROOT_ONLY" >&2
 	exit 1
 }
 tmp="$(mktemp)"
-find "$ARCPANEL/bin" -maxdepth 1 -type f -name 'v-*' -printf '%f\n' \
-	| grep -E '^v-[a-z0-9-]+$' \
-	| grep -vxF -f <(tr -d '\r' < "$ROOT_ONLY" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v -e '^$' -e '^#') \
-	| LC_ALL=C sort > "$tmp"
+"$LIBEXEC/arcpanel-tool" allow-list --bin="$ARCPANEL/bin" --root-only="$ROOT_ONLY" > "$tmp"
 install -o root -g "$WEB_USER" -m 640 "$tmp" "$ALLOW_LIST"
 rm -f "$tmp"
 
@@ -72,8 +87,12 @@ cat > "$CONF" << EOF
 INSTALL_DIR='$ARCPANEL'
 BIN_PATH='$ARCPANEL/bin'
 DATABASE='$ARCPANEL/data/arcpanel/arcpanel.sqlite'
+PANEL_DIR='$PANEL'
 ALLOW_LIST='$ALLOW_LIST'
 REQUEST_JOURNAL='/var/lib/arcpanel-web/api-requests'
+# The commands share the staging folders with the PHP app until E55 T4
+FILES_STAGING='$ARCPANEL/web-app/storage/app/files'
+DEPLOY_UPLOADS='$ARCPANEL/web-app/storage/app/deploy-uploads'
 EOF
 chown root:"$WEB_USER" "$CONF"
 chmod 640 "$CONF"
@@ -153,7 +172,7 @@ server {
 	listen              $PORT ssl;
 	$LISTEN_V6
 	server_name         _;
-	root                $ARCPANEL/web-app/public;
+	root                $PANEL/public;
 	error_page          497 https://\$host:\$server_port\$request_uri;
 
 	ssl_certificate     $ARCPANEL/ssl/certificate.crt;
@@ -213,7 +232,7 @@ server {
 	}
 
 	location ^~ /build/ {
-		alias $ARCPANEL/web-app/public/build/;
+		alias $PANEL/public/build/;
 		expires 7d;
 		add_header Cache-Control "public";
 		$SECURITY_HEADERS

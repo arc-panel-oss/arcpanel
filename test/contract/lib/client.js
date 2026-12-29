@@ -11,13 +11,13 @@
 //   CONTRACT_RUN     id shared by both runs, so throw-away names are the same in both
 //   CONTRACT_POOL    folder of this app's run where poolKey() counts the keys it handed out
 import { execFileSync } from 'node:child_process';
-import { createHmac } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { gunzipSync } from 'node:zlib';
 
 import { csrfToken } from './csrf.js';
+import { hotp, PERIOD } from './totp.js';
 
 export const APP = env('CONTRACT_APP');
 export const BASE = env('CONTRACT_BASE').replace(/\/+$/, '');
@@ -109,28 +109,13 @@ export async function freshTotp(user) {
 	const used = Number(readFileSync(stepFile, 'utf8').trim() || 0);
 	for (;;) {
 		const now = Date.now() / 1000;
-		const step = Math.floor(now / 30);
-		if (step > used && now - step * 30 < 25) {
+		const step = Math.floor(now / PERIOD);
+		if (step > used && now - step * PERIOD < 25) {
 			writeFileSync(stepFile, `${step}\n`, { mode: 0o600 });
 			return hotp(readFileSync(join(LOGINS, `${user}.totp`), 'utf8').trim(), step);
 		}
 		await sleep(1000);
 	}
-}
-
-function hotp(base32, counter) {
-	const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-	let bits = '';
-	for (const char of base32.replace(/=+$/, '').toUpperCase()) {
-		bits += alphabet.indexOf(char).toString(2).padStart(5, '0');
-	}
-	const key = Buffer.from(bits.match(/.{8}/g).map((byte) => Number.parseInt(byte, 2)));
-	const message = Buffer.alloc(8);
-	message.writeBigUInt64BE(BigInt(counter));
-	const digest = createHmac('sha1', key).update(message).digest();
-	const offset = digest[digest.length - 1] & 0xf;
-	const value = digest.readUInt32BE(offset) & 0x7fffffff;
-	return String(value % 1_000_000).padStart(6, '0');
 }
 
 /**
@@ -267,6 +252,8 @@ export class Browser {
 	 *   is recorded, for a secret the answer carries (the session password of the webmail sign-on)
 	 * @param {Record<string,RegExp>} [options.once] values the answer shows once, by name; the
 	 *   first group of the pattern is the value, which no record of the run keeps
+	 * @param {boolean} [options.shape] a JSON answer whose values cannot be made stable, compared
+	 *   by its keys and types
 	 * @param {boolean} [options.gunzip] the answer is a gzip archive, recorded as the text in it
 	 * @param {boolean} [options.record]
 	 */
@@ -319,6 +306,7 @@ export class Browser {
 				setCookie: response.headers.getSetCookie().map(mask),
 				body: recorded,
 				...(once && { once }),
+				...(options.shape && { shape: true }),
 				...(options.volatileHeaders && { volatileHeaders: options.volatileHeaders }),
 				volatile: (options.volatile ?? []).map(([pattern, replacement]) => [
 					pattern.source,

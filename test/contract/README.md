@@ -10,21 +10,23 @@ They run as root on the WSL test server `arcpanel-test`, never against a custome
 
 ## Files
 
-| File                                | What it does                                                                                                                                       |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `setup-listener.sh`                 | Installs the Rust binaries in `libexec/`, the `arcpanel-web` units, the allow-list and a test-only nginx server (port 8093) in front of the socket |
-| `run.sh`                            | One dual run: accounts, keys, REST API v2 opened for the run, both recordings, the comparison; restores what it changed                            |
-| `setup-accounts.sh`                 | The throw-away accounts `ctr2fa` (2FA on) and `ctrnote` (notification tray), made again on every run                                               |
-| `setup-keys.sh`                     | One `v2-read` access key per demo account and the key pool of the write suites; `--remove` deletes them                                            |
-| `*.contract.js`                     | One file per route group; each exchange is recorded under a step name                                                                              |
-| `compare.js`                        | The comparison of the two records                                                                                                                  |
-| `client.test.js`, `compare.test.js` | Unit tests of the client and of the comparison (`npm run test:contract`, no server needed)                                                         |
-| `lib/dom.js`                        | The normalized DOM of the E50 spec (D13, §9.1), with `parse5`                                                                                      |
-| `html-normalize-cases.json`         | The cases shared with the Rust normalizer, copied from `arcpanel-rust/contracts/`; `npm run test:contract` checks them                             |
+| File                                                     | What it does                                                                                                                                       |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `setup-listener.sh`                                      | Installs the Rust binaries in `libexec/`, the `arcpanel-web` units, the allow-list and a test-only nginx server (port 8093) in front of the socket |
+| `run.sh`                                                 | One dual run: accounts, keys, REST API v2 opened for the run, both recordings, the comparison; restores what it changed                            |
+| `setup-accounts.sh`                                      | The throw-away accounts `ctr2fa` (2FA on) and `ctrnote` (notification tray), made again on every run                                               |
+| `setup-keys.sh`                                          | One `v2-read` access key per demo account and the key pool of the write suites; `--remove` deletes them                                            |
+| `prepare-server.sh`                                      | The demo accounts, packages and settings of a fresh test server, the same before a recording and before a replay                                   |
+| `record.js`, `lib/recording.js`                          | Writes the recordings, with placeholders for the values of the run, and refuses one that holds a secret                                            |
+| `*.contract.js`                                          | One file per route group; each exchange is recorded under a step name                                                                              |
+| `compare.js`                                             | The comparison of the two records                                                                                                                  |
+| `client.test.js`, `compare.test.js`, `recording.test.js` | Unit tests of the client and of the comparison (`npm run test:contract`, no server needed)                                                         |
+| `lib/dom.js`                                             | The normalized DOM of the E50 spec (D13, §9.1), with `parse5`                                                                                      |
+| `html-normalize-cases.json`                              | The cases shared with the Rust normalizer, copied from `arcpanel-rust/contracts/`; `npm run test:contract` checks them                             |
 
 ## Running it
 
-On a server rebuilt with the demo accounts (`08-demo-seed.sh`) and Node.js 20 or later
+On a server rebuilt with the demo accounts (`prepare-server.sh`), the files of `dev-sync.sh` and Node.js 20 or later
 (`/opt/node/bin/node` is used when `node` is not on the path):
 
 ```bash
@@ -35,7 +37,7 @@ bash test/contract/setup-listener.sh /path/to/release-binaries
 # and the pages of E53: users-pages, packages-pages, keys-pages, secret-store-pages, audit-pages, logs-pages, services-pages, ips-pages, firewall-pages,
 # system-packages-pages, ports-pages, settings-pages, php-pages, updates-pages, terminal-pages, terminal-shell, backups-pages, backups-hub-pages,
 # doctor-pages, alerts-pages, malware-pages, malware-off-pages and job-restart
-bash test/contract/run.sh [SUITE]
+bash test/contract/run.sh [SUITE...]
 # The style guide comparison temporarily enables debug mode on the test server, malware-pages turns the
 # scan plugin on, and terminal-shell runs the terminal server of src/deb/web-terminal (setup-terminal.sh).
 bash test/contract/run.sh styleguide
@@ -52,6 +54,29 @@ and runs only by name:
 ```bash
 CONTRACT_TWICE=yes bash test/contract/run.sh cron
 ```
+
+## Recording and replay
+
+ArcPanel 4.0 has no PHP to compare with, so the answers of the last PHP panel are recorded and the
+Rust panel is compared with them ([E55 spec §8](https://github.com/arc-panel-oss/docs/blob/main/features/specs/2026-12-29-001-e55-php-removed-design.md)):
+
+```bash
+# On a server that prepare-server.sh has just prepared: PHP writes test/contract/recorded/
+CONTRACT_COMMIT= < commit of the panel test/contract/run.sh --record [SUITE...] > bash
+# The same suites against the listener, compared with the recording; =php proves a recording
+bash test/contract/run.sh --replay [SUITE...]
+bash test/contract/run.sh --replay=php [SUITE...]
+```
+
+- A recording holds the prepared answers: what `compare.js` compares, not what the server sent.
+- The keys and passwords of the run, and its id, become placeholders by name (`{key pool/…}`,
+  `{run}`), because they differ on every server.
+- A date, a time or a figure of the server that a dual run could compare must be `volatile` in its
+  test: both runs of a dual run see the same day, a replay does not. A JSON answer that has no
+  stable values takes `shape: true` and is compared by its keys and types.
+- `record.js` writes no suite in which it finds a password, a key, a password hash or a private key
+  of the run. It names the step and the secret, never the value.
+- A wanted change of an answer edits its recording in the same commit as the code.
 
 ## REST API v1 listener checks
 
