@@ -1,0 +1,22 @@
+# No sandboxing here: the root v-* commands that the service starts through sudo
+# would inherit it (docs/design/16-rust-panel.md §4).
+[Unit]
+Description=ArcPanel panel service
+Documentation=https://arcpanel.org/docs
+Requires=arcpanel-web.socket
+After=network.target arcpanel-web.socket
+
+[Service]
+Type=notify
+User=arcpanelweb
+Group=arcpanelweb
+StateDirectory=arcpanel-web
+StateDirectoryMode=0700
+ExecStart=/usr/local/arcpanel/libexec/arcpanel-web
+# The service lets its running commands finish before it ends
+KillMode=mixed
+TimeoutStopSec=660
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

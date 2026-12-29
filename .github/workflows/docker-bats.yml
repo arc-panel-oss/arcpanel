@@ -19,6 +19,10 @@ on:
         required: false
         type: string
         default: ""
+    secrets:
+      RUST_DEPLOY_KEY:
+        description: "Read-only deploy key of arcpanel-rust, while that repository is private"
+        required: false
 
 permissions:
   contents: read
@@ -41,6 +45,27 @@ jobs:
         with:
           name: ${{ inputs.debs-artifact }}
           path: debs-in
+
+      # The arcpanel package holds the binaries of arcpanel-rust (E49 P3), built at the commit
+      # of src/rust.json. RUST_DEPLOY_KEY is a read-only deploy key of that repository, needed
+      # while it is private; without the key the checkout uses the token of this run.
+      - name: Read the pin of arcpanel-rust
+        id: rust
+        if: inputs.debs-artifact == ''
+        run: |
+          set -euo pipefail
+          echo "repository=$(jq -er .repository src/rust.json)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(jq -er .commit src/rust.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout arcpanel-rust
+        if: inputs.debs-artifact == ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.rust.outputs.repository }}
+          ref: ${{ steps.rust.outputs.commit }}
+          ssh-key: ${{ secrets.RUST_DEPLOY_KEY }}
+          path: rust-src
+          persist-credentials: false
 
       - name: Build CI container
         run: |
@@ -94,7 +119,7 @@ jobs:
               cd /arcpanel-git/src
               # The build folder must be owned by root with mode 0700 (E39 W1 D13)
               install -d -m 700 /tmp/arcpanel-src
-              BUILD_DIR=/tmp/arcpanel-src bash ./arcpanel-build.sh --arcpanel --noinstall --keepbuild "~localsrc"
+              BUILD_DIR=/tmp/arcpanel-src RUST_SRC_DIR=/arcpanel-git/rust-src bash ./arcpanel-build.sh --arcpanel --noinstall --keepbuild "~localsrc"
               DEB_PATH=""
               if [[ -f "/tmp/arcpanel-src/deb" ]]; then
                 pkg="$(dpkg-deb -f /tmp/arcpanel-src/deb Package)"

@@ -6,7 +6,7 @@ Section: admin
 Maintainer: ArcPanel <support@arcpanel.org>
 Homepage: https://arcpanel.org
 Architecture: amd64
-Depends: bash, awk, sed, acl, sysstat, setpriv | util-linux (>= 2.33), zstd, lsb-release, idn2, jq, bubblewrap, at, age, nftables
+Depends: bash, awk, sed, acl, sysstat, setpriv | util-linux (>= 2.33), zstd, lsb-release, idn2, jq, bubblewrap, at, age, nftables, libc6, libgcc-s1
 Conflicts: hestia
 Description: ArcPanel web hosting control panel
  ArcPanel is an open-source web hosting control panel for Debian and Ubuntu.

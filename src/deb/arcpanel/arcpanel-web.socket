@@ -1,0 +1,12 @@
+[Unit]
+Description=ArcPanel panel service socket
+Documentation=https://arcpanel.org/docs
+
+[Socket]
+ListenStream=/run/arcpanel-web.sock
+SocketUser=arcpanelweb
+SocketGroup=arcpanelweb
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target

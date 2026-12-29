@@ -31,6 +31,7 @@ export const FILES = {
 	debian: 'install/arcpanel-install-debian.sh',
 	ubuntu: 'install/arcpanel-install-ubuntu.sh',
 	metadata: 'src/release.json',
+	rust: 'src/rust.json',
 	changelog: 'changelog',
 	header: 'changelog/header.md',
 	unreleased: 'changelog/unreleased',
@@ -360,6 +361,36 @@ export function buildChangelog(root) {
 }
 
 // Each check returns its failures, one line each (spec §7.2)
+// C11: the pin of arcpanel-rust, whose binaries the package holds (E49 spec §8)
+function rustFailures(root, tag) {
+	let pin;
+	try {
+		pin = JSON.parse(read(root, FILES.rust));
+	} catch (error) {
+		return [`C11 ${FILES.rust} cannot be read: ${error.message}`];
+	}
+	const failures = [];
+	if (!/^[\w.-]+\/[\w.-]+$/.test(pin.repository ?? '')) {
+		failures.push(`C11 ${FILES.rust} repository is not OWNER/NAME`);
+	}
+	if (!/^[0-9a-f]{40}$/.test(pin.commit ?? '')) {
+		failures.push(`C11 ${FILES.rust} commit is not a full commit hash`);
+	}
+	if (pin.tag !== null && !/^v\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/.test(pin.tag ?? '')) {
+		failures.push(`C11 ${FILES.rust} tag is neither a version tag nor null`);
+	}
+	// A release names a tag of arcpanel-rust, so its source stays reachable
+	if (tag !== null && pin.tag === null) {
+		failures.push(`C11 ${FILES.rust} names no tag; tag arcpanel-rust before a release`);
+	}
+	for (const arch of ['amd64', 'arm64']) {
+		if (!/^[0-9a-f]{64}$/.test(pin.rustup?.sha256?.[arch] ?? '')) {
+			failures.push(`C11 ${FILES.rust} has no SHA-256 of rustup for ${arch}`);
+		}
+	}
+	return failures;
+}
+
 export function runChecks(root, { tag = null, branch = currentBranch(root) } = {}) {
 	const failures = [];
 	let versions;
@@ -513,6 +544,8 @@ export function runChecks(root, { tag = null, branch = currentBranch(root) } = {
 		}
 		failures.push(`C9 ${error.message}`);
 	}
+
+	failures.push(...rustFailures(root, tag));
 
 	// C10: the release files
 	const changelogDir = join(root, FILES.changelog);

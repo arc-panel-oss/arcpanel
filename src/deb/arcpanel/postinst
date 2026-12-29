@@ -146,6 +146,13 @@ if [ -e /usr/share/phpmyadmin/arcpanel-sso.php ] && ! grep -q 'hash_hmac' /usr/s
 fi
 upgrade_restart_services | tee -a $LOG
 
+# The panel service (E49 P3) is off until E55 R1; where it is on, it takes the new
+# binary. Not waiting: it lets its commands finish, and this update may be one.
+systemctl daemon-reload > /dev/null 2>&1 || true
+if systemctl is-enabled arcpanel-web.service > /dev/null 2>&1; then
+	systemctl --no-block restart arcpanel-web.service || true
+fi
+
 # Add upgrade notification to admin user's panel and display completion message
 upgrade_complete_message_log >> $LOG
 upgrade_complete_message

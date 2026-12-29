@@ -17,5 +17,7 @@ jobs:
   docker-bats:
     name: docker-bats
     uses: ./.github/workflows/docker-bats.yml
+    secrets:
+      RUST_DEPLOY_KEY: ${{ secrets.RUST_DEPLOY_KEY }}
     with:
       runner: ubuntu-24.04
