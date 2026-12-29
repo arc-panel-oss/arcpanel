@@ -166,7 +166,7 @@ APPS = {
     "Laravel": ({}, {".env": {"text": LARAVEL_ENV, "mode": "0640"}, "database/database.sqlite": ""}),
     "WordPress": ({"site_name": "Alice Blog", "email": "alice@example.com", "password": "$(id) `x` \\ \u4e00"}, {}),
     "Castopod": ({}, {
-        "castopod-1.15.5.zip": "archive\n", "castopod/index.php": "<?php\n",
+        "Castopod%20Package%20%28zip%29": "archive\n", "castopod/index.php": "<?php\n",
         ".env.example": (
             'app.baseURL="https://YOUR_DOMAIN_NAME/"\nmedia.baseURL="https://YOUR_MEDIA_DOMAIN_NAME/"\nadmin.gateway="cp-admin"\nauth.gateway="cp-auth"\n'
             'analytics.salt="RANDOM_STRING_OF_64_CHARACTERS"\ndatabase.default.hostname="localhost"\ndatabase.default.database="castopod"\n'
