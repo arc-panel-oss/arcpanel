@@ -13,25 +13,113 @@ load 'test_helper/bats-file/load'
 
 PANEL="https://127.0.0.1:8083"
 
-app_key_hash() {
-    grep '^APP_KEY=' /etc/arcpanel/arcpanel.env | sha256sum
+WEB_CONF=/etc/arcpanel/arcpanel-web.conf
+STATE=/var/lib/arcpanel-web
+
+# The start of the running service: another one after a restart
+service_start() {
+    systemctl show -p ActiveEnterTimestampMonotonic -p MainPID arcpanel-web.service
 }
 
-@test "v-add-sys-arcpanel writes a private configuration file" {
+# Waits for the end of a restart that was not waited for
+service_ready() {
+    local _
+    for _ in $(seq 1 100); do
+        [ -z "$(systemctl list-jobs --no-legend 'arcpanel-web*')" ] && systemctl is-active -q arcpanel-web.service && return 0
+        sleep 0.2
+    done
+    return 1
+}
+
+@test "v-add-sys-arcpanel writes the configuration of the panel service with the backup folder" {
     run v-add-sys-arcpanel
     assert_success
-    assert_file_exists /etc/arcpanel/arcpanel.env
-    run stat -c '%a %U:%G' /etc/arcpanel/arcpanel.env
+    assert_output ''
+    run stat -c '%a %U:%G' "$WEB_CONF"
     assert_output "640 root:arcpanelweb"
-    run grep -c '^APP_KEY=base64:' /etc/arcpanel/arcpanel.env
-    assert_output "1"
+    backup=$(grep -m1 '^BACKUP=' /usr/local/arcpanel/conf/arcpanel.conf | cut -d"'" -f2)
+    run grep -v '^#' "$WEB_CONF"
+    assert_output "BACKUP_DIR='${backup:-/backup}'"
 }
 
-@test "v-add-sys-arcpanel can run again and keeps the key" {
-    before="$(app_key_hash)"
+@test "v-add-sys-arcpanel makes the state directory of the service, for arcpanelweb only" {
+    v-add-sys-arcpanel
+    for dir in "$STATE" "$STATE/files" "$STATE/deploy-uploads" "$STATE/api-requests"; do
+        assert_equal "$(stat -c '%a %U:%G' "$dir")" "700 arcpanelweb:arcpanelweb"
+    done
+}
+
+@test "v-add-sys-arcpanel follows no link that the service put in its state directory" {
+    target=$(mktemp -d)
+    chmod 755 "$target"
+    runuser -u arcpanelweb -- mv "$STATE/deploy-uploads" "$STATE/deploy-uploads.arcbats"
+    runuser -u arcpanelweb -- ln -s "$target" "$STATE/deploy-uploads"
     run v-add-sys-arcpanel
+    link=$(stat -c %F "$STATE/deploy-uploads")
+    runuser -u arcpanelweb -- rm -rf "$STATE/deploy-uploads"
+    runuser -u arcpanelweb -- mv "$STATE/deploy-uploads.arcbats" "$STATE/deploy-uploads"
     assert_success
-    assert_equal "$(app_key_hash)" "$before"
+    assert_equal "$link" directory
+    assert_equal "$(stat -c '%a %U' "$target")" "755 root"
+    rmdir "$target"
+}
+
+@test "v-add-sys-arcpanel turns the units on and restarts the service only for a change" {
+    v-add-sys-arcpanel
+    service_ready
+    assert_equal "$(systemctl is-enabled arcpanel-web.socket arcpanel-web.service | sort -u)" enabled
+    assert_equal "$(systemctl is-active arcpanel-web.socket)" active
+    before=$(service_start)
+    v-add-sys-arcpanel
+    service_ready
+    assert_equal "$(service_start)" "$before"
+
+    echo v-arcbats-stale >> /usr/local/arcpanel/panel/allow-list
+    v-add-sys-arcpanel
+    service_ready
+    assert_not_equal "$(service_start)" "$before"
+    run grep -c v-arcbats-stale /usr/local/arcpanel/panel/allow-list
+    assert_output 0
+}
+
+@test "A change of the backup folder reaches the service, and the same value restarts nothing" {
+    conf=/usr/local/arcpanel/conf/arcpanel.conf
+    backup=$(grep -m1 '^BACKUP=' "$conf" | cut -d"'" -f2)
+    service_ready
+    before=$(service_start)
+    v-change-sys-config-value BACKUP "${backup:-/backup}"
+    service_ready
+    same=$(service_start)
+    run v-change-sys-config-value BACKUP /srv/arcbats-backup
+    changed=$(grep -v '^#' "$WEB_CONF")
+    service_ready
+    after=$(service_start)
+    v-change-sys-config-value BACKUP "${backup:-/backup}"
+    service_ready
+    assert_success
+    assert_equal "$same" "$before"
+    assert_equal "$changed" "BACKUP_DIR='/srv/arcbats-backup'"
+    assert_not_equal "$after" "$before"
+    assert_equal "$(grep -v '^#' "$WEB_CONF")" "BACKUP_DIR='${backup:-/backup}'"
+}
+
+@test "A backup folder that is no absolute path falls back to /backup" {
+    tmp=$(mktemp -d)
+    mkdir "$tmp/conf"
+    for value in backups '' /; do
+        echo "BACKUP='$value'" > "$tmp/conf/arcpanel.conf"
+        run bash -c "ARCPANEL=$tmp PANEL_SERVICE_CONF=$tmp/web.conf; source /usr/local/arcpanel/func/panel-service.sh; panel_service_conf_write"
+        assert_success
+        run grep -v '^#' "$tmp/web.conf"
+        assert_output "BACKUP_DIR='/backup'"
+    done
+    rm -rf "$tmp"
+}
+
+@test "No command and no library runs the panel PHP" {
+    # The name stays reserved in arcpanel.conf (E55 spec §4)
+    run bash -c "grep -rnE 'ARCPANEL_PHP\\b|MALWARE_PHP|php/bin/php' /usr/local/arcpanel/bin /usr/local/arcpanel/func | grep -v 'ARCPANEL_RESERVED_CONF_KEYS+='"
+    assert_output ''
 }
 
 @test "A change of arcpanel.conf writes a new config stamp that only arcpanelweb reads" {
@@ -82,15 +170,12 @@ app_key_hash() {
     v-change-sys-config-value API_SYSTEM "${api_system:-0}"
 }
 
-@test "Panel app storage is writable by arcpanelweb only" {
-    run stat -c '%a %U' /usr/local/arcpanel/web-app/storage/logs /usr/local/arcpanel/web-app/bootstrap/cache
-    assert_output "750 arcpanelweb
-750 arcpanelweb"
-}
-
-@test "Command allow-list is generated from the installed scripts" {
-    run grep -c "'v-list-user'" /usr/local/arcpanel/web-app/config/arc-commands.php
+@test "Command allow-list is generated from the installed scripts, as a file of root" {
+    list=/usr/local/arcpanel/panel/allow-list
+    run grep -cx v-list-user "$list"
     assert_output "1"
+    assert_equal "$(stat -c '%a %U:%G' "$list")" "640 root:arcpanelweb"
+    assert_equal "$(stat -c '%a %U' "${list%/*}")" "755 root"
 }
 
 @test "arcpanelweb may run commands through the ArcPanel path" {

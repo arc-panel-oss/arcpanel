@@ -7,14 +7,14 @@
 # Every read and write of a user's file runs as that user (user_exec), so   #
 # the user's permissions and disk quota apply as they do over SSH. Root     #
 # only opens files in the panel's staging tree, which arcpanelweb owns:       #
-#   $ARCPANEL/web-app/storage/app/files/uploads/<token>/   upload sessions,   #
+#   /var/lib/arcpanel-web/files/uploads/<token>/        upload sessions,   #
 #                                                        editor saves       #
-#   $ARCPANEL/web-app/storage/app/files/downloads/<ticket> download tickets   #
+#   /var/lib/arcpanel-web/files/downloads/<ticket>      download tickets   #
 # See docs/features/specs/2026-10-05-008-e3-file-manager-design.md.         #
 #                                                                           #
 #===========================================================================#
 
-FS_STAGING="$ARCPANEL/web-app/storage/app/files"
+FS_STAGING="/var/lib/arcpanel-web/files"
 FS_UPLOADS="$FS_STAGING/uploads"
 FS_DOWNLOADS="$FS_STAGING/downloads"
 FS_STAGING_OWNER="arcpanelweb"

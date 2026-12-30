@@ -157,26 +157,3 @@ bool(true)'
     run bash -c "curl -sk -o /dev/null -w '%{http_code}' https://127.0.0.1:$(panel_port)/login"
     assert_output '200'
 }
-
-@test "panel_php_basedir_write: the backup folder of arcpanel.conf ends the list, an odd one falls back to /backup/" {
-    tmp=$(mktemp -d)
-    mkdir -p "$tmp/php/etc" "$tmp/conf"
-    cp "$ARCPANEL/php/etc/php-fpm.conf" "$tmp/php/etc/php-fpm.conf"
-    echo "BACKUP='/srv/backups'" > "$tmp/conf/arcpanel.conf"
-    run bash -c "ARCPANEL=$tmp; source /usr/local/arcpanel/func/panel-headers.sh; panel_php_basedir_write; echo \$PANEL_PHP_CHANGED; panel_php_basedir_write; echo \$PANEL_PHP_CHANGED"
-    assert_output 'yes
-no'
-    run grep '^php_admin_value\[open_basedir\]' "$tmp/php/etc/php-fpm.conf"
-    assert_output "php_admin_value[open_basedir] = $tmp/web-app/:$tmp/lib/:$tmp/data/:/etc/arcpanel/:/tmp/:/srv/backups/"
-    echo "BACKUP='/srv/a|b:/'" > "$tmp/conf/arcpanel.conf"
-    bash -c "ARCPANEL=$tmp; source /usr/local/arcpanel/func/panel-headers.sh; panel_php_basedir_write"
-    run grep -c ':/tmp/:/backup/$' "$tmp/php/etc/php-fpm.conf"
-    assert_output 1
-
-    # Extra folders of the administrator; comments and odd lines are left out
-    printf '# extra folders\n/srv/media\n/srv/a:b\n/opt/shared/\n' > "$tmp/extra.conf"
-    bash -c "ARCPANEL=$tmp; PANEL_PHP_BASEDIR_EXTRA=$tmp/extra.conf; source /usr/local/arcpanel/func/panel-headers.sh; panel_php_basedir_write"
-    run grep -c ':/tmp/:/backup/:/srv/media/:/opt/shared/$' "$tmp/php/etc/php-fpm.conf"
-    assert_output 1
-    rm -rf "$tmp"
-}

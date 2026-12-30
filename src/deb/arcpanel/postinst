@@ -84,9 +84,6 @@ upgrade_snappymail | tee -a $LOG
 # Upgrade Roundcube if applicable
 upgrade_roundcube | tee -a $LOG
 
-# Upgrade PHP dependencies
-upgrade_dependencies | tee -a $LOG
-
 # Secret store (E38): create the master key once; an existing key is kept
 $BIN/v-add-sys-secret-key | tee -a $LOG
 
@@ -134,9 +131,8 @@ $BIN/v-add-sys-web-terminal-key | tee -a $LOG
 # job; safe to run on every upgrade
 $BIN/v-add-sys-app-processes | tee -a $LOG
 
-# Panel app: the command allow-list and the sudo rules of arcpanelweb follow
-# the installed v-* commands (E39 W4), and the framework caches the new code;
-# an existing key is kept, so it is safe to run on every upgrade
+# Panel service: the command allow-list and the sudo rules of arcpanelweb follow
+# the installed v-* commands (E39 W4); safe to run on every upgrade
 $BIN/v-add-sys-arcpanel | tee -a $LOG
 
 # phpMyAdmin single sign-on checks its token with an HMAC of the key:
@@ -146,12 +142,9 @@ if [ -e /usr/share/phpmyadmin/arcpanel-sso.php ] && ! grep -q 'hash_hmac' /usr/s
 fi
 upgrade_restart_services | tee -a $LOG
 
-# The panel service (E49 P3) is off until E55 R1; where it is on, it takes the new
-# binary. Not waiting: it lets its commands finish, and this update may be one.
-systemctl daemon-reload > /dev/null 2>&1 || true
-if systemctl is-enabled arcpanel-web.service > /dev/null 2>&1; then
-	systemctl --no-block restart arcpanel-web.service || true
-fi
+# The panel service takes the new binary. Not waiting: it lets its commands finish,
+# and this update may be one.
+systemctl --no-block restart arcpanel-web.service || true
 
 # Add upgrade notification to admin user's panel and display completion message
 upgrade_complete_message_log >> $LOG

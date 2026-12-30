@@ -2614,10 +2614,10 @@ echo "[ * ] Configuring File Manager..."
 $ARCPANEL/bin/v-add-sys-filemanager quiet
 
 #----------------------------------------------------------#
-#                  Configure panel app                     #
+#                 Configure panel service                  #
 #----------------------------------------------------------#
 
-echo "[ * ] Configuring the ArcPanel panel app..."
+echo "[ * ] Configuring the ArcPanel panel service..."
 $ARCPANEL/bin/v-add-sys-arcpanel
 # Configuring sudoers to remove unsupported requiretty option on Ubuntu 26.04
 ubuntu_major="${release%%.*}"
@@ -2644,11 +2644,8 @@ else
 fi
 
 #----------------------------------------------------------#
-#                  Configure dependencies                  #
+#                  Configure backup tools                  #
 #----------------------------------------------------------#
-
-echo "[ * ] Configuring PHP dependencies..."
-$ARCPANEL/bin/v-add-sys-dependencies quiet
 
 echo "[ * ] Installing Rclone & Update Restic ..."
 $ARCPANEL/bin/v-add-sys-rclone > /dev/null || echo "[ ! ] rclone was not installed; run v-add-sys-rclone later to use rclone backups"
@@ -2756,7 +2753,7 @@ $ARCPANEL/bin/v-add-sys-port-registry
 $ARCPANEL/bin/v-add-sys-node
 # App processes: run files and the developer package keys (E42)
 $ARCPANEL/bin/v-add-sys-app-processes
-# File manager staging tree and the panel app's scheduler (E3)
+# File manager staging tree and the scheduler of the panel service (E3)
 $ARCPANEL/bin/v-add-sys-panel-files
 # Secret store: the master key (E38); keep a copy of it off the server
 $ARCPANEL/bin/v-add-sys-secret-key

@@ -231,6 +231,7 @@ first_line() {
 @test "v-delete-user-login-limits runs for an existing user and refuses an unknown one" {
     run v-delete-user-login-limits "$AUTHUSER"
     assert_success
+    assert_output ''
     run v-delete-user-login-limits nosuchuserw2
     assert_failure
 }

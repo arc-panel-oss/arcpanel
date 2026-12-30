@@ -136,7 +136,7 @@ Run from the repository root unless noted. The panel's PHP suites need PHP 8.4 o
 | Regenerate the REST API document      | `npm run docs:api` (CI runs `npm run docs:api:check`; see `../docs/api/README.md`)                                      |
 | Regenerate the REST API v2 document   | `cd web-app && php artisan arcpanel:api-docs` (CI runs it with `--check`)                                               |
 | REST API v2 smoke (test server, root) | `bash test/arcpanel-api-v2-smoke.sh`                                                                                    |
-| Sync the checkout to a test server    | `bash test/dev-sync.sh [--no-composer] [--no-restart]` as root on the server                                            |
+| Sync the checkout to a test server    | `bash test/dev-sync.sh [--no-composer] [--no-restart] [--rust-bin=DIR]` as root on the server                           |
 
 Local test server used by the maintainer: WSL distribution `arcpanel-test` (Ubuntu 24.04) with ArcPanel at `/usr/local/arcpanel`. From Windows: `MSYS_NO_PATHCONV=1 wsl.exe -d arcpanel-test -u root -- bash /mnt/d/project/arcpanel/arcpanel/test/dev-sync.sh`. Known pitfalls: the Windows checkout is CRLF and reports uid 1000, so copy only through `dev-sync.sh`; `wsl.exe … bash -c` expands `$VAR` before bash sees it, so put scripts in files; keep a `wsl.exe -d arcpanel-test -u root -- sleep 5400` session open while Playwright runs, otherwise the distribution stops. Pest on the server runs with `/usr/local/arcpanel/php/bin/php vendor/bin/pest`; Pint with the system `php`.
 

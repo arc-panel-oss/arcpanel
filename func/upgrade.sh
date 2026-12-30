@@ -720,11 +720,6 @@ upgrade_snappymail() {
 	fi
 }
 
-upgrade_dependencies() {
-	echo "[ ! ] Update ArcPanel PHP dependencies..."
-	$BIN/v-add-sys-dependencies
-}
-
 upgrade_rebuild_web_templates() {
 	if [ "$UPGRADE_UPDATE_WEB_TEMPLATES" = "true" ]; then
 		echo "[ ! ] Updating default web domain templates..."

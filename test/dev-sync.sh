@@ -8,6 +8,8 @@
 # Options:
 #   --no-composer   skip `composer install` (vendor/ unchanged)
 #   --no-restart    do not restart the arcpanel service
+#   --rust-bin=DIR  install the binaries arcpanel-web and arcpanel-tool of DIR, a
+#                   release build of arcpanel-rust; without it they must be there
 
 set -euo pipefail
 
@@ -20,10 +22,12 @@ SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ARCPANEL="${ARCPANEL:-/usr/local/arcpanel}"
 composer_step=yes
 restart_step=yes
+rust_bin=""
 for arg in "$@"; do
 	case "$arg" in
 		--no-composer) composer_step=no ;;
 		--no-restart) restart_step=no ;;
+		--rust-bin=*) rust_bin="${arg#*=}" ;;
 		*)
 			echo "dev-sync: unknown option $arg" >&2
 			exit 1
@@ -31,11 +35,16 @@ for arg in "$@"; do
 	esac
 done
 
-# The commands call arcpanel-tool (E54), a binary that this checkout does not hold
-if [ ! -x "$ARCPANEL/libexec/arcpanel-tool" ]; then
-	echo "dev-sync: $ARCPANEL/libexec/arcpanel-tool is missing; install a build of arcpanel-rust first" >&2
-	exit 1
-fi
+# The panel service and the helper of the commands (E54, E55): binaries that this
+# checkout does not hold
+for name in arcpanel-web arcpanel-tool; do
+	if [ -n "$rust_bin" ]; then
+		install -D -o root -g root -m 755 "$rust_bin/$name" "$ARCPANEL/libexec/$name"
+	elif [ ! -x "$ARCPANEL/libexec/$name" ]; then
+		echo "dev-sync: $ARCPANEL/libexec/$name is missing; name a build of arcpanel-rust with --rust-bin=DIR" >&2
+		exit 1
+	fi
+done
 
 echo "dev-sync: $SRC -> $ARCPANEL"
 
@@ -92,7 +101,12 @@ chmod 755 "$ARCPANEL"/bin/* "$ARCPANEL/web-app/artisan" "$ARCPANEL/func/internal
 find "$ARCPANEL/install" -name '*.sh' -exec chmod 755 {} +
 chmod 644 "$ARCPANEL"/install/*.sh
 
+# A command that this checkout deleted; bin/ is not mirrored
+rm -f "$ARCPANEL/bin/v-add-sys-dependencies"
+
 # Packaged configuration
+copy_file 0644 "$SRC/src/deb/arcpanel/arcpanel-web.socket" /lib/systemd/system/arcpanel-web.socket
+copy_file 0644 "$SRC/src/deb/arcpanel/arcpanel-web.service" /lib/systemd/system/arcpanel-web.service
 copy_file 0644 "$SRC/src/deb/nginx/nginx.conf" "$ARCPANEL/nginx/conf/nginx.conf"
 copy_file 0644 "$SRC/src/deb/nginx/security-headers.conf" "$ARCPANEL/nginx/conf/security-headers.conf"
 copy_file 0644 "$SRC/src/deb/nginx/security-headers-files.conf" "$ARCPANEL/nginx/conf/security-headers-files.conf"
@@ -137,7 +151,7 @@ fi
 
 if [ "$restart_step" = yes ]; then
 	"$ARCPANEL/nginx/sbin/arcpanel-nginx" -t -q
-	systemctl restart arcpanel
+	systemctl restart arcpanel arcpanel-web.service
 	if systemctl list-unit-files arcpanel-web-terminal.service > /dev/null 2>&1; then
 		systemctl try-restart arcpanel-web-terminal.service || true
 	fi

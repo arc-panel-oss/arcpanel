@@ -3279,12 +3279,13 @@ paths:
       operationId: v-add-sys-arcpanel
       tags:
         - System
-      summary: Set up the ArcPanel panel app (Laravel, web-app/)
+      summary: Set up the ArcPanel panel service (arcpanel-web)
       description: |-
-        This function prepares the panel app that is shipped in the arcpanel
-        package: writable directories, its configuration file with a private key,
-        the command allow-list, the sudo rules of arcpanelweb (v-update-sys-sudoers)
-        and the framework caches. It is safe to run again; an existing key is kept.
+        This function prepares the panel service that is shipped in the arcpanel
+        package: its state directory and configuration file, the permission sets of
+        REST API v2, the sudo rules of arcpanelweb (v-update-sys-sudoers), the
+        command allow-list, the panel's database folder and the systemd units. It is
+        safe to run again.
 
         **Arguments:** none.
       requestBody:
@@ -3380,49 +3381,6 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/v-add-sys-cgroups"
-      responses:
-        "200":
-          description: "The output of the command; `OK` for an empty output with legacy authentication."
-          headers:
-            ArcPanel-Exit-Code:
-              $ref: "#/components/headers/ArcPanel-Exit-Code"
-          content:
-            text/plain:
-              schema:
-                type: string
-        "204":
-          $ref: "#/components/responses/NoContent"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "405":
-          $ref: "#/components/responses/InvalidRequest"
-        "422":
-          $ref: "#/components/responses/Unprocessable"
-  "/api/#v-add-sys-dependencies":
-    post:
-      operationId: v-add-sys-dependencies
-      tags:
-        - System
-      summary: Add PHP dependencies to ArcPanel
-      description: |-
-        This function install PHPMailer and quoteshellarg as via composer
-
-        **Arguments**
-
-        | Field | Option | Required |
-        | --- | --- | --- |
-        | `arg1` | `MODE` | no |
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: "#/components/schemas/v-add-sys-dependencies"
-          application/json:
-            schema:
-              $ref: "#/components/schemas/v-add-sys-dependencies"
       responses:
         "200":
           description: "The output of the command; `OK` for an empty output with legacy authentication."
@@ -3864,13 +3822,13 @@ paths:
       operationId: v-add-sys-panel-files
       tags:
         - System
-      summary: Set up the file transfers of the panel app (E3)
+      summary: Set up the file transfers and the scheduler of the panel
       description: |-
-        This function creates the staging tree of the file manager below the
-        panel app's storage directory (uploads, editor saves and download tickets,
-        owned by arcpanelweb, mode 0700) and adds the panel app's scheduler to the
-        arcpanelweb crontab; the scheduler removes stale uploads and tickets.
-        It is idempotent and runs on every upgrade.
+        This function creates the staging tree of the file manager below the state
+        directory of the panel service (uploads, editor saves and download tickets,
+        owned by arcpanelweb, mode 0700) and adds the scheduler of the service to the
+        arcpanelweb crontab, where it takes the place of the PHP panel's; the
+        scheduler removes stale uploads and tickets. It is safe to run again.
 
         **Arguments:** none.
       requestBody:
@@ -45113,7 +45071,7 @@ components:
               title: STAGED_FILE
               description: "`STAGED_FILE`"
               examples:
-                - "/usr/local/arcpanel/web-app/storage/app/files/uploads/0123…/file"
+                - "/var/lib/arcpanel-web/files/uploads/0123…/file"
             arg3:
               type: string
               title: DST_PATH
@@ -46312,26 +46270,6 @@ components:
               enum:
                 - v-add-sys-cgroups
               default: v-add-sys-cgroups
-            returncode:
-              $ref: "#/components/schemas/ReturnCode"
-    v-add-sys-dependencies:
-      allOf:
-        - $ref: "#/components/schemas/Credentials"
-        - type: object
-          required:
-            - cmd
-          properties:
-            cmd:
-              type: string
-              enum:
-                - v-add-sys-dependencies
-              default: v-add-sys-dependencies
-            arg1:
-              type: string
-              title: MODE
-              description: "`MODE`, optional"
-              examples:
-                - ""
             returncode:
               $ref: "#/components/schemas/ReturnCode"
     v-add-sys-docker:
@@ -67257,7 +67195,7 @@ components:
               title: STAGED_FILE
               description: "`STAGED_FILE`"
               examples:
-                - "/usr/local/arcpanel/web-app/storage/app/files/uploads/0123…/file"
+                - "/var/lib/arcpanel-web/files/uploads/0123…/file"
             arg3:
               type: string
               title: DST_PATH

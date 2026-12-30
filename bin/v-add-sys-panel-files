@@ -1,14 +1,14 @@
 #!/bin/bash
-# info: set up the file transfers of the panel app (E3)
+# info: set up the file transfers and the scheduler of the panel
 # options: NONE
 #
 # example: v-add-sys-panel-files
 #
-# This function creates the staging tree of the file manager below the
-# panel app's storage directory (uploads, editor saves and download tickets,
-# owned by arcpanelweb, mode 0700) and adds the panel app's scheduler to the
-# arcpanelweb crontab; the scheduler removes stale uploads and tickets.
-# It is idempotent and runs on every upgrade.
+# This function creates the staging tree of the file manager below the state
+# directory of the panel service (uploads, editor saves and download tickets,
+# owned by arcpanelweb, mode 0700) and adds the scheduler of the service to the
+# arcpanelweb crontab, where it takes the place of the PHP panel's; the
+# scheduler removes stale uploads and tickets. It is safe to run again.
 
 #----------------------------------------------------------#
 #                Variables & Functions                     #
@@ -21,11 +21,13 @@ source /etc/arcpanel/arcpanel.conf
 source $ARCPANEL/func/main.sh
 # shellcheck source=/usr/local/arcpanel/func/fs.sh
 source $ARCPANEL/func/fs.sh
+# shellcheck source=/usr/local/arcpanel/func/panel-service.sh
+source $ARCPANEL/func/panel-service.sh
 # load config file
 source_conf "$ARCPANEL/conf/arcpanel.conf"
 
 CRONTAB="/var/spool/cron/crontabs/arcpanelweb"
-SCHEDULE_LINE="* * * * * $ARCPANEL/php/bin/php $ARCPANEL/web-app/artisan schedule:run > /dev/null 2>&1"
+SCHEDULE_LINE="* * * * * $ARCPANEL/libexec/arcpanel-web schedule > /dev/null 2>&1"
 
 #----------------------------------------------------------#
 #                    Verifications                         #
@@ -39,8 +41,8 @@ fi
 # Perform verification if read-only mode is enabled
 check_arcpanel_demo_mode
 
-if [ ! -d "$ARCPANEL/web-app/storage" ]; then
-	check_result "$E_NOTEXIST" "the panel app is not installed"
+if [ ! -x "$ARCPANEL/libexec/arcpanel-web" ]; then
+	check_result "$E_NOTEXIST" "the panel service is not installed"
 fi
 if ! id "$FS_STAGING_OWNER" > /dev/null 2>&1; then
 	check_result "$E_NOTEXIST" "user $FS_STAGING_OWNER doesn't exist"
@@ -50,24 +52,21 @@ fi
 #                       Action                             #
 #----------------------------------------------------------#
 
-# Staging tree; storage/app may not exist on servers set up before E3
-for dir in "$ARCPANEL/web-app/storage/app" "$FS_STAGING" "$FS_UPLOADS" "$FS_DOWNLOADS"; do
-	if [ -L "$dir" ]; then
-		rm -f "$dir"
-	fi
-	mkdir -p "$dir"
-	chown "$FS_STAGING_OWNER:$FS_STAGING_OWNER" "$dir"
-done
-chmod 750 "$ARCPANEL/web-app/storage/app"
-chmod 700 "$FS_STAGING" "$FS_UPLOADS" "$FS_DOWNLOADS"
+panel_service_folders files files/uploads files/downloads
+check_result $? "staging tree failed" "$E_UPDATE"
 
-# Scheduler of the panel app
-# (sed, not >>: fs.protected_regular forbids root to open another user's
-# file for appending in the sticky crontab directory)
-if [ -f "$CRONTAB" ] && ! grep -q "artisan schedule:run" "$CRONTAB"; then
-	sed -i -e "\$a$SCHEDULE_LINE" "$CRONTAB"
-	chown arcpanelweb:arcpanelweb "$CRONTAB"
-	chmod 600 "$CRONTAB"
+# One line of the scheduler, in the place of the one before it. The file is written anew, not appended to:
+# fs.protected_regular forbids root to open another user's file for that in the
+# sticky crontab directory
+if [ -f "$CRONTAB" ] && { ! grep -qxF "$SCHEDULE_LINE" "$CRONTAB" || grep -q 'artisan schedule:run' "$CRONTAB"; }; then
+	tmp=$(mktemp)
+	LINE="$SCHEDULE_LINE" awk '
+		/artisan schedule:run|\/arcpanel-web schedule/ { if (!done++) print ENVIRON["LINE"]; next }
+		{ print }
+		END { if (!done) print ENVIRON["LINE"] }' "$CRONTAB" > "$tmp"
+	install -o arcpanelweb -g arcpanelweb -m 600 "$tmp" "$CRONTAB"
+	check_result $? "scheduler line failed" "$E_UPDATE"
+	rm -f "$tmp"
 fi
 
 #----------------------------------------------------------#

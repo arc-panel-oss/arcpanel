@@ -12,7 +12,7 @@ User=arcpanelweb
 Group=arcpanelweb
 StateDirectory=arcpanel-web
 StateDirectoryMode=0700
-ExecStart=/usr/local/arcpanel/libexec/arcpanel-web
+ExecStart=/usr/local/arcpanel/libexec/arcpanel-web /etc/arcpanel/arcpanel-web.conf
 # The service lets its running commands finish before it ends
 KillMode=mixed
 TimeoutStopSec=660

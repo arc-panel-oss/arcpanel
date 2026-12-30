@@ -479,7 +479,7 @@
 			"cookies": [],
 			"once": [],
 			"type": "json",
-			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Save tmp\\/ctr-files\\/notes.txt\",\"command\":\"v-save-fs-file\",\"args\":[\"demouser\",\"\\/usr\\/local\\/arcpanel\\/web-app\\/storage\\/app\\/files\\/uploads\\/{token}\\/file\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/notes.txt\",\"\"]}]}}"
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Save tmp\\/ctr-files\\/notes.txt\",\"command\":\"v-save-fs-file\",\"args\":[\"demouser\",\"\\/var\\/lib\\/arcpanel-web\\/files\\/uploads\\/{token}\\/file\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/notes.txt\",\"\"]}]}}"
 		},
 		{
 			"step": "save a new file",
@@ -1230,7 +1230,7 @@
 			"cookies": [],
 			"once": [],
 			"type": "json",
-			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Upload tmp\\/ctr-files\\/up.txt\",\"command\":\"v-add-fs-upload\",\"args\":[\"demouser\",\"\\/usr\\/local\\/arcpanel\\/web-app\\/storage\\/app\\/files\\/uploads\\/{token}\\/file\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/up.txt\",\"0644\",\"fail\"]}]}}"
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Upload tmp\\/ctr-files\\/up.txt\",\"command\":\"v-add-fs-upload\",\"args\":[\"demouser\",\"\\/var\\/lib\\/arcpanel-web\\/files\\/uploads\\/{token}\\/file\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/up.txt\",\"0644\",\"fail\"]}]}}"
 		},
 		{
 			"step": "start an upload",

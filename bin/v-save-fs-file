@@ -2,7 +2,7 @@
 # info: save the editor content into a file of a user's home (E3)
 # options: USER STAGED_FILE DST_PATH [EXPECTED_HASH]
 #
-# example: v-save-fs-file alice /usr/local/arcpanel/web-app/storage/app/files/uploads/0123…/file /home/alice/web/example.com/public_html/index.php 9f86d0…
+# example: v-save-fs-file alice /var/lib/arcpanel-web/files/uploads/0123…/file /home/alice/web/example.com/public_html/index.php 9f86d0…
 #
 # This function writes STAGED_FILE (staged by the panel) into DST_PATH as the
 # user. An existing file must still have the SHA-256 EXPECTED_HASH that

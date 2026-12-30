@@ -11,7 +11,7 @@ load 'test_helper/bats-support/load'
 load 'test_helper/bats-assert/load'
 
 ARCPANEL=/usr/local/arcpanel
-JOURNAL=$ARCPANEL/web-app/storage/app/api-requests
+JOURNAL=/var/lib/arcpanel-web/api-requests
 
 setup() {
 	CREATED=()

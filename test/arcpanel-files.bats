@@ -16,7 +16,7 @@ load 'test_helper/bats-assert/load'
 load 'test_helper/bats-file/load'
 
 ARCPANEL=/usr/local/arcpanel
-STAGING=$ARCPANEL/web-app/storage/app/files
+STAGING=/var/lib/arcpanel-web/files
 UPLOADS=$STAGING/uploads
 DOWNLOADS=$STAGING/downloads
 CRONTAB=/var/spool/cron/crontabs/arcpanelweb
@@ -94,8 +94,38 @@ stage() {
     for dir in "$STAGING" "$UPLOADS" "$DOWNLOADS"; do
         assert_equal "$(stat -c '%U:%G %a' "$dir")" "arcpanelweb:arcpanelweb 700"
     done
-    assert_equal "$(grep -c 'artisan schedule:run' "$CRONTAB")" "1"
+    assert_equal "$(grep -c 'arcpanel-web schedule' "$CRONTAB")" "1"
     assert_equal "$(stat -c '%U %a' "$CRONTAB")" "arcpanelweb 600"
+}
+
+@test "Setup: the scheduler takes the place of the PHP panel's and leaves the other lines" {
+    local copy old others line
+    copy=$(mktemp)
+    old=$(mktemp)
+    cp -p "$CRONTAB" "$copy"
+    others=$(grep -v 'arcpanel-web schedule' "$CRONTAB")
+    {
+        echo "* * * * * $ARCPANEL/php/bin/php $ARCPANEL/web-app/artisan schedule:run > /dev/null 2>&1"
+        echo "$others"
+    } > "$old"
+    # In its place, and at the end where there was none
+    line="* * * * * $ARCPANEL/libexec/arcpanel-web schedule > /dev/null 2>&1"
+    install -o arcpanelweb -g arcpanelweb -m 600 "$old" "$CRONTAB"
+    run v-add-sys-panel-files
+    result=$(cat "$CRONTAB")
+    echo "$others" > "$old"
+    install -o arcpanelweb -g arcpanelweb -m 600 "$old" "$CRONTAB"
+    v-add-sys-panel-files
+    added=$(cat "$CRONTAB")
+    mode=$(stat -c '%U %a' "$CRONTAB")
+    install -o arcpanelweb -g arcpanelweb -m 600 "$copy" "$CRONTAB"
+    rm -f "$copy" "$old"
+    assert_success
+    assert_equal "$result" "$line
+$others"
+    assert_equal "$added" "$others
+$line"
+    assert_equal "$mode" "arcpanelweb 600"
 }
 
 @test "Listing: JSON, folders first, hidden, paging, sort, symlinks, odd names" {

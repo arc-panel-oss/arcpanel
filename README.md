@@ -208,7 +208,7 @@ cd web-app && vendor/bin/pint --test && vendor/bin/pest
 Install ArcPanel on a disposable server (see above), then deploy the checkout to it with the sync script, which copies the tree with root ownership and package modes, installs Composer dependencies, builds the panel caches and restarts the panel:
 
 ```bash
-sudo bash test/dev-sync.sh # on the server; --no-composer / --no-restart to skip steps
+sudo bash test/dev-sync.sh --rust-bin=DIR # on the server; DIR holds a release build of arcpanel-rust, needed once; --no-composer / --no-restart to skip steps
 ```
 
 On the server, as root:

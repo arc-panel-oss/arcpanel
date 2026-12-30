@@ -1,13 +1,14 @@
 #!/bin/bash
-# info: set up the ArcPanel panel app (Laravel, web-app/)
+# info: set up the ArcPanel panel service (arcpanel-web)
 # options: NONE
 #
 # example: v-add-sys-arcpanel
 #
-# This function prepares the panel app that is shipped in the arcpanel
-# package: writable directories, its configuration file with a private key,
-# the command allow-list, the sudo rules of arcpanelweb (v-update-sys-sudoers)
-# and the framework caches. It is safe to run again; an existing key is kept.
+# This function prepares the panel service that is shipped in the arcpanel
+# package: its state directory and configuration file, the permission sets of
+# REST API v2, the sudo rules of arcpanelweb (v-update-sys-sudoers), the
+# command allow-list, the panel's database folder and the systemd units. It is
+# safe to run again.
 
 #----------------------------------------------------------#
 #                Variables & Functions                     #
@@ -20,12 +21,10 @@ source /etc/arcpanel/arcpanel.conf
 source $ARCPANEL/func/main.sh
 # load config file
 source_conf "$ARCPANEL/conf/arcpanel.conf"
+# shellcheck source=/usr/local/arcpanel/func/panel-service.sh
+source "$ARCPANEL/func/panel-service.sh"
 
-APP_DIR="$ARCPANEL/web-app"
-# /usr/local/arcpanel/conf is root-only (0750), so the file lives in /etc
-ENV_DIR="/etc/arcpanel"
-ENV_FILE="$ENV_DIR/arcpanel.env"
-PHP_BIN="$ARCPANEL/php/bin/php"
+PANEL_DIR="$ARCPANEL/panel"
 WEB_USER="arcpanelweb"
 
 #----------------------------------------------------------#
@@ -37,13 +36,11 @@ if [ "$(id -u)" != '0' ]; then
 	exit "$E_FORBIDEN"
 fi
 
-if [ ! -f "$APP_DIR/artisan" ]; then
-	check_result "$E_NOTEXIST" "panel app not found in $APP_DIR"
-fi
-
-if [ ! -x "$PHP_BIN" ]; then
-	check_result "$E_NOTEXIST" "panel PHP not found at $PHP_BIN"
-fi
+for binary in "$ARCPANEL/libexec/arcpanel-web" "$ARCPANEL_TOOL"; do
+	if [ ! -x "$binary" ]; then
+		check_result "$E_NOTEXIST" "panel service not found: $binary"
+	fi
+done
 
 # Perform verification if read-only mode is enabled
 check_arcpanel_demo_mode
@@ -52,53 +49,21 @@ check_arcpanel_demo_mode
 #                       Action                             #
 #----------------------------------------------------------#
 
-# Writable directories of the panel app
-for dir in storage/framework/cache/data storage/framework/sessions storage/framework/views \
-	storage/logs storage/tmp bootstrap/cache; do
-	mkdir -p "$APP_DIR/$dir"
-done
-chown -R "$WEB_USER:$WEB_USER" "$APP_DIR/storage" "$APP_DIR/bootstrap/cache"
-find "$APP_DIR/storage" "$APP_DIR/bootstrap/cache" -type d -exec chmod 750 {} +
+# What the service writes, and its configuration
+panel_service_folders files deploy-uploads api-requests
+check_result $? "panel state directory failed" "$E_UPDATE"
+install -d -o root -g "$WEB_USER" -m 750 /etc/arcpanel
+panel_service_conf_write
+check_result $? "panel service configuration failed" "$E_UPDATE"
+restart_service="$PANEL_SERVICE_CHANGED"
 
-# Configuration: keep the existing key, refresh everything else
-app_key=''
-if [ -f "$ENV_FILE" ]; then
-	app_key=$(grep -E '^APP_KEY=base64:' "$ENV_FILE" | head -n1 | cut -d= -f2-)
-fi
-if [ -z "$app_key" ]; then
-	app_key="base64:$(head -c 32 /dev/urandom | base64)"
-fi
-app_debug='false'
-if [ "$DEBUG_MODE" = 'true' ]; then
-	app_debug='true'
-fi
-
-install -d -o root -g "$WEB_USER" -m 750 "$ENV_DIR"
-tmp_env=$(mktemp "$ENV_DIR/arcpanel.env.XXXXXX")
-cat > "$tmp_env" << EOF
-# Written by v-add-sys-arcpanel. Changes are overwritten on the next run.
-APP_NAME=ArcPanel
-APP_ENV=production
-APP_KEY=$app_key
-APP_DEBUG=$app_debug
-LOG_LEVEL=info
-EOF
-chown "root:$WEB_USER" "$tmp_env"
-chmod 640 "$tmp_env"
-mv -f "$tmp_env" "$ENV_FILE"
-
-# Config stamp (data/sys-config, read by the panel app): the folder gets its
+# Config stamp (data/sys-config, read by the panel service): the folder gets its
 # group once arcpanelweb exists, and the panel reads arcpanel.conf again after
 # the upgrade steps that wrote it directly
 sys_config_changed
 
-# Framework caches of the previous version may name service providers that
-# the new vendor/ no longer has (artisan would not boot); they are rebuilt
-# below. dpkg leaves these generated files in place on upgrades.
-rm -f "$APP_DIR"/bootstrap/cache/*.php
-
-# Permission sets of REST API v2 (E34): their command lists follow the panel
-# app, so they are refreshed on every install and upgrade. The file of the
+# Permission sets of REST API v2 (E34): their command lists follow the panel,
+# so they are refreshed on every install and upgrade. The file of the
 # secret store set is v2-secret-store in the repository; the set keeps its
 # name v2-secrets (E39 W4 D13)
 mkdir -p "$ARCPANEL/data/api"
@@ -111,73 +76,48 @@ for set in "$ARCPANEL"/install/common/api/v2-*; do
 done
 rm -f "$ARCPANEL/data/api/v2-secret-store"
 
-# Command allow-list from the installed v-* scripts, and translations from the
-# installed gettext catalogues (both generated, never shipped). The sudo rules
-# and the allow-list leave out the same root-only commands (E39 W4 spec §9).
+# The sudo rules and the command allow-list from the installed v-* scripts;
+# both leave out the same root-only commands (E39 W4 spec §9). The list is a
+# file of root, so the service cannot change what limits it.
 $BIN/v-update-sys-sudoers
 check_result $? "sudo rules failed"
-# Laravel never boots as root (E39 W5 L15): the web user prints both, root
-# writes them to a temporary file beside the target and moves it into place
-chown -R "$WEB_USER:$WEB_USER" "$APP_DIR/storage" "$APP_DIR/bootstrap/cache"
-tmp=$(mktemp "$APP_DIR/config/.arc-commands.XXXXXX")
-runuser -u "$WEB_USER" -- "$PHP_BIN" "$APP_DIR/artisan" arcpanel:allow-list --bin="$ARCPANEL/bin" \
-	--root-only="$ARCPANEL/install/common/sudo/root-only" --stdout > "$tmp"
-if [ $? -ne 0 ] || ! grep -q '^return \[' "$tmp"; then
+install -d -o root -g root -m 755 "$PANEL_DIR"
+tmp=$(mktemp "$PANEL_DIR/.allow-list.XXXXXX")
+if ! "$ARCPANEL_TOOL" allow-list --bin="$ARCPANEL/bin" \
+	--root-only="$ARCPANEL/install/common/sudo/root-only" > "$tmp" || [ ! -s "$tmp" ]; then
 	rm -f "$tmp"
-	check_result "$E_UPDATE" "panel app allow-list failed"
+	check_result "$E_UPDATE" "panel allow-list failed"
 fi
-chmod 644 "$tmp"
-mv -f "$tmp" "$APP_DIR/config/arc-commands.php"
-mkdir -p "$APP_DIR/lang"
-tmp=$(mktemp "$APP_DIR/lang/.i18n.XXXXXX")
-runuser -u "$WEB_USER" -- "$PHP_BIN" "$APP_DIR/artisan" arcpanel:i18n-import --locale-dir="$ARCPANEL/lib/locale" --stdout > "$tmp"
-if [ $? -ne 0 ] || ! jq -e 'type == "object"' "$tmp" > /dev/null 2>&1; then
-	rm -f "$tmp"
-	check_result "$E_UPDATE" "panel app translations failed"
-fi
-for lang in $(jq -r 'keys[]' "$tmp"); do
-	[[ "$lang" =~ ^[A-Za-z_-]+$ ]] || continue
-	jq --arg l "$lang" '.[$l]' "$tmp" > "$APP_DIR/lang/.$lang.json.tmp" \
-		&& chmod 644 "$APP_DIR/lang/.$lang.json.tmp" \
-		&& mv -f "$APP_DIR/lang/.$lang.json.tmp" "$APP_DIR/lang/$lang.json"
-done
-rm -f "$tmp"
-chown -R "$WEB_USER:$WEB_USER" "$APP_DIR/storage" "$APP_DIR/bootstrap/cache"
-
-# The open_basedir of the panel pool names the backup folder (E39 W5 L15)
-# shellcheck source=/usr/local/arcpanel/func/panel-headers.sh
-source "$ARCPANEL/func/panel-headers.sh"
-panel_php_basedir_write
-if [ "$PANEL_PHP_CHANGED" = yes ]; then
-	panel_php_reload
-fi
+cmp -s "$tmp" "$PANEL_DIR/allow-list" || restart_service=yes
+chown "root:$WEB_USER" "$tmp"
+chmod 640 "$tmp"
+mv -f "$tmp" "$PANEL_DIR/allow-list"
 
 # The panel's database (E15 spec §6.1): data/arcpanel/arcpanel.sqlite of the
-# web user, an index of the job files that is never backed up and is rebuilt
-# from them (arcpanel:jobs-sync --full)
+# web user, never backed up. The service creates its tables when it starts.
 mkdir -p "$ARCPANEL/data/arcpanel"
 chown "$WEB_USER:$WEB_USER" "$ARCPANEL/data/arcpanel"
 chmod 750 "$ARCPANEL/data/arcpanel"
 if [ ! -f "$ARCPANEL/data/arcpanel/arcpanel.sqlite" ]; then
 	install -o "$WEB_USER" -g "$WEB_USER" -m 640 /dev/null "$ARCPANEL/data/arcpanel/arcpanel.sqlite"
 fi
-runuser -u "$WEB_USER" -- "$PHP_BIN" "$APP_DIR/artisan" migrate --force --no-interaction > /dev/null 2>&1
-check_result $? "panel app database migration failed"
 
-# Framework caches, built as the web user. Routes are cached since the panel
-# app serves the root URL (2.0, E8); under the /app prefix of 1.x a route
-# cache lost the base URL.
-runuser -u "$WEB_USER" -- "$PHP_BIN" "$APP_DIR/artisan" optimize:clear > /dev/null 2>&1
-for cache in config:cache event:cache route:cache view:cache; do
-	runuser -u "$WEB_USER" -- "$PHP_BIN" "$APP_DIR/artisan" "$cache" > /dev/null 2>&1
-	check_result $? "panel app $cache failed"
-done
+# systemd owns the socket and starts the service on it
+systemctl daemon-reload > /dev/null 2>&1
+systemctl enable arcpanel-web.socket arcpanel-web.service > /dev/null 2>&1
+check_result $? "panel service units failed" "$E_RESTART"
+systemctl start arcpanel-web.socket > /dev/null 2>&1
+check_result $? "panel service socket failed" "$E_RESTART"
+if [ "$restart_service" = yes ]; then
+	panel_service_restart
+fi
+systemctl --no-block start arcpanel-web.service > /dev/null 2>&1
 
 #----------------------------------------------------------#
 #                         ArcPanel                         #
 #----------------------------------------------------------#
 
-$BIN/v-log-action "system" "Info" "System" "Panel app configured."
+$BIN/v-log-action "system" "Info" "System" "Panel service configured."
 log_event "$OK" "$ARGUMENTS"
 
 exit

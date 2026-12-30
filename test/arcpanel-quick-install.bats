@@ -190,7 +190,7 @@ qi_create_file() {
 
 @test "Installers create files as the user and keep the mode of an existing file" {
     file="/home/$QI_USER/web/$QI_DOMAIN/public_html/qi-created.env"
-    uploads="$ARCPANEL/web-app/storage/app/files/uploads"
+    uploads=/var/lib/arcpanel-web/files/uploads
     before=$(find "$uploads" -mindepth 1 -maxdepth 1 | wc -l)
     rm -f "$file"
 

@@ -2,7 +2,7 @@
 # info: move an uploaded file into a user's home (E3)
 # options: USER STAGED_FILE DST_PATH [MODE] [ON_CONFLICT]
 #
-# example: v-add-fs-upload alice /usr/local/arcpanel/web-app/storage/app/files/uploads/0123…/file /home/alice/web/example.com/public_html/logo.png 0644 rename
+# example: v-add-fs-upload alice /var/lib/arcpanel-web/files/uploads/0123…/file /home/alice/web/example.com/public_html/logo.png 0644 rename
 #
 # This function writes STAGED_FILE (assembled by the panel) into DST_PATH as
 # the user, so the user's quota applies, with MODE (default 0644). An

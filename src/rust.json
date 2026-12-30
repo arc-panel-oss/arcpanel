@@ -1,7 +1,7 @@
 {
 	"repository": "arc-panel-oss/arcpanel-rust",
 	"tag": null,
-	"commit": "b4826271be6dd913577ce2744e95f4c25e1646f5",
+	"commit": "de644794281521e8e562b313defca21b855679c1",
 	"rustup": {
 		"version": "1.29.4",
 		"sha256": {

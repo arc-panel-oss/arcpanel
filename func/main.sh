@@ -105,7 +105,6 @@ BIN=$ARCPANEL/bin
 ARCPANEL_INSTALL_DIR="$ARCPANEL/install/deb"
 ARCPANEL_COMMON_DIR="$ARCPANEL/install/common"
 ARCPANEL_BACKUP="/root/arcpanel_backups/$(date +%d%m%Y%H%M)"
-ARCPANEL_PHP="$ARCPANEL/php/bin/php"
 # Helpers of the commands (E54); a binary of the arcpanel package
 ARCPANEL_TOOL="$ARCPANEL/libexec/arcpanel-tool"
 USER_DATA=$ARCPANEL/data/users/$user

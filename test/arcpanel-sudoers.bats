@@ -47,17 +47,17 @@ root_only() {
 
 @test "Every command of the panel allow-list is in the sudo rules, none of the root-only list" {
     v-update-sys-sudoers
-    allow_list=$ARCPANEL/web-app/config/arc-commands.php
+    allow_list=$ARCPANEL/panel/allow-list
     assert_file_exists "$allow_list"
     count=0
-    for command in $(grep -o "'v-[a-z0-9-]*'" "$allow_list" | tr -d "'"); do
+    for command in $(cat "$allow_list"); do
         run grep -c "$ARCPANEL/bin/$command\( \|,\|\$\)" "$SUDOERS"
         assert_output '1'
         count=$((count + 1))
     done
     [ "$count" -gt 300 ]
     for command in $(root_only); do
-        run grep -c "'$command'" "$allow_list"
+        run grep -cx "$command" "$allow_list"
         assert_output '0'
     done
 }
