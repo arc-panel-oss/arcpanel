@@ -70,7 +70,7 @@ setup_file() {
 	v-change-sys-config-value API_ALLOWED_IP allow-all
 	v-change-sys-config-value API_V1 yes
 	# The panel caches arcpanel.conf for a minute
-	runuser -u arcpanelweb -- /usr/local/arcpanel/php/bin/php /usr/local/arcpanel/web-app/artisan cache:clear > /dev/null
+	systemctl restart arcpanel-web.service
 }
 
 teardown_file() {
@@ -80,7 +80,7 @@ teardown_file() {
 	done
 	v-delete-user "$KEY_USER" > /dev/null 2>&1 || true
 	bash "$BATS_FILE_TMPDIR/restore-config"
-	runuser -u arcpanelweb -- /usr/local/arcpanel/php/bin/php /usr/local/arcpanel/web-app/artisan cache:clear > /dev/null
+	systemctl restart arcpanel-web.service
 }
 
 @test "v-add-access-key stores the address list and the expiry, and the key commands print them" {

@@ -1,41 +1,42 @@
 #!/bin/bash
-# The dual-run contract suite (E49 spec §7) on the WSL test server arcpanel-test, as root: makes
-# fresh access keys and the throw-away accounts of setup-accounts.sh, opens REST API v2 to every
-# key from every address for the run (all restored afterwards), runs every *.contract.js once
-# against PHP (the panel port) and once against Rust (the test listener of setup-listener.sh),
-# then compares the two records.
+# The contract suite of the panel (E49 spec §7, E55 spec §8) on the WSL test server
+# arcpanel-test, as root: makes fresh access keys and the throw-away accounts of
+# setup-accounts.sh, opens REST API v2 to every key from every address for the run (all restored
+# afterwards), runs every *.contract.js against the panel and compares its answers with
+# recorded/, those of the last panel in PHP.
 #
-# Recording and replay (E55 spec §8), one app each, for a panel without PHP to compare with:
-#   --record         records PHP and writes its answers to recorded/ (CONTRACT_RECORDED)
-#   --replay[=APP]   runs APP (rust, or php to prove a recording) and compares it with recorded/
+#   --replay         runs the panel and compares it (the default); --replay=php does so with a
+#                    panel in PHP, to prove a recording
+#   --record         writes the answers of a panel in PHP, on a server with the last 3.x release,
+#                    to recorded/ (CONTRACT_RECORDED)
 #
 # Both start on a fresh server (prepare-server.sh --fresh) and pause the jobs of the panel's crontab
 # that write on their own: alerts, Doctor, statistics, nightly work.
 #
 # Usage: bash run.sh [--record | --replay[=APP]] [SUITE...]   SUITE: a suite name (auth, shell, cron, api-v2, …; the README lists them)
-# CONTRACT_TWICE=yes records PHP twice instead and compares the two PHP records: it proves a new
-#   suite before any Rust exists (its volatile values, its setup and teardown).
+# CONTRACT_TWICE=yes runs the panel twice and compares the two records: it proves a new suite
+#   before it is recorded (its volatile values, its setup and teardown).
 # Environment: CONTRACT_DIR (the folder of this script, when run from a CR-stripped copy),
-#   PHP_PORT (8083), RUST_PORT (8093), CONTRACT_LOGINS (/root/contract-logins, the
-#   LOGINS_DIR of prepare-server.sh), CONTRACT_OUT (/root/contract-out/<run>), NODE (node or
+#   PANEL_PORT (8083), CONTRACT_LOGINS (/root/contract-logins, the LOGINS_DIR of
+#   prepare-server.sh), CONTRACT_OUT (/root/contract-out/<run>), NODE (node or
 #   /opt/node/bin/node), CONTRACT_COMMIT (with --record: the arcpanel commit the panel runs).
 set -uo pipefail
 HERE="${CONTRACT_DIR:-$(cd "$(dirname "$0")" && pwd)}"
 export CONTRACT_DIR="$HERE"
-mode=dual
-apps=(php rust)
+mode=replay
+# The app of the panel, and the records of this run: one, or two of the same panel
+panel=rust
 case "${1:-}" in
 	--record)
 		mode=record
-		apps=(php)
+		panel=php
 		shift
 		: "${CONTRACT_COMMIT:?CONTRACT_COMMIT names the arcpanel commit that the panel runs}"
 		;;
 	--replay | --replay=rust | --replay=php)
-		mode=replay
-		apps=("${1#--replay}")
-		apps=("${apps[0]#=}")
-		apps=("${apps[0]:-rust}")
+		panel="${1#--replay}"
+		panel="${panel#=}"
+		panel="${panel:-rust}"
 		shift
 		;;
 	--*)
@@ -43,11 +44,15 @@ case "${1:-}" in
 		exit 1
 		;;
 esac
+apps=("$panel")
+if [ "${CONTRACT_TWICE:-}" = yes ]; then
+	mode=twice
+	apps=(php rust)
+fi
 recorded="${CONTRACT_RECORDED:-$HERE/recorded}"
 # compare.js and record.js read it; the suites do not
 unset CONTRACT_RECORDED
-PHP_PORT="${PHP_PORT:-8083}"
-RUST_PORT="${RUST_PORT:-8093}"
+PANEL_PORT="${PANEL_PORT:-8083}"
 export CONTRACT_LOGINS="${CONTRACT_LOGINS:-/root/contract-logins}"
 export CONTRACT_RUN="${CONTRACT_RUN:-$(date +%s)}"
 export CONTRACT_OUT="${CONTRACT_OUT:-/root/contract-out/$CONTRACT_RUN}"
@@ -94,11 +99,11 @@ old_packages="$(grep '^POLICY_RESELLER_CREATE_PACKAGES=' "$CONF" | cut -d"'" -f2
 old_suspended="$(grep '^POLICY_USER_VIEW_SUSPENDED=' "$CONF" | cut -d"'" -f2)"
 old_debug="$(grep '^DEBUG_MODE=' "$CONF" | cut -d"'" -f2)"
 old_malware="$(grep '^MALWARE_SCAN=' "$CONF" | cut -d"'" -f2)"
-# Both apps keep the server settings for a minute: clear PHP's cache (its rate limits with it),
-# the counters of the Rust app (panel_rate_limits) and restart arcpanel-web, so a run soon
-# after another starts both apps without limits.
+# The panel keeps the server settings for a minute: clear PHP's cache (its rate limits with it),
+# or the counters of the service (panel_rate_limits) and restart it, so a run soon after
+# another starts without limits.
 refresh_settings() {
-	if [ -x "$ARCPANEL/php/bin/php" ]; then
+	if [ "$panel" = php ]; then
 		runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
 	fi
 	runuser -u arcpanelweb -- "$NODE" --no-warnings -e '
@@ -113,7 +118,7 @@ refresh_settings() {
 	# The request journals of both apps (E51 T5), so getRequest finds only this run's writes.
 	find "$ARCPANEL/web-app/storage/app/api-requests" /var/lib/arcpanel-web/api-requests \
 		-mindepth 1 -delete 2> /dev/null || true
-	if [[ " ${apps[*]} " == *" rust "* ]]; then
+	if [ "$panel" = rust ]; then
 		systemctl restart arcpanel-web.service
 	fi
 }
@@ -149,7 +154,7 @@ if [ -s "$crontab_copy" ]; then
 	crontab -u arcpanelweb "$crontab_copy"
 	rm -f "$crontab_copy"
 fi
-if [ "$mode" != dual ]; then
+if [ "$mode" != twice ]; then
 	crontab -l -u arcpanelweb > "$crontab_copy"
 	grep -vE "$QUIET" "$crontab_copy" | crontab -u arcpanelweb -
 	CONTRACT_SEEDED="$(date +%s)"
@@ -184,7 +189,7 @@ refresh_settings
 tr -d '\r' < "$HERE/setup-accounts.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null || exit 1
 tr -d '\r' < "$HERE/setup-keys.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null || exit 1
 
-if [ "$mode" != dual ]; then
+if [ "$mode" != twice ]; then
 	# The addresses and the certificate of this server: a recording holds their names
 	ip="$("$ARCPANEL/bin/v-list-sys-ips" json | jq -r 'keys[0]')"
 	cert="$ARCPANEL/ssl/certificate.crt"
@@ -202,22 +207,12 @@ fi
 
 rc=0
 for app in "${apps[@]}"; do
-	port="$PHP_PORT"
-	name="$app"
-	if [ "$app" = rust ]; then
-		if [ "${CONTRACT_TWICE:-}" = yes ]; then
-			# Both PHP recordings reuse the same keys. Start the second with fresh
-			# counters, just as the independent Rust app starts in a dual run.
-			refresh_settings
-			name=php
-		else
-			port="$RUST_PORT"
-		fi
-	fi
-	echo "== $name on port $port"
+	# Both runs of CONTRACT_TWICE reuse the same keys: the second starts with fresh counters
+	[ "$app" = "${apps[0]}" ] || refresh_settings
+	echo "== $panel on port $PANEL_PORT"
 	export CONTRACT_POOL="$CONTRACT_OUT/pool-$app"
 	rm -rf "$CONTRACT_POOL"
-	CONTRACT_APP="$name" CONTRACT_RECORD="$app" CONTRACT_BASE="https://localhost:$port" \
+	CONTRACT_APP="$panel" CONTRACT_RECORD="$app" CONTRACT_BASE="https://localhost:$PANEL_PORT" \
 		"$NODE" --test --test-concurrency=1 --test-reporter=dot "${suites[@]}" || rc=1
 done
 case "$mode" in

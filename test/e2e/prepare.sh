@@ -107,9 +107,8 @@ PLAN=arce2e-plan
 STATE=/root/.arcpanel-e2e-debug-mode
 
 forget_config_cache() {
-	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
-	# The Rust panel (arcpanel-rust), where it runs, keeps the configuration in memory
-	systemctl try-restart arcpanel-web.service 2> /dev/null || true
+	# The panel service keeps the configuration in memory for a minute
+	systemctl restart arcpanel-web.service
 }
 
 delete_users() {
@@ -657,14 +656,17 @@ case "${1:-}" in
 	files-gc)
 		# An upload session older than 24 h and a ticket older than an hour,
 		# then the scheduler's clean-up; prints what is left of them
-		staging="$ARCPANEL/web-app/storage/app/files"
+		staging=/var/lib/arcpanel-web/files
 		token=e2e0000000000000000000000000beef
 		install -d -o arcpanelweb -g arcpanelweb -m 700 "$staging/uploads/$token" "$staging/uploads/$token/chunks"
 		printf '{"created":%s}' "$(($(date +%s) - 90000))" > "$staging/uploads/$token/meta.json"
 		touch "$staging/downloads/$token" "$staging/downloads/$token.json"
 		chown arcpanelweb:arcpanelweb "$staging/uploads/$token/meta.json" "$staging/downloads/$token" "$staging/downloads/$token.json"
 		touch -d '2 hours ago' "$staging/downloads/$token" "$staging/downloads/$token.json"
-		runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" files:gc > /dev/null
+		# The scheduler clears files at every quarter of an hour: run it at the last one
+		command -v faketime > /dev/null || apt-get install -y -qq faketime > /dev/null 2>&1
+		runuser -u arcpanelweb -- faketime "@$(($(date +%s) / 900 * 900))" \
+			"$ARCPANEL/libexec/arcpanel-web" schedule /etc/arcpanel/arcpanel-web.conf > /dev/null
 		find "$staging" -name "$token*" | wc -l
 		exit 0
 		;;

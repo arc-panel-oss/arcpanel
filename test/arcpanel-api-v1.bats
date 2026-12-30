@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# REST API v1 (lib/api) switch, single sign-on exception and fixes (E39 W4,
+# REST API v1 switch, single sign-on exception and fixes (E39 W4,
 # docs/features/specs/2026-10-16-002-e39-w4-authorization-and-tenancy-design.md §7).
 # Run as root on a server installed with the ArcPanel installer.
 
@@ -14,22 +14,18 @@ load 'test_helper/bats-file/load'
 PANEL_PORT="${PANEL_PORT:-8083}"
 PANEL="https://127.0.0.1:$PANEL_PORT"
 V1_ADMIN="arcbatsv1adm"
-LIMIT_DIR="/usr/local/arcpanel/web-app/storage/framework/api-v1"
 
 v1_config() {
 	v-list-sys-config json | jq -r ".config.$1"
 }
 
 reset_v1_limits() {
-	if [ "${V1_BACKEND:-php}" = rust ]; then
-		runuser -u arcpanelweb -- /usr/local/arcpanel/php/bin/php -r '
-			$db = new PDO("sqlite:/usr/local/arcpanel/data/arcpanel/arcpanel.sqlite");
-			$db->exec("PRAGMA busy_timeout = 5000");
-			$db->exec("DELETE FROM panel_rate_limits WHERE key LIKE '\''api-v1:%'\''");
-		'
-	else
-		rm -f "$LIMIT_DIR"/*
-	fi
+	runuser -u arcpanelweb -- python3 -c '
+import sqlite3
+db = sqlite3.connect("/usr/local/arcpanel/data/arcpanel/arcpanel.sqlite", timeout=5)
+db.execute("DELETE FROM panel_rate_limits WHERE key LIKE ?", ("api-v1:%",))
+db.commit()
+'
 }
 
 # POST to API v1 at URL with an access key; prints the body, then the status
@@ -49,7 +45,7 @@ v1_post() {
 	v1_post_to "$PANEL" "$@"
 }
 
-# Waits until PHP-FPM serves the current lib/api/index.php (OPcache)
+# Waits until the service has read the changed configuration
 v1_says() {
 	local i
 	for i in $(seq 1 10); do

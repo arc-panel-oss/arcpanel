@@ -35,7 +35,7 @@ SYNTHETIC=()
 KEY_ID=''
 
 clear_panel_cache() {
-	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
+	systemctl restart arcpanel-web.service
 }
 
 cleanup() {

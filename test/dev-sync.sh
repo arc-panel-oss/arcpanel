@@ -107,7 +107,10 @@ rm -f "$ARCPANEL/bin/v-add-sys-dependencies"
 # Packaged configuration
 copy_file 0644 "$SRC/src/deb/arcpanel/arcpanel-web.socket" /lib/systemd/system/arcpanel-web.socket
 copy_file 0644 "$SRC/src/deb/arcpanel/arcpanel-web.service" /lib/systemd/system/arcpanel-web.service
+copy_file 0644 "$SRC/src/deb/nginx/arcpanel.service" /lib/systemd/system/arcpanel.service
+copy_file 0755 "$SRC/src/deb/nginx/arcpanel" /etc/init.d/arcpanel
 copy_file 0644 "$SRC/src/deb/nginx/nginx.conf" "$ARCPANEL/nginx/conf/nginx.conf"
+copy_file 0644 "$SRC/src/deb/nginx/panel-proxy.conf" "$ARCPANEL/nginx/conf/panel-proxy.conf"
 copy_file 0644 "$SRC/src/deb/nginx/security-headers.conf" "$ARCPANEL/nginx/conf/security-headers.conf"
 copy_file 0644 "$SRC/src/deb/nginx/security-headers-files.conf" "$ARCPANEL/nginx/conf/security-headers-files.conf"
 copy_file 0644 "$SRC/src/deb/php/php.ini" "$ARCPANEL/php/lib/php.ini"
@@ -135,6 +138,17 @@ if [ "$composer_step" = yes ] || [ ! -d "$ARCPANEL/lib/vendor" ]; then
 	COMPOSER_ALLOW_SUPERUSER=1 composer install --working-dir="$ARCPANEL/lib" --no-dev --no-interaction --no-progress --quiet
 fi
 
+# The translations of the panel, which the package brings from 4.0 on (E55 spec D12)
+mkdir -p "$ARCPANEL/panel/lang"
+i18n=$(mktemp)
+"$ARCPANEL/libexec/arcpanel-tool" i18n --locale-dir="$ARCPANEL/lib/locale" > "$i18n"
+rm -f "$ARCPANEL"/panel/lang/*.json
+for lang in $(jq -r 'keys[]' "$i18n"); do
+	jq --arg l "$lang" '.[$l]' "$i18n" > "$ARCPANEL/panel/lang/$lang.json"
+done
+chmod 644 "$ARCPANEL"/panel/lang/*.json
+rm -f "$i18n"
+
 "$ARCPANEL/bin/v-add-sys-arcpanel"
 "$ARCPANEL/bin/v-add-sys-tenancy"
 "$ARCPANEL/bin/v-add-sys-port-registry"
@@ -151,6 +165,11 @@ fi
 
 if [ "$restart_step" = yes ]; then
 	"$ARCPANEL/nginx/sbin/arcpanel-nginx" -t -q
+	# The PHP-FPM of a panel before 4.0, which the start script no longer stops
+	if [ -s /run/arcpanel-php.pid ]; then
+		start-stop-daemon --stop --quiet --oknodo --retry 5 --pidfile /run/arcpanel-php.pid --name arcpanel-php
+		rm -f /run/arcpanel-php.sock
+	fi
 	systemctl restart arcpanel arcpanel-web.service
 	if systemctl list-unit-files arcpanel-web-terminal.service > /dev/null 2>&1; then
 		systemctl try-restart arcpanel-web-terminal.service || true

@@ -200,10 +200,11 @@ service_ready() {
     assert_output "302 $PANEL/login"
 }
 
-@test "Session cookie is ARCPANELSID" {
+@test "The one session cookie is arcpanel_session" {
     pages_login
     run cat "$PAGES_JAR"
-    assert_output --partial "ARCPANELSID"
+    assert_output --partial "arcpanel_session"
+    refute_output --partial "ARCPANELSID"
     refute_output --partial "HESTIASID"
 }
 

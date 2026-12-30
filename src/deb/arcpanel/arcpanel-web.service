@@ -5,6 +5,10 @@ Description=ArcPanel panel service
 Documentation=https://arcpanel.org/docs
 Requires=arcpanel-web.socket
 After=network.target arcpanel-web.socket
+PartOf=arcpanel.service
+# Never give up: an update restarts the service several times within seconds, and
+# at the limit systemd would fail the socket too, which nothing starts again
+StartLimitIntervalSec=0
 
 [Service]
 Type=notify
@@ -17,6 +21,7 @@ ExecStart=/usr/local/arcpanel/libexec/arcpanel-web /etc/arcpanel/arcpanel-web.co
 KillMode=mixed
 TimeoutStopSec=660
 Restart=on-failure
+RestartSec=2
 
 [Install]
 WantedBy=multi-user.target

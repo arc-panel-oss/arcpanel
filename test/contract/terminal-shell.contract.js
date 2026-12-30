@@ -15,7 +15,7 @@ suiteName(import.meta.url);
 
 const { WebSocket } = createRequire('/root/contract-terminal/')('ws');
 const { config } = cli('v-list-sys-config', ['json'], true);
-// The terminal server takes the origin of the panel only; the test listener sends it itself.
+// The terminal server takes the origin of the panel only, not that of localhost.
 const origin = `https://${hostname()}:${config.BACKEND_PORT}`;
 const redact = [[/"ticket":"[\w-]+\.[\w-]{43}"/g, '"ticket":"{ticket}"']];
 

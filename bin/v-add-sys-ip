@@ -247,7 +247,8 @@ fi
 
 # Restarting arcpanel service if nginx backend config was changed
 if [ "$NGINX_BCONF_CHANGED" = "yes" -a -f "/etc/init.d/arcpanel" ]; then
-	systemctl restart arcpanel > /dev/null 2>&1
+	# A moment later: the panel may be running this command
+	$BIN/v-restart-service arcpanel > /dev/null 2>&1
 	check_result $? "ArcPanel backend restart failed" > /dev/null
 fi
 
