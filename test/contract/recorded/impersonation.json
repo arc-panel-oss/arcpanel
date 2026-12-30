@@ -1,0 +1,685 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "start",
+			"request": "POST /impersonate/demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "stop",
+			"request": "POST /impersonate/stop",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "without the CSRF token",
+			"request": "POST /impersonate/demouser",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "start",
+			"request": "POST /impersonate/demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 48f2660e7f1a9f77}",
+				""
+			]
+		},
+		{
+			"step": "as demouser: palette",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/shop.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"blog.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/blog.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"deploy.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/deploy.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/dns\\/demouser\\/shop.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/mail\\/demouser\\/shop.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"demouser_app\",\"meta\":\"demouser\",\"url\":\"{origin}\\/db\\/demouser\\/demouser_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demouser\",\"url\":\"{origin}\\/cron\\/demouser\\/1\\/edit\",\"icon\":\"clock\"}]}]}"
+		},
+		{
+			"step": "as demouser: a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "stop",
+			"request": "POST /impersonate/stop",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "after stop: palette",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/shop.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"blog.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/blog.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"deploy.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/deploy.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/dns\\/demouser\\/shop.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/mail\\/demouser\\/shop.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"demouser_app\",\"meta\":\"demouser\",\"url\":\"{origin}\\/db\\/demouser\\/demouser_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demouser\",\"url\":\"{origin}\\/cron\\/demouser\\/1\\/edit\",\"icon\":\"clock\"}]}]}"
+		},
+		{
+			"step": "after stop: a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "stop again",
+			"request": "POST /impersonate/stop",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "a GET of the route",
+			"request": "GET /impersonate/demouser",
+			"status": 405,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "a name out of format",
+			"request": "POST /impersonate",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "a missing name",
+			"request": "POST /impersonate",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "the switcher",
+			"request": "POST /impersonate",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 48f2660e7f1a9f77}",
+				""
+			]
+		},
+		{
+			"step": "as demoreseller: palette",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/reseller.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"agency.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/agency.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/customer.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"landing.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/landing.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/dns\\/demoreseller\\/reseller.demo.test\\/records\",\"icon\":\"dns\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/dns\\/democustomer\\/customer.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/mail\\/demoreseller\\/reseller.demo.test\\/accounts\",\"icon\":\"mail\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/mail\\/democustomer\\/customer.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"demoreseller_app\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/db\\/demoreseller\\/demoreseller_app\\/edit\",\"icon\":\"db\"},{\"label\":\"democustomer_app\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/db\\/democustomer\\/democustomer_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/cron\\/demoreseller\\/1\\/edit\",\"icon\":\"clock\"},{\"label\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/cron\\/democustomer\\/1\\/edit\",\"icon\":\"clock\"}]},{\"label\":\"Users\",\"items\":[{\"label\":\"democustomer\",\"meta\":\"Demo Customer\",\"url\":\"{origin}\\/users\\/democustomer\",\"icon\":\"user\"}]}]}"
+		},
+		{
+			"step": "as demoreseller: a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a second start while impersonating",
+			"request": "POST /impersonate/demouser",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "as demouser: palette",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/reseller.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"agency.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/agency.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/customer.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"landing.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/landing.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/dns\\/demoreseller\\/reseller.demo.test\\/records\",\"icon\":\"dns\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/dns\\/democustomer\\/customer.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/mail\\/demoreseller\\/reseller.demo.test\\/accounts\",\"icon\":\"mail\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/mail\\/democustomer\\/customer.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"demoreseller_app\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/db\\/demoreseller\\/demoreseller_app\\/edit\",\"icon\":\"db\"},{\"label\":\"democustomer_app\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/db\\/democustomer\\/democustomer_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/cron\\/demoreseller\\/1\\/edit\",\"icon\":\"clock\"},{\"label\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/cron\\/democustomer\\/1\\/edit\",\"icon\":\"clock\"}]},{\"label\":\"Users\",\"items\":[{\"label\":\"democustomer\",\"meta\":\"Demo Customer\",\"url\":\"{origin}\\/users\\/democustomer\",\"icon\":\"user\"}]}]}"
+		},
+		{
+			"step": "as demouser: a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "stop",
+			"request": "POST /impersonate/stop",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "itself",
+			"request": "POST /impersonate/demoadmin",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 46ce3ee82fb19fb2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown user",
+			"request": "POST /impersonate/ctr{run}",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 13d67e20d0635cb2}",
+				""
+			]
+		},
+		{
+			"step": "the switcher with an unknown user",
+			"request": "POST /impersonate",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 13d67e20d0635cb2}",
+				""
+			]
+		},
+		{
+			"step": "a user outside the tree",
+			"request": "POST /impersonate/demouser",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "the administrator",
+			"request": "POST /impersonate/demoadmin",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown user",
+			"request": "POST /impersonate/ctr{run}",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "its customer",
+			"request": "POST /impersonate/democustomer",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 48f2660e7f1a9f77}",
+				""
+			]
+		},
+		{
+			"step": "as democustomer: palette",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/customer.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"landing.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/landing.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/dns\\/democustomer\\/customer.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/mail\\/democustomer\\/customer.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"democustomer_app\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/db\\/democustomer\\/democustomer_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/cron\\/democustomer\\/1\\/edit\",\"icon\":\"clock\"}]}]}"
+		},
+		{
+			"step": "as democustomer: a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "stop",
+			"request": "POST /impersonate/stop",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "after stop: palette",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/customer.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"landing.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/landing.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/dns\\/democustomer\\/customer.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/mail\\/democustomer\\/customer.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"democustomer_app\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/db\\/democustomer\\/democustomer_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/cron\\/democustomer\\/1\\/edit\",\"icon\":\"clock\"}]}]}"
+		},
+		{
+			"step": "after stop: a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "start",
+			"request": "POST /impersonate/democustomer",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "the switcher",
+			"request": "POST /impersonate",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "stop without an impersonation",
+			"request": "POST /impersonate/stop",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 48f2660e7f1a9f77}",
+				""
+			]
+		}
+	]
+}

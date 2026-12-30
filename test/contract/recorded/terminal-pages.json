@@ -1,0 +1,123 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 13d67e20d0635cb2}",
+				""
+			]
+		},
+		{
+			"step": "the ticket",
+			"request": "POST /terminal/ticket",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3d1268fa90ed8455}",
+				""
+			]
+		},
+		{
+			"step": "the ticket",
+			"request": "POST /terminal/ticket",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "the ticket",
+			"request": "POST /terminal/ticket",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		}
+	]
+}

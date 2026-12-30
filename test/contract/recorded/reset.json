@@ -1,0 +1,1082 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "request page",
+			"request": "GET /reset",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3d2be3c791eb66c8}",
+				""
+			]
+		},
+		{
+			"step": "request page with a trailing slash",
+			"request": "GET /reset/",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3d2be3c791eb66c8}",
+				""
+			]
+		},
+		{
+			"step": "code page",
+			"request": "GET /reset/code",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <form action=\"{origin}/reset/code\" class=\"ap-form\" method=\"post\">",
+				"              <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"user\">",
+				"                  \"Username\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-user\">",
+				"                  <input autocomplete=\"username\" autofocus=\"\" class=\"ap-input\" id=\"user\" maxlength=\"30\" name=\"user\" required=\"\" type=\"text\" value=\"\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"code\">",
+				"                  \"Reset Code\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-key\">",
+				"                  <input autocomplete=\"one-time-code\" class=\"ap-input\" id=\"code\" maxlength=\"64\" name=\"code\" required=\"\" type=\"text\">",
+				"              <button class=\"ap-btn ap-btn-primary ap-btn-block\" style=\"height: 44px\" type=\"submit\">",
+				"                \"Confirm\"",
+				"              <a class=\"ap-btn ap-btn-block\" href=\"{origin}/reset\">",
+				"                \"Back\"",
+				""
+			]
+		},
+		{
+			"step": "code page for a user",
+			"request": "GET /reset/code?user=ctr{run}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            {part 00aabdac75fa6fbf}",
+				""
+			]
+		},
+		{
+			"step": "confirm page without a code",
+			"request": "GET /reset/confirm",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/code"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part b46b0bb6cd3e08ac}",
+				""
+			]
+		},
+		{
+			"step": "the removed 2FA reset",
+			"request": "GET /reset2fa",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7aa88bd4d854335d}",
+				""
+			]
+		},
+		{
+			"step": "a post to the removed 2FA reset",
+			"request": "POST /reset2fa",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7aa88bd4d854335d}",
+				""
+			]
+		},
+		{
+			"step": "a post without the CSRF token",
+			"request": "POST /reset",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "a method the route does not take",
+			"request": "PUT /reset",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD, POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "request without fields",
+			"request": "POST /reset",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 2f0c301209b1f054}",
+				""
+			]
+		},
+		{
+			"step": "request page with the errors",
+			"request": "GET /reset",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-danger\" role=\"alert\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"The user field is required.\"",
+				"            {part 90cbfdb4db1866b8}",
+				""
+			]
+		},
+		{
+			"step": "request with a long name",
+			"request": "POST /reset",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 2f0c301209b1f054}",
+				""
+			]
+		},
+		{
+			"step": "request page keeps the input",
+			"request": "GET /reset",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-danger\" role=\"alert\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"The user field must not be greater than 64 characters.\"",
+				"            <form action=\"{origin}/reset\" class=\"ap-form\" method=\"post\">",
+				"              <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"user\">",
+				"                  \"Username\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-user\">",
+				"                  <input autocomplete=\"username\" autofocus=\"\" class=\"ap-input\" id=\"user\" maxlength=\"30\" name=\"user\" required=\"\" type=\"text\" value=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"email\">",
+				"                  \"Email\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-mail\">",
+				"                  <input autocomplete=\"email\" class=\"ap-input\" id=\"email\" maxlength=\"254\" name=\"email\" required=\"\" type=\"email\" value=\"x@example.invalid\">",
+				"              <button class=\"ap-btn ap-btn-primary ap-btn-block\" style=\"height: 44px\" type=\"submit\">",
+				"                \"Submit\"",
+				"              <a class=\"ap-btn ap-btn-block\" href=\"{origin}/login\">",
+				"                \"Back\"",
+				""
+			]
+		},
+		{
+			"step": "code without a code",
+			"request": "POST /reset/code",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 2f0c301209b1f054}",
+				""
+			]
+		},
+		{
+			"step": "code page with the error",
+			"request": "GET /reset/code?user=ctr{run}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-danger\" role=\"alert\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"The code field is required.\"",
+				"            {part 00aabdac75fa6fbf}",
+				""
+			]
+		},
+		{
+			"step": "confirm without fields",
+			"request": "POST /reset/confirm",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/code?user=ctr{run}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 31decd7c2c66561b}",
+				""
+			]
+		},
+		{
+			"step": "confirm page after the error",
+			"request": "GET /reset/confirm",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/code"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part b46b0bb6cd3e08ac}",
+				""
+			]
+		},
+		{
+			"step": "an unknown name",
+			"request": "POST /reset",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/code?user=ctr{run}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 31decd7c2c66561b}",
+				""
+			]
+		},
+		{
+			"step": "code page with the answer",
+			"request": "GET /reset/code?user=ctr{run}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-ok\" role=\"status\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-check-circle\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"Password reset instructions have been sent to the email address associated with this account.\"",
+				"            {part 00aabdac75fa6fbf}",
+				""
+			]
+		},
+		{
+			"step": "a known name with another address",
+			"request": "POST /reset",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/code?user=demouser"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/reset/code?user=demouser'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/reset/code?user=demouser\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/reset/code?user=demouser\">",
+				"      \"{origin}/reset/code?user=demouser\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "code page for demouser",
+			"request": "GET /reset/code?user=demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-ok\" role=\"status\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-check-circle\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"Password reset instructions have been sent to the email address associated with this account.\"",
+				"            <form action=\"{origin}/reset/code\" class=\"ap-form\" method=\"post\">",
+				"              <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"user\">",
+				"                  \"Username\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-user\">",
+				"                  <input autocomplete=\"username\" class=\"ap-input\" id=\"user\" maxlength=\"30\" name=\"user\" required=\"\" type=\"text\" value=\"demouser\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"code\">",
+				"                  \"Reset Code\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-key\">",
+				"                  <input autocomplete=\"one-time-code\" autofocus=\"\" class=\"ap-input\" id=\"code\" maxlength=\"64\" name=\"code\" required=\"\" type=\"text\">",
+				"              <button class=\"ap-btn ap-btn-primary ap-btn-block\" style=\"height: 44px\" type=\"submit\">",
+				"                \"Confirm\"",
+				"              <a class=\"ap-btn ap-btn-block\" href=\"{origin}/reset\">",
+				"                \"Back\"",
+				""
+			]
+		},
+		{
+			"step": "the link of the e-mail",
+			"request": "GET /reset/?action=confirm&user=ctrnote&code=Wrong1234567",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/confirm"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a756c4cdc0551823}",
+				""
+			]
+		},
+		{
+			"step": "confirm page with the code",
+			"request": "GET /reset/confirm",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <form action=\"{origin}/reset/confirm\" class=\"ap-form\" method=\"post\">",
+				"              <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"              <input name=\"user\" type=\"hidden\" value=\"ctrnote\">",
+				"              <input name=\"code\" type=\"hidden\" value=\"Wrong1234567\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"password\">",
+				"                  \"New Password\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-lock\">",
+				"                  <input autocomplete=\"new-password\" autofocus=\"\" class=\"ap-input\" id=\"password\" maxlength=\"256\" name=\"password\" required=\"\" type=\"password\">",
+				"              <div class=\"ap-field\">",
+				"                <label class=\"ap-label\" for=\"password_confirm\">",
+				"                  \"Confirm Password\"",
+				"                <div class=\"ap-input-affix\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-lock\">",
+				"                  <input autocomplete=\"new-password\" class=\"ap-input\" id=\"password_confirm\" maxlength=\"256\" name=\"password_confirm\" required=\"\" type=\"password\">",
+				"              <button class=\"ap-btn ap-btn-primary ap-btn-block\" style=\"height: 44px\" type=\"submit\">",
+				"                \"Reset\"",
+				"              <a class=\"ap-btn ap-btn-block\" href=\"{origin}/reset\">",
+				"                \"Back\"",
+				""
+			]
+		},
+		{
+			"step": "the older confirm link",
+			"request": "GET /reset/confirm?user=ctrnote&code=Other1234567",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/confirm"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a756c4cdc0551823}",
+				""
+			]
+		},
+		{
+			"step": "the code typed on the code page",
+			"request": "POST /reset/code",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/confirm"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a756c4cdc0551823}",
+				""
+			]
+		},
+		{
+			"step": "confirm page with the typed code",
+			"request": "GET /reset/confirm",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            {part 231c400489f8ca44}",
+				""
+			]
+		},
+		{
+			"step": "a wrong code",
+			"request": "POST /reset/confirm",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/confirm"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a756c4cdc0551823}",
+				""
+			]
+		},
+		{
+			"step": "confirm page with the error",
+			"request": "GET /reset/confirm",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-danger\" role=\"alert\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"Invalid username or code\"",
+				"            {part 231c400489f8ca44}",
+				""
+			]
+		},
+		{
+			"step": "passwords that differ",
+			"request": "POST /reset/confirm",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/confirm"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a756c4cdc0551823}",
+				""
+			]
+		},
+		{
+			"step": "confirm page with the mismatch",
+			"request": "GET /reset/confirm",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-danger\" role=\"alert\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"Passwords do not match\"",
+				"            {part 231c400489f8ca44}",
+				""
+			]
+		},
+		{
+			"step": "the link of the e-mail",
+			"request": "GET /reset/?action=confirm&user=ctrnote&code=Contract2345",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/reset/confirm"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a756c4cdc0551823}",
+				""
+			]
+		},
+		{
+			"step": "confirm page with the code",
+			"request": "GET /reset/confirm",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            {part 3ba0971b5bc96f5b}",
+				""
+			]
+		},
+		{
+			"step": "the new password",
+			"request": "POST /reset/confirm",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "login page with the answer",
+			"request": "GET /login",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 67024810681edce9}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Welcome to ArcPanel\"",
+				"            <div class=\"ap-alert is-ok\" role=\"status\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-check-circle\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"Your password has been changed. You can now log in.\"",
+				"            {part bab27f0c62fe55a5}",
+				""
+			]
+		},
+		{
+			"step": "sixth request",
+			"request": "POST /reset",
+			"status": 429,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-danger\" role=\"alert\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"Too many attempts. Try again in {wait}.\"",
+				"            {part 90cbfdb4db1866b8}",
+				""
+			]
+		},
+		{
+			"step": "a confirm while limited",
+			"request": "POST /reset/confirm",
+			"status": 429,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 23908eea4ef563df}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <div class=\"ap-login\">",
+				"        {part ae791737b9fe11a5}",
+				"        <section class=\"ap-login-panel\">",
+				"          <div class=\"ap-login-card\">",
+				"            <header>",
+				"              <span class=\"ap-login-host\">",
+				"                <span class=\"dot\">",
+				"                \"localhost\"",
+				"              <h1>",
+				"                \"Forgot Password\"",
+				"            <div class=\"ap-alert is-danger\" role=\"alert\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <p>",
+				"                  \"Too many attempts. Try again in {wait}.\"",
+				"            {part 3ba0971b5bc96f5b}",
+				""
+			]
+		}
+	]
+}

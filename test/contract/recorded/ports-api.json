@@ -1,0 +1,437 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time"
+	],
+	"answers": [
+		{
+			"step": "admin reads reseller pool",
+			"request": "GET /api/v2/users/demoreseller/ports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"port\":\"30000-30029\",\"start\":30000,\"end\":30029,\"size\":30,\"proto\":\"tcp\",\"owner\":\"demoreseller\",\"app\":null,\"assigned\":false,\"public\":false,\"public_ok\":false,\"rule\":null,\"comment\":null,\"suspended\":false,\"listen\":\"no\",\"created_at\":\"{day}T{time}\"}],\"meta\":{\"user\":\"demoreseller\",\"owner\":\"arcadmin\",\"limit\":\"30\",\"allocated\":30,\"assigned\":0,\"public\":0,\"free\":30,\"tree_total\":30,\"tree_used\":0,\"firewall\":true,\"range\":{\"start\":30000,\"end\":39999}}}"
+		},
+		{
+			"step": "reseller reads own pool",
+			"request": "GET /api/v2/users/demoreseller/ports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"port\":\"30000-30029\",\"start\":30000,\"end\":30029,\"size\":30,\"proto\":\"tcp\",\"owner\":\"demoreseller\",\"app\":null,\"assigned\":false,\"public\":false,\"public_ok\":false,\"rule\":null,\"comment\":null,\"suspended\":false,\"listen\":\"no\",\"created_at\":\"{day}T{time}\"}],\"meta\":{\"user\":\"demoreseller\",\"owner\":\"arcadmin\",\"limit\":\"30\",\"allocated\":30,\"assigned\":0,\"public\":0,\"free\":30,\"tree_total\":30,\"tree_used\":0,\"firewall\":true,\"range\":{\"start\":30000,\"end\":39999}}}"
+		},
+		{
+			"step": "reseller reads customer pool",
+			"request": "GET /api/v2/users/democustomer/ports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"user\":\"democustomer\",\"owner\":\"demoreseller\",\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null,\"firewall\":true,\"range\":{\"start\":30000,\"end\":39999}}}"
+		},
+		{
+			"step": "reseller cannot read unrelated pool",
+			"request": "GET /api/v2/users/demouser/ports",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "user reads own pool",
+			"request": "GET /api/v2/users/demouser/ports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"user\":\"demouser\",\"owner\":\"arcadmin\",\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null,\"firewall\":true,\"range\":{\"start\":30000,\"end\":39999}}}"
+		},
+		{
+			"step": "user cannot read reseller pool",
+			"request": "GET /api/v2/users/demoreseller/ports",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "unknown account",
+			"request": "GET /api/v2/users/ctr-ghost/ports",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reserve plan",
+			"request": "POST /api/v2/users/demouser/ports/reserve?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Reserve a port\",\"command\":\"v-allocate-user-port\",\"args\":[\"demouser\",\"manual\",\"udp\",\"\",\"\"]}]}}"
+		},
+		{
+			"step": "reserve validation",
+			"request": "POST /api/v2/users/demouser/ports/reserve",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"port\":[\"The port field must not be greater than 65535.\"],\"proto\":[\"The selected proto is invalid.\"]}}}"
+		},
+		{
+			"step": "request plan",
+			"request": "POST /api/v2/users/demouser/ports/request?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Request more ports\",\"command\":\"v-add-user-notification\",\"args\":[\"arcadmin\",\"Port request\",\"demouser asks for 3 more ports. Deploy app\"]}]}}"
+		},
+		{
+			"step": "request validation",
+			"request": "POST /api/v2/users/demouser/ports/request",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"count\":[\"The count field must be at least 1.\"],\"reason\":[\"The reason field format is invalid.\"]}}}"
+		},
+		{
+			"step": "read key refuses reserve",
+			"request": "POST /api/v2/users/demouser/ports/reserve",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-allocate-user-port.\",\"commands\":[\"v-allocate-user-port\"]}}"
+		},
+		{
+			"step": "reserve without a pool",
+			"request": "POST /api/v2/users/demouser/ports/reserve",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_LIMIT\",\"message\":\"no free ports left in the pool of demouser\",\"step\":{\"label\":\"Reserve a port\",\"command\":\"v-allocate-user-port\"},\"applied\":[]}}"
+		},
+		{
+			"step": "give plan",
+			"request": "POST /api/v2/users/demoreseller/ports/give?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Move ports +2 from demoreseller to democustomer\",\"command\":\"v-change-user-port-owner\",\"args\":[\"demoreseller\",\"+2\",\"democustomer\"]}]}}"
+		},
+		{
+			"step": "give requires a selection",
+			"request": "POST /api/v2/users/demoreseller/ports/give",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"range\":[\"The range field is required when count is not present.\"],\"count\":[\"The count field is required when range is not present.\"]}}}"
+		},
+		{
+			"step": "give rejects two selections",
+			"request": "POST /api/v2/users/demoreseller/ports/give",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"range\":[\"The range field prohibits count from being present.\"]}}}"
+		},
+		{
+			"step": "recipient outside the tree",
+			"request": "POST /api/v2/users/demoreseller/ports/give",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"to\":[\"This user does not exist.\"]}}}"
+		},
+		{
+			"step": "cannot grant public access",
+			"request": "PUT /api/v2/users/democustomer/ports/30000/public-ok",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "unheld reclaim",
+			"request": "POST /api/v2/users/democustomer/ports/30000/reclaim",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "public access plan",
+			"request": "PUT /api/v2/users/demoreseller/ports/30000/public-ok?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change who may open these ports\",\"command\":\"v-change-user-port-public-ok\",\"args\":[\"demoreseller\",\"30000\",\"yes\"]}]}}"
+		},
+		{
+			"step": "delete plan",
+			"request": "DELETE /api/v2/users/demoreseller/ports/30000?dry_run=1&force=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete ports 30000\",\"command\":\"v-delete-user-port\",\"args\":[\"demoreseller\",\"30000\",\"force\"]}]}}"
+		},
+		{
+			"step": "delete denied for user",
+			"request": "DELETE /api/v2/users/demouser/ports/30000",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "unheld release",
+			"request": "POST /api/v2/users/demouser/ports/30000/release",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "unknown protocol",
+			"request": "POST /api/v2/users/demouser/ports/30000/release?proto=sctp",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"proto\":[\"Choose tcp or udp.\"]}}}"
+		},
+		{
+			"step": "unheld public port",
+			"request": "PUT /api/v2/users/demouser/ports/30000/public",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

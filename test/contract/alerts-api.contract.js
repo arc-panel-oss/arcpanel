@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Browser, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time', 'id'] });
 
 function client(user, kind = 'read') {
 	const browser = new Browser();

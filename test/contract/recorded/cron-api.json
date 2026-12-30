@@ -1,0 +1,1097 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "the empty list",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "plan a create",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add the cron job\",\"command\":\"v-add-cron-job\",\"args\":[\"ctrnote\",\"*\\/5\",\"1-5\",\"1,15\",\"*\",\"0\",\"echo ctr\",\"1\"]}]}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/ctrnote/cron-jobs/1",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"*\\/5 1-5 1,15 * 0\",\"command\":\"echo ctr\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "create it again",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Cron job exists.\",\"existing\":\"\\/api\\/v2\\/users\\/ctrnote\\/cron-jobs\\/1\"}}"
+		},
+		{
+			"step": "create with a quote and markup",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/ctrnote/cron-jobs/2",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":2,\"user\":\"ctrnote\",\"schedule\":\"0 3 * * 7\",\"command\":\"echo 'a' \\\"b\\\" <i>&amp;<\\/i> %d\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the list",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"*\\/5 1-5 1,15 * 0\",\"command\":\"echo ctr\",\"suspended\":false,\"created_at\":\"{time}\"},{\"id\":2,\"user\":\"ctrnote\",\"schedule\":\"0 3 * * 7\",\"command\":\"echo 'a' \\\"b\\\" <i>&amp;<\\/i> %d\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2,\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "a page of the list",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":2,\"user\":\"ctrnote\",\"schedule\":\"0 3 * * 7\",\"command\":\"echo 'a' \\\"b\\\" <i>&amp;<\\/i> %d\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2,\"limit\":1,\"offset\":1,\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "one job",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs/2",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":2,\"user\":\"ctrnote\",\"schedule\":\"0 3 * * 7\",\"command\":\"echo 'a' \\\"b\\\" <i>&amp;<\\/i> %d\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "a missing job",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs/99",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "an id that is not a number",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs/abc",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a change",
+			"request": "PATCH /api/v2/users/ctrnote/cron-jobs/1?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the cron job\",\"command\":\"v-change-cron-job\",\"args\":[\"ctrnote\",\"1\",\"*\\/5\",\"1-5\",\"1,15\",\"*\",\"0\",\"echo planned\"]}]}}"
+		},
+		{
+			"step": "change the schedule",
+			"request": "PATCH /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 6 * * *\",\"command\":\"echo ctr\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "change the command",
+			"request": "PATCH /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 6 * * *\",\"command\":\"echo changed\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "change nothing",
+			"request": "PATCH /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 6 * * *\",\"command\":\"echo changed\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "change a missing job",
+			"request": "PATCH /api/v2/users/ctrnote/cron-jobs/99",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a suspension",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs/1/suspend?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Suspend cron job 1\",\"command\":\"v-suspend-cron-job\",\"args\":[\"ctrnote\",\"1\"]}]}}"
+		},
+		{
+			"step": "suspend",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs/1/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 6 * * *\",\"command\":\"echo changed\",\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "suspend it again",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs/1/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 6 * * *\",\"command\":\"echo changed\",\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs/1/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 6 * * *\",\"command\":\"echo changed\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend it again",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs/1/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 6 * * *\",\"command\":\"echo changed\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "plan a deletion",
+			"request": "DELETE /api/v2/users/ctrnote/cron-jobs/1?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete cron job 1\",\"command\":\"v-delete-cron-job\",\"args\":[\"ctrnote\",\"1\"]}]}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the job after the highest is next",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/ctrnote/cron-jobs/3",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":3,\"user\":\"ctrnote\",\"schedule\":\"*\\/5 1-5 1,15 * 0\",\"command\":\"echo ctr\",\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "create: nothing",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"The schedule field is required.\"],\"command\":[\"The command field is required.\"]}}}"
+		},
+		{
+			"step": "create: a macro",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"A schedule is five crontab fields.\"]}}}"
+		},
+		{
+			"step": "create: four fields",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"A schedule is five crontab fields.\"]}}}"
+		},
+		{
+			"step": "create: two spaces",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"A schedule is five crontab fields.\"]}}}"
+		},
+		{
+			"step": "create: a minute out of range",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"A schedule is five crontab fields.\"]}}}"
+		},
+		{
+			"step": "create: a step of zero",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"A schedule is five crontab fields.\"]}}}"
+		},
+		{
+			"step": "create: a line break",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"command\":[\"The command field format is invalid.\",\"Line breaks and NUL bytes are not allowed here.\"]}}}"
+		},
+		{
+			"step": "create: numbers",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"The schedule field must be a string.\"],\"command\":[\"The command field must be a string.\"]}}}"
+		},
+		{
+			"step": "create: a long command",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"command\":[\"The command field must not be greater than 4096 characters.\"]}}}"
+		},
+		{
+			"step": "change: a macro",
+			"request": "PATCH /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"schedule\":[\"A schedule is five crontab fields.\"]}}}"
+		},
+		{
+			"step": "change: a null byte",
+			"request": "PATCH /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"command\":[\"Line breaks and NUL bytes are not allowed here.\"]}}}"
+		},
+		{
+			"step": "an unknown user",
+			"request": "GET /api/v2/users/nosuchuser/cron-jobs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a page out of range",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "off",
+			"request": "GET /api/v2/users/ctrnote/cron-reports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"enabled\":false}}"
+		},
+		{
+			"step": "plan on",
+			"request": "PUT /api/v2/users/ctrnote/cron-reports?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Enable cron reports\",\"command\":\"v-add-cron-reports\",\"args\":[\"ctrnote\"]}]}}"
+		},
+		{
+			"step": "on",
+			"request": "PUT /api/v2/users/ctrnote/cron-reports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"enabled\":true}}"
+		},
+		{
+			"step": "on again",
+			"request": "PUT /api/v2/users/ctrnote/cron-reports",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"enabled\":[\"The enabled field must be true or false.\"]}}}"
+		},
+		{
+			"step": "read on",
+			"request": "GET /api/v2/users/ctrnote/cron-reports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"enabled\":true}}"
+		},
+		{
+			"step": "off by a number",
+			"request": "PUT /api/v2/users/ctrnote/cron-reports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"enabled\":false}}"
+		},
+		{
+			"step": "nothing",
+			"request": "PUT /api/v2/users/ctrnote/cron-reports",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"enabled\":[\"The enabled field is required.\"]}}}"
+		},
+		{
+			"step": "not a boolean",
+			"request": "PUT /api/v2/users/ctrnote/cron-reports",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"enabled\":[\"The enabled field must be true or false.\"]}}}"
+		},
+		{
+			"step": "one user",
+			"request": "GET /api/v2/cron-jobs?user=ctrnote",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 3 * * *\",\"command\":\"echo ten\",\"suspended\":false,\"created_at\":\"{time}\"},{\"id\":2,\"user\":\"ctrnote\",\"schedule\":\"*\\/2 * * * *\",\"command\":\"echo two\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2,\"as_of\":\"{time}\",\"users\":[\"ctrnote\"],\"changed_users\":[\"ctrnote\"],\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "one user, a page",
+			"request": "GET /api/v2/cron-jobs?user=ctrnote&limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 3 * * *\",\"command\":\"echo ten\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2,\"limit\":1,\"offset\":0,\"as_of\":\"{time}\",\"users\":[\"ctrnote\"],\"changed_users\":[\"ctrnote\"],\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "changed since",
+			"request": "GET /api/v2/cron-jobs?user=ctrnote&updated_since=2000-01-01T00:00:00Z",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":1,\"user\":\"ctrnote\",\"schedule\":\"0 3 * * *\",\"command\":\"echo ten\",\"suspended\":false,\"created_at\":\"{time}\"},{\"id\":2,\"user\":\"ctrnote\",\"schedule\":\"*\\/2 * * * *\",\"command\":\"echo two\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2,\"as_of\":\"{time}\",\"users\":[\"ctrnote\"],\"changed_users\":[\"ctrnote\"],\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "not changed since",
+			"request": "GET /api/v2/cron-jobs?user=ctrnote&updated_since=2099-01-01T00:00:00Z",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"as_of\":\"{time}\",\"users\":[\"ctrnote\"],\"changed_users\":[],\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "an invalid time",
+			"request": "GET /api/v2/cron-jobs?updated_since=yesterday",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"updated_since\":[\"Use an ISO 8601 time, for example 2026-10-17T08:00:00Z.\"]}}}"
+		},
+		{
+			"step": "an unknown user",
+			"request": "GET /api/v2/cron-jobs?user=nosuchuser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reseller: its tree",
+			"request": "GET /api/v2/cron-jobs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":1,\"user\":\"democustomer\",\"schedule\":\"15 3 * * *\",\"command\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"suspended\":false,\"created_at\":\"{time}\"},{\"id\":1,\"user\":\"demoreseller\",\"schedule\":\"15 3 * * *\",\"command\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2,\"as_of\":\"{time}\",\"users\":[\"democustomer\",\"demoreseller\"],\"changed_users\":[\"democustomer\",\"demoreseller\"],\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "reseller: a user outside",
+			"request": "GET /api/v2/cron-jobs?user=ctrnote",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reseller: the jobs of a customer",
+			"request": "GET /api/v2/users/democustomer/cron-jobs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":1,\"user\":\"democustomer\",\"schedule\":\"15 3 * * *\",\"command\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "reseller: a job outside",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs/1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reseller: suspend outside",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs/1/suspend",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reseller: reports outside",
+			"request": "PUT /api/v2/users/ctrnote/cron-reports",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "user: the cross-user list",
+			"request": "GET /api/v2/cron-jobs",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "user: its jobs",
+			"request": "GET /api/v2/users/demouser/cron-jobs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":1,\"user\":\"demouser\",\"schedule\":\"15 3 * * *\",\"command\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"timezone\":\"Asia\\/Bangkok\"}}"
+		},
+		{
+			"step": "user: its reports",
+			"request": "GET /api/v2/users/demouser/cron-reports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"enabled\":true}}"
+		},
+		{
+			"step": "user: another user",
+			"request": "GET /api/v2/users/ctrnote/cron-jobs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "user: create for another user",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a read key creates",
+			"request": "POST /api/v2/users/ctrnote/cron-jobs",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-cron-job.\",\"commands\":[\"v-add-cron-job\"]}}"
+		},
+		{
+			"step": "a read key plans a deletion",
+			"request": "DELETE /api/v2/users/ctrnote/cron-jobs/1?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-delete-cron-job.\",\"commands\":[\"v-delete-cron-job\"]}}"
+		}
+	]
+}

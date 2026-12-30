@@ -8,9 +8,9 @@
 import { after, before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { Browser, cli, removeJobs, suiteName, volatileKeys } from './lib/client.js';
+import { Browser, cli, keptUsers, removeJobs, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 const DOMAIN = 'ctr-docker.invalid';

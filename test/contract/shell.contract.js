@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time'] });
 
 const JSON_ACCEPT = {
 	headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },

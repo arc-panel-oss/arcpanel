@@ -1,0 +1,4376 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "GET /server/firewall",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a9a9fec36e4cbc6c}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/create",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: \\\"\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-port\">",
+				"                      <span>",
+				"                        \"Port\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-port-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-port\" name=\"port\" placeholder=\"All ports: 0, Range: 80-82, List: 80,443,8080,8443\" required=\"\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-port-hint\">",
+				"                      \"(Ranges and lists are acceptable)\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-ip\">",
+				"                      <span>",
+				"                        \"IP Address / IPset IP List\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-ip-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" x-model=\"ip\">",
+				"                    <span class=\"ap-hint\" id=\"f-ip-hint\">",
+				"                      \"IPv4 or IPv6, CIDR format supported; 0.0.0.0/0 or ::/0 means every address of both versions.\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/1/edit",
+			"request": "GET /server/firewall/1/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part aa32bf7db37bc79e}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 8e24f2a0804b0f78}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-entity\">",
+				"                <span class=\"ap-entity-icon\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                <div class=\"ap-entity-text\">",
+				"                  <span class=\"eyebrow\">",
+				"                    \"Rule #1 · 2014-09-16 17:13:48\"",
+				"                  <h1 class=\"ap-trunc\" title=\"PING\">",
+				"                    \"PING\"",
+				"                  <div class=\"ap-row\">",
+				"                    <span class=\"ap-badge is-ok\">",
+				"                      <span class=\"dot\">",
+				"                      \"Active\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall/1/edit\" class=\"ap-form\" method=\"post\" x-data=\"{ ip: \\\"0.0.0.0\\\\/0\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-action\">",
+				"                      <span>",
+				"                        \"Action\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select class=\"ap-select\" id=\"f-action\" name=\"action\" required=\"\">",
+				"                        <option value=\"DROP\">",
+				"                          \"DROP\"",
+				"                        <option selected=\"\" value=\"ACCEPT\">",
+				"                          \"ACCEPT\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-protocol\">",
+				"                      <span>",
+				"                        \"Protocol\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select class=\"ap-select\" id=\"f-protocol\" name=\"protocol\" required=\"\">",
+				"                        <option value=\"TCP\">",
+				"                          \"TCP\"",
+				"                        <option value=\"UDP\">",
+				"                          \"UDP\"",
+				"                        <option selected=\"\" value=\"ICMP\">",
+				"                          \"ICMP\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                  {part 80cf046cc5e707a7}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-ip\">",
+				"                      <span>",
+				"                        \"IP Address / IPset IP List\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-ip-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" value=\"0.0.0.0/0\" x-model=\"ip\">",
+				"                    <span class=\"ap-hint\" id=\"f-ip-hint\">",
+				"                      \"IPv4 or IPv6, CIDR format supported; 0.0.0.0/0 or ::/0 means every address of both versions.\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"PING\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/9999/edit",
+			"request": "GET /server/firewall/9999/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/x/edit",
+			"request": "GET /server/firewall/x/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/ipsets",
+			"request": "GET /server/firewall/ipsets",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  <head>",
+				"    <meta charset=\"utf-8\">",
+				"    <meta content=\"width=device-width, initial-scale=1\" name=\"viewport\">",
+				"    <meta content=\"noindex, nofollow\" name=\"robots\">",
+				"    <meta content=\"{csrf}\" name=\"csrf-token\">",
+				"    <title>",
+				"      \"IPset IP Lists · ArcPanel\"",
+				"    <link href=\"/images/favicon.png\" rel=\"icon\" type=\"image/png\">",
+				"    <link href=\"{origin}/build/app.b048ae4c08.css\" rel=\"stylesheet\">",
+				"    <script id=\"ap-i18n\" type=\"application/json\">",
+				"      \"{\\\"Are you sure?\\\":\\\"Are you sure?\\\",\\\"Confirm\\\":\\\"Confirm\\\",\\\"Dismiss\\\":\\\"Dismiss\\\",\\\"Load Average\\\":\\\"Load Average\\\",\\\"Medium\\\":\\\"Medium\\\",\\\"Strong\\\":\\\"Strong\\\",\\\"Too weak\\\":\\\"Too weak\\\",\\\"Weak\\\":\\\"Weak\\\"}\"",
+				"    <script src=\"{origin}/build/app.XYMXF54S.js\" type=\"module\">",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span>",
+				"                    \"Server\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <a href=\"{origin}/server/firewall\">",
+				"                    \"Firewall\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"IPset IP Lists\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 9796d81231edb292}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"IPset IP Lists\"",
+				"                <p>",
+				"                  \"Named address lists that firewall rules can use as their source.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn ap-btn-primary\" href=\"{origin}/server/firewall/ipsets/create\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-plus\">",
+				"                  \"Add IP list\"",
+				"            <nav aria-label=\"Network\" class=\"ap-tabs ap-hub-tabs\">",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/ips\">",
+				"                \"IP addresses\"",
+				"              <a aria-current=\"page\" class=\"ap-tab\" href=\"{origin}/server/firewall\">",
+				"                \"Firewall\"",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/ports\">",
+				"                \"Ports\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-empty\">",
+				"                <div class=\"ap-empty-art\">",
+				"                  <svg aria-hidden=\"true\" class=\"arcs\" viewBox=\"0 0 88 56\">",
+				"                    <path d=\"M4 56a40 40 0 0 1 80 0\">",
+				"                    <path d=\"M16 56a28 28 0 0 1 56 0\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-list\">",
+				"                <h3>",
+				"                  \"There are currently no IP lists defined.\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/ipsets/create",
+			"request": "GET /server/firewall/ipsets/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 020ca6937f209e75}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part a76f85684518a42e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP list\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-list\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP list\"",
+				"              <form action=\"{origin}/server/firewall/ipsets\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ source: \\\"\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-name\">",
+				"                    <span>",
+				"                      \"IP List Name\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" maxlength=\"255\" name=\"name\" required=\"\" type=\"text\">",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-source\">",
+				"                    <span>",
+				"                      \"Data Source\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-source-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-source\" maxlength=\"255\" name=\"source\" required=\"\" type=\"text\" x-model=\"source\">",
+				"                  <span class=\"ap-hint\" id=\"f-source-hint\">",
+				"                    \"(URL, script or file)\"",
+				"                {part dbeec8372270bd77}",
+				"                {part 28c4395b67ed6810}",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-autoupdate\">",
+				"                    <span>",
+				"                      \"Auto Update\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select class=\"ap-select\" id=\"f-autoupdate\" name=\"autoupdate\" required=\"\">",
+				"                      <option selected=\"\" value=\"yes\">",
+				"                        \"Yes\"",
+				"                      <option value=\"no\">",
+				"                        \"No\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/ipsets\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/bans",
+			"request": "GET /server/firewall/bans",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part f94954ba2dac9139}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 7b87e6dc0320a73c}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/bans/create",
+			"request": "GET /server/firewall/bans/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 1a1ba5000d1dd1fc}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 6dd3e66b9bac29c8}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Ban IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-lock\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Ban IP Address\"",
+				"              <form action=\"{origin}/server/firewall/bans\" class=\"ap-form\" data-focus-first=\"\" method=\"post\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-ip\">",
+				"                    <span>",
+				"                      \"IP Address\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-ip-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\">",
+				"                  <span class=\"ap-hint\" id=\"f-ip-hint\">",
+				"                    \"(IPv4 or IPv6, CIDR format supported)\"",
+				"                {part 61d7e12b57740aec}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/bans\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown rule",
+			"request": "POST /server/firewall/9999",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "suspend an unknown rule",
+			"request": "POST /server/firewall/9999/suspend",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "unsuspend an unknown rule",
+			"request": "POST /server/firewall/9999/unsuspend",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "move an unknown rule",
+			"request": "POST /server/firewall/9999/move/up",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "an unknown direction",
+			"request": "POST /server/firewall/1/move/left",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without rules",
+			"request": "POST /server/firewall/bulk",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without rules: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a9a9fec36e4cbc6c}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action",
+			"request": "POST /server/firewall/bulk",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a9a9fec36e4cbc6c}",
+				""
+			]
+		},
+		{
+			"step": "an unknown rule in bulk",
+			"request": "POST /server/firewall/bulk",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown list",
+			"request": "POST /server/firewall/ipsets/nosuchlist",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "an unknown list in bulk",
+			"request": "POST /server/firewall/ipsets/bulk",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown ban",
+			"request": "POST /server/firewall/bans",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "delete a malformed ban",
+			"request": "POST /server/firewall/bans",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3c5fb4d50dd3706c}",
+				""
+			]
+		},
+		{
+			"step": "an unknown ban in bulk",
+			"request": "POST /server/firewall/bans/bulk",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall",
+			"request": "GET /server/firewall",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/create",
+			"request": "GET /server/firewall/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/1/edit",
+			"request": "GET /server/firewall/1/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/9999/edit",
+			"request": "GET /server/firewall/9999/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/x/edit",
+			"request": "GET /server/firewall/x/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/ipsets",
+			"request": "GET /server/firewall/ipsets",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/ipsets/create",
+			"request": "GET /server/firewall/ipsets/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/bans",
+			"request": "GET /server/firewall/bans",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/bans/create",
+			"request": "GET /server/firewall/bans/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown rule",
+			"request": "POST /server/firewall/9999",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "suspend an unknown rule",
+			"request": "POST /server/firewall/9999/suspend",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "unsuspend an unknown rule",
+			"request": "POST /server/firewall/9999/unsuspend",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "move an unknown rule",
+			"request": "POST /server/firewall/9999/move/up",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown direction",
+			"request": "POST /server/firewall/1/move/left",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without rules",
+			"request": "POST /server/firewall/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action",
+			"request": "POST /server/firewall/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown rule in bulk",
+			"request": "POST /server/firewall/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown list",
+			"request": "POST /server/firewall/ipsets/nosuchlist",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown list in bulk",
+			"request": "POST /server/firewall/ipsets/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown ban",
+			"request": "POST /server/firewall/bans",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "delete a malformed ban",
+			"request": "POST /server/firewall/bans",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown ban in bulk",
+			"request": "POST /server/firewall/bans/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall",
+			"request": "GET /server/firewall",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/create",
+			"request": "GET /server/firewall/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/1/edit",
+			"request": "GET /server/firewall/1/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/9999/edit",
+			"request": "GET /server/firewall/9999/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/x/edit",
+			"request": "GET /server/firewall/x/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/ipsets",
+			"request": "GET /server/firewall/ipsets",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/ipsets/create",
+			"request": "GET /server/firewall/ipsets/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/bans",
+			"request": "GET /server/firewall/bans",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/firewall/bans/create",
+			"request": "GET /server/firewall/bans/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown rule",
+			"request": "POST /server/firewall/9999",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "suspend an unknown rule",
+			"request": "POST /server/firewall/9999/suspend",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "unsuspend an unknown rule",
+			"request": "POST /server/firewall/9999/unsuspend",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "move an unknown rule",
+			"request": "POST /server/firewall/9999/move/up",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an unknown direction",
+			"request": "POST /server/firewall/1/move/left",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without rules",
+			"request": "POST /server/firewall/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action",
+			"request": "POST /server/firewall/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an unknown rule in bulk",
+			"request": "POST /server/firewall/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown list",
+			"request": "POST /server/firewall/ipsets/nosuchlist",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an unknown list in bulk",
+			"request": "POST /server/firewall/ipsets/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown ban",
+			"request": "POST /server/firewall/bans",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "delete a malformed ban",
+			"request": "POST /server/firewall/bans",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an unknown ban in bulk",
+			"request": "POST /server/firewall/bans/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an empty rule",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cdb774c9ff1a98a9}",
+				""
+			]
+		},
+		{
+			"step": "an empty rule: the page after",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: \\\"\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-action\">",
+				"                      <span>",
+				"                        \"Action\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-action-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-action\" name=\"action\" required=\"\">",
+				"                        <option selected=\"\" value=\"DROP\">",
+				"                          \"DROP\"",
+				"                        <option value=\"ACCEPT\">",
+				"                          \"ACCEPT\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-action-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"Field \\\"Action\\\" can not be blank.\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-protocol\">",
+				"                      <span>",
+				"                        \"Protocol\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-protocol-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-protocol\" name=\"protocol\" required=\"\">",
+				"                        <option selected=\"\" value=\"TCP\">",
+				"                          \"TCP\"",
+				"                        <option value=\"UDP\">",
+				"                          \"UDP\"",
+				"                        <option value=\"ICMP\">",
+				"                          \"ICMP\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-protocol-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"Field \\\"Protocol\\\" can not be blank.\"",
+				"                  {part 33d3675ae9c07f65}",
+				"                  {part f5eba3eb5762a7d3}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a blank rule",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cdb774c9ff1a98a9}",
+				""
+			]
+		},
+		{
+			"step": "a blank rule: the page after",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: null }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-action\">",
+				"                      <span>",
+				"                        \"Action\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-action-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-action\" name=\"action\" required=\"\">",
+				"                        <option value=\"DROP\">",
+				"                          \"DROP\"",
+				"                        <option value=\"ACCEPT\">",
+				"                          \"ACCEPT\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-action-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"Field \\\"Action\\\" can not be blank.\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-protocol\">",
+				"                      <span>",
+				"                        \"Protocol\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-protocol-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-protocol\" name=\"protocol\" required=\"\">",
+				"                        <option value=\"TCP\">",
+				"                          \"TCP\"",
+				"                        <option value=\"UDP\">",
+				"                          \"UDP\"",
+				"                        <option value=\"ICMP\">",
+				"                          \"ICMP\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-protocol-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"Field \\\"Protocol\\\" can not be blank.\"",
+				"                  {part 33d3675ae9c07f65}",
+				"                  {part f5eba3eb5762a7d3}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "an unknown action",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cdb774c9ff1a98a9}",
+				""
+			]
+		},
+		{
+			"step": "an unknown action: the page after",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: \\\"192.0.2.10\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-action\">",
+				"                      <span>",
+				"                        \"Action\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-action-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-action\" name=\"action\" required=\"\">",
+				"                        <option selected=\"\" value=\"REJECT\">",
+				"                          \"REJECT\"",
+				"                        <option value=\"DROP\">",
+				"                          \"DROP\"",
+				"                        <option value=\"ACCEPT\">",
+				"                          \"ACCEPT\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-action-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The selected Action is invalid.\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-protocol\">",
+				"                      <span>",
+				"                        \"Protocol\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-protocol-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-protocol\" name=\"protocol\" required=\"\">",
+				"                        <option selected=\"\" value=\"SCTP\">",
+				"                          \"SCTP\"",
+				"                        <option value=\"TCP\">",
+				"                          \"TCP\"",
+				"                        <option value=\"UDP\">",
+				"                          \"UDP\"",
+				"                        <option value=\"ICMP\">",
+				"                          \"ICMP\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-protocol-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The selected Protocol is invalid.\"",
+				"                  {part 90270db48b8dc960}",
+				"                  {part c0773b97d5f1114f}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"contract\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a comment with a tab",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cdb774c9ff1a98a9}",
+				""
+			]
+		},
+		{
+			"step": "a comment with a tab: the page after",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: \\\"192.0.2.10\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  {part 90270db48b8dc960}",
+				"                  {part c0773b97d5f1114f}",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint f-comment-error\" aria-invalid=\"true\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"a\\tb\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                    <span class=\"ap-error\" id=\"f-comment-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The Comment field format is invalid.\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "long fields",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cdb774c9ff1a98a9}",
+				""
+			]
+		},
+		{
+			"step": "long fields: the page after",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: \\\"192.0.2.10\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-port\">",
+				"                      <span>",
+				"                        \"Port\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-port-hint f-port-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-port\" name=\"port\" placeholder=\"All ports: 0, Range: 80-82, List: 80,443,8080,8443\" required=\"\" type=\"text\" value=\"1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111\">",
+				"                    <span class=\"ap-hint\" id=\"f-port-hint\">",
+				"                      \"(Ranges and lists are acceptable)\"",
+				"                    <span class=\"ap-error\" id=\"f-port-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The Port field must not be greater than 255 characters.\"",
+				"                  {part c0773b97d5f1114f}",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint f-comment-error\" aria-invalid=\"true\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                    <span class=\"ap-error\" id=\"f-comment-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The Comment field must not be greater than 255 characters.\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a port the command refuses",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cdb774c9ff1a98a9}",
+				""
+			]
+		},
+		{
+			"step": "a port the command refuses: the page after",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: \\\"192.0.2.10\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-port\">",
+				"                      <span>",
+				"                        \"Port\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-port-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-port\" name=\"port\" placeholder=\"All ports: 0, Range: 80-82, List: 80,443,8080,8443\" required=\"\" type=\"text\" value=\"99999\">",
+				"                    <span class=\"ap-hint\" id=\"f-port-hint\">",
+				"                      \"(Ranges and lists are acceptable)\"",
+				"                  {part c0773b97d5f1114f}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"contract\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-danger\" role=\"alert\" x-data=\"apToast({ sticky: true })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-x-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"Error: invalid port format :: 99999\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "an address the command refuses",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cdb774c9ff1a98a9}",
+				""
+			]
+		},
+		{
+			"step": "an address the command refuses: the page after",
+			"request": "GET /server/firewall/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 772b9ce187c1033b}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1ea4ba693eff0efe}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add Firewall Rule\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ ip: \\\"nowhere\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  {part 90270db48b8dc960}",
+				"                  {part 544a2f0643fe1a13}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"contract\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      {part 2dec0a774b346de1}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "an empty list",
+			"request": "POST /server/firewall/ipsets",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/ipsets/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part e44a8f85bb8b1d86}",
+				""
+			]
+		},
+		{
+			"step": "an empty list: the page after",
+			"request": "GET /server/firewall/ipsets/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 020ca6937f209e75}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part a76f85684518a42e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP list\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-list\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP list\"",
+				"              <form action=\"{origin}/server/firewall/ipsets\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ source: \\\"\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-name\">",
+				"                    <span>",
+				"                      \"IP List Name\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-name-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" maxlength=\"255\" name=\"name\" required=\"\" type=\"text\">",
+				"                  <span class=\"ap-error\" id=\"f-name-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"Field \\\"IP List Name\\\" can not be blank.\"",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-source\">",
+				"                    <span>",
+				"                      \"Data Source\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-source-hint f-source-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-source\" maxlength=\"255\" name=\"source\" required=\"\" type=\"text\" x-model=\"source\">",
+				"                  <span class=\"ap-hint\" id=\"f-source-hint\">",
+				"                    \"(URL, script or file)\"",
+				"                  <span class=\"ap-error\" id=\"f-source-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"Field \\\"Data Source\\\" can not be blank.\"",
+				"                {part dbeec8372270bd77}",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-version\">",
+				"                    <span>",
+				"                      \"IP Version\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select aria-describedby=\"f-version-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-version\" name=\"version\" required=\"\" x-ref=\"version\">",
+				"                      <option selected=\"\" value=\"v4\">",
+				"                        \"IPv4\"",
+				"                      <option value=\"v6\">",
+				"                        \"IPv6\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                  <span class=\"ap-error\" id=\"f-version-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"Field \\\"IP Version\\\" can not be blank.\"",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-autoupdate\">",
+				"                    <span>",
+				"                      \"Auto Update\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select aria-describedby=\"f-autoupdate-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-autoupdate\" name=\"autoupdate\" required=\"\">",
+				"                      <option selected=\"\" value=\"yes\">",
+				"                        \"Yes\"",
+				"                      <option value=\"no\">",
+				"                        \"No\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                  <span class=\"ap-error\" id=\"f-autoupdate-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"Field \\\"Auto Update\\\" can not be blank.\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/ipsets\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a malformed list",
+			"request": "POST /server/firewall/ipsets",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/ipsets/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part e44a8f85bb8b1d86}",
+				""
+			]
+		},
+		{
+			"step": "a malformed list: the page after",
+			"request": "GET /server/firewall/ipsets/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 020ca6937f209e75}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part a76f85684518a42e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP list\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-list\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP list\"",
+				"              <form action=\"{origin}/server/firewall/ipsets\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ source: \\\"x\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-name\">",
+				"                    <span>",
+				"                      \"IP List Name\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-name-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" maxlength=\"255\" name=\"name\" required=\"\" type=\"text\" value=\"a b\">",
+				"                  <span class=\"ap-error\" id=\"f-name-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"The IP List Name field format is invalid.\"",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-source\">",
+				"                    <span>",
+				"                      \"Data Source\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-source-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-source\" maxlength=\"255\" name=\"source\" required=\"\" type=\"text\" value=\"x\" x-model=\"source\">",
+				"                  <span class=\"ap-hint\" id=\"f-source-hint\">",
+				"                    \"(URL, script or file)\"",
+				"                {part dbeec8372270bd77}",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-version\">",
+				"                    <span>",
+				"                      \"IP Version\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select aria-describedby=\"f-version-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-version\" name=\"version\" required=\"\" x-ref=\"version\">",
+				"                      <option selected=\"\" value=\"v5\">",
+				"                        \"v5\"",
+				"                      <option value=\"v4\">",
+				"                        \"IPv4\"",
+				"                      <option value=\"v6\">",
+				"                        \"IPv6\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                  <span class=\"ap-error\" id=\"f-version-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"The selected IP Version is invalid.\"",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-autoupdate\">",
+				"                    <span>",
+				"                      \"Auto Update\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select aria-describedby=\"f-autoupdate-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-autoupdate\" name=\"autoupdate\" required=\"\">",
+				"                      <option selected=\"\" value=\"x\">",
+				"                        \"x\"",
+				"                      <option value=\"yes\">",
+				"                        \"Yes\"",
+				"                      <option value=\"no\">",
+				"                        \"No\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                  <span class=\"ap-error\" id=\"f-autoupdate-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"The selected Auto Update is invalid.\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/ipsets\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a source the command refuses",
+			"request": "POST /server/firewall/ipsets",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/ipsets/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part e44a8f85bb8b1d86}",
+				""
+			]
+		},
+		{
+			"step": "a source the command refuses: the page after",
+			"request": "GET /server/firewall/ipsets/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 020ca6937f209e75}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part a76f85684518a42e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP list\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-list\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP list\"",
+				"              <form action=\"{origin}/server/firewall/ipsets\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ source: \\\"\\\\/root\\\\/nosuchfile.txt\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-name\">",
+				"                    <span>",
+				"                      \"IP List Name\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" maxlength=\"255\" name=\"name\" required=\"\" type=\"text\" value=\"contract-list\">",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-source\">",
+				"                    <span>",
+				"                      \"Data Source\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-source-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-source\" maxlength=\"255\" name=\"source\" required=\"\" type=\"text\" value=\"/root/nosuchfile.txt\" x-model=\"source\">",
+				"                  <span class=\"ap-hint\" id=\"f-source-hint\">",
+				"                    \"(URL, script or file)\"",
+				"                {part dbeec8372270bd77}",
+				"                {part 28c4395b67ed6810}",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-autoupdate\">",
+				"                    <span>",
+				"                      \"Auto Update\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select class=\"ap-select\" id=\"f-autoupdate\" name=\"autoupdate\" required=\"\">",
+				"                      <option value=\"yes\">",
+				"                        \"Yes\"",
+				"                      <option selected=\"\" value=\"no\">",
+				"                        \"No\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/ipsets\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-danger\" role=\"alert\" x-data=\"apToast({ sticky: true })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-x-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"Error: invalid ipset source, valid: (http[s]://|script:|file:)\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "an empty ban",
+			"request": "POST /server/firewall/bans",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/bans/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part d424e098cd26735e}",
+				""
+			]
+		},
+		{
+			"step": "an empty ban: the page after",
+			"request": "GET /server/firewall/bans/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 1a1ba5000d1dd1fc}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 6dd3e66b9bac29c8}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Ban IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-lock\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Ban IP Address\"",
+				"              <form action=\"{origin}/server/firewall/bans\" class=\"ap-form\" data-focus-first=\"\" method=\"post\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-ip\">",
+				"                    <span>",
+				"                      \"IP Address\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-ip-hint f-ip-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\">",
+				"                  <span class=\"ap-hint\" id=\"f-ip-hint\">",
+				"                    \"(IPv4 or IPv6, CIDR format supported)\"",
+				"                  <span class=\"ap-error\" id=\"f-ip-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"Field \\\"IP Address\\\" can not be blank.\"",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-chain\">",
+				"                    <span>",
+				"                      \"Banlist\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select aria-describedby=\"f-chain-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-chain\" name=\"chain\" required=\"\">",
+				"                      <option selected=\"\" value=\"SSH\">",
+				"                        \"SSH\"",
+				"                      <option value=\"WEB\">",
+				"                        \"WEB\"",
+				"                      <option value=\"FTP\">",
+				"                        \"FTP\"",
+				"                      <option value=\"DNS\">",
+				"                        \"DNS\"",
+				"                      <option value=\"MAIL\">",
+				"                        \"MAIL\"",
+				"                      <option value=\"DB\">",
+				"                        \"DB\"",
+				"                      <option value=\"ARCPANEL\">",
+				"                        \"ARCPANEL\"",
+				"                      <option value=\"RECIDIVE\">",
+				"                        \"RECIDIVE\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                  <span class=\"ap-error\" id=\"f-chain-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"Field \\\"Banlist\\\" can not be blank.\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/bans\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ban of an unknown chain",
+			"request": "POST /server/firewall/bans",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/bans/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part d424e098cd26735e}",
+				""
+			]
+		},
+		{
+			"step": "a ban of an unknown chain: the page after",
+			"request": "GET /server/firewall/bans/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 1a1ba5000d1dd1fc}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 6dd3e66b9bac29c8}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Ban IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-lock\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Ban IP Address\"",
+				"              <form action=\"{origin}/server/firewall/bans\" class=\"ap-form\" data-focus-first=\"\" method=\"post\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-ip\">",
+				"                    <span>",
+				"                      \"IP Address\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-ip-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" value=\"192.0.2.9\">",
+				"                  <span class=\"ap-hint\" id=\"f-ip-hint\">",
+				"                    \"(IPv4 or IPv6, CIDR format supported)\"",
+				"                <div class=\"ap-field is-invalid\">",
+				"                  <label class=\"ap-label\" for=\"f-chain\">",
+				"                    <span>",
+				"                      \"Banlist\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <div class=\"ap-select-wrap\">",
+				"                    <select aria-describedby=\"f-chain-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-chain\" name=\"chain\" required=\"\">",
+				"                      <option selected=\"\" value=\"NOPE\">",
+				"                        \"NOPE\"",
+				"                      <option value=\"SSH\">",
+				"                        \"SSH\"",
+				"                      <option value=\"WEB\">",
+				"                        \"WEB\"",
+				"                      <option value=\"FTP\">",
+				"                        \"FTP\"",
+				"                      <option value=\"DNS\">",
+				"                        \"DNS\"",
+				"                      <option value=\"MAIL\">",
+				"                        \"MAIL\"",
+				"                      <option value=\"DB\">",
+				"                        \"DB\"",
+				"                      <option value=\"ARCPANEL\">",
+				"                        \"ARCPANEL\"",
+				"                      <option value=\"RECIDIVE\">",
+				"                        \"RECIDIVE\"",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-chevron-down\">",
+				"                  <span class=\"ap-error\" id=\"f-chain-error\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-x-circle\">",
+				"                    \"The selected Banlist is invalid.\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/bans\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ban the command refuses",
+			"request": "POST /server/firewall/bans",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/bans/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part d424e098cd26735e}",
+				""
+			]
+		},
+		{
+			"step": "a ban the command refuses: the page after",
+			"request": "GET /server/firewall/bans/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 1a1ba5000d1dd1fc}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 6dd3e66b9bac29c8}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Ban IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-lock\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Ban IP Address\"",
+				"              <form action=\"{origin}/server/firewall/bans\" class=\"ap-form\" data-focus-first=\"\" method=\"post\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <div class=\"ap-field\">",
+				"                  <label class=\"ap-label\" for=\"f-ip\">",
+				"                    <span>",
+				"                      \"IP Address\"",
+				"                      <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                        \"*\"",
+				"                  <input aria-describedby=\"f-ip-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" value=\"nowhere\">",
+				"                  <span class=\"ap-hint\" id=\"f-ip-hint\">",
+				"                    \"(IPv4 or IPv6, CIDR format supported)\"",
+				"                {part 61d7e12b57740aec}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall/bans\">",
+				"                    \"Cancel\"",
+				"      {part 2dec0a774b346de1}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "add",
+			"request": "POST /server/firewall",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "add: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 27a18379f1fac469}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 64bb41ab77d68a71}",
+				"            <nav aria-label=\"Network\" class=\"ap-tabs ap-hub-tabs\">",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/ips\">",
+				"                \"IP addresses\"",
+				"              <a aria-current=\"page\" class=\"ap-tab\" href=\"{origin}/server/firewall\">",
+				"                \"Firewall\"",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/ports\">",
+				"                \"Ports\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              {part af67a6ef5ba4624f}",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'firewall-rules', perPage: 0 })\">",
+				"                <div class=\"ap-toolbar\">",
+				"                  <div class=\"ap-input-affix ap-toolbar-search\" x-cloak=\"\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-search\">",
+				"                    <input aria-controls=\"firewall-rules\" aria-label=\"Search rules\" class=\"ap-input\" placeholder=\"Search rules\" type=\"search\" x-model=\"query\">",
+				"                  <div class=\"ap-topbar-spacer\">",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"firewall-rules\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Firewall\"",
+				"                    {part fabf75b380f6dcd6}",
+				"                    <tbody>",
+				"                      {part 2a0d1b93b40f4292}",
+				"                      {part 689d78164b8db721}",
+				"                      {part 80de478c62463191}",
+				"                      {part 7a17d14b961ed3b6}",
+				"                      {part 27862fd8e161c581}",
+				"                      {part 8ee8b62ad60d79ec}",
+				"                      {part 78172aa07a43e53d}",
+				"                      {part 309dbe8f446d15ba}",
+				"                      {part daea3883d421762c}",
+				"                      {part 108b70e55a5721cc}",
+				"                      {part 7e33dd8b2720bff3}",
+				"                      {part 17c2f35739453c38}",
+				"                      {part 8b5c856ba98fd1f1}",
+				"                      {part 3732d06039e63c66}",
+				"                      {part dfae3a991a18b0ce}",
+				"                      {part 1597079fd97eb0ab}",
+				"                      <tr class=\"\" data-row=\"\" data-search=\"contract rule 65001,65002,65003 192.0.2.10 TCP\">",
+				"                        <td class=\"col-check\">",
+				"                          <label class=\"ap-check\">",
+				"                            <input aria-label=\"Select rule #17\" data-select-row=\"\" form=\"firewall-rules-bulk\" name=\"items[]\" type=\"checkbox\" value=\"17\">",
+				"                        <td data-col=\"pos\" data-label=\"Pos\" data-sort-value=\"17\">",
+				"                          <a class=\"mono\" href=\"{origin}/server/firewall/17/edit\" title=\"Edit Firewall Rule\">",
+				"                            \"17\"",
+				"                        <td data-col=\"action\" data-label=\"Action\" data-sort-value=\"DROP\">",
+				"                          <span class=\"ap-badge is-danger\">",
+				"                            <span class=\"dot\">",
+				"                            \"DROP\"",
+				"                        <td data-col=\"comment\" data-label=\"Comment\" data-sort-value=\"contract rule\">",
+				"                          <span class=\"ap-trunc\" title=\"contract rule\">",
+				"                            \"contract rule\"",
+				"                        <td data-col=\"protocol\" data-label=\"Protocol\">",
+				"                          \"TCP\"",
+				"                        <td class=\"mono\" data-col=\"port\" data-label=\"Port\">",
+				"                          \"65001,65002,65003\"",
+				"                        <td data-col=\"ip\" data-label=\"IP Address\" data-sort-value=\"192.0.2.10\">",
+				"                          <span class=\"mono\">",
+				"                            \"192.0.2.10\"",
+				"                        <td data-col=\"status\" data-label=\"Status\" data-sort-value=\"active\">",
+				"                          <span class=\"ap-badge is-ok\">",
+				"                            <span class=\"dot\">",
+				"                            \"Active\"",
+				"                        {part 3be165de2c7d41a3}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span class=\"muted\">",
+				"                    \"17 firewall rules\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"Rule has been created successfully.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the edit page",
+			"request": "GET /server/firewall/17/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part aa32bf7db37bc79e}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 8e24f2a0804b0f78}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 05381fdee64c06c7}",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall/17/edit\" class=\"ap-form\" method=\"post\" x-data=\"{ ip: \\\"192.0.2.10\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-port\">",
+				"                      <span>",
+				"                        \"Port\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-port-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-port\" name=\"port\" placeholder=\"All ports: 0, Range: 80-82, List: 80,443,8080,8443\" required=\"\" type=\"text\" value=\"65001,65002,65003\">",
+				"                    <span class=\"ap-hint\" id=\"f-port-hint\">",
+				"                      \"(Ranges and lists are acceptable)\"",
+				"                  {part c0773b97d5f1114f}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"contract rule\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "change",
+			"request": "POST /server/firewall/17/edit",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/17/edit",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part ae8e403ccc34ba69}",
+				""
+			]
+		},
+		{
+			"step": "change: the page after",
+			"request": "GET /server/firewall/17/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part aa32bf7db37bc79e}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 8e24f2a0804b0f78}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 05381fdee64c06c7}",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall/17/edit\" class=\"ap-form\" method=\"post\" x-data=\"{ ip: \\\"2001:db8::\\\\/32\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  {part 80cf046cc5e707a7}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-ip\">",
+				"                      <span>",
+				"                        \"IP Address / IPset IP List\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-ip-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" value=\"2001:db8::/32\" x-model=\"ip\">",
+				"                    <span class=\"ap-hint\" id=\"f-ip-hint\">",
+				"                      \"IPv4 or IPv6, CIDR format supported; 0.0.0.0/0 or ::/0 means every address of both versions.\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"contract rule\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      {part 6ca9b8c217f241d0}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a refused change",
+			"request": "POST /server/firewall/17/edit",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/17/edit",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part ae8e403ccc34ba69}",
+				""
+			]
+		},
+		{
+			"step": "a refused change: the page after",
+			"request": "GET /server/firewall/17/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part aa32bf7db37bc79e}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 8e24f2a0804b0f78}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 05381fdee64c06c7}",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-shield\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Rule\"",
+				"              <form action=\"{origin}/server/firewall/17/edit\" class=\"ap-form\" method=\"post\" x-data=\"{ ip: \\\"nowhere\\\" }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"Rule\"",
+				"                  {part aa8f03f92a8af1fa}",
+				"                  {part bb391ea355ffaa8e}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-port\">",
+				"                      <span>",
+				"                        \"Port\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-port-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-port\" name=\"port\" placeholder=\"All ports: 0, Range: 80-82, List: 80,443,8080,8443\" required=\"\" type=\"text\" value=\"65001 65002,,65003\">",
+				"                    <span class=\"ap-hint\" id=\"f-port-hint\">",
+				"                      \"(Ranges and lists are acceptable)\"",
+				"                  {part 544a2f0643fe1a13}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-comment\">",
+				"                      <span>",
+				"                        \"Comment\"",
+				"                    <input aria-describedby=\"f-comment-hint\" class=\"ap-input\" id=\"f-comment\" maxlength=\"255\" name=\"comment\" type=\"text\" value=\"contract rule\">",
+				"                    <span class=\"ap-hint\" id=\"f-comment-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/firewall\">",
+				"                    \"Cancel\"",
+				"      {part 2dec0a774b346de1}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "move up",
+			"request": "POST /server/firewall/17/move/up",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "move up: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 27a18379f1fac469}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 64bb41ab77d68a71}",
+				"            <nav aria-label=\"Network\" class=\"ap-tabs ap-hub-tabs\">",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/ips\">",
+				"                \"IP addresses\"",
+				"              <a aria-current=\"page\" class=\"ap-tab\" href=\"{origin}/server/firewall\">",
+				"                \"Firewall\"",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/ports\">",
+				"                \"Ports\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              {part af67a6ef5ba4624f}",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'firewall-rules', perPage: 0 })\">",
+				"                <div class=\"ap-toolbar\">",
+				"                  <div class=\"ap-input-affix ap-toolbar-search\" x-cloak=\"\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-search\">",
+				"                    <input aria-controls=\"firewall-rules\" aria-label=\"Search rules\" class=\"ap-input\" placeholder=\"Search rules\" type=\"search\" x-model=\"query\">",
+				"                  <div class=\"ap-topbar-spacer\">",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"firewall-rules\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Firewall\"",
+				"                    {part fabf75b380f6dcd6}",
+				"                    <tbody>",
+				"                      {part 2a0d1b93b40f4292}",
+				"                      {part 689d78164b8db721}",
+				"                      {part 80de478c62463191}",
+				"                      {part 7a17d14b961ed3b6}",
+				"                      {part 27862fd8e161c581}",
+				"                      {part 8ee8b62ad60d79ec}",
+				"                      {part 78172aa07a43e53d}",
+				"                      {part 309dbe8f446d15ba}",
+				"                      {part daea3883d421762c}",
+				"                      {part 108b70e55a5721cc}",
+				"                      {part 7e33dd8b2720bff3}",
+				"                      {part 17c2f35739453c38}",
+				"                      {part 8b5c856ba98fd1f1}",
+				"                      {part 3732d06039e63c66}",
+				"                      {part dfae3a991a18b0ce}",
+				"                      <tr class=\"\" data-row=\"\" data-search=\"contract rule 0 2001:db8::/32 TCP\">",
+				"                        <td class=\"col-check\">",
+				"                          <label class=\"ap-check\">",
+				"                            <input aria-label=\"Select rule #16\" data-select-row=\"\" form=\"firewall-rules-bulk\" name=\"items[]\" type=\"checkbox\" value=\"16\">",
+				"                        <td data-col=\"pos\" data-label=\"Pos\" data-sort-value=\"16\">",
+				"                          <a class=\"mono\" href=\"{origin}/server/firewall/16/edit\" title=\"Edit Firewall Rule\">",
+				"                            \"16\"",
+				"                        <td data-col=\"action\" data-label=\"Action\" data-sort-value=\"DROP\">",
+				"                          <span class=\"ap-badge is-danger\">",
+				"                            <span class=\"dot\">",
+				"                            \"DROP\"",
+				"                        <td data-col=\"comment\" data-label=\"Comment\" data-sort-value=\"contract rule\">",
+				"                          <span class=\"ap-trunc\" title=\"contract rule\">",
+				"                            \"contract rule\"",
+				"                        <td data-col=\"protocol\" data-label=\"Protocol\">",
+				"                          \"TCP\"",
+				"                        <td class=\"mono\" data-col=\"port\" data-label=\"Port\">",
+				"                          \"0\"",
+				"                        <td data-col=\"ip\" data-label=\"IP Address\" data-sort-value=\"2001:db8::/32\">",
+				"                          <span class=\"mono\">",
+				"                            \"2001:db8::/32\"",
+				"                        <td data-col=\"status\" data-label=\"Status\" data-sort-value=\"active\">",
+				"                          <span class=\"ap-badge is-ok\">",
+				"                            <span class=\"dot\">",
+				"                            \"Active\"",
+				"                        {part 09cff72e4ae81897}",
+				"                      <tr class=\"\" data-row=\"\" data-search=\"arcpanel-deploy-port 8088 ::/0 TCP\">",
+				"                        <td class=\"col-check\">",
+				"                          <label class=\"ap-check\">",
+				"                            <input aria-label=\"Select rule #17\" data-select-row=\"\" form=\"firewall-rules-bulk\" name=\"items[]\" type=\"checkbox\" value=\"17\">",
+				"                        <td data-col=\"pos\" data-label=\"Pos\" data-sort-value=\"17\">",
+				"                          <a class=\"mono\" href=\"{origin}/server/firewall/17/edit\" title=\"Edit Firewall Rule\">",
+				"                            \"17\"",
+				"                        <td data-col=\"action\" data-label=\"Action\" data-sort-value=\"ACCEPT\">",
+				"                          <span class=\"ap-badge is-ok\">",
+				"                            <span class=\"dot\">",
+				"                            \"ACCEPT\"",
+				"                        <td data-col=\"comment\" data-label=\"Comment\" data-sort-value=\"arcpanel-deploy-port\">",
+				"                          <span class=\"ap-trunc\" title=\"arcpanel-deploy-port\">",
+				"                            \"arcpanel-deploy-port\"",
+				"                        <td data-col=\"protocol\" data-label=\"Protocol\">",
+				"                          \"TCP\"",
+				"                        <td class=\"mono\" data-col=\"port\" data-label=\"Port\">",
+				"                          \"8088\"",
+				"                        <td data-col=\"ip\" data-label=\"IP Address\" data-sort-value=\"::/0\">",
+				"                          <span title=\"::/0\">",
+				"                            \"Any address\"",
+				"                          <span class=\"muted\">",
+				"                            \"IPv4 and IPv6\"",
+				"                        <td data-col=\"status\" data-label=\"Status\" data-sort-value=\"active\">",
+				"                          <span class=\"ap-badge is-ok\">",
+				"                            <span class=\"dot\">",
+				"                            \"Active\"",
+				"                        {part 3be165de2c7d41a3}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span class=\"muted\">",
+				"                    \"17 firewall rules\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "move down",
+			"request": "POST /server/firewall/16/move/down",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "move down: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 019723c9f0479a02}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "suspend",
+			"request": "POST /server/firewall/17/suspend",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "suspend: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 1eb77f705a8e4406}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"Rule has been suspended.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "unsuspend",
+			"request": "POST /server/firewall/17/unsuspend",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "unsuspend: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 019723c9f0479a02}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"Rule has been unsuspended.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "suspend in bulk",
+			"request": "POST /server/firewall/bulk",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "suspend in bulk: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 1eb77f705a8e4406}",
+				"      {part eb0ce3c9a22a031f}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "delete",
+			"request": "POST /server/firewall/17",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "delete: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part e15b4e1e4a257dae}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"Rule has been deleted.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "reload",
+			"request": "POST /server/firewall/reload",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 89844c4531f14118}",
+				""
+			]
+		},
+		{
+			"step": "reload: the page after",
+			"request": "GET /server/firewall",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 02e1ced2bf24cb96}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part e15b4e1e4a257dae}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"The firewall has been reloaded.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "ban",
+			"request": "POST /server/firewall/bans",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/bans",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7adb617ca53ca4a3}",
+				""
+			]
+		},
+		{
+			"step": "ban: the page after",
+			"request": "GET /server/firewall/bans",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f9b3ad33bba16e48}",
+				""
+			]
+		},
+		{
+			"step": "unban",
+			"request": "POST /server/firewall/bans",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/bans",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7adb617ca53ca4a3}",
+				""
+			]
+		},
+		{
+			"step": "unban: the page after",
+			"request": "GET /server/firewall/bans",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part f94954ba2dac9139}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 7b87e6dc0320a73c}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"IP address has been unbanned.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "ban again",
+			"request": "POST /server/firewall/bans",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/bans",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7adb617ca53ca4a3}",
+				""
+			]
+		},
+		{
+			"step": "ban again: the page after",
+			"request": "GET /server/firewall/bans",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f9b3ad33bba16e48}",
+				""
+			]
+		},
+		{
+			"step": "unban in bulk",
+			"request": "POST /server/firewall/bans/bulk",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/firewall/bans",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7adb617ca53ca4a3}",
+				""
+			]
+		},
+		{
+			"step": "unban in bulk: the page after",
+			"request": "GET /server/firewall/bans",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part f94954ba2dac9139}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 7b87e6dc0320a73c}",
+				"      {part eb0ce3c9a22a031f}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		}
+	]
+}

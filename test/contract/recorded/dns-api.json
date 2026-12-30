@@ -1,0 +1,743 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"server"
+	],
+	"answers": [
+		{
+			"step": "demoadmin: own zones",
+			"request": "GET /api/v2/users/demoadmin/dns-zones",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"admin.demo.test\",\"user\":\"demoadmin\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"{day+365}\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":16,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "demoadmin: customer zones",
+			"request": "GET /api/v2/users/demouser/dns-zones?limit=1&offset=0",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"{day+365}\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":16,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demoadmin: administrator zones",
+			"request": "GET /api/v2/users/demoadmin/dns-zones",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"admin.demo.test\",\"user\":\"demoadmin\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"{day+365}\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":16,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "demoadmin: missing zone",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoadmin: write with read-only key",
+			"request": "POST /api/v2/users/demouser/dns-zones",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-dns-domain, v-restart-dns.\",\"commands\":[\"v-add-dns-domain\",\"v-restart-dns\"]}}"
+		},
+		{
+			"step": "demoreseller: own zones",
+			"request": "GET /api/v2/users/demoreseller/dns-zones",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"reseller.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"{day+365}\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":16,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "demoreseller: customer zones",
+			"request": "GET /api/v2/users/demouser/dns-zones?limit=1&offset=0",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: administrator zones",
+			"request": "GET /api/v2/users/demoadmin/dns-zones",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: missing zone",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: write with read-only key",
+			"request": "POST /api/v2/users/demouser/dns-zones",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: own zones",
+			"request": "GET /api/v2/users/demouser/dns-zones",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"{day+365}\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":16,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "demouser: customer zones",
+			"request": "GET /api/v2/users/demouser/dns-zones?limit=1&offset=0",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"{day+365}\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":16,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demouser: administrator zones",
+			"request": "GET /api/v2/users/demoadmin/dns-zones",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: missing zone",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: write with read-only key",
+			"request": "POST /api/v2/users/demouser/dns-zones",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-dns-domain, v-restart-dns.\",\"commands\":[\"v-add-dns-domain\",\"v-restart-dns\"]}}"
+		},
+		{
+			"step": "invalid zone",
+			"request": "POST /api/v2/users/demouser/dns-zones",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field format is invalid.\"],\"ttl\":[\"The ttl field must be at least 1.\"],\"expiry\":[\"The expiry field must match the format Y-m-d.\"]}}}"
+		},
+		{
+			"step": "create preview",
+			"request": "POST /api/v2/users/demouser/dns-zones?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add the DNS zone\",\"command\":\"v-add-dns-domain\",\"args\":[\"demouser\",\"ctrdns.test\",\"{public ip}\",\"ns1.arcpanel.test\",\"ns2.arcpanel.test\",\"\",\"\",\"\",\"\",\"\",\"\",\"no\",\"no\"]},{\"label\":\"Change the expiration date\",\"command\":\"v-change-dns-domain-exp\",\"args\":[\"demouser\",\"ctrdns.test\",\"2030-12-17\",\"no\"]}]}}"
+		},
+		{
+			"step": "create zone",
+			"request": "POST /api/v2/users/demouser/dns-zones",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/dns-zones/ctrdns.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrdns.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"2030-12-17\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":15,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "duplicate zone",
+			"request": "POST /api/v2/users/demouser/dns-zones",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"DNS domain ctrdns.test exists.\"}}"
+		},
+		{
+			"step": "get zone",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrdns.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":14400,\"expiry\":\"2030-12-17\",\"soa\":\"ns1.arcpanel.test\",\"serial\":0,\"dnssec\":null,\"records\":15,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "DNSSEC absent",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test/dnssec",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"DNS zone ctrdns.test has no DNSSEC.\"}}"
+		},
+		{
+			"step": "set zone TTL and SOA",
+			"request": "PATCH /api/v2/users/demouser/dns-zones/ctrdns.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrdns.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":1800,\"expiry\":\"2030-12-17\",\"soa\":\"ns1.ctrdns.test\",\"serial\":0,\"dnssec\":null,\"records\":15,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "rebuild denied to user",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/rebuild",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "administrator rebuilds zone",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/rebuild",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrdns.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":1800,\"expiry\":\"2030-12-17\",\"soa\":\"ns1.ctrdns.test\",\"serial\":0,\"dnssec\":null,\"records\":15,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "bad record type",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"type\":[\"The selected type is invalid.\"]}}}"
+		},
+		{
+			"step": "invalid address rejected by the command",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"Error: dns record validation failed :: invalid\",\"step\":{\"label\":\"Add the DNS record\",\"command\":\"v-add-dns-record\"},\"applied\":[]}}"
+		},
+		{
+			"step": "create record preview",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add the DNS record\",\"command\":\"v-add-dns-record\",\"args\":[\"demouser\",\"ctrdns.test\",\"www2\",\"A\",\"192.0.2.50\",\"\",\"22\",\"yes\",\"\"]}]}}"
+		},
+		{
+			"step": "create record",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/dns-zones/ctrdns.test/records/22",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":22,\"name\":\"www2\",\"type\":\"A\",\"value\":\"192.0.2.50\",\"priority\":null,\"ttl\":1800,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "filter and page records",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test/records?type=a&name=www2&limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":22,\"name\":\"www2\",\"type\":\"A\",\"value\":\"192.0.2.50\",\"priority\":null,\"ttl\":1800,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "get record",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test/records/22",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":22,\"name\":\"www2\",\"type\":\"A\",\"value\":\"192.0.2.50\",\"priority\":null,\"ttl\":1800,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "record duplicate",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"DNS record exists.\",\"existing\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/ctrdns.test\\/records\\/22\"}}"
+		},
+		{
+			"step": "update record",
+			"request": "PATCH /api/v2/users/demouser/dns-zones/ctrdns.test/records/22",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":22,\"name\":\"www2\",\"type\":\"A\",\"value\":\"192.0.2.51\",\"priority\":null,\"ttl\":300,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "suspend record",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records/22/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":22,\"name\":\"www2\",\"type\":\"A\",\"value\":\"192.0.2.51\",\"priority\":null,\"ttl\":300,\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "suspend record again",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records/22/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":22,\"name\":\"www2\",\"type\":\"A\",\"value\":\"192.0.2.51\",\"priority\":null,\"ttl\":300,\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend record",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/records/22/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":22,\"name\":\"www2\",\"type\":\"A\",\"value\":\"192.0.2.51\",\"priority\":null,\"ttl\":300,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete record",
+			"request": "DELETE /api/v2/users/demouser/dns-zones/ctrdns.test/records/22",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "missing record",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test/records/22",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "suspend",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrdns.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":1800,\"expiry\":\"2030-12-17\",\"soa\":\"ns1.ctrdns.test\",\"serial\":0,\"dnssec\":null,\"records\":15,\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "suspend again",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrdns.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":1800,\"expiry\":\"2030-12-17\",\"soa\":\"ns1.ctrdns.test\",\"serial\":0,\"dnssec\":null,\"records\":15,\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend",
+			"request": "POST /api/v2/users/demouser/dns-zones/ctrdns.test/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrdns.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"template\":\"default\",\"ttl\":1800,\"expiry\":\"2030-12-17\",\"soa\":\"ns1.ctrdns.test\",\"serial\":0,\"dnssec\":null,\"records\":15,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "preview deletion",
+			"request": "DELETE /api/v2/users/demouser/dns-zones/ctrdns.test?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete DNS zone ctrdns.test\",\"command\":\"v-delete-dns-domain\",\"args\":[\"demouser\",\"ctrdns.test\"]}]}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/users/demouser/dns-zones/ctrdns.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "deleted zone",
+			"request": "GET /api/v2/users/demouser/dns-zones/ctrdns.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

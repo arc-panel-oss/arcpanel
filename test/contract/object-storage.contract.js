@@ -7,9 +7,9 @@
 // web-app/app/Http/Controllers/ObjectStorage/ObjectStorageServerController.php
 import { test } from 'node:test';
 
-import { Browser, suiteName } from './lib/client.js';
+import { Browser, keptUsers, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['time'], volatile: keptUsers('ctrnote') });
 
 const OWNER = 'demouser';
 const SERVER = '/server/object-storage';

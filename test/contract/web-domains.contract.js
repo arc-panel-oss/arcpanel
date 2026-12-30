@@ -15,9 +15,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 
-import { Browser, cli, suiteName } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server'], volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 const DOMAIN = 'ctrweb.test';

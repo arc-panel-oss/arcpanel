@@ -21,7 +21,7 @@ import {
 import { after, before, test } from 'node:test';
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time'] });
 
 const KEY_DIR = '/usr/local/arcpanel/data/keys';
 const ROOT_USER = cli('v-list-sys-config', ['json'], true).config.ROOT_USER;

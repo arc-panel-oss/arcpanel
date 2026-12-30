@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import { Browser, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time'] });
 
 const ports = (user) => `/api/v2/users/${user}/ports`;
 const owner = ports('demouser');

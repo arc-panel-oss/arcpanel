@@ -4,14 +4,18 @@
 // Follows: web-app/app/Http/Controllers/Api/V2/SecretController.php
 import { after, before, test } from 'node:test';
 
-import { Browser, cli, poolKey, suiteName } from './lib/client.js';
+import { Browser, cli, poolKey, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const PATH = '/api/v2/users/demouser/secrets';
 /** A text of this file, no secret of anyone. */
 const VALUE = 'contract value';
-const VOLATILE = [[/"(updated_at|created_at)":"[^"]+"/g, '"$1":"{time}"']];
+// Two servers never give one value the same fingerprint
+const VOLATILE = [
+	[/"(updated_at|created_at)":"[^"]+"/g, '"$1":"{time}"'],
+	...volatileKeys('fingerprint'),
+];
 
 function reset() {
 	for (const user of ['demouser', 'demoreseller']) {

@@ -17,6 +17,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { gunzipSync } from 'node:zlib';
 
 import { csrfToken } from './csrf.js';
+import { tarEntries } from './recording.js';
 import { hotp, PERIOD } from './totp.js';
 
 export const APP = env('CONTRACT_APP');
@@ -25,6 +26,8 @@ export const RUN = env('CONTRACT_RUN');
 const LOGINS = env('CONTRACT_LOGINS');
 const OUT = env('CONTRACT_OUT');
 const RECORD = process.env.CONTRACT_RECORD || APP;
+/** When the preparation of the server began, for a recording or a replay (run.sh). */
+const SEEDED = Number(process.env.CONTRACT_SEEDED ?? 0) * 1000;
 
 // The test server's certificate is self-signed.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
@@ -34,9 +37,19 @@ export const records = [];
 /** The values answers showed once, by value: the name their record gets instead. */
 const shownOnce = new Map();
 let suite = 'contract';
+let moments = {};
+let suiteVolatile = [];
 
-/** Names the record file after the test file (`auth.contract.js` → `auth.json`). */
-export function suiteName(url) {
+/**
+ * Names the record file after the test file (`auth.contract.js` → `auth.json`), and what its answers
+ * hold of the server and the moment of a run, for a recording (`moments` in lib/recording.js).
+ * @param {string} url
+ * @param {{differs?: string[], since?: number, daysBack?: number, utc?: boolean, volatile?: Array<[RegExp,string]>}} [values]
+ *   `volatile` is that of `send`, for every answer of the suite
+ */
+export function suiteName(url, { volatile = [], ...values } = {}) {
+	moments = values;
+	suiteVolatile = volatile;
 	suite = basename(new URL(url).pathname).replace(/\.contract\.js$/, '');
 }
 
@@ -45,7 +58,7 @@ process.on('exit', () => {
 	mkdirSync(dir, { recursive: true });
 	writeFileSync(
 		join(dir, `${suite}.json`),
-		`${JSON.stringify({ app: APP, origin: BASE, records }, null, '\t')}\n`,
+		`${JSON.stringify({ app: APP, origin: BASE, seeded: SEEDED, moments, records }, null, '\t')}\n`,
 	);
 });
 
@@ -220,10 +233,21 @@ export function volatileKeys(...keys) {
 }
 
 /** The text of a gzip archive; an answer that is none, such as a refusal, as it is. */
-function archived(answer) {
-	const bytes = Buffer.from(answer);
+function archived(bytes) {
 	const gzip = bytes[0] === 0x1f && bytes[1] === 0x8b;
 	return (gzip ? gunzipSync(bytes) : bytes).toString();
+}
+
+/**
+ * `volatile` pairs for the account `user` in the administrator's list of accounts to act as. The
+ * panel keeps that list for a minute: after a test suspended the account it may show either state.
+ * @param {string} user
+ * @returns {Array<[RegExp,string]>}
+ */
+export function keptUsers(user) {
+	const quote = '\\\\u0022';
+	const name = `${quote}name${quote}:${quote}${user}${quote}`;
+	return [[new RegExp(`(${name}[^}]*${quote}suspended${quote}:)(?:true|false)`, 'g'), '$1{kept}']];
 }
 
 /** A browser of one app: cookies by name, the last CSRF token seen. */
@@ -254,6 +278,8 @@ export class Browser {
 	 *   first group of the pattern is the value, which no record of the run keeps
 	 * @param {boolean} [options.shape] a JSON answer whose values cannot be made stable, compared
 	 *   by its keys and types
+	 * @param {boolean} [options.archive] the answer is a tar archive: two apps send the same bytes, a
+	 *   recording keeps the names of its entries
 	 * @param {boolean} [options.gunzip] the answer is a gzip archive, recorded as the text in it
 	 * @param {boolean} [options.record]
 	 */
@@ -271,7 +297,8 @@ export class Browser {
 		// instead of being used again.
 		await sleep(20);
 		const response = await fetch(`${BASE}${path}`, { method, headers, body, redirect: 'manual' });
-		const text = options.gunzip ? archived(await response.arrayBuffer()) : await response.text();
+		const bytes = Buffer.from(await response.arrayBuffer());
+		const text = options.gunzip ? archived(bytes) : new TextDecoder().decode(bytes);
 		for (const line of response.headers.getSetCookie()) {
 			const [pair] = line.split(';');
 			const at = pair.indexOf('=');
@@ -296,6 +323,7 @@ export class Browser {
 		if (options.record !== false) {
 			records.push({
 				step,
+				at: Date.now(),
 				request: { method, path: mask(path), headers: requestHeaderNames(options.headers) },
 				status: response.status,
 				headers: Object.fromEntries(
@@ -307,8 +335,9 @@ export class Browser {
 				body: recorded,
 				...(once && { once }),
 				...(options.shape && { shape: true }),
+				...(options.archive && { entries: tarEntries(bytes) }),
 				...(options.volatileHeaders && { volatileHeaders: options.volatileHeaders }),
-				volatile: (options.volatile ?? []).map(([pattern, replacement]) => [
+				volatile: [...suiteVolatile, ...(options.volatile ?? [])].map(([pattern, replacement]) => [
 					pattern.source,
 					pattern.flags,
 					replacement,
@@ -329,10 +358,11 @@ export class Browser {
 	 * @param {object} options as `send`, and:
 	 * @param {string} options.page the page with the form
 	 * @param {Array<[RegExp,string]>} [options.volatileAfter] `volatile` of the page after
+	 * @param {boolean} [options.archiveAfter] `archive` of the page after
 	 * @returns {Promise<{answer: object, page: object|null}>} `page` is null without a redirect
 	 *   to the panel
 	 */
-	async change(step, method, path, { page: from, volatileAfter, ...options }) {
+	async change(step, method, path, { page: from, volatileAfter, archiveAfter, ...options }) {
 		await this.send('', 'GET', from, { record: false });
 		const spoofed = method === 'POST' ? {} : { _method: method };
 		const answer = await this.send(step, 'POST', path, {
@@ -354,6 +384,7 @@ export class Browser {
 			target.pathname + target.search,
 			{
 				volatile: volatileAfter,
+				archive: archiveAfter,
 			},
 		);
 		return { answer, page };

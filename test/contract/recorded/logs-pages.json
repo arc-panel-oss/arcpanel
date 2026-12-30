@@ -1,0 +1,1462 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "GET /logs",
+			"request": "GET /logs",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demoadmin",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/logs/demoadmin'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/logs/demoadmin\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/logs/demoadmin\">",
+				"      \"{origin}/logs/demoadmin\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "GET /logs?owner=demouser",
+			"request": "GET /logs?owner=demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demouser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4d9d765b0b48f637}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demoadmin",
+			"request": "GET /logs/demoadmin",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part d5d1f34efdcc6a43}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Logs\"",
+				"                <p>",
+				"                  \"Changes made to demoadmin and its objects, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/demoadmin/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-history\">",
+				"                  \"Login History\"",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/demoadmin\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"                <form action=\"{origin}/logs/demoadmin\" class=\"ap-inline-form\" data-confirm=\"Are you sure you want to delete the logs?\" data-confirm-danger=\"\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <input name=\"_method\" type=\"hidden\" value=\"DELETE\">",
+				"                  <button class=\"ap-btn ap-btn-danger\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-trash\">",
+				"                    \"Delete\"",
+				"            <form action=\"{origin}/logs\" class=\"ap-row ap-owner-pick\" method=\"get\">",
+				"              {part cb12bb1d1defc130}",
+				"              <button class=\"ap-btn ap-btn-sm ap-no-js\" type=\"submit\">",
+				"                \"Show logs\"",
+				"            {part 712963549dafb326}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demoadmin/auth",
+			"request": "GET /logs/demoadmin/auth",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b5834276f02d0db6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span>",
+				"                    \"Account\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <a href=\"{origin}/logs/demoadmin\">",
+				"                    \"Logs\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Login History\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 9796d81231edb292}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Login History\"",
+				"                <p>",
+				"                  \"Sign-ins to demoadmin, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/demoadmin/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"                <form action=\"{origin}/logs/demoadmin/auth\" class=\"ap-inline-form\" data-confirm=\"Are you sure you want to delete the logs?\" data-confirm-danger=\"\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <input name=\"_method\" type=\"hidden\" value=\"DELETE\">",
+				"                  <button class=\"ap-btn ap-btn-danger\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-trash\">",
+				"                    \"Delete\"",
+				"            {part 394a2f93ec849454}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/democustomer",
+			"request": "GET /logs/democustomer",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part d5d1f34efdcc6a43}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Logs\"",
+				"                <p>",
+				"                  \"Changes made to democustomer and its objects, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/democustomer/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-history\">",
+				"                  \"Login History\"",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/democustomer\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"                <form action=\"{origin}/logs/democustomer\" class=\"ap-inline-form\" data-confirm=\"Are you sure you want to delete the logs?\" data-confirm-danger=\"\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <input name=\"_method\" type=\"hidden\" value=\"DELETE\">",
+				"                  <button class=\"ap-btn ap-btn-danger\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-trash\">",
+				"                    \"Delete\"",
+				"            <form action=\"{origin}/logs\" class=\"ap-row ap-owner-pick\" method=\"get\">",
+				"              {part 9a3a6acf572055e5}",
+				"              <button class=\"ap-btn ap-btn-sm ap-no-js\" type=\"submit\">",
+				"                \"Show logs\"",
+				"            {part 712963549dafb326}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/democustomer/auth",
+			"request": "GET /logs/democustomer/auth",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b5834276f02d0db6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            {part 5f90b4bc5430025d}",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 9796d81231edb292}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Login History\"",
+				"                <p>",
+				"                  \"Sign-ins to democustomer, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/democustomer/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"                <form action=\"{origin}/logs/democustomer/auth\" class=\"ap-inline-form\" data-confirm=\"Are you sure you want to delete the logs?\" data-confirm-danger=\"\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <input name=\"_method\" type=\"hidden\" value=\"DELETE\">",
+				"                  <button class=\"ap-btn ap-btn-danger\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-trash\">",
+				"                    \"Delete\"",
+				"            {part 394a2f93ec849454}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demouser",
+			"request": "GET /logs/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part d5d1f34efdcc6a43}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 946c7e06aca255d5}",
+				"            {part 5cb519cfc90e2bf2}",
+				"            {part 712963549dafb326}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/nosuchuser",
+			"request": "GET /logs/nosuchuser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part d5d1f34efdcc6a43}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 301bc55afc5acbbf}",
+				"            {part 3e89d2e3a0366f30}",
+				"            {part 712963549dafb326}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/nosuchuser/auth",
+			"request": "GET /logs/nosuchuser/auth",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 4360da96a2f92705}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        {part 3826d71985bd9c80}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs",
+			"request": "GET /logs",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demoreseller",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/logs/demoreseller'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/logs/demoreseller\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/logs/demoreseller\">",
+				"      \"{origin}/logs/demoreseller\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "GET /logs?owner=demouser",
+			"request": "GET /logs?owner=demouser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 412be40c0292637f}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demoreseller",
+			"request": "GET /logs/demoreseller",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part c6c184e26f5ce42f}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part e99639a50d25c7c6}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Logs\"",
+				"                <p>",
+				"                  \"Changes made to demoreseller and its objects, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/demoreseller/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-history\">",
+				"                  \"Login History\"",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/demoreseller\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"                <form action=\"{origin}/logs/demoreseller\" class=\"ap-inline-form\" data-confirm=\"Are you sure you want to delete the logs?\" data-confirm-danger=\"\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <input name=\"_method\" type=\"hidden\" value=\"DELETE\">",
+				"                  <button class=\"ap-btn ap-btn-danger\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-trash\">",
+				"                    \"Delete\"",
+				"            <form action=\"{origin}/logs\" class=\"ap-row ap-owner-pick\" method=\"get\">",
+				"              {part 17729ec3a6ec6e0d}",
+				"              <button class=\"ap-btn ap-btn-sm ap-no-js\" type=\"submit\">",
+				"                \"Show logs\"",
+				"            {part 712963549dafb326}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demoreseller/auth",
+			"request": "GET /logs/demoreseller/auth",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b5834276f02d0db6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part c6c184e26f5ce42f}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span>",
+				"                    \"Account\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <a href=\"{origin}/logs/demoreseller\">",
+				"                    \"Logs\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Login History\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 93a371a18f8ef3bc}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 052d94ed8d5097d5}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Login History\"",
+				"                <p>",
+				"                  \"Sign-ins to demoreseller, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/demoreseller/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"                <form action=\"{origin}/logs/demoreseller/auth\" class=\"ap-inline-form\" data-confirm=\"Are you sure you want to delete the logs?\" data-confirm-danger=\"\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <input name=\"_method\" type=\"hidden\" value=\"DELETE\">",
+				"                  <button class=\"ap-btn ap-btn-danger\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-trash\">",
+				"                    \"Delete\"",
+				"            {part 394a2f93ec849454}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/democustomer",
+			"request": "GET /logs/democustomer",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part c6c184e26f5ce42f}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part e99639a50d25c7c6}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Logs\"",
+				"                <p>",
+				"                  \"Changes made to democustomer and its objects, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/democustomer/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-history\">",
+				"                  \"Login History\"",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/democustomer\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"            <form action=\"{origin}/logs\" class=\"ap-row ap-owner-pick\" method=\"get\">",
+				"              {part 819f383b146d040c}",
+				"              <button class=\"ap-btn ap-btn-sm ap-no-js\" type=\"submit\">",
+				"                \"Show logs\"",
+				"            {part 712963549dafb326}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/democustomer/auth",
+			"request": "GET /logs/democustomer/auth",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b5834276f02d0db6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part c6c184e26f5ce42f}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            {part 5f90b4bc5430025d}",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 93a371a18f8ef3bc}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 052d94ed8d5097d5}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Login History\"",
+				"                <p>",
+				"                  \"Sign-ins to democustomer, newest first.\"",
+				"              <div class=\"ap-actions\">",
+				"                <a class=\"ap-btn\" href=\"{origin}/logs/democustomer/auth\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-refresh\">",
+				"                  \"Refresh\"",
+				"            {part 394a2f93ec849454}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demouser",
+			"request": "GET /logs/demouser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 412be40c0292637f}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/nosuchuser",
+			"request": "GET /logs/nosuchuser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 412be40c0292637f}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/nosuchuser/auth",
+			"request": "GET /logs/nosuchuser/auth",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 412be40c0292637f}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs",
+			"request": "GET /logs",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demouser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4d9d765b0b48f637}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs?owner=demouser",
+			"request": "GET /logs?owner=demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demouser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4d9d765b0b48f637}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demouser",
+			"request": "GET /logs/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part e2263e6cf4ef534c}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demouser/auth",
+			"request": "GET /logs/demouser/auth",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b5834276f02d0db6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3b5455efe591dcff}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            {part ae2e87f16a4f7d9c}",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 747c85b4c790a8f7}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part b97dae89c5983906}",
+				"            {part 394a2f93ec849454}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/democustomer",
+			"request": "GET /logs/democustomer",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c351d975483f1eb5}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/democustomer/auth",
+			"request": "GET /logs/democustomer/auth",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c351d975483f1eb5}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/demouser",
+			"request": "GET /logs/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part e2263e6cf4ef534c}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/nosuchuser",
+			"request": "GET /logs/nosuchuser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c351d975483f1eb5}",
+				""
+			]
+		},
+		{
+			"step": "GET /logs/nosuchuser/auth",
+			"request": "GET /logs/nosuchuser/auth",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c351d975483f1eb5}",
+				""
+			]
+		},
+		{
+			"step": "delete the log",
+			"request": "POST /logs/demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demouser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4d9d765b0b48f637}",
+				""
+			]
+		},
+		{
+			"step": "delete the log: the page after",
+			"request": "GET /logs/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 33ccb91ec681ed95}",
+				""
+			]
+		},
+		{
+			"step": "the short log",
+			"request": "GET /logs/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part d5d1f34efdcc6a43}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 946c7e06aca255d5}",
+				"            {part 5cb519cfc90e2bf2}",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'action-log', perPage: 0 })\">",
+				"                <div class=\"ap-toolbar\">",
+				"                  <div class=\"ap-input-affix ap-toolbar-search\" x-cloak=\"\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-search\">",
+				"                    <input aria-controls=\"action-log\" aria-label=\"Search logs\" class=\"ap-input\" placeholder=\"Search logs\" type=\"search\" x-model=\"query\">",
+				"                  <div class=\"ap-topbar-spacer\">",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"action-log\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Logs\"",
+				"                    {part b60ea57e226edcd8}",
+				"                    <tbody>",
+				"                      <tr data-row=\"\" data-search=\"Mail Contract line three\">",
+				"                        <td data-col=\"level\" data-label=\"Level\" data-sort-value=\"Error\">",
+				"                          <span class=\"ap-badge is-danger\">",
+				"                            <span class=\"dot\">",
+				"                            \"Error\"",
+				"                        <td data-col=\"date\" data-label=\"Date\">",
+				"                          \"{day}\"",
+				"                        <td data-col=\"time\" data-label=\"Time\">",
+				"                          \"{time}\"",
+				"                        <td data-col=\"category\" data-label=\"Category\">",
+				"                          \"Mail\"",
+				"                        <td data-col=\"message\" data-label=\"Message\">",
+				"                          \"Contract line three\"",
+				"                      <tr data-row=\"\" data-search=\"System <b>Contract</b> line \\\"two\\\"\">",
+				"                        <td data-col=\"level\" data-label=\"Level\" data-sort-value=\"Warning\">",
+				"                          <span class=\"ap-badge is-warn\">",
+				"                            <span class=\"dot\">",
+				"                            \"Warning\"",
+				"                        <td data-col=\"date\" data-label=\"Date\">",
+				"                          \"{day}\"",
+				"                        <td data-col=\"time\" data-label=\"Time\">",
+				"                          \"{time}\"",
+				"                        <td data-col=\"category\" data-label=\"Category\">",
+				"                          \"System\"",
+				"                        <td data-col=\"message\" data-label=\"Message\">",
+				"                          \"<b>Contract</b> line \\\"two\\\"\"",
+				"                      <tr data-row=\"\" data-search=\"Web Contract line one\">",
+				"                        <td data-col=\"level\" data-label=\"Level\" data-sort-value=\"Info\">",
+				"                          <span class=\"ap-badge is-info\">",
+				"                            <span class=\"dot\">",
+				"                            \"Information\"",
+				"                        <td data-col=\"date\" data-label=\"Date\">",
+				"                          \"{day}\"",
+				"                        <td data-col=\"time\" data-label=\"Time\">",
+				"                          \"{time}\"",
+				"                        <td data-col=\"category\" data-label=\"Category\">",
+				"                          \"Web\"",
+				"                        <td data-col=\"message\" data-label=\"Message\">",
+				"                          \"Contract line one\"",
+				"                      {part 6126e20f37e65602}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span class=\"muted\">",
+				"                    \"4 log records\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "delete the log again",
+			"request": "POST /logs/demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demouser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4d9d765b0b48f637}",
+				""
+			]
+		},
+		{
+			"step": "delete the log again: the page after",
+			"request": "GET /logs/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 33ccb91ec681ed95}",
+				""
+			]
+		},
+		{
+			"step": "delete the logins",
+			"request": "POST /logs/demouser/auth",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/demouser/auth",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/logs/demouser/auth'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/logs/demouser/auth\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/logs/demouser/auth\">",
+				"      \"{origin}/logs/demouser/auth\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "delete the logins: the page after",
+			"request": "GET /logs/demouser/auth",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b5834276f02d0db6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 8bb8d18cf6f65de0}",
+				"      {part 062c40accf0636cd}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "no logins",
+			"request": "GET /logs/demouser/auth",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b5834276f02d0db6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 8bb8d18cf6f65de0}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown log",
+			"request": "POST /logs/nosuchuser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/logs/nosuchuser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/logs/nosuchuser'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/logs/nosuchuser\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/logs/nosuchuser\">",
+				"      \"{origin}/logs/nosuchuser\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown log: the page after",
+			"request": "GET /logs/nosuchuser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part bbe3ff97f01fbf6c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 3af00cffccdc486c}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part d5d1f34efdcc6a43}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 301bc55afc5acbbf}",
+				"            {part 3e89d2e3a0366f30}",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'action-log', perPage: 0 })\">",
+				"                <div class=\"ap-toolbar\">",
+				"                  <div class=\"ap-input-affix ap-toolbar-search\" x-cloak=\"\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-search\">",
+				"                    <input aria-controls=\"action-log\" aria-label=\"Search logs\" class=\"ap-input\" placeholder=\"Search logs\" type=\"search\" x-model=\"query\">",
+				"                  <div class=\"ap-topbar-spacer\">",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"action-log\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Logs\"",
+				"                    {part b60ea57e226edcd8}",
+				"                    <tbody>",
+				"                      <tr data-row=\"\" data-search=\"System Unable to load logs\">",
+				"                        <td data-col=\"level\" data-label=\"Level\" data-sort-value=\"Error\">",
+				"                          <span class=\"ap-badge is-danger\">",
+				"                            <span class=\"dot\">",
+				"                            \"Error\"",
+				"                        <td data-col=\"date\" data-label=\"Date\">",
+				"                        <td data-col=\"time\" data-label=\"Time\">",
+				"                        <td data-col=\"category\" data-label=\"Category\">",
+				"                          \"System\"",
+				"                        <td data-col=\"message\" data-label=\"Message\">",
+				"                          \"Unable to load logs\"",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span class=\"muted\">",
+				"                    \"1 log record\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-danger\" role=\"alert\" x-data=\"apToast({ sticky: true })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-x-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"Error: user nosuchuser doesn't exist\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "delete /logs/democustomer",
+			"request": "POST /logs/democustomer",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 023a455f76b75ec5}",
+				""
+			]
+		},
+		{
+			"step": "delete /logs/democustomer/auth",
+			"request": "POST /logs/democustomer/auth",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 023a455f76b75ec5}",
+				""
+			]
+		},
+		{
+			"step": "delete /logs/demouser",
+			"request": "POST /logs/demouser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 412be40c0292637f}",
+				""
+			]
+		}
+	]
+}

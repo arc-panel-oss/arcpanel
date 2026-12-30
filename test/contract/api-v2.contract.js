@@ -7,7 +7,7 @@ import { test } from 'node:test';
 
 import { accessKey, Browser, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['month'] });
 
 const ACCEPT = { Accept: 'application/json' };
 

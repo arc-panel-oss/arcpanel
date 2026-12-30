@@ -11,7 +11,7 @@ import { after, before, test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['time', 'server'] });
 
 /** The time a domain was made, the time of a list and the lines of a log. */
 const MOMENT = [

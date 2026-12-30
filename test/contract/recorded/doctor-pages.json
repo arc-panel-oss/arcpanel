@@ -1,0 +1,2688 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"id",
+		"server"
+	],
+	"answers": [
+		{
+			"step": "the page /server/doctor",
+			"request": "GET /server/doctor",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 1db7eccab306c26f}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 30924a55d66333f7}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 9c8bfc30cd3dc758}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part ea8c265700379cb3}",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-server\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Server\"",
+				"              <div class=\"ap-row\" data-doctor-score=\"86\">",
+				"                <span class=\"ap-badge is-warn\">",
+				"                  <span class=\"dot\">",
+				"                  \"Score 86\"",
+				"                <span>",
+				"                  \"0 failed, 4 warnings, 10 passed, 1 skipped\"",
+				"                <span class=\"muted\">",
+				"                  \"Checked {time}\"",
+				"            <section aria-labelledby=\"card-{id-2}\" class=\"ap-card ap-card-flush\" data-doctor-group=\"warn\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <h2 id=\"card-{id-2}\">",
+				"                    \"Warnings (4)\"",
+				"              <ul class=\"ap-list ap-doctor-checks\">",
+				"                <li data-doctor-check=\"server.panel-port\" data-status=\"warn\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-warn\">",
+				"                        <span class=\"dot\">",
+				"                        \"Warning\"",
+				"                      <strong>",
+				"                        \"The panel does not use the default port\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.panel-port\"",
+				"                    <span>",
+				"                      \"The panel listens on the default port 8083, which scanners try first. Change it with v-change-sys-port.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"8083\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-panel-port\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The panel does not use the default port\"",
+				"                <li data-doctor-check=\"server.panel-ssl\" data-status=\"warn\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-warn\">",
+				"                        <span class=\"dot\">",
+				"                        \"Warning\"",
+				"                      <strong>",
+				"                        \"The panel certificate is valid\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.panel-ssl\"",
+				"                    <span>",
+				"                      \"The panel uses a self-signed certificate, so browsers warn on every visit. Request a Let's Encrypt certificate in Server › Settings › SSL.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"panel.arcpanel.test\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-panel-ssl\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The panel certificate is valid\"",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"{origin}/server/settings/ssl\">",
+				"                      \"Open\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The panel certificate is valid\"",
+				"                <li data-doctor-check=\"server.ports\" data-status=\"warn\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-warn\">",
+				"                        <span class=\"dot\">",
+				"                        \"Warning\"",
+				"                      <strong>",
+				"                        \"The port registry matches the server\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.ports\"",
+				"                    <span>",
+				"                      \"The port registry report has 1 finding (orphan-socket).\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"1\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-ports\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The port registry matches the server\"",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"{origin}/server/ports\">",
+				"                      \"Open\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The port registry matches the server\"",
+				"                    <form action=\"{origin}/server/doctor/checks/server.ports/fix\" class=\"ap-inline-form\" data-confirm=\"Run v-check-sys-ports repair? The check runs again afterwards.\" data-confirm-accept=\"Fix\" data-confirm-title=\"Repair the port registry\" method=\"post\">",
+				"                      <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                      <button class=\"ap-btn ap-btn-primary ap-btn-sm\" data-doctor-fix=\"server.ports\" type=\"submit\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic\">",
+				"                          <use href=\"#i-check\">",
+				"                        \"Fix\"",
+				"                        <span class=\"sr-only\">",
+				"                          \"The port registry matches the server\"",
+				"                <li data-doctor-check=\"server.ptr\" data-status=\"warn\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-warn\">",
+				"                        <span class=\"dot\">",
+				"                        \"Warning\"",
+				"                      <strong>",
+				"                        \"The reverse DNS of the server names its hostname\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.ptr\"",
+				"                    <span>",
+				"                      \"The resolver 192.0.2.1 did not answer, so the DNS checks of the server and its domains were skipped. Allow outgoing DNS or choose another resolver (DOCTOR_RESOLVER).\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"{public ip}\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-ptr\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The reverse DNS of the server names its hostname\"",
+				"            <section aria-labelledby=\"card-{id-3}\" class=\"ap-card ap-card-flush\" data-doctor-group=\"ok\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <h2 id=\"card-{id-3}\">",
+				"                    \"Passed (10)\"",
+				"              <ul class=\"ap-list ap-doctor-checks\">",
+				"                <li data-doctor-check=\"server.docker\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"The Docker apps match their records\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.docker\"",
+				"                    <span>",
+				"                      \"Every Docker app matches its record.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"0\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-docker\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The Docker apps match their records\"",
+				"                <li data-doctor-check=\"server.fail2ban\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"Fail2ban protects SSH and the panel\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.fail2ban\"",
+				"                    <span>",
+				"                      \"Fail2ban runs with the SSH and panel jails.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"arcpanel-iptables dovecot-iptables exim-iptables phpmyadmin-auth recidive ssh-iptables vsftpd-iptables\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-fail2ban\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"Fail2ban protects SSH and the panel\"",
+				"                <li data-doctor-check=\"server.firewall\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"The firewall is on\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.firewall\"",
+				"                    <span>",
+				"                      \"The firewall is on and its rules are loaded.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"nftables\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-firewall\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The firewall is on\"",
+				"                <li data-doctor-check=\"server.inodes\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"Every file system has free inodes\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.inodes\"",
+				"                    <span>",
+				"                      \"Every file system has at least 90% free inodes.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"/ 90% free\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-inodes\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"Every file system has free inodes\"",
+				"                <li data-doctor-check=\"server.os-updates\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"Security updates of the system are installed\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.os-updates\"",
+				"                    <span>",
+				"                      \"No security update is pending.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"0\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-os-updates\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"Security updates of the system are installed\"",
+				"                <li data-doctor-check=\"server.panel-update\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"ArcPanel is up to date\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.panel-update\"",
+				"                    <span>",
+				"                      \"ArcPanel 3.0.0~alpha is up to date.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"3.0.0~alpha\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-panel-update\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"ArcPanel is up to date\"",
+				"                <li data-doctor-check=\"server.php-ini\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"The php.ini files are valid\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.php-ini\"",
+				"                    <span>",
+				"                      \"The php.ini file of every installed PHP version is valid.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"0\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-php-ini\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The php.ini files are valid\"",
+				"                <li data-doctor-check=\"server.ssh-root-password\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"Root cannot sign in over SSH with a password\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.ssh-root-password\"",
+				"                    <span>",
+				"                      \"Root cannot sign in over SSH with a password.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"PermitRootLogin without-password, PasswordAuthentication yes\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-ssh-root-password\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"Root cannot sign in over SSH with a password\"",
+				"                <li data-doctor-check=\"server.swap\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"The server has swap or enough memory\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.swap\"",
+				"                    <span>",
+				"                      \"The server has 8192 MB of memory and 2048 MB of swap.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"8192 MB, swap 2048 MB\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-swap\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The server has swap or enough memory\"",
+				"                <li data-doctor-check=\"server.time-sync\" data-status=\"ok\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge is-ok\">",
+				"                        <span class=\"dot\">",
+				"                        \"OK\"",
+				"                      <strong>",
+				"                        \"The clock is synchronised\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.time-sync\"",
+				"                    <span>",
+				"                      \"The clock is synchronised with NTP.\"",
+				"                    <span class=\"subtle mono\">",
+				"                      \"yes\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-time-sync\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The clock is synchronised\"",
+				"            <section aria-labelledby=\"card-{id-4}\" class=\"ap-card ap-card-flush\" data-doctor-group=\"skip\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <h2 id=\"card-{id-4}\">",
+				"                    \"Skipped (1)\"",
+				"              <ul class=\"ap-list ap-doctor-checks\">",
+				"                <li data-doctor-check=\"server.app-processes\" data-status=\"skip\">",
+				"                  <div class=\"ap-list-main\">",
+				"                    <span>",
+				"                      <span class=\"ap-badge\">",
+				"                        <span class=\"dot\">",
+				"                        \"Skipped\"",
+				"                      <strong>",
+				"                        \"The app processes run\"",
+				"                      <span class=\"subtle mono\">",
+				"                        \"server.app-processes\"",
+				"                    <span>",
+				"                      \"No app process is set up.\"",
+				"                  <div class=\"ap-row\">",
+				"                    <a class=\"ap-btn ap-btn-ghost ap-btn-sm\" href=\"https://arcpanel.org/docs/guides/doctor#server-app-processes\" rel=\"noopener\" target=\"_blank\">",
+				"                      \"Docs\"",
+				"                      <span class=\"sr-only\">",
+				"                        \"The app processes run\"",
+				"            <section aria-labelledby=\"card-{id-5}\" class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-globe\">",
+				"                  <h2 id=\"card-{id-5}\">",
+				"                    \"Domains\"",
+				"              {part a55d35b8ab86157f}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor",
+			"request": "GET /doctor",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/demoadmin",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/doctor/demoadmin'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/doctor/demoadmin\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/doctor/demoadmin\">",
+				"      \"{origin}/doctor/demoadmin\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoadmin",
+			"request": "GET /doctor/demoadmin",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 311a350e51ec0852}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 60cb011edf1097f9}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 9b6f9188c1d8dafd}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Doctor\"",
+				"                <p>",
+				"                  \"Read-only checks of every domain you manage: DNS, certificates, the HTTPS redirect, PHP and the mail records. They run every night.\"",
+				"              <div class=\"ap-actions\">",
+				"                <form action=\"{origin}/doctor/demoadmin/run\" class=\"ap-inline-form\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" data-doctor-run=\"data-doctor-run\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-refresh\">",
+				"                    \"Run now\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              {part a55d35b8ab86157f}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoreseller",
+			"request": "GET /doctor/demoreseller",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 311a350e51ec0852}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 60cb011edf1097f9}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 9b6f9188c1d8dafd}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Doctor\"",
+				"                <p>",
+				"                  \"Read-only checks of the domains of demoreseller: DNS, certificates, the HTTPS redirect, PHP and the mail records. They run every night.\"",
+				"              <div class=\"ap-actions\">",
+				"                <form action=\"{origin}/doctor/demoreseller/run\" class=\"ap-inline-form\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" data-doctor-run=\"data-doctor-run\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-refresh\">",
+				"                    \"Run now\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'doctor-domains', perPage: 0 })\">",
+				"                <div class=\"ap-toolbar\">",
+				"                  <div class=\"ap-input-affix ap-toolbar-search\" x-cloak=\"\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-search\">",
+				"                    <input aria-controls=\"doctor-domains\" aria-label=\"Search domains\" class=\"ap-input\" placeholder=\"Search domains\" type=\"search\" x-model=\"query\">",
+				"                  <div class=\"ap-topbar-spacer\">",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"doctor-domains\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Domains\"",
+				"                    {part c89585bb9a43e7e2}",
+				"                    <tbody>",
+				"                      <tr data-doctor-domain=\"reseller.demo.test\" data-row=\"\" data-search=\"reseller.demo.test demoreseller\">",
+				"                        <td data-col=\"domain\" data-label=\"Domain\">",
+				"                          <a class=\"mono\" href=\"{origin}/doctor/demoreseller/reseller.demo.test\">",
+				"                            \"reseller.demo.test\"",
+				"                        <td class=\"num\" data-col=\"score\" data-label=\"Score\" data-sort=\"50\">",
+				"                          <span class=\"ap-badge is-danger\">",
+				"                            <span class=\"dot\">",
+				"                            \"50\"",
+				"                        <td data-col=\"failing\" data-label=\"Failing checks\">",
+				"                          \"1 failed\"",
+				"                          <span class=\"subtle mono\">",
+				"                            \"mail.ssl\"",
+				"                        <td class=\"mono\" data-col=\"checked\" data-label=\"Checked\">",
+				"                          \"{time}\"",
+				"                      <tr data-doctor-domain=\"agency.demo.test\" data-row=\"\" data-search=\"agency.demo.test demoreseller\">",
+				"                        <td data-col=\"domain\" data-label=\"Domain\">",
+				"                          <a class=\"mono\" href=\"{origin}/doctor/demoreseller/agency.demo.test\">",
+				"                            \"agency.demo.test\"",
+				"                        <td class=\"num\" data-col=\"score\" data-label=\"Score\" data-sort=\"101\">",
+				"                          <span class=\"ap-badge\">",
+				"                            <span class=\"dot\">",
+				"                            \"—\"",
+				"                        <td data-col=\"failing\" data-label=\"Failing checks\">",
+				"                          <span class=\"muted\">",
+				"                            \"—\"",
+				"                        <td class=\"mono\" data-col=\"checked\" data-label=\"Checked\">",
+				"                          \"Never\"",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer",
+			"request": "GET /doctor/democustomer",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 311a350e51ec0852}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 60cb011edf1097f9}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 9b6f9188c1d8dafd}",
+				"          {part 89b32be4b593880b}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser",
+			"request": "GET /doctor/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 311a350e51ec0852}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 60cb011edf1097f9}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 9b6f9188c1d8dafd}",
+				"          {part a3872801c094b6a0}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/ctr-ghost",
+			"request": "GET /doctor/ctr-ghost",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 4360da96a2f92705}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part c4c485a164b948fc}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test",
+			"request": "GET /doctor/demouser/shop.demo.test",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a7b6fae119010926}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/missing.example",
+			"request": "GET /doctor/demouser/missing.example",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 852f6582171a6fff}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/nodot",
+			"request": "GET /doctor/demouser/nodot",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer/shop.demo.test",
+			"request": "GET /doctor/democustomer/shop.demo.test",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 852f6582171a6fff}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=1",
+			"request": "GET /doctor/demouser/shop.demo.test?job=1",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a7b6fae119010926}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=17900000000100",
+			"request": "GET /doctor/demouser/shop.demo.test?job=17900000000100",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a7b6fae119010926}",
+				""
+			]
+		},
+		{
+			"step": "a server check that is none",
+			"request": "POST /server/doctor/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "run for no account",
+			"request": "POST /doctor/ctr-ghost/run",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/ctr-ghost",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/doctor/ctr-ghost'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/doctor/ctr-ghost\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/doctor/ctr-ghost\">",
+				"      \"{origin}/doctor/ctr-ghost\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "run for no account: the page after",
+			"request": "GET /doctor/ctr-ghost",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 4360da96a2f92705}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part c4c485a164b948fc}",
+				"      {part ac15ed91a8d2e20f}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "run for a missing domain",
+			"request": "POST /doctor/demouser/missing.example/run",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 852f6582171a6fff}",
+				""
+			]
+		},
+		{
+			"step": "fix a missing domain",
+			"request": "POST /doctor/demouser/missing.example/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 852f6582171a6fff}",
+				""
+			]
+		},
+		{
+			"step": "fix a server check of a domain",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/server.fail2ban/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "fix a check that is none",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/web.ctr-missing/fix",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/demouser/shop.demo.test",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 5261415af1ea749c}",
+				""
+			]
+		},
+		{
+			"step": "fix a check that is none: the page after",
+			"request": "GET /doctor/demouser/shop.demo.test",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part e7901172a19e8d42}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 8de11999d4c2934a}",
+				"      {part a42118aff4e3f62e}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /server/doctor",
+			"request": "GET /server/doctor",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor",
+			"request": "GET /doctor",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/demoreseller",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/doctor/demoreseller'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/doctor/demoreseller\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/doctor/demoreseller\">",
+				"      \"{origin}/doctor/demoreseller\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoadmin",
+			"request": "GET /doctor/demoadmin",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoreseller",
+			"request": "GET /doctor/demoreseller",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 311a350e51ec0852}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 347c4f74346041ec}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 20ce3c2504ac60f2}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Doctor\"",
+				"                <p>",
+				"                  \"Read-only checks of every domain you manage: DNS, certificates, the HTTPS redirect, PHP and the mail records. They run every night.\"",
+				"              <div class=\"ap-actions\">",
+				"                <form action=\"{origin}/doctor/demoreseller/run\" class=\"ap-inline-form\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" data-doctor-run=\"data-doctor-run\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-refresh\">",
+				"                    \"Run now\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'doctor-domains', perPage: 0 })\">",
+				"                <div class=\"ap-toolbar\">",
+				"                  <div class=\"ap-input-affix ap-toolbar-search\" x-cloak=\"\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                      <use href=\"#i-search\">",
+				"                    <input aria-controls=\"doctor-domains\" aria-label=\"Search domains\" class=\"ap-input\" placeholder=\"Search domains\" type=\"search\" x-model=\"query\">",
+				"                  <div class=\"ap-topbar-spacer\">",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"doctor-domains\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Domains\"",
+				"                    {part 8911d48ad220eb9e}",
+				"                    <tbody>",
+				"                      {part c5c4b967abb185a0}",
+				"                      {part 41b1f2cc9e0280f6}",
+				"                      {part ef0981b43c5101e2}",
+				"                      {part 4dccab535cc036a0}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer",
+			"request": "GET /doctor/democustomer",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 311a350e51ec0852}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 347c4f74346041ec}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 20ce3c2504ac60f2}",
+				"          {part 89b32be4b593880b}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser",
+			"request": "GET /doctor/demouser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/ctr-ghost",
+			"request": "GET /doctor/ctr-ghost",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test",
+			"request": "GET /doctor/demouser/shop.demo.test",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/missing.example",
+			"request": "GET /doctor/demouser/missing.example",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/nodot",
+			"request": "GET /doctor/demouser/nodot",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer/shop.demo.test",
+			"request": "GET /doctor/democustomer/shop.demo.test",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=1",
+			"request": "GET /doctor/demouser/shop.demo.test?job=1",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=17900000000100",
+			"request": "GET /doctor/demouser/shop.demo.test?job=17900000000100",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "run the server checks",
+			"request": "POST /server/doctor/run",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "fix a server check",
+			"request": "POST /server/doctor/checks/server.fail2ban/fix",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "a server check that is none",
+			"request": "POST /server/doctor/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "run for no account",
+			"request": "POST /doctor/ctr-ghost/run",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "run for a missing domain",
+			"request": "POST /doctor/demouser/missing.example/run",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "fix a missing domain",
+			"request": "POST /doctor/demouser/missing.example/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "fix a server check of a domain",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/server.fail2ban/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "fix a check that is none",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/web.ctr-missing/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6f7dd8f1bb314dbf}",
+				""
+			]
+		},
+		{
+			"step": "the page /server/doctor",
+			"request": "GET /server/doctor",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 584d4923887ac9fe}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor",
+			"request": "GET /doctor",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/democustomer",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/doctor/democustomer'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/doctor/democustomer\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/doctor/democustomer\">",
+				"      \"{origin}/doctor/democustomer\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoadmin",
+			"request": "GET /doctor/demoadmin",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoreseller",
+			"request": "GET /doctor/demoreseller",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer",
+			"request": "GET /doctor/democustomer",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 311a350e51ec0852}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 182dc4eeeabb19af}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            {part 6b7dc6ea47da6b7f}",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 3f6aef6f38855151}",
+				"            {part f682a6181e45ed55}",
+				"          {part 89b32be4b593880b}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser",
+			"request": "GET /doctor/demouser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/ctr-ghost",
+			"request": "GET /doctor/ctr-ghost",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test",
+			"request": "GET /doctor/demouser/shop.demo.test",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/missing.example",
+			"request": "GET /doctor/demouser/missing.example",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/nodot",
+			"request": "GET /doctor/demouser/nodot",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer/shop.demo.test",
+			"request": "GET /doctor/democustomer/shop.demo.test",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=1",
+			"request": "GET /doctor/demouser/shop.demo.test?job=1",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=17900000000100",
+			"request": "GET /doctor/demouser/shop.demo.test?job=17900000000100",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "run the server checks",
+			"request": "POST /server/doctor/run",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 584d4923887ac9fe}",
+				""
+			]
+		},
+		{
+			"step": "fix a server check",
+			"request": "POST /server/doctor/checks/server.fail2ban/fix",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 584d4923887ac9fe}",
+				""
+			]
+		},
+		{
+			"step": "a server check that is none",
+			"request": "POST /server/doctor/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "run for no account",
+			"request": "POST /doctor/ctr-ghost/run",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "run for a missing domain",
+			"request": "POST /doctor/demouser/missing.example/run",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "fix a missing domain",
+			"request": "POST /doctor/demouser/missing.example/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "fix a server check of a domain",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/server.fail2ban/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "fix a check that is none",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/web.ctr-missing/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1fdd52b53a993f4f}",
+				""
+			]
+		},
+		{
+			"step": "the page /server/doctor",
+			"request": "GET /server/doctor",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor",
+			"request": "GET /doctor",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/demouser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/doctor/demouser'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/doctor/demouser\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/doctor/demouser\">",
+				"      \"{origin}/doctor/demouser\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoadmin",
+			"request": "GET /doctor/demoadmin",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demoreseller",
+			"request": "GET /doctor/demoreseller",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer",
+			"request": "GET /doctor/democustomer",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser",
+			"request": "GET /doctor/demouser",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f0b04c35bc9c798b}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/ctr-ghost",
+			"request": "GET /doctor/ctr-ghost",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test",
+			"request": "GET /doctor/demouser/shop.demo.test",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fb712a82f9a81b00}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/missing.example",
+			"request": "GET /doctor/demouser/missing.example",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/nodot",
+			"request": "GET /doctor/demouser/nodot",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/democustomer/shop.demo.test",
+			"request": "GET /doctor/democustomer/shop.demo.test",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=1",
+			"request": "GET /doctor/demouser/shop.demo.test?job=1",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fb712a82f9a81b00}",
+				""
+			]
+		},
+		{
+			"step": "the page /doctor/demouser/shop.demo.test?job=17900000000100",
+			"request": "GET /doctor/demouser/shop.demo.test?job=17900000000100",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fb712a82f9a81b00}",
+				""
+			]
+		},
+		{
+			"step": "run the server checks",
+			"request": "POST /server/doctor/run",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "fix a server check",
+			"request": "POST /server/doctor/checks/server.fail2ban/fix",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "a server check that is none",
+			"request": "POST /server/doctor/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "run for no account",
+			"request": "POST /doctor/ctr-ghost/run",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "run for a missing domain",
+			"request": "POST /doctor/demouser/missing.example/run",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "fix a missing domain",
+			"request": "POST /doctor/demouser/missing.example/checks/web.dns-a/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 03d30d773e9138fe}",
+				""
+			]
+		},
+		{
+			"step": "fix a server check of a domain",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/server.fail2ban/fix",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "fix a check that is none",
+			"request": "POST /doctor/demouser/shop.demo.test/checks/web.ctr-missing/fix",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/demouser/shop.demo.test",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 5261415af1ea749c}",
+				""
+			]
+		},
+		{
+			"step": "fix a check that is none: the page after",
+			"request": "GET /doctor/demouser/shop.demo.test",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part e7901172a19e8d42}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part fd8dee173744ceb5}",
+				"      {part a42118aff4e3f62e}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "run",
+			"request": "POST /doctor/demouser/shop.demo.test/run",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/doctor/demouser/shop.demo.test?job={job}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/doctor/demouser/shop.demo.test?job={job}'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/doctor/demouser/shop.demo.test?job={job}\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/doctor/demouser/shop.demo.test?job={job}\">",
+				"      \"{origin}/doctor/demouser/shop.demo.test?job={job}\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "run: the page after",
+			"request": "GET /doctor/demouser/shop.demo.test?job={id 1}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part e7901172a19e8d42}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 182dc4eeeabb19af}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1e96a2d3d345392f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part dff1c12dfcb884aa}",
+				"            {part 525d578cf8202911}",
+				"            {part 3beba5c5c7de46b0}",
+				"            {part ec23cfececb99e45}",
+				"            {part 7d445ec98463f977}",
+				"            {part ed284045565a5ecb}",
+				"            {part c95b405e379034d8}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"The Doctor checks shop.demo.test.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page of the finished job",
+			"request": "GET /doctor/demouser/shop.demo.test?job={id 1}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part e7901172a19e8d42}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 182dc4eeeabb19af}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 1e96a2d3d345392f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part dff1c12dfcb884aa}",
+				"            <div class=\"ap-stack\" x-data=\"apTask({ url: '{origin}\\\\/jobs\\\\/{job}\\\\/status', task: JSON.parse('{\\\\u0022id\\\\u0022:\\\\u0022{job}\\\\u0022,\\\\u0022kind\\\\u0022:\\\\u0022doctor.run\\\\u0022,\\\\u0022args\\\\u0022:\\\\u0022v-run-sys-doctor demouser shop.demo.test demouser job\\\\u0022,\\\\u0022status\\\\u0022:\\\\u0022succeeded\\\\u0022,\\\\u0022exit\\\\u0022:\\\\u00220\\\\u0022,\\\\u0022start\\\\u0022:\\\\u0022{time}\\\\u0022,\\\\u0022end\\\\u0022:\\\\u0022{time}\\\\u0022,\\\\u0022log\\\\u0022:\\\\u0022shop.demo.test: score 42 (3 failed, 1 warnings)\\\\u0022}'), doneMessage: 'The Doctor has finished.', failMessage: 'The Doctor job failed.', reloadOnEnd: true })\">",
+				"              {part 006f60dd6fa887a6}",
+				"              {part 5e866576fc07955e}",
+				"            {part 3beba5c5c7de46b0}",
+				"            {part ec23cfececb99e45}",
+				"            {part 7d445ec98463f977}",
+				"            {part ed284045565a5ecb}",
+				"            {part c95b405e379034d8}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "no job of another page",
+			"request": "GET /doctor/demouser?job=1",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f0b04c35bc9c798b}",
+				""
+			]
+		},
+		{
+			"step": "run",
+			"request": "POST /server/doctor/run",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/doctor?job={job}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/server/doctor?job={job}'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/server/doctor?job={job}\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/server/doctor?job={job}\">",
+				"      \"{origin}/server/doctor?job={job}\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "run: the page after",
+			"request": "GET /server/doctor?job={id 2}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 1db7eccab306c26f}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 30924a55d66333f7}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 9c8bfc30cd3dc758}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part ea8c265700379cb3}",
+				"            {part 525d578cf8202911}",
+				"            <section aria-labelledby=\"card-{id-2}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-server\">",
+				"                  <h2 id=\"card-{id-2}\">",
+				"                    \"Server\"",
+				"              {part 2531239e6f3b1687}",
+				"            \"{checks}\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"The Doctor checks the server.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the page after the run",
+			"request": "GET /server/doctor",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 1db7eccab306c26f}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 30924a55d66333f7}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 9c8bfc30cd3dc758}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part ea8c265700379cb3}",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-server\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"Server\"",
+				"              {part 2531239e6f3b1687}",
+				"            \"{checks}\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		}
+	]
+}

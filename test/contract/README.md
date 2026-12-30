@@ -17,6 +17,7 @@ They run as root on the WSL test server `arcpanel-test`, never against a custome
 | `setup-accounts.sh`                                      | The throw-away accounts `ctr2fa` (2FA on) and `ctrnote` (notification tray), made again on every run                                               |
 | `setup-keys.sh`                                          | One `v2-read` access key per demo account and the key pool of the write suites; `--remove` deletes them                                            |
 | `prepare-server.sh`                                      | The demo accounts, packages and settings of a fresh test server, the same before a recording and before a replay                                   |
+| `run-all.sh`                                             | Every suite in groups, for a recording or a replay                                                                                                 |
 | `record.js`, `lib/recording.js`                          | Writes the recordings, with placeholders for the values of the run, and refuses one that holds a secret                                            |
 | `*.contract.js`                                          | One file per route group; each exchange is recorded under a step name                                                                              |
 | `compare.js`                                             | The comparison of the two records                                                                                                                  |
@@ -61,21 +62,48 @@ ArcPanel 4.0 has no PHP to compare with, so the answers of the last PHP panel ar
 Rust panel is compared with them ([E55 spec §8](https://github.com/arc-panel-oss/docs/blob/main/features/specs/2026-12-29-001-e55-php-removed-design.md)):
 
 ```bash
-# On a server that prepare-server.sh has just prepared: PHP writes test/contract/recorded/
-CONTRACT_COMMIT= < commit of the panel test/contract/run.sh --record [SUITE...] > bash
+# On the test server: PHP writes test/contract/recorded/, in about two hours
+CONTRACT_COMMIT=6850c375 bash test/contract/run-all.sh --record [GROUP...]
 # The same suites against the listener, compared with the recording; =php proves a recording
-bash test/contract/run.sh --replay [SUITE...]
-bash test/contract/run.sh --replay=php [SUITE...]
+bash test/contract/run-all.sh --replay [GROUP...]
+bash test/contract/run-all.sh --replay=php [GROUP...]
+# Some suites only
+bash test/contract/run.sh --replay SUITE...
 ```
 
+- `run.sh --record` and `--replay` first prepare the server: `prepare-server.sh --fresh` **deletes the
+  demo accounts, the archives of the root administrator, the backup jobs, and the jobs, alerts,
+  audit events, notifications and logs of the server** and seeds it again. They run on a test
+  server only. The jobs of the panel's crontab that write on their own are paused until the run ends.
+- Do not run across midnight (of the server or of UTC), nor `updates-api` and `updates-pages`
+  between 02:00 and 05:00, when the window for updates is open.
+- The server needs a steady connection to the internet. When it drops, or the public address changes
+  during a run, `updates-api`, `doctor-pages` and `ips-pages` show differences: run their groups again.
+- `run-all.sh` runs the suites in groups, each on a server prepared again: a run stays within the
+  key pool, and a failed suite costs one group.
+- The group is what a recording is proved with. A suite that lists what earlier suites left, such as
+  `jobs` and `tasks`, differs when `run.sh --replay` runs it alone; replay its group before calling
+  it a fault.
 - A recording holds the prepared answers: what `compare.js` compares, not what the server sent.
+  An element of eight lines or more that pages share is kept once, in `parts.json`, and a page
+  names it as `{part HASH}`; a changed element shows as one changed part in a review.
 - The keys and passwords of the run, and its id, become placeholders by name (`{key pool/…}`,
   `{run}`), because they differ on every server.
-- A date, a time or a figure of the server that a dual run could compare must be `volatile` in its
-  test: both runs of a dual run see the same day, a replay does not. A JSON answer that has no
-  stable values takes `shape: true` and is compared by its keys and types.
-- `record.js` writes no suite in which it finds a password, a key, a password hash or a private key
-  of the run. It names the step and the secret, never the value.
+- A dual run sees the same moment and the same server twice, a replay does not. A suite whose
+  answers hold such values names their kinds, and only those are replaced:
+  `suiteName(import.meta.url, { differs: ['month', 'day', 'time', 'id', 'server'] })`. The
+  replacements keep what can be compared: the distance of a day, the order of the ids, the clock
+  time of a planned run (`moments` in `lib/recording.js`). A suite without `differs` is compared as
+  it is, and each recording lists its kinds.
+- Anything else that differs must be `volatile`, in its test or, when many answers show it, in
+  `suiteName`. A JSON answer that has no stable values takes `shape: true` and is compared by its keys
+  and types.
+- An answer that is a tar archive takes `archive: true`: its recording keeps the names of the entries.
+- `record.js` writes no suite in which it finds a password, a key, a password hash, a private key or
+  the public address of the server. It names the step and the secret, never the value. The line that
+  begins a private key counts only with a key after it, since a form shows it as an example.
+- What the panel derives from the date, such as the state of a PHP version after its end of life,
+  changes when that day comes: record the suite again then.
 - A wanted change of an answer edits its recording in the same commit as the code.
 
 ## REST API v1 listener checks
@@ -122,7 +150,7 @@ The rules of [E51 spec §8.2](https://github.com/arc-panel-oss/docs/blob/main/fe
   demo account: `write` (`v2-write`), `read` (`v2-read`) and `area` (the single set
   `v2-cron`, for the refusal of a plan). Each test takes its own keys, so none comes near the
   limit of 60 requests a minute and key; both runs take them in the same order, so
-  `X-RateLimit-Remaining` is the same on both apps. `CONTRACT_POOL_SIZE` (20) and
+  `X-RateLimit-Remaining` is the same on both apps. `CONTRACT_POOL_SIZE` (20, 40 in `run-all.sh`) and
   `CONTRACT_POOL_AREA_SIZE` (4) set the size; limits are never raised for the tests.
   For a limiter shared by the target account, such as `php-switch`, use different owners for
   the validation and write flows.

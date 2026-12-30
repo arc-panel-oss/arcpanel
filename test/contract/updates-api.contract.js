@@ -1,9 +1,9 @@
 // Follows: web-app/app/Http/Controllers/Api/V2/{Update,UpdateCenter}Controller.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Browser, poolKey, suiteName } from './lib/client.js';
+import { Browser, poolKey, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time', 'id'] });
 
 function client(user = 'demoadmin', kind = 'read') {
 	const browser = new Browser();
@@ -31,7 +31,7 @@ function client(user = 'demoadmin', kind = 'read') {
 test('package updates and notification settings', async () => {
 	const read = client();
 	const write = client('demoadmin', 'write');
-	const { meta } = await read('GET', '', 200);
+	const { meta } = await read('GET', '', 200, undefined, volatileKeys('built_at'));
 	assert.equal(typeof meta.auto_update, 'boolean');
 	await read('POST', '?dry_run=1', 403);
 	const plan = await write('POST', '?dry_run=1', 200, { package: 'arcpanel' });
@@ -52,6 +52,8 @@ test('update policy, history, and dry runs preserve server state', async () => {
 	const write = client('demoadmin', 'write');
 	await read('GET', '/policy', 200, undefined, [
 		[/"checked_at":"[^"\r\n]+"/g, '"checked_at":"{manifest-checked-at}"'],
+		// The manifest is that of the newest release
+		[/"generated_at":"[^"\r\n]+"/g, '"generated_at":"{manifest-generated-at}"'],
 	]);
 	await read('GET', '/history?limit=1', 200);
 	const preview = await write('PATCH', '/policy?dry_run=1', 200, {

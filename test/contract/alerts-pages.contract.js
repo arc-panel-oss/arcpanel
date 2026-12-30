@@ -9,7 +9,7 @@ import { after, before, test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const MISSING = '17900000000999';
 const volatile = [

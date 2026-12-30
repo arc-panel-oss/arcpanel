@@ -8,7 +8,7 @@ import { test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server'] });
 
 const PAGE = '/server/ips';
 // The refresh at the end sets the counters of the addresses again: both runs start behind one.

@@ -18,7 +18,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 import { Browser, RUN, cli, removeJobs, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const OWNER = 'ctrnote';
 const PULL = 'ctrhook.test';

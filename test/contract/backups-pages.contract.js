@@ -7,9 +7,15 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 
-import { Browser, cli, suiteName } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+/** How long the backups of prepare-server.sh took. */
+const SECONDS = [[/(?<=>)\d+ s(?=<\/)/g, '{seconds} s']];
+
+suiteName(import.meta.url, {
+	differs: ['day', 'time', 'id', 'server'],
+	volatile: [...SECONDS, ...keptUsers('ctrnote')],
+});
 
 const owner = 'demouser';
 const base = `/backups/${owner}`;
@@ -81,7 +87,7 @@ test('one archive: its page, the wizard and what cannot be restored', async () =
 	await browser.send('the wizard', 'GET', `${base}/restore?archive=${archive}`);
 	await browser.send('the wizard for a snapshot', 'GET', `${base}/restore?snapshot=4f2a91c0`);
 	await browser.send('the wizard for no ID', 'GET', `${base}/restore?snapshot=../x`);
-	await browser.send('the download', 'GET', `${at}/download`);
+	await browser.send('the download', 'GET', `${at}/download`, { archive: true });
 	await browser.send('a destination', 'GET', `${base}/archives?destination=local`);
 	await browser.send('an unknown destination', 'GET', `${base}/archives?destination=nowhere`);
 	const restore = (step, form) => browser.change(step, 'POST', `${at}/restore`, { page: at, form });
@@ -89,7 +95,10 @@ test('one archive: its page, the wizard and what cannot be restored', async () =
 	await restore('an object with a blank', { 'items[web][]': 'a b' });
 	await restore('items that are no list', { items: 'x' });
 	await restore('the wizard without items', { wizard: '1', mode: 'some' });
-	await browser.change('a local archive needs no fetch', 'POST', `${at}/download`, { page: at });
+	await browser.change('a local archive needs no fetch', 'POST', `${at}/download`, {
+		page: at,
+		archiveAfter: true,
+	});
 });
 
 test('the exclusions are refused, saved and emptied', async () => {

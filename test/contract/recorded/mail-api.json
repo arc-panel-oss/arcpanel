@@ -1,0 +1,892 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"server"
+	],
+	"answers": [
+		{
+			"step": "demoadmin: customer domains",
+			"request": "GET /api/v2/users/demouser/mail-domains?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":true,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":200,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null},\"smtp_relay\":null,\"accounts\":1,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demoadmin: administrator domains",
+			"request": "GET /api/v2/users/demoadmin/mail-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"admin.demo.test\",\"user\":\"demoadmin\",\"antispam\":true,\"antivirus\":false,\"dkim\":true,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":200,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null},\"smtp_relay\":null,\"accounts\":1,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "demoadmin: missing domain",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoadmin: read key cannot create a domain",
+			"request": "POST /api/v2/users/demouser/mail-domains",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-mail-domain.\",\"commands\":[\"v-add-mail-domain\"]}}"
+		},
+		{
+			"step": "demoreseller: customer domains",
+			"request": "GET /api/v2/users/demouser/mail-domains?limit=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: administrator domains",
+			"request": "GET /api/v2/users/demoadmin/mail-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: missing domain",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: read key cannot create a domain",
+			"request": "POST /api/v2/users/demouser/mail-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: customer domains",
+			"request": "GET /api/v2/users/demouser/mail-domains?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":true,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":200,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null},\"smtp_relay\":null,\"accounts\":1,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demouser: administrator domains",
+			"request": "GET /api/v2/users/demoadmin/mail-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: missing domain",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: read key cannot create a domain",
+			"request": "POST /api/v2/users/demouser/mail-domains",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-mail-domain.\",\"commands\":[\"v-add-mail-domain\"]}}"
+		},
+		{
+			"step": "invalid domain",
+			"request": "POST /api/v2/users/demouser/mail-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field format is invalid.\"]}}}"
+		},
+		{
+			"step": "create preview",
+			"request": "POST /api/v2/users/demouser/mail-domains?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add the mail domain\",\"command\":\"v-add-mail-domain\",\"args\":[\"demouser\",\"ctrmail.test\",\"yes\",\"no\",\"no\"]}]}}"
+		},
+		{
+			"step": "create mail domain",
+			"request": "POST /api/v2/users/demouser/mail-domains",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/mail-domains/ctrmail.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":200,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":null},\"smtp_relay\":null,\"accounts\":0,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "duplicate domain",
+			"request": "POST /api/v2/users/demouser/mail-domains",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Mail domain ctrmail.test exists.\"}}"
+		},
+		{
+			"step": "get domain",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":200,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":null},\"smtp_relay\":null,\"accounts\":0,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "get DNS records",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test/dns-records",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"mail.ctrmail.test\",\"type\":\"A\",\"value\":\"{public ip}\",\"priority\":null},{\"name\":\"webmail.ctrmail.test\",\"type\":\"A\",\"value\":\"{public ip}\",\"priority\":null},{\"name\":\"ctrmail.test\",\"type\":\"MX\",\"value\":\"mail.ctrmail.test.\",\"priority\":10},{\"name\":\"ctrmail.test\",\"type\":\"TXT\",\"value\":\"v=spf1 a mx ip4:{public ip} -all\",\"priority\":null},{\"name\":\"_dmarc\",\"type\":\"TXT\",\"value\":\"v=DMARC1; p=quarantine; pct=100\",\"priority\":null},{\"name\":\"mail._domainkey\",\"type\":\"TXT\",\"value\":\"v=DKIM1; k=rsa; p=DKIM-SUPPORT-IS-NOT-ACTIVATED\",\"priority\":null}]}"
+		},
+		{
+			"step": "user cannot rebuild",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/rebuild",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "administrator rebuilds",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/rebuild",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":200,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":null},\"smtp_relay\":null,\"accounts\":0,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "user cannot change domain rate",
+			"request": "PATCH /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This account may not change the rate limit.\"}}"
+		},
+		{
+			"step": "administrator changes domain rate",
+			"request": "PATCH /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":100,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":null},\"smtp_relay\":null,\"accounts\":0,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "certificate required",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/ssl",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"certificate\":[\"The certificate field is required.\"]}}}"
+		},
+		{
+			"step": "certificate preview",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/ssl?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Install the SSL certificate\",\"command\":\"v-add-mail-domain-ssl\",\"args\":[\"demouser\",\"ctrmail.test\",\"******\",\"no\"]}]}}"
+		},
+		{
+			"step": "upload certificate",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/ssl",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":100,\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":{\"subject\":\"ctrmail.test\",\"names\":[\"ctrmail.test\",\"mail.ctrmail.test\"],\"issuer\":\"CN = ctrmail.test\",\"not_before\":\"{time}\",\"not_after\":\"{time}\"}},\"smtp_relay\":null,\"accounts\":0,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete certificate",
+			"request": "DELETE /api/v2/users/demouser/mail-domains/ctrmail.test/ssl",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "plan certificate issuance",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/letsencrypt?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Issue a Let\\u2019s Encrypt certificate\",\"command\":\"v-schedule-letsencrypt-domain\",\"args\":[\"demouser\",\"ctrmail.test\",\"\",\"ecdsa-256\",\"yes\"]}]}}"
+		},
+		{
+			"step": "relay preview",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/smtp-relay?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the SMTP relay\",\"command\":\"v-add-mail-domain-smtp-relay\",\"args\":[\"demouser\",\"ctrmail.test\",\"relay.invalid\",\"contract\",\"******\",\"587\"]}]}}"
+		},
+		{
+			"step": "set relay",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/smtp-relay",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":100,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":null},\"smtp_relay\":{\"host\":\"relay.invalid\",\"port\":587,\"username\":\"contract\"},\"accounts\":0,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "cannot change relay without its password",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/smtp-relay",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"password\":[\"The password is required when the relay settings change.\"]}}}"
+		},
+		{
+			"step": "delete relay",
+			"request": "DELETE /api/v2/users/demouser/mail-domains/ctrmail.test/smtp-relay",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "invalid account",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/accounts",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"account\":[\"The account field format is invalid.\"],\"password\":[\"The password field is required.\"]}}}"
+		},
+		{
+			"step": "account creation preview",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/accounts?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add the mail account\",\"command\":\"v-add-mail-account\",\"args\":[\"demouser\",\"ctrmail.test\",\"testbox\",\"******\",\"50\"]},{\"label\":\"Add the alias testalias\",\"command\":\"v-add-mail-account-alias\",\"args\":[\"demouser\",\"ctrmail.test\",\"testbox\",\"testalias\"]}]}}"
+		},
+		{
+			"step": "create account",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/accounts",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"account\":\"testbox\",\"address\":\"testbox@ctrmail.test\",\"aliases\":[\"testalias\"],\"forwards\":[],\"forward_only\":false,\"discard_all\":false,\"autoreply\":null,\"quota_mb\":50,\"rate_limit\":null,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "list accounts",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test/accounts?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"account\":\"testbox\",\"address\":\"testbox@ctrmail.test\",\"aliases\":[\"testalias\"],\"forwards\":[],\"forward_only\":false,\"discard_all\":false,\"autoreply\":null,\"quota_mb\":50,\"rate_limit\":null,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "get account",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"account\":\"testbox\",\"address\":\"testbox@ctrmail.test\",\"aliases\":[\"testalias\"],\"forwards\":[],\"forward_only\":false,\"discard_all\":false,\"autoreply\":null,\"quota_mb\":50,\"rate_limit\":null,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "cannot suspend with a read key",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox/suspend",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-suspend-mail-account.\",\"commands\":[\"v-suspend-mail-account\"]}}"
+		},
+		{
+			"step": "user cannot change account rate",
+			"request": "PATCH /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This account may not change the rate limit.\"}}"
+		},
+		{
+			"step": "replace account aliases",
+			"request": "PATCH /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"account\":\"testbox\",\"address\":\"testbox@ctrmail.test\",\"aliases\":[\"another\"],\"forwards\":[],\"forward_only\":false,\"discard_all\":false,\"autoreply\":null,\"quota_mb\":50,\"rate_limit\":null,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "account rate preview",
+			"request": "PATCH /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the rate limit\",\"command\":\"v-change-mail-account-rate-limit\",\"args\":[\"demouser\",\"ctrmail.test\",\"testbox\",\"25\"]}]}}"
+		},
+		{
+			"step": "administrator changes account rate",
+			"request": "PATCH /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"account\":\"testbox\",\"address\":\"testbox@ctrmail.test\",\"aliases\":[\"another\"],\"forwards\":[],\"forward_only\":false,\"discard_all\":false,\"autoreply\":null,\"quota_mb\":50,\"rate_limit\":null,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "password preview",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox/password?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the password\",\"command\":\"v-change-mail-account-password\",\"args\":[\"demouser\",\"ctrmail.test\",\"testbox\",\"******\"]}]}}"
+		},
+		{
+			"step": "set password",
+			"request": "PUT /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox/password",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "suspend account",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"account\":\"testbox\",\"address\":\"testbox@ctrmail.test\",\"aliases\":[\"another\"],\"forwards\":[],\"forward_only\":false,\"discard_all\":false,\"autoreply\":null,\"quota_mb\":50,\"rate_limit\":null,\"disk_mb\":0,\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend account",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"account\":\"testbox\",\"address\":\"testbox@ctrmail.test\",\"aliases\":[\"another\"],\"forwards\":[],\"forward_only\":false,\"discard_all\":false,\"autoreply\":null,\"quota_mb\":50,\"rate_limit\":null,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete account",
+			"request": "DELETE /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "missing account",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test/accounts/testbox",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "suspend domain",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":null,\"rate_limit\":100,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":null},\"smtp_relay\":null,\"accounts\":0,\"disk_mb\":0,\"suspended\":true,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend domain",
+			"request": "POST /api/v2/users/demouser/mail-domains/ctrmail.test/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrmail.test\",\"user\":\"demouser\",\"antispam\":true,\"antivirus\":false,\"dkim\":false,\"reject\":false,\"catchall\":null,\"webmail\":\"roundcube\",\"rate_limit\":100,\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"key_algorithm\":null,\"certificate\":null},\"smtp_relay\":null,\"accounts\":0,\"disk_mb\":0,\"suspended\":false,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete preview",
+			"request": "DELETE /api/v2/users/demouser/mail-domains/ctrmail.test?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete mail domain ctrmail.test\",\"command\":\"v-delete-mail-domain\",\"args\":[\"demouser\",\"ctrmail.test\"]}]}}"
+		},
+		{
+			"step": "delete domain",
+			"request": "DELETE /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "deleted domain",
+			"request": "GET /api/v2/users/demouser/mail-domains/ctrmail.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

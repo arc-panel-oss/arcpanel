@@ -8,7 +8,7 @@ import { after, before, test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server', 'time', 'id'] });
 
 const PAGE = '/server/settings';
 const TABS = [

@@ -7,9 +7,9 @@
 // Follows: web-app/app/Http/Controllers/Cron/CronController.php, CronActionController.php
 import { after, beforeEach, test } from 'node:test';
 
-import { Browser, cli, suiteName } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 /** The server's clock on the add and edit pages. */

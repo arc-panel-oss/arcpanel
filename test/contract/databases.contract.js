@@ -7,9 +7,9 @@
 import { randomBytes } from 'node:crypto';
 import { after, beforeEach, test } from 'node:test';
 
-import { Browser, cli, suiteName } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 const LIST = '/db';

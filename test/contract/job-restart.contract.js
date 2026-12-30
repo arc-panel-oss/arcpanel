@@ -11,7 +11,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 import { APP, Browser, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const PANEL = '/usr/local/arcpanel';
 const TYPES = `${PANEL}/func/job.d/contract.sh`;

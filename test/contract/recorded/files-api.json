@@ -1,0 +1,1656 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "demoadmin: the folder",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"site\",\"path\":\"tmp\\/ctr-files\\/site\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"a.txt\",\"path\":\"tmp\\/ctr-files\\/a.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"pack.zip\",\"path\":\"tmp\\/ctr-files\\/pack.zip\",\"type\":\"file\",\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true}],\"meta\":{\"total\":3}}"
+		},
+		{
+			"step": "demoadmin: an entry",
+			"request": "GET /api/v2/users/demouser/files/info?path=tmp/ctr-files/a.txt",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"a.txt\",\"path\":\"tmp\\/ctr-files\\/a.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"inode\\/x-empty\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "demoreseller: the folder",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: an entry",
+			"request": "GET /api/v2/users/demouser/files/info?path=tmp/ctr-files/a.txt",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: the folder",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"site\",\"path\":\"tmp\\/ctr-files\\/site\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"a.txt\",\"path\":\"tmp\\/ctr-files\\/a.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"pack.zip\",\"path\":\"tmp\\/ctr-files\\/pack.zip\",\"type\":\"file\",\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true}],\"meta\":{\"total\":3}}"
+		},
+		{
+			"step": "demouser: an entry",
+			"request": "GET /api/v2/users/demouser/files/info?path=tmp/ctr-files/a.txt",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"a.txt\",\"path\":\"tmp\\/ctr-files\\/a.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"inode\\/x-empty\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "a page sorted by size",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files&limit=1&offset=1&sort=size&order=desc",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"pack.zip\",\"path\":\"tmp\\/ctr-files\\/pack.zip\",\"type\":\"file\",\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true}],\"meta\":{\"total\":3,\"limit\":1,\"offset\":1}}"
+		},
+		{
+			"step": "without hidden entries",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files&hidden=false",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"site\",\"path\":\"tmp\\/ctr-files\\/site\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"a.txt\",\"path\":\"tmp\\/ctr-files\\/a.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"pack.zip\",\"path\":\"tmp\\/ctr-files\\/pack.zip\",\"type\":\"file\",\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true}],\"meta\":{\"total\":3}}"
+		},
+		{
+			"step": "refused: limit=1001",
+			"request": "GET /api/v2/users/demouser/files?limit=1001",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must not be greater than 1000.\"]}}}"
+		},
+		{
+			"step": "refused: limit=0",
+			"request": "GET /api/v2/users/demouser/files?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "refused: offset=-1",
+			"request": "GET /api/v2/users/demouser/files?offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "refused: sort=color",
+			"request": "GET /api/v2/users/demouser/files?sort=color",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"sort\":[\"The selected sort is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: order=up",
+			"request": "GET /api/v2/users/demouser/files?order=up",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"order\":[\"The selected order is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: hidden=maybe",
+			"request": "GET /api/v2/users/demouser/files?hidden=maybe",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"hidden\":[\"The selected hidden is invalid.\"]}}}"
+		},
+		{
+			"step": "outside or missing: ../demoadmin",
+			"request": "GET /api/v2/users/demouser/files/info?path=..%2Fdemoadmin",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "outside or missing: /etc/passwd",
+			"request": "GET /api/v2/users/demouser/files/info?path=%2Fetc%2Fpasswd",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "outside or missing: tmp/ctr-files/missing.txt",
+			"request": "GET /api/v2/users/demouser/files/info?path=tmp%2Fctr-files%2Fmissing.txt",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"\\/home\\/demouser\\/tmp\\/ctr-files\\/missing.txt doesn't exist\"}}"
+		},
+		{
+			"step": "outside or missing: ..",
+			"request": "GET /api/v2/users/demouser/files/info?path=..",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a missing folder",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files/missing",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"\\/home\\/demouser\\/tmp\\/ctr-files\\/missing is not a directory\"}}"
+		},
+		{
+			"step": "an empty text file",
+			"request": "GET /api/v2/users/demouser/files/content?path=tmp/ctr-files/a.txt",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"path\":\"tmp\\/ctr-files\\/a.txt\",\"content\":\"\",\"hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"size\":0,\"modified_at\":\"{time}\",\"mime\":\"inode\\/x-empty\",\"utf8\":true}}"
+		},
+		{
+			"step": "a folder is not a text",
+			"request": "GET /api/v2/users/demouser/files/content?path=tmp/ctr-files/site",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"\\/home\\/demouser\\/tmp\\/ctr-files\\/site is not a file\"}}"
+		},
+		{
+			"step": "a path is required",
+			"request": "GET /api/v2/users/demouser/files/content",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"path\":[\"The path field is required.\"]}}}"
+		},
+		{
+			"step": "the size of a folder",
+			"request": "GET /api/v2/users/demouser/files/size?path=tmp/ctr-files/site",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"path\":\"tmp\\/ctr-files\\/site\",\"size\":0}}"
+		},
+		{
+			"step": "a search by name",
+			"request": "GET /api/v2/users/demouser/files/search?path=tmp/ctr-files&q=index",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"index.php\",\"path\":\"tmp\\/ctr-files\\/site\\/index.php\",\"type\":\"file\",\"size\":0}],\"meta\":{\"truncated\":false}}"
+		},
+		{
+			"step": "a search refused: 0",
+			"request": "GET /api/v2/users/demouser/files/search?q=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "a search refused: 3",
+			"request": "GET /api/v2/users/demouser/files/search?q=a/b",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a search refused: 101",
+			"request": "GET /api/v2/users/demouser/files/search?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must not be greater than 100 characters.\"]}}}"
+		},
+		{
+			"step": "plan a new file",
+			"request": "PUT /api/v2/users/demouser/files/content?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Save tmp\\/ctr-files\\/notes.txt\",\"command\":\"v-save-fs-file\",\"args\":[\"demouser\",\"\\/usr\\/local\\/arcpanel\\/web-app\\/storage\\/app\\/files\\/uploads\\/{token}\\/file\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/notes.txt\",\"\"]}]}}"
+		},
+		{
+			"step": "save a new file",
+			"request": "PUT /api/v2/users/demouser/files/content",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"path\":\"tmp\\/ctr-files\\/notes.txt\",\"hash\":\"611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d\",\"size\":9,\"modified_at\":\"{time}\",\"mime\":\"text\\/plain\"}}"
+		},
+		{
+			"step": "read it back",
+			"request": "GET /api/v2/users/demouser/files/content?path=tmp/ctr-files/notes.txt",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"path\":\"tmp\\/ctr-files\\/notes.txt\",\"content\":\"one\\r\\ntwo\\n\",\"hash\":\"611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d\",\"size\":9,\"modified_at\":\"{time}\",\"mime\":\"text\\/plain\",\"utf8\":true}}"
+		},
+		{
+			"step": "a new file over an existing one",
+			"request": "PUT /api/v2/users/demouser/files/content",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"\\/home\\/demouser\\/tmp\\/ctr-files\\/notes.txt already exists\",\"step\":{\"label\":\"Save tmp\\/ctr-files\\/notes.txt\",\"command\":\"v-save-fs-file\"},\"applied\":[],\"path\":\"tmp\\/ctr-files\\/notes.txt\",\"done\":[]}}"
+		},
+		{
+			"step": "a stale hash",
+			"request": "PUT /api/v2/users/demouser/files/content",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INUSE\",\"message\":\"\\/home\\/demouser\\/tmp\\/ctr-files\\/notes.txt changed since it was read\",\"step\":{\"label\":\"Save tmp\\/ctr-files\\/notes.txt\",\"command\":\"v-save-fs-file\"},\"applied\":[],\"path\":\"tmp\\/ctr-files\\/notes.txt\",\"done\":[]}}"
+		},
+		{
+			"step": "a bad hash",
+			"request": "PUT /api/v2/users/demouser/files/content",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"hash\":[\"The hash field format is invalid.\"]}}}"
+		},
+		{
+			"step": "NUL bytes",
+			"request": "PUT /api/v2/users/demouser/files/content",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"content\":[\"NUL bytes are not allowed here.\"]}}}"
+		},
+		{
+			"step": "a read key cannot save",
+			"request": "PUT /api/v2/users/demouser/files/content",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-save-fs-file.\",\"commands\":[\"v-save-fs-file\"]}}"
+		},
+		{
+			"step": "plan a folder",
+			"request": "POST /api/v2/users/demouser/files/directories?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create the folder tmp\\/ctr-files\\/new\",\"command\":\"v-add-fs-directory\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/new\"]}]}}"
+		},
+		{
+			"step": "make a folder",
+			"request": "POST /api/v2/users/demouser/files/directories",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/files/info?path=tmp%2Fctr-files%2Fnew",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"new\",\"path\":\"tmp\\/ctr-files\\/new\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"inode\\/directory\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "a folder that exists",
+			"request": "POST /api/v2/users/demouser/files/directories",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"site\"]}}"
+		},
+		{
+			"step": "a bad name: a/b",
+			"request": "POST /api/v2/users/demouser/files/directories",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"Enter a valid name.\"]}}}"
+		},
+		{
+			"step": "a bad name: ..",
+			"request": "POST /api/v2/users/demouser/files/directories",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"Enter a valid name.\"]}}}"
+		},
+		{
+			"step": "a bad name: ",
+			"request": "POST /api/v2/users/demouser/files/directories",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field is required.\"]}}}"
+		},
+		{
+			"step": "make a file",
+			"request": "POST /api/v2/users/demouser/files/touch",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/files/info?path=tmp%2Fctr-files%2Fnew%2Fb.txt",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"b.txt\",\"path\":\"tmp\\/ctr-files\\/new\\/b.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"inode\\/x-empty\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "rename a file",
+			"request": "POST /api/v2/users/demouser/files/rename",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"c.txt\",\"path\":\"tmp\\/ctr-files\\/new\\/c.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"inode\\/x-empty\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "rename onto a name that exists",
+			"request": "POST /api/v2/users/demouser/files/rename",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"site\"]}}"
+		},
+		{
+			"step": "copy",
+			"request": "POST /api/v2/users/demouser/files/copy",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"destination\":\"tmp\\/ctr-files\\/new\",\"names\":[\"a.txt\",\"site\"]}}"
+		},
+		{
+			"step": "copy again: conflicts",
+			"request": "POST /api/v2/users/demouser/files/copy",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"a.txt\",\"site\"]}}"
+		},
+		{
+			"step": "copy again: skip",
+			"request": "POST /api/v2/users/demouser/files/copy",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"destination\":\"tmp\\/ctr-files\\/new\",\"names\":[]}}"
+		},
+		{
+			"step": "plan a copy over",
+			"request": "POST /api/v2/users/demouser/files/copy?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete tmp\\/ctr-files\\/new\\/a.txt\",\"command\":\"v-delete-fs-file\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/new\\/a.txt\"]},{\"label\":\"Copy tmp\\/ctr-files\\/a.txt to tmp\\/ctr-files\\/new\\/a.txt\",\"command\":\"v-copy-fs-file\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/a.txt\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/new\\/a.txt\"]},{\"label\":\"Delete tmp\\/ctr-files\\/new\\/site\",\"command\":\"v-delete-fs-directory\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/new\\/site\"]},{\"label\":\"Copy tmp\\/ctr-files\\/site to tmp\\/ctr-files\\/new\\/site\",\"command\":\"v-copy-fs-directory\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/site\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/new\\/site\"]}]}}"
+		},
+		{
+			"step": "copy again: rename",
+			"request": "POST /api/v2/users/demouser/files/copy",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"destination\":\"tmp\\/ctr-files\\/new\",\"names\":[\"a (1).txt\",\"site (1)\"]}}"
+		},
+		{
+			"step": "move",
+			"request": "POST /api/v2/users/demouser/files/move",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"destination\":\"tmp\\/ctr-files\",\"names\":[\"c.txt\"]}}"
+		},
+		{
+			"step": "move into itself",
+			"request": "POST /api/v2/users/demouser/files/move",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "move without a destination",
+			"request": "POST /api/v2/users/demouser/files/move",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"destination\":[\"The destination field must be present.\"]}}}"
+		},
+		{
+			"step": "the folder after the changes",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files/new",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "42",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"site\",\"path\":\"tmp\\/ctr-files\\/new\\/site\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"site (1)\",\"path\":\"tmp\\/ctr-files\\/new\\/site (1)\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"a (1).txt\",\"path\":\"tmp\\/ctr-files\\/new\\/a (1).txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"a.txt\",\"path\":\"tmp\\/ctr-files\\/new\\/a.txt\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true}],\"meta\":{\"total\":4}}"
+		},
+		{
+			"step": "change modes",
+			"request": "POST /api/v2/users/demouser/files/chmod",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"some entries could not be changed\",\"step\":{\"label\":\"Change the permissions of tmp\\/ctr-files\\/site\",\"command\":\"v-change-fs-directory-permission\"},\"applied\":[{\"label\":\"Change the permissions of tmp\\/ctr-files\\/a.txt\",\"command\":\"v-change-fs-file-permission\"}],\"path\":\"tmp\\/ctr-files\\/site\",\"done\":[\"tmp\\/ctr-files\\/a.txt\"]}}"
+		},
+		{
+			"step": "a bad mode",
+			"request": "POST /api/v2/users/demouser/files/chmod",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"mode\":[\"The mode field format is invalid.\"]}}}"
+		},
+		{
+			"step": "the modes after",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files/site",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"\\/home\\/demouser\\/tmp\\/ctr-files\\/site is not readable\"}}"
+		},
+		{
+			"step": "zip entries of one folder",
+			"request": "POST /api/v2/users/demouser/files/compress",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/files/info?path=tmp%2Fctr-files%2Fnew.zip",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"new.zip\",\"path\":\"tmp\\/ctr-files\\/new.zip\",\"type\":\"file\",\"size\":298,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"application\\/zip\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "zip onto an archive that exists",
+			"request": "POST /api/v2/users/demouser/files/compress",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"pack.zip\"]}}"
+		},
+		{
+			"step": "zip entries of two folders",
+			"request": "POST /api/v2/users/demouser/files/compress",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"paths\":[\"Select items of one folder.\"]}}}"
+		},
+		{
+			"step": "zip without .zip",
+			"request": "POST /api/v2/users/demouser/files/compress",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field format is invalid.\"]}}}"
+		},
+		{
+			"step": "plan an extraction",
+			"request": "POST /api/v2/users/demouser/files/extract?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create the folder tmp\\/ctr-files\\/out\",\"command\":\"v-add-fs-directory\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/out\"]},{\"label\":\"Extract tmp\\/ctr-files\\/pack.zip into tmp\\/ctr-files\\/out\",\"command\":\"v-extract-fs-archive\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/pack.zip\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/out\"]}]}}"
+		},
+		{
+			"step": "extract",
+			"request": "POST /api/v2/users/demouser/files/extract",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/files/info?path=tmp%2Fctr-files%2Fout",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"out\",\"path\":\"tmp\\/ctr-files\\/out\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"inode\\/directory\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "extract into a folder that exists",
+			"request": "POST /api/v2/users/demouser/files/extract",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"site\"]}}"
+		},
+		{
+			"step": "extract into the home folder",
+			"request": "POST /api/v2/users/demouser/files/extract",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"destination\":[\"Choose a folder that does not exist yet.\"]}}}"
+		},
+		{
+			"step": "extract a single-file archive",
+			"request": "POST /api/v2/users/demouser/files/extract",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"path\":[\"Choose a zip, tar.gz, tgz, tar.bz2, tbz, tar.zst or 7z archive.\"]}}}"
+		},
+		{
+			"step": "the extracted folder",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files/out/site",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"index.php\",\"path\":\"tmp\\/ctr-files\\/out\\/site\\/index.php\",\"type\":\"file\",\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "delete stops at a missing path",
+			"request": "POST /api/v2/users/demouser/files/delete",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"\\/home\\/demouser\\/tmp\\/ctr-files\\/missing doesn't exist\"}}"
+		},
+		{
+			"step": "delete",
+			"request": "POST /api/v2/users/demouser/files/delete",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete outside the home folder",
+			"request": "POST /api/v2/users/demouser/files/delete",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the folder after the deletes",
+			"request": "GET /api/v2/users/demouser/files?path=tmp/ctr-files",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"site\",\"path\":\"tmp\\/ctr-files\\/site\",\"type\":\"directory\",\"size\":4096,\"mode\":\"0640\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"new.zip\",\"path\":\"tmp\\/ctr-files\\/new.zip\",\"type\":\"file\",\"size\":298,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true},{\"name\":\"pack.zip\",\"path\":\"tmp\\/ctr-files\\/pack.zip\",\"type\":\"file\",\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":null,\"writable\":null,\"valid_name\":true}],\"meta\":{\"total\":3}}"
+		},
+		{
+			"step": "a reseller plans a delete",
+			"request": "POST /api/v2/users/demouser/files/delete?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan an upload",
+			"request": "POST /api/v2/users/demouser/files/uploads?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Upload tmp\\/ctr-files\\/up.txt\",\"command\":\"v-add-fs-upload\",\"args\":[\"demouser\",\"\\/usr\\/local\\/arcpanel\\/web-app\\/storage\\/app\\/files\\/uploads\\/{token}\\/file\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/up.txt\",\"0644\",\"fail\"]}]}}"
+		},
+		{
+			"step": "start an upload",
+			"request": "POST /api/v2/users/demouser/files/uploads",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"token\":\"{token}\",\"chunk_size\":8388608,\"chunks\":1,\"received\":[]}}"
+		},
+		{
+			"step": "a short chunk",
+			"request": "PUT /api/v2/users/demouser/files/uploads/bf8e691ac309e7d5f67a3775fa417013/0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "599",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"Invalid upload chunk.\"}}"
+		},
+		{
+			"step": "a chunk out of range",
+			"request": "PUT /api/v2/users/demouser/files/uploads/bf8e691ac309e7d5f67a3775fa417013/3",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "598",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"Invalid upload chunk.\"}}"
+		},
+		{
+			"step": "a chunk in a dry run",
+			"request": "PUT /api/v2/users/demouser/files/uploads/bf8e691ac309e7d5f67a3775fa417013/0?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "597",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"dry_run\":[\"This operation has no dry run.\"]}}}"
+		},
+		{
+			"step": "finish too early",
+			"request": "POST /api/v2/users/demouser/files/uploads/bf8e691ac309e7d5f67a3775fa417013/finish",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"The upload is not complete.\"}}"
+		},
+		{
+			"step": "the chunk",
+			"request": "PUT /api/v2/users/demouser/files/uploads/bf8e691ac309e7d5f67a3775fa417013/0",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "596",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "resume the upload",
+			"request": "POST /api/v2/users/demouser/files/uploads",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"token\":\"{token}\",\"chunk_size\":8388608,\"chunks\":1,\"received\":[0]}}"
+		},
+		{
+			"step": "finish",
+			"request": "POST /api/v2/users/demouser/files/uploads/bf8e691ac309e7d5f67a3775fa417013/finish",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/files/info?path=tmp%2Fctr-files%2Fup.txt",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"up.txt\",\"path\":\"tmp\\/ctr-files\\/up.txt\",\"type\":\"file\",\"size\":11,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"modified_at\":\"{time}\",\"link_target\":null,\"link_type\":null,\"link_inside\":false,\"mime\":\"text\\/plain\",\"writable\":true,\"valid_name\":true}}"
+		},
+		{
+			"step": "the session has ended",
+			"request": "DELETE /api/v2/users/demouser/files/uploads/bf8e691ac309e7d5f67a3775fa417013",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"This upload does not exist or has expired.\"}}"
+		},
+		{
+			"step": "an unknown session",
+			"request": "PUT /api/v2/users/demouser/files/uploads/0123456789abcdef0123456789abcdef/0",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "595",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"This upload does not exist or has expired.\"}}"
+		},
+		{
+			"step": "a relative path that does not end in the name",
+			"request": "POST /api/v2/users/demouser/files/uploads",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"relative_path\":[\"The relative path must end in the name of the file.\"]}}}"
+		},
+		{
+			"step": "a file above the upload limit",
+			"request": "POST /api/v2/users/demouser/files/uploads",
+			"status": 413,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_LIMIT\",\"message\":\"Files larger than 4 GB cannot be uploaded.\"}}"
+		},
+		{
+			"step": "download the file",
+			"request": "POST /api/v2/users/demouser/files/download",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, private",
+				"content-disposition": "inline; filename=\"up.txt\"; filename*=UTF-8''up.txt",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "hello world"
+		},
+		{
+			"step": "plan a download",
+			"request": "POST /api/v2/users/demouser/files/download?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Prepare the download of tmp\\/ctr-files\\/up.txt\",\"command\":\"v-add-fs-download\",\"args\":[\"demouser\",\"{ticket}\",\"\\/home\\/demouser\\/tmp\\/ctr-files\\/up.txt\"]}]}}"
+		},
+		{
+			"step": "download entries of two folders",
+			"request": "POST /api/v2/users/demouser/files/download",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"paths\":[\"Select items of one folder.\"]}}}"
+		},
+		{
+			"step": "download outside the home folder",
+			"request": "POST /api/v2/users/demouser/files/download",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a download from a URL",
+			"request": "POST /api/v2/users/demouser/files/fetches?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Download a file from a URL\",\"command\":\"v-add-fs-fetch\",\"args\":[\"demouser\",\"\\/home\\/demouser\\/tmp\\/ctr-files\",\"******\",\"rename\",\"no\"]}]}}"
+		},
+		{
+			"step": "a URL is required",
+			"request": "POST /api/v2/users/demouser/files/fetches?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"url\":[\"The url field is required.\"]}}}"
+		},
+		{
+			"step": "a scheme that is not http",
+			"request": "POST /api/v2/users/demouser/files/fetches?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"url\":[\"Only http and https addresses can be downloaded.\"]}}}"
+		},
+		{
+			"step": "a header that cannot be set",
+			"request": "POST /api/v2/users/demouser/files/fetches?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"headers.0.name\":[\"The header Host cannot be set.\"]}}}"
+		},
+		{
+			"step": "private addresses need an administrator",
+			"request": "POST /api/v2/users/demouser/files/fetches?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allow_private\":[\"Only administrators may download from private addresses.\"]}}}"
+		},
+		{
+			"step": "an administrator may allow them",
+			"request": "POST /api/v2/users/demouser/files/fetches?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Download a file from a URL\",\"command\":\"v-add-fs-fetch\",\"args\":[\"demouser\",\"\\/home\\/demouser\",\"******\",\"rename\",\"yes\"]}]}}"
+		},
+		{
+			"step": "an unknown download",
+			"request": "GET /api/v2/users/demouser/files/fetches/1760000000999",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "an id that is not one",
+			"request": "GET /api/v2/users/demouser/files/fetches/abc",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "cancel an unknown download",
+			"request": "DELETE /api/v2/users/demouser/files/fetches/1760000000999?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

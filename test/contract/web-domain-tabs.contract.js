@@ -13,9 +13,9 @@ import { join } from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { Browser, cli, removeJobs, suiteName } from './lib/client.js';
+import { Browser, cli, keptUsers, removeJobs, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server'], volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 const DOMAIN = 'ctrtab.test';

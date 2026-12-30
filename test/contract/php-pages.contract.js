@@ -9,7 +9,7 @@ import { after, before, test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['time', 'id'] });
 
 const PAGE = '/server/php';
 const NAME = 'contract-e53';

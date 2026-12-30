@@ -8,7 +8,7 @@ import { test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day'], daysBack: 40 });
 
 const USER = 'demouser';
 const VOLATILE = [[/"(time|created_at)":"[^"]+"/g, '"$1":"{time}"']];

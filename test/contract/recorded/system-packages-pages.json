@@ -1,0 +1,987 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"time",
+		"id"
+	],
+	"answers": [
+		{
+			"step": "the catalog",
+			"request": "GET /server/packages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  <head>",
+				"    <meta charset=\"utf-8\">",
+				"    <meta content=\"width=device-width, initial-scale=1\" name=\"viewport\">",
+				"    <meta content=\"noindex, nofollow\" name=\"robots\">",
+				"    <meta content=\"{csrf}\" name=\"csrf-token\">",
+				"    <title>",
+				"      \"System packages · ArcPanel\"",
+				"    <link href=\"/images/favicon.png\" rel=\"icon\" type=\"image/png\">",
+				"    <link href=\"{origin}/build/app.b048ae4c08.css\" rel=\"stylesheet\">",
+				"    <script id=\"ap-i18n\" type=\"application/json\">",
+				"      \"{\\\"Are you sure?\\\":\\\"Are you sure?\\\",\\\"Confirm\\\":\\\"Confirm\\\",\\\"Dismiss\\\":\\\"Dismiss\\\",\\\"Load Average\\\":\\\"Load Average\\\",\\\"Medium\\\":\\\"Medium\\\",\\\"Strong\\\":\\\"Strong\\\",\\\"Too weak\\\":\\\"Too weak\\\",\\\"Weak\\\":\\\"Weak\\\"}\"",
+				"    <script src=\"{origin}/build/app.XYMXF54S.js\" type=\"module\">",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 6f727107f0dd2d09}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span>",
+				"                    \"Server\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"System packages\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 9796d81231edb292}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"System packages\"",
+				"                <p>",
+				"                  \"Runtimes and tools from the distribution's archive, for apps and templates that need them.\"",
+				"            <nav aria-label=\"Updates\" class=\"ap-tabs ap-hub-tabs\">",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/updates\">",
+				"                \"ArcPanel\"",
+				"              <a aria-current=\"page\" class=\"ap-tab\" href=\"{origin}/server/packages\">",
+				"                \"System packages\"",
+				"            <div class=\"ap-stack\" x-data=\"apTask({ url: '', task: JSON.parse('{\\\\u0022id\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022kind\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022args\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022status\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022exit\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022start\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022end\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022log\\\\u0022:\\\\u0022\\\\u0022}'), doneMessage: 'The task has finished.', failMessage: 'The task failed.', reloadOnEnd: true })\">",
+				"              <template x-if=\"task && running\">",
+				"                <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"                  <div class=\"ap-card-head\">",
+				"                    <div class=\"ap-card-title\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic\">",
+				"                        <use href=\"#i-activity\">",
+				"                      <h2 id=\"card-{id-1}\">",
+				"                        \"Installing\"",
+				"                    <div class=\"ap-actions\">",
+				"                      <span class=\"ap-row\">",
+				"                        <span aria-hidden=\"true\" class=\"ap-spinner\">",
+				"                        \"Running\"",
+				"                  <p class=\"muted mono\">",
+				"                    <span x-text=\"task.kind + ' ' + task.args\">",
+				"                  <div class=\"ap-log\">",
+				"                    <pre aria-label=\"Task output\" aria-live=\"polite\" class=\"ap-log-body ap-task-log\" role=\"log\" tabindex=\"0\" x-text=\"task.log\">",
+				"              {part 5e866576fc07955e}",
+				"              <section aria-labelledby=\"card-{id-2}\" class=\"ap-card\">",
+				"                <div class=\"ap-card-head\">",
+				"                  <div class=\"ap-card-title\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-package\">",
+				"                    <h2 id=\"card-{id-2}\">",
+				"                      \"Runtimes\"",
+				"                <ul class=\"ap-picker ap-store\" role=\"list\">",
+				"                  <li>",
+				"                    <div class=\"ap-pick\" data-package=\"go\">",
+				"                      <b>",
+				"                        \"Go\"",
+				"                      <span>",
+				"                        \"The Go compiler and tools of the distribution, to build Go apps on the server.\"",
+				"                      <span class=\"ap-pick-foot\">",
+				"                        <span class=\"ap-badge\">",
+				"                          <span class=\"dot\">",
+				"                          \"Not installed\"",
+				"                      <small class=\"muted\">",
+				"                        \"Provides: Go\"",
+				"                      <span class=\"ap-row\">",
+				"                        <form action=\"{origin}/server/packages/go/add\" data-confirm=\"Install Go from the distribution's archive now?\" method=\"post\">",
+				"                          <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                          <button class=\"ap-btn ap-btn-primary ap-btn-sm\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                            <svg aria-hidden=\"true\" class=\"ic\">",
+				"                              <use href=\"#i-download\">",
+				"                            \"Install\"",
+				"                  <li>",
+				"                    <div class=\"ap-pick\" data-package=\"python\">",
+				"                      <b>",
+				"                        \"Python 3\"",
+				"                      <span>",
+				"                        \"Python 3 with venv, the development headers and pipx, for Django, Flask, FastAPI and other Python apps.\"",
+				"                      <span class=\"ap-pick-foot\">",
+				"                        <span class=\"ap-badge is-warn\">",
+				"                          <span class=\"dot\">",
+				"                          \"Partly installed\"",
+				"                        <small class=\"mono\">",
+				"                          \"3.12.3\"",
+				"                      <small class=\"muted\">",
+				"                        \"Provides: Python\"",
+				"                      <span class=\"ap-row\">",
+				"                        <form action=\"{origin}/server/packages/python/add\" data-confirm=\"Install Python 3 from the distribution's archive now?\" method=\"post\">",
+				"                          <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                          <button class=\"ap-btn ap-btn-primary ap-btn-sm\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                            <svg aria-hidden=\"true\" class=\"ic\">",
+				"                              <use href=\"#i-download\">",
+				"                            \"Install\"",
+				"                  <li>",
+				"                    <div class=\"ap-pick\" data-package=\"ruby\">",
+				"                      <b>",
+				"                        \"Ruby\"",
+				"                      <span>",
+				"                        \"Ruby with the development headers and Bundler, for Rails and other Rack apps.\"",
+				"                      <span class=\"ap-pick-foot\">",
+				"                        <span class=\"ap-badge\">",
+				"                          <span class=\"dot\">",
+				"                          \"Not installed\"",
+				"                      <small class=\"muted\">",
+				"                        \"Provides: Ruby\"",
+				"                      <span class=\"ap-row\">",
+				"                        <form action=\"{origin}/server/packages/ruby/add\" data-confirm=\"Install Ruby from the distribution's archive now?\" method=\"post\">",
+				"                          <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                          <button class=\"ap-btn ap-btn-primary ap-btn-sm\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                            <svg aria-hidden=\"true\" class=\"ic\">",
+				"                              <use href=\"#i-download\">",
+				"                            \"Install\"",
+				"              <section aria-labelledby=\"card-{id-3}\" class=\"ap-card\">",
+				"                <div class=\"ap-card-head\">",
+				"                  <div class=\"ap-card-title\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-package\">",
+				"                    <h2 id=\"card-{id-3}\">",
+				"                      \"Media\"",
+				"                <ul class=\"ap-picker ap-store\" role=\"list\">",
+				"                  <li>",
+				"                    <div class=\"ap-pick\" data-package=\"ffmpeg\">",
+				"                      <b>",
+				"                        \"FFmpeg\"",
+				"                      <span>",
+				"                        \"Audio and video conversion, used by media plugins of CMS and by video apps.\"",
+				"                      <span class=\"ap-pick-foot\">",
+				"                        <span class=\"ap-badge\">",
+				"                          <span class=\"dot\">",
+				"                          \"Not installed\"",
+				"                      <span class=\"ap-row\">",
+				"                        <form action=\"{origin}/server/packages/ffmpeg/add\" data-confirm=\"Install FFmpeg from the distribution's archive now?\" method=\"post\">",
+				"                          <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                          <button class=\"ap-btn ap-btn-primary ap-btn-sm\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                            <svg aria-hidden=\"true\" class=\"ic\">",
+				"                              <use href=\"#i-download\">",
+				"                            \"Install\"",
+				"                  <li>",
+				"                    <div class=\"ap-pick\" data-package=\"imagemagick\">",
+				"                      <b>",
+				"                        \"ImageMagick\"",
+				"                      <span>",
+				"                        \"Image conversion tools (convert, identify), used by CMS and gallery apps.\"",
+				"                      <span class=\"ap-pick-foot\">",
+				"                        <span class=\"ap-badge is-ok\">",
+				"                          <span class=\"dot\">",
+				"                          \"Installed by the system\"",
+				"                        <small class=\"mono\">",
+				"                          \"8:6.9.12.98+dfsg1-5.2build2\"",
+				"                      <span class=\"ap-row\">",
+				"              <section aria-labelledby=\"card-{id-4}\" class=\"ap-card\">",
+				"                <div class=\"ap-card-head\">",
+				"                  <div class=\"ap-card-title\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-package\">",
+				"                    <h2 id=\"card-{id-4}\">",
+				"                      \"Tools\"",
+				"                <ul class=\"ap-picker ap-store\" role=\"list\">",
+				"                  <li>",
+				"                    <div class=\"ap-pick\" data-package=\"build-tools\">",
+				"                      <b>",
+				"                        \"Build tools\"",
+				"                      <span>",
+				"                        \"C and C++ compilers, make and pkg-config, to build native Python wheels, Ruby gems and Node modules.\"",
+				"                      <span class=\"ap-pick-foot\">",
+				"                        <span class=\"ap-badge is-ok\">",
+				"                          <span class=\"dot\">",
+				"                          \"Installed by the system\"",
+				"                        <small class=\"mono\">",
+				"                          \"12.10ubuntu1\"",
+				"                      <span class=\"ap-row\">",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ",
+			"request": "GET /server/rrd",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4b69a7900a3086b7}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=weekly",
+			"request": "GET /server/rrd?period=weekly",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part f5008fcaf0c4fd63}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 07161586298016de}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 711e7979e7cd99ef}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Task Monitor\"",
+				"                <p>",
+				"                  \"Load, memory, traffic and service graphs of this server.\"",
+				"              <div class=\"ap-actions\">",
+				"                <nav aria-label=\"Period\" class=\"ap-segment\">",
+				"                  <a href=\"{origin}/server/rrd?period=daily\">",
+				"                    \"Daily\"",
+				"                  <a aria-current=\"page\" href=\"{origin}/server/rrd?period=weekly\">",
+				"                    \"Weekly\"",
+				"                  <a href=\"{origin}/server/rrd?period=monthly\">",
+				"                    \"Monthly\"",
+				"                  <a href=\"{origin}/server/rrd?period=yearly\">",
+				"                    \"Yearly\"",
+				"                  <a href=\"{origin}/server/rrd?period=biennially\">",
+				"                    \"Biennially\"",
+				"                  <a href=\"{origin}/server/rrd?period=triennially\">",
+				"                    \"Triennially\"",
+				"            <nav aria-label=\"Services\" class=\"ap-tabs ap-hub-tabs\">",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/services\">",
+				"                \"Services\"",
+				"              <a aria-current=\"page\" class=\"ap-tab\" href=\"{origin}/server/rrd\">",
+				"                \"Task monitor\"",
+				"            <div class=\"ap-grid ap-grid-2\">",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'la', period: 'weekly' })\">",
+				"                {part 75c595e104f87d8e}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'mem', period: 'weekly' })\">",
+				"                {part 0642330b86ae160f}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'net_arcfw0', period: 'weekly' })\">",
+				"                {part 23504a9b08ab50da}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'net_eth0', period: 'weekly' })\">",
+				"                {part 0b86a13e9fb7385a}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'apache2', period: 'weekly' })\">",
+				"                {part 29226f66f347a65b}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'nginx', period: 'weekly' })\">",
+				"                {part e6402e7b76bfb878}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'mail', period: 'weekly' })\">",
+				"                {part 9424e22ba483d5ff}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'mysql_localhost', period: 'weekly' })\">",
+				"                {part d24fc22226b24b1d}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'ftp', period: 'weekly' })\">",
+				"                {part 82cfaa46d295e53b}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'ssh', period: 'weekly' })\">",
+				"                {part 5c966b3368cbee79}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=triennially",
+			"request": "GET /server/rrd?period=triennially",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part f5008fcaf0c4fd63}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 07161586298016de}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 711e7979e7cd99ef}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Task Monitor\"",
+				"                <p>",
+				"                  \"Load, memory, traffic and service graphs of this server.\"",
+				"              <div class=\"ap-actions\">",
+				"                <nav aria-label=\"Period\" class=\"ap-segment\">",
+				"                  <a href=\"{origin}/server/rrd?period=daily\">",
+				"                    \"Daily\"",
+				"                  <a href=\"{origin}/server/rrd?period=weekly\">",
+				"                    \"Weekly\"",
+				"                  <a href=\"{origin}/server/rrd?period=monthly\">",
+				"                    \"Monthly\"",
+				"                  <a href=\"{origin}/server/rrd?period=yearly\">",
+				"                    \"Yearly\"",
+				"                  <a href=\"{origin}/server/rrd?period=biennially\">",
+				"                    \"Biennially\"",
+				"                  <a aria-current=\"page\" href=\"{origin}/server/rrd?period=triennially\">",
+				"                    \"Triennially\"",
+				"            <nav aria-label=\"Services\" class=\"ap-tabs ap-hub-tabs\">",
+				"              <a class=\"ap-tab\" href=\"{origin}/server/services\">",
+				"                \"Services\"",
+				"              <a aria-current=\"page\" class=\"ap-tab\" href=\"{origin}/server/rrd\">",
+				"                \"Task monitor\"",
+				"            <div class=\"ap-grid ap-grid-2\">",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'la', period: 'triennially' })\">",
+				"                {part 75c595e104f87d8e}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'mem', period: 'triennially' })\">",
+				"                {part 0642330b86ae160f}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'net_arcfw0', period: 'triennially' })\">",
+				"                {part 23504a9b08ab50da}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'net_eth0', period: 'triennially' })\">",
+				"                {part 0b86a13e9fb7385a}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'apache2', period: 'triennially' })\">",
+				"                {part 29226f66f347a65b}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'nginx', period: 'triennially' })\">",
+				"                {part e6402e7b76bfb878}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'mail', period: 'triennially' })\">",
+				"                {part 9424e22ba483d5ff}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'mysql_localhost', period: 'triennially' })\">",
+				"                {part d24fc22226b24b1d}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'ftp', period: 'triennially' })\">",
+				"                {part 82cfaa46d295e53b}",
+				"              <div class=\"ap-rrd\" x-data=\"apRrdGraph({ url: '{origin}\\\\/_rrd', service: 'ssh', period: 'triennially' })\">",
+				"                {part 5c966b3368cbee79}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=x",
+			"request": "GET /server/rrd?period=x",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4b69a7900a3086b7}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period[]=weekly",
+			"request": "GET /server/rrd?period[]=weekly",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4b69a7900a3086b7}",
+				""
+			]
+		},
+		{
+			"step": "nosuch/add",
+			"request": "POST /server/packages/nosuch/add",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part eabf1c62c2ed94e3}",
+				""
+			]
+		},
+		{
+			"step": "nosuch/delete",
+			"request": "POST /server/packages/nosuch/delete",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part eabf1c62c2ed94e3}",
+				""
+			]
+		},
+		{
+			"step": "python/purge",
+			"request": "POST /server/packages/python/purge",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "Python/add",
+			"request": "POST /server/packages/Python/add",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "x/add",
+			"request": "POST /server/packages/x/add",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "the catalog",
+			"request": "GET /server/packages",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ",
+			"request": "GET /server/rrd",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=weekly",
+			"request": "GET /server/rrd?period=weekly",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=triennially",
+			"request": "GET /server/rrd?period=triennially",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=x",
+			"request": "GET /server/rrd?period=x",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period[]=weekly",
+			"request": "GET /server/rrd?period[]=weekly",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "nosuch/add",
+			"request": "POST /server/packages/nosuch/add",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "nosuch/delete",
+			"request": "POST /server/packages/nosuch/delete",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "python/purge",
+			"request": "POST /server/packages/python/purge",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "Python/add",
+			"request": "POST /server/packages/Python/add",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "x/add",
+			"request": "POST /server/packages/x/add",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "the catalog",
+			"request": "GET /server/packages",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ",
+			"request": "GET /server/rrd",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=weekly",
+			"request": "GET /server/rrd?period=weekly",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=triennially",
+			"request": "GET /server/rrd?period=triennially",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period=x",
+			"request": "GET /server/rrd?period=x",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "the graphs ?period[]=weekly",
+			"request": "GET /server/rrd?period[]=weekly",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "nosuch/add",
+			"request": "POST /server/packages/nosuch/add",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "nosuch/delete",
+			"request": "POST /server/packages/nosuch/delete",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "python/purge",
+			"request": "POST /server/packages/python/purge",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "Python/add",
+			"request": "POST /server/packages/Python/add",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "x/add",
+			"request": "POST /server/packages/x/add",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		}
+	]
+}

@@ -1,0 +1,1164 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time"
+	],
+	"answers": [
+		{
+			"step": "json output",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "application/json; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "[\n\t\"en\",\n\t\"ar\",\n\t\"az\",\n\t\"bg\",\n\t\"bn\",\n\t\"bs\",\n\t\"ca\",\n\t\"cs\",\n\t\"da\",\n\t\"de\",\n\t\"el\",\n\t\"es\",\n\t\"et\",\n\t\"fa\",\n\t\"fi\",\n\t\"fr\",\n\t\"hr\",\n\t\"hu\",\n\t\"id\",\n\t\"it\",\n\t\"ja\",\n\t\"ka\",\n\t\"ko\",\n\t\"ku\",\n\t\"lo\",\n\t\"nl\",\n\t\"no\",\n\t\"pl\",\n\t\"pt\",\n\t\"pt-br\",\n\t\"ro\",\n\t\"ru\",\n\t\"sk\",\n\t\"sq\",\n\t\"sr\",\n\t\"sv\",\n\t\"th\",\n\t\"tr\",\n\t\"uk\",\n\t\"ur\",\n\t\"vi\",\n\t\"zh-cn\",\n\t\"zh-tw\"\n]"
+		},
+		{
+			"step": "text output",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"LANGUAGE -------- en ar az bg bn bs ca cs da de el es et fa fi fr hr hu id it ja ka ko ku lo nl no pl pt pt-br ro ru sk sq sr sv th tr uk ur vi zh-cn zh-tw\"",
+				""
+			]
+		},
+		{
+			"step": "exit code only",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"0\"",
+				""
+			]
+		},
+		{
+			"step": "no output",
+			"request": "POST /api/",
+			"status": 204,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "a failed command",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: user ctrv1nobody doesn't exist\"",
+				""
+			]
+		},
+		{
+			"step": "a failed command, exit code only",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"3\"",
+				""
+			]
+		},
+		{
+			"step": "a command that does not exist",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Command v-not-a-command not found\"",
+				""
+			]
+		},
+		{
+			"step": "own mail domains",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "application/json; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"shop.demo.test\": {\n        \"ANTIVIRUS\": \"no\",\n        \"ANTISPAM\": \"yes\",\n        \"REJECT\": \"no\",\n        \"RATE_LIMIT\": \"200\",\n        \"DKIM\": \"yes\",\n        \"CATCHALL\": \"\",\n        \"ACCOUNTS\": \"1\",\n        \"U_DISK\": \"0\",\n        \"SSL\": \"no\",\n        \"SUSPENDED\": \"no\",\n        \"TIME\": \"{time}\",\n        \"DATE\": \"{day}\",\n        \"WEBMAIL_ALIAS\": \"webmail\",\n        \"WEBMAIL\": \"roundcube\"\n    }\n}"
+		},
+		{
+			"step": "mail domains of another user",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Key {key:mail} - the \\\"user\\\" argument doesn't match the key's user\"",
+				""
+			]
+		},
+		{
+			"step": "no user argument",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Key {key:mail} - the \\\"user\\\" argument doesn't match the key's user\"",
+				""
+			]
+		},
+		{
+			"step": "a failed write with the user argument",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: mail domain ctrv1-missing.example doesn't exist\"",
+				""
+			]
+		},
+		{
+			"step": "a command outside the key",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Key {key:mail} don't have permission to run the command v-list-users\"",
+				""
+			]
+		},
+		{
+			"step": "hash in a form",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "application/json; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "[\n\t\"en\",\n\t\"ar\",\n\t\"az\",\n\t\"bg\",\n\t\"bn\",\n\t\"bs\",\n\t\"ca\",\n\t\"cs\",\n\t\"da\",\n\t\"de\",\n\t\"el\",\n\t\"es\",\n\t\"et\",\n\t\"fa\",\n\t\"fi\",\n\t\"fr\",\n\t\"hr\",\n\t\"hu\",\n\t\"id\",\n\t\"it\",\n\t\"ja\",\n\t\"ka\",\n\t\"ko\",\n\t\"ku\",\n\t\"lo\",\n\t\"nl\",\n\t\"no\",\n\t\"pl\",\n\t\"pt\",\n\t\"pt-br\",\n\t\"ro\",\n\t\"ru\",\n\t\"sk\",\n\t\"sq\",\n\t\"sr\",\n\t\"sv\",\n\t\"th\",\n\t\"tr\",\n\t\"uk\",\n\t\"ur\",\n\t\"vi\",\n\t\"zh-cn\",\n\t\"zh-tw\"\n]"
+		},
+		{
+			"step": "json body",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "application/json; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "[\n\t\"en\",\n\t\"ar\",\n\t\"az\",\n\t\"bg\",\n\t\"bn\",\n\t\"bs\",\n\t\"ca\",\n\t\"cs\",\n\t\"da\",\n\t\"de\",\n\t\"el\",\n\t\"es\",\n\t\"et\",\n\t\"fa\",\n\t\"fi\",\n\t\"fr\",\n\t\"hr\",\n\t\"hu\",\n\t\"id\",\n\t\"it\",\n\t\"ja\",\n\t\"ka\",\n\t\"ko\",\n\t\"ku\",\n\t\"lo\",\n\t\"nl\",\n\t\"no\",\n\t\"pl\",\n\t\"pt\",\n\t\"pt-br\",\n\t\"ro\",\n\t\"ru\",\n\t\"sk\",\n\t\"sq\",\n\t\"sr\",\n\t\"sv\",\n\t\"th\",\n\t\"tr\",\n\t\"uk\",\n\t\"ur\",\n\t\"vi\",\n\t\"zh-cn\",\n\t\"zh-tw\"\n]"
+		},
+		{
+			"step": "json body with other values",
+			"request": "PUT /api/v2x",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"0\"",
+				""
+			]
+		},
+		{
+			"step": "json numbers as arguments",
+			"request": "POST /api/index.php",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: user 7 doesn't exist\"",
+				""
+			]
+		},
+		{
+			"step": "multipart form",
+			"request": "POST /api/x/",
+			"status": 200,
+			"headers": {
+				"content-type": "application/json; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "[\n\t\"en\",\n\t\"ar\",\n\t\"az\",\n\t\"bg\",\n\t\"bn\",\n\t\"bs\",\n\t\"ca\",\n\t\"cs\",\n\t\"da\",\n\t\"de\",\n\t\"el\",\n\t\"es\",\n\t\"et\",\n\t\"fa\",\n\t\"fi\",\n\t\"fr\",\n\t\"hr\",\n\t\"hu\",\n\t\"id\",\n\t\"it\",\n\t\"ja\",\n\t\"ka\",\n\t\"ko\",\n\t\"ku\",\n\t\"lo\",\n\t\"nl\",\n\t\"no\",\n\t\"pl\",\n\t\"pt\",\n\t\"pt-br\",\n\t\"ro\",\n\t\"ru\",\n\t\"sk\",\n\t\"sq\",\n\t\"sr\",\n\t\"sv\",\n\t\"th\",\n\t\"tr\",\n\t\"uk\",\n\t\"ur\",\n\t\"vi\",\n\t\"zh-cn\",\n\t\"zh-tw\"\n]"
+		},
+		{
+			"step": "empty form",
+			"request": "POST /api/",
+			"status": 405,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: data received is null or invalid, check https://arcpanel.org/docs/rest-api\"",
+				""
+			]
+		},
+		{
+			"step": "a form without a login",
+			"request": "POST /api/",
+			"status": 405,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: data received is null or invalid, check https://arcpanel.org/docs/rest-api\"",
+				""
+			]
+		},
+		{
+			"step": "json null",
+			"request": "POST /api/",
+			"status": 405,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: data received is null or invalid, check https://arcpanel.org/docs/rest-api\"",
+				""
+			]
+		},
+		{
+			"step": "a json list",
+			"request": "POST /api/",
+			"status": 405,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: data received is null or invalid, check https://arcpanel.org/docs/rest-api\"",
+				""
+			]
+		},
+		{
+			"step": "a gap in the arguments",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Invalid arguments: arg3 follows a missing argument or is not a value\"",
+				""
+			]
+		},
+		{
+			"step": "a list as an argument",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Invalid arguments: arg1 follows a missing argument or is not a value\"",
+				""
+			]
+		},
+		{
+			"step": "no command",
+			"request": "POST /api/",
+			"status": 422,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Command not provided\"",
+				""
+			]
+		},
+		{
+			"step": "command 0",
+			"request": "POST /api/",
+			"status": 422,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Command not provided\"",
+				""
+			]
+		},
+		{
+			"step": "an invalid command",
+			"request": "POST /api/",
+			"status": 422,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: v-list-users;id command invalid\"",
+				""
+			]
+		},
+		{
+			"step": "a NUL byte in an argument",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "a full key",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: API v1 is disabled\"",
+				""
+			]
+		},
+		{
+			"step": "the sign-on key outside its set",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Key {key:sso} don't have permission to run the command v-list-users\"",
+				""
+			]
+		},
+		{
+			"step": "old hash login with API v1 off",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: API v1 is disabled\"",
+				""
+			]
+		},
+		{
+			"step": "legacy API off",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"11\"",
+				""
+			]
+		},
+		{
+			"step": "legacy IP not allowed",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: IP is not allowed to connect with API\"",
+				""
+			]
+		},
+		{
+			"step": "legacy hash JSON output",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"[ \\\"en\\\", \\\"ar\\\", \\\"az\\\", \\\"bg\\\", \\\"bn\\\", \\\"bs\\\", \\\"ca\\\", \\\"cs\\\", \\\"da\\\", \\\"de\\\", \\\"el\\\", \\\"es\\\", \\\"et\\\", \\\"fa\\\", \\\"fi\\\", \\\"fr\\\", \\\"hr\\\", \\\"hu\\\", \\\"id\\\", \\\"it\\\", \\\"ja\\\", \\\"ka\\\", \\\"ko\\\", \\\"ku\\\", \\\"lo\\\", \\\"nl\\\", \\\"no\\\", \\\"pl\\\", \\\"pt\\\", \\\"pt-br\\\", \\\"ro\\\", \\\"ru\\\", \\\"sk\\\", \\\"sq\\\", \\\"sr\\\", \\\"sv\\\", \\\"th\\\", \\\"tr\\\", \\\"uk\\\", \\\"ur\\\", \\\"vi\\\", \\\"zh-cn\\\", \\\"zh-tw\\\" ]\"",
+				""
+			]
+		},
+		{
+			"step": "legacy hash text output",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"LANGUAGE -------- en ar az bg bn bs ca cs da de el es et fa fi fr hr hu id it ja ka ko ku lo nl no pl pt pt-br ro ru sk sq sr sv th tr uk ur vi zh-cn zh-tw\"",
+				""
+			]
+		},
+		{
+			"step": "legacy exit code only",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"0\"",
+				""
+			]
+		},
+		{
+			"step": "legacy successful command without output",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"OK\"",
+				""
+			]
+		},
+		{
+			"step": "legacy failed command with output",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: user ctrv1nobody doesn't exist\"",
+				""
+			]
+		},
+		{
+			"step": "legacy failed command exit code",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"3\"",
+				""
+			]
+		},
+		{
+			"step": "legacy command refused by sudo",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"OK\"",
+				""
+			]
+		},
+		{
+			"step": "legacy missing command",
+			"request": "POST /api/",
+			"status": 422,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Command not provided\"",
+				""
+			]
+		},
+		{
+			"step": "legacy invalid command",
+			"request": "POST /api/",
+			"status": 422,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: v-x;id command invalid\"",
+				""
+			]
+		},
+		{
+			"step": "legacy arguments before command validation",
+			"request": "POST /api/",
+			"status": 400,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Invalid arguments: arg2 follows a missing argument or is not a value\"",
+				""
+			]
+		},
+		{
+			"step": "legacy array command is fatal",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy hash with a NUL in the basename is fatal",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key creates temporary file",
+			"request": "POST /api/",
+			"status": 204,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy truncates temporary file",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"OK\"",
+				""
+			]
+		},
+		{
+			"step": "legacy temporary file exit code is undefined",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key temporary file exit code",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"0\"",
+				""
+			]
+		},
+		{
+			"step": "legacy writes a NUL byte in the file content",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"OK\"",
+				""
+			]
+		},
+		{
+			"step": "key refuses a NUL byte in the file content",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key takes the basename literally",
+			"request": "POST /api/",
+			"status": 204,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy escapes before taking basename",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"OK\"",
+				""
+			]
+		},
+		{
+			"step": "key follows a symlink",
+			"request": "POST /api/",
+			"status": 204,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy follows a symlink",
+			"request": "POST /api/",
+			"status": 200,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"OK\"",
+				""
+			]
+		},
+		{
+			"step": "key refuses a target outside the permitted directories",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy refuses a target outside the permitted directories",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key refuses a device outside the permitted directories",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy refuses a device outside the permitted directories",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key missing filename",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key NUL in filename",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key directory as filename",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "key root-owned file",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy missing filename",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy NUL in filename",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy directory as filename",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy root-owned file",
+			"request": "POST /api/",
+			"status": 500,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "legacy wrong user before command validation",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "legacy empty password",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "legacy numeric password",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "legacy wrong password",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "legacy wrong hash",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"9\"",
+				""
+			]
+		},
+		{
+			"step": "wrong secret 1",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Access key authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "wrong secret 2",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Access key authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "wrong secret 3",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Access key authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "wrong secret 4",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Access key authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "an empty secret",
+			"request": "POST /api/",
+			"status": 401,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Access key authentication failed\"",
+				""
+			]
+		},
+		{
+			"step": "the eleventh failure",
+			"request": "POST /api/",
+			"status": 429,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8",
+				"retry-after": "60"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Too many failed authentications, try again later\"",
+				""
+			]
+		},
+		{
+			"step": "a good key while limited",
+			"request": "POST /api/",
+			"status": 429,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8",
+				"retry-after": "60"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Too many failed authentications, try again later\"",
+				""
+			]
+		},
+		{
+			"step": "a good legacy key while limited",
+			"request": "POST /api/",
+			"status": 429,
+			"headers": {
+				"content-type": "text/html; charset=UTF-8",
+				"retry-after": "60"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"\"Error: Too many failed authentications, try again later\"",
+				""
+			]
+		}
+	]
+}

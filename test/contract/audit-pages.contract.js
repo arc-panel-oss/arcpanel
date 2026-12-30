@@ -6,9 +6,11 @@ import { test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day'], utc: true });
 
 const DAY = 86_400_000;
+/** The hashes of the chain cover the day of an event. */
+const HASHES = [/\b[0-9a-f]{64}\b/g, '{hash}'];
 const day = (back) => new Date(Date.now() - back * DAY).toISOString().slice(0, 10);
 
 /** The newest day before yesterday that has events: 40 days at most. */
@@ -36,7 +38,9 @@ for (const user of ['demoadmin', 'demoreseller', 'demouser']) {
 	test(`${user}: the list, the export and the chain`, async () => {
 		const browser = await new Browser().signIn(user);
 		const get = (path, volatile = []) =>
-			browser.send(`GET ${path.replaceAll(PAST, '{past}')}`, 'GET', path, { volatile });
+			browser.send(`GET ${path.replaceAll(PAST, '{past}')}`, 'GET', path, {
+				volatile: [HASHES, ...volatile],
+			});
 		await get('/audit', SHORT);
 		await get('/audit?actor=&result=&page=2', SHORT);
 		for (const query of [

@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const LIST = '/secrets/demouser';
 /** A text of this file, no secret of anyone. */
@@ -15,6 +15,8 @@ const VALUE = 'contract value';
 const VOLATILE = [
 	[/\b20\d\d-\d\d-\d\d\b/g, '{day}'],
 	[/\b\d\d:\d\d:\d\d\b/g, '{time}'],
+	// Two servers never give one value the same fingerprint
+	[/(?<=>)[0-9a-f]{8}(?=<\/)/g, '{fingerprint}'],
 ];
 
 function reset() {

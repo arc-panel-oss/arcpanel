@@ -1,0 +1,1092 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"time"
+	],
+	"answers": [
+		{
+			"step": "service",
+			"request": "GET /server/object-storage",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "account",
+			"request": "GET /object-storage/demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "entry",
+			"request": "GET /object-storage",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "install without a token",
+			"request": "POST /server/object-storage/install",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "administrator",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 000c6bd8879b19bc}",
+				""
+			]
+		},
+		{
+			"step": "demoreseller",
+			"request": "GET /server/object-storage",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "demoreseller: install",
+			"request": "POST /server/object-storage/install",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "demouser",
+			"request": "GET /server/object-storage",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "demouser: install",
+			"request": "POST /server/object-storage/install",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "relative",
+			"request": "POST /server/object-storage/install",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/object-storage",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f76217ec52012d4}",
+				""
+			]
+		},
+		{
+			"step": "relative: the page after",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 05a93094bfe06ec2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part e1de479214019c97}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 73bb9831b0257bd1}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Object storage\"",
+				"                <p>",
+				"                  \"One S3-compatible service (Silo) for the buckets of every account.\"",
+				"            <div class=\"ap-stack\" x-data=\"apTask({ url: '', task: JSON.parse('{\\\\u0022id\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022kind\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022args\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022status\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022exit\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022start\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022end\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022log\\\\u0022:\\\\u0022\\\\u0022}'), doneMessage: 'The system task has finished.', failMessage: 'The system task failed.', reloadOnEnd: true })\">",
+				"              {part 9653237b5b416ac8}",
+				"              {part 5e866576fc07955e}",
+				"              <section aria-labelledby=\"card-{id-2}\" class=\"ap-card\">",
+				"                {part 8955cfd7b0d5f529}",
+				"                <div class=\"ap-split ap-storage-install\">",
+				"                  {part cfad654cb112c48c}",
+				"                  <form action=\"{origin}/server/object-storage/install\" class=\"ap-form\" method=\"post\">",
+				"                    <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                    <div class=\"ap-field is-invalid\">",
+				"                      <label class=\"ap-label\" for=\"f-data-path\">",
+				"                        <span>",
+				"                          \"Data path\"",
+				"                          <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                            \"*\"",
+				"                      <input aria-describedby=\"f-data-path-hint f-data-path-error\" aria-invalid=\"true\" class=\"ap-input ap-input-mono\" id=\"f-data-path\" name=\"data_path\" required=\"\" type=\"text\" value=\"srv/silo\">",
+				"                      <span class=\"ap-hint\" id=\"f-data-path-hint\">",
+				"                        \"A folder of its own, empty or holding Silo data; not below /home.\"",
+				"                      <span class=\"ap-error\" id=\"f-data-path-error\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-x-circle\">",
+				"                        \"Use an absolute path of letters, digits and . _ - /.\"",
+				"                    <div class=\"ap-form-actions\">",
+				"                      <button class=\"ap-btn ap-btn-primary\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic\">",
+				"                          <use href=\"#i-download\">",
+				"                        \"Install object storage\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args === 'silo on'\">",
+				"                      \"Silo is being installed: this page shows the service when the task has finished.\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args !== 'silo on'\">",
+				"                      \"Another system task is running: the installation can start when it has finished.\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "parent",
+			"request": "POST /server/object-storage/install",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/object-storage",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f76217ec52012d4}",
+				""
+			]
+		},
+		{
+			"step": "parent: the page after",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 05a93094bfe06ec2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part e1de479214019c97}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 73bb9831b0257bd1}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Object storage\"",
+				"                <p>",
+				"                  \"One S3-compatible service (Silo) for the buckets of every account.\"",
+				"            <div class=\"ap-stack\" x-data=\"apTask({ url: '', task: JSON.parse('{\\\\u0022id\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022kind\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022args\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022status\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022exit\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022start\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022end\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022log\\\\u0022:\\\\u0022\\\\u0022}'), doneMessage: 'The system task has finished.', failMessage: 'The system task failed.', reloadOnEnd: true })\">",
+				"              {part 9653237b5b416ac8}",
+				"              {part 5e866576fc07955e}",
+				"              <section aria-labelledby=\"card-{id-2}\" class=\"ap-card\">",
+				"                {part 8955cfd7b0d5f529}",
+				"                <div class=\"ap-split ap-storage-install\">",
+				"                  {part cfad654cb112c48c}",
+				"                  <form action=\"{origin}/server/object-storage/install\" class=\"ap-form\" method=\"post\">",
+				"                    <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                    <div class=\"ap-field is-invalid\">",
+				"                      <label class=\"ap-label\" for=\"f-data-path\">",
+				"                        <span>",
+				"                          \"Data path\"",
+				"                          <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                            \"*\"",
+				"                      <input aria-describedby=\"f-data-path-hint f-data-path-error\" aria-invalid=\"true\" class=\"ap-input ap-input-mono\" id=\"f-data-path\" name=\"data_path\" required=\"\" type=\"text\" value=\"/srv/../etc\">",
+				"                      <span class=\"ap-hint\" id=\"f-data-path-hint\">",
+				"                        \"A folder of its own, empty or holding Silo data; not below /home.\"",
+				"                      <span class=\"ap-error\" id=\"f-data-path-error\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-x-circle\">",
+				"                        \"The data path field format is invalid.\"",
+				"                    <div class=\"ap-form-actions\">",
+				"                      <button class=\"ap-btn ap-btn-primary\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic\">",
+				"                          <use href=\"#i-download\">",
+				"                        \"Install object storage\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args === 'silo on'\">",
+				"                      \"Silo is being installed: this page shows the service when the task has finished.\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args !== 'silo on'\">",
+				"                      \"Another system task is running: the installation can start when it has finished.\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "too long",
+			"request": "POST /server/object-storage/install",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/object-storage",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f76217ec52012d4}",
+				""
+			]
+		},
+		{
+			"step": "too long: the page after",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 05a93094bfe06ec2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part e1de479214019c97}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 73bb9831b0257bd1}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Object storage\"",
+				"                <p>",
+				"                  \"One S3-compatible service (Silo) for the buckets of every account.\"",
+				"            <div class=\"ap-stack\" x-data=\"apTask({ url: '', task: JSON.parse('{\\\\u0022id\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022kind\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022args\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022status\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022exit\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022start\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022end\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022log\\\\u0022:\\\\u0022\\\\u0022}'), doneMessage: 'The system task has finished.', failMessage: 'The system task failed.', reloadOnEnd: true })\">",
+				"              {part 9653237b5b416ac8}",
+				"              {part 5e866576fc07955e}",
+				"              <section aria-labelledby=\"card-{id-2}\" class=\"ap-card\">",
+				"                {part 8955cfd7b0d5f529}",
+				"                <div class=\"ap-split ap-storage-install\">",
+				"                  {part cfad654cb112c48c}",
+				"                  <form action=\"{origin}/server/object-storage/install\" class=\"ap-form\" method=\"post\">",
+				"                    <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                    <div class=\"ap-field is-invalid\">",
+				"                      <label class=\"ap-label\" for=\"f-data-path\">",
+				"                        <span>",
+				"                          \"Data path\"",
+				"                          <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                            \"*\"",
+				"                      <input aria-describedby=\"f-data-path-hint f-data-path-error\" aria-invalid=\"true\" class=\"ap-input ap-input-mono\" id=\"f-data-path\" name=\"data_path\" required=\"\" type=\"text\" value=\"/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\">",
+				"                      <span class=\"ap-hint\" id=\"f-data-path-hint\">",
+				"                        \"A folder of its own, empty or holding Silo data; not below /home.\"",
+				"                      <span class=\"ap-error\" id=\"f-data-path-error\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-x-circle\">",
+				"                        \"The data path field must not be greater than 255 characters.\"",
+				"                    <div class=\"ap-form-actions\">",
+				"                      <button class=\"ap-btn ap-btn-primary\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic\">",
+				"                          <use href=\"#i-download\">",
+				"                        \"Install object storage\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args === 'silo on'\">",
+				"                      \"Silo is being installed: this page shows the service when the task has finished.\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args !== 'silo on'\">",
+				"                      \"Another system task is running: the installation can start when it has finished.\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "characters",
+			"request": "POST /server/object-storage/install",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/object-storage",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f76217ec52012d4}",
+				""
+			]
+		},
+		{
+			"step": "characters: the page after",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 05a93094bfe06ec2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part e1de479214019c97}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 73bb9831b0257bd1}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Object storage\"",
+				"                <p>",
+				"                  \"One S3-compatible service (Silo) for the buckets of every account.\"",
+				"            <div class=\"ap-stack\" x-data=\"apTask({ url: '', task: JSON.parse('{\\\\u0022id\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022kind\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022args\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022status\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022exit\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022start\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022end\\\\u0022:\\\\u0022\\\\u0022,\\\\u0022log\\\\u0022:\\\\u0022\\\\u0022}'), doneMessage: 'The system task has finished.', failMessage: 'The system task failed.', reloadOnEnd: true })\">",
+				"              {part 9653237b5b416ac8}",
+				"              {part 5e866576fc07955e}",
+				"              <section aria-labelledby=\"card-{id-2}\" class=\"ap-card\">",
+				"                {part 8955cfd7b0d5f529}",
+				"                <div class=\"ap-split ap-storage-install\">",
+				"                  {part cfad654cb112c48c}",
+				"                  <form action=\"{origin}/server/object-storage/install\" class=\"ap-form\" method=\"post\">",
+				"                    <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                    <div class=\"ap-field is-invalid\">",
+				"                      <label class=\"ap-label\" for=\"f-data-path\">",
+				"                        <span>",
+				"                          \"Data path\"",
+				"                          <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                            \"*\"",
+				"                      <input aria-describedby=\"f-data-path-hint f-data-path-error\" aria-invalid=\"true\" class=\"ap-input ap-input-mono\" id=\"f-data-path\" name=\"data_path\" required=\"\" type=\"text\" value=\"/srv/a b\">",
+				"                      <span class=\"ap-hint\" id=\"f-data-path-hint\">",
+				"                        \"A folder of its own, empty or holding Silo data; not below /home.\"",
+				"                      <span class=\"ap-error\" id=\"f-data-path-error\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-x-circle\">",
+				"                        \"Use an absolute path of letters, digits and . _ - /.\"",
+				"                    <div class=\"ap-form-actions\">",
+				"                      <button class=\"ap-btn ap-btn-primary\" type=\"submit\" x-bind:disabled=\"running\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic\">",
+				"                          <use href=\"#i-download\">",
+				"                        \"Install object storage\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args === 'silo on'\">",
+				"                      \"Silo is being installed: this page shows the service when the task has finished.\"",
+				"                    <p class=\"muted\" role=\"status\" x-cloak=\"\" x-show=\"running && task.args !== 'silo on'\">",
+				"                      \"Another system task is running: the installation can start when it has finished.\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "as JSON",
+			"request": "POST /server/object-storage/install",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The data path field must be a string. (and 2 more errors)\",\"errors\":{\"data_path\":[\"The data path field must be a string.\",\"Use an absolute path of letters, digits and . _ - \\/.\",\"The data path field format is invalid.\"]}}"
+		},
+		{
+			"step": "without a token",
+			"request": "POST /server/object-storage/install",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: entry",
+			"request": "GET /object-storage",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 15cf00fe9fbe0089}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: page",
+			"request": "GET /object-storage/demouser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 15cf00fe9fbe0089}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: add a bucket",
+			"request": "POST /object-storage/demouser/buckets",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 15cf00fe9fbe0089}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: change a bucket",
+			"request": "POST /object-storage/demouser/buckets/ctr-one",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 15cf00fe9fbe0089}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: delete a bucket",
+			"request": "POST /object-storage/demouser/buckets/ctr-one",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 15cf00fe9fbe0089}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: add a key",
+			"request": "POST /object-storage/demouser/keys",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 15cf00fe9fbe0089}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: delete a key",
+			"request": "POST /object-storage/demouser/keys/ABC123",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 15cf00fe9fbe0089}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: endpoint",
+			"request": "POST /server/object-storage/endpoint",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 63f9fb066bea2cb2}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: remove",
+			"request": "POST /server/object-storage",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 63f9fb066bea2cb2}",
+				""
+			]
+		},
+		{
+			"step": "demouser: entry",
+			"request": "GET /object-storage",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: page",
+			"request": "GET /object-storage/demouser",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: add a bucket",
+			"request": "POST /object-storage/demouser/buckets",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: change a bucket",
+			"request": "POST /object-storage/demouser/buckets/ctr-one",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: delete a bucket",
+			"request": "POST /object-storage/demouser/buckets/ctr-one",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: add a key",
+			"request": "POST /object-storage/demouser/keys",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: delete a key",
+			"request": "POST /object-storage/demouser/keys/ABC123",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: endpoint",
+			"request": "POST /server/object-storage/endpoint",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "demouser: remove",
+			"request": "POST /server/object-storage",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "language",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/object-storage",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f76217ec52012d4}",
+				""
+			]
+		},
+		{
+			"step": "language: the page after",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 45a57b797cd3d8e0}",
+				""
+			]
+		},
+		{
+			"step": "German: service",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 45a57b797cd3d8e0}",
+				""
+			]
+		},
+		{
+			"step": "language back",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/object-storage",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f76217ec52012d4}",
+				""
+			]
+		},
+		{
+			"step": "language back: the page after",
+			"request": "GET /server/object-storage",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 000c6bd8879b19bc}",
+				""
+			]
+		}
+	]
+}

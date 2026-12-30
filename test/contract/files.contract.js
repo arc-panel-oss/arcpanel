@@ -11,9 +11,12 @@ import { existsSync } from 'node:fs';
 import { after, beforeEach, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { Browser, cli, suiteName, volatileKeys } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, {
+	differs: ['id'],
+	volatile: [...keptUsers('ctrnote'), ...keptUsers('demouser')],
+});
 
 const OWNER = 'demouser';
 const HOME = `/home/${OWNER}`;

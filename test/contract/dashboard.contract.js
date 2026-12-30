@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time'] });
 
 // Host measurements and the live sign-in history can change between recordings.
 const ADMIN = {

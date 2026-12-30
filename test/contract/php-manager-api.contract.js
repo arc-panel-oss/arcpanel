@@ -1,7 +1,7 @@
 // Follows: web-app/app/Http/Controllers/Api/V2/{Php,PhpProfile}Controller.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Browser, poolKey, suiteName } from './lib/client.js';
+import { Browser, poolKey, suiteName, volatileKeys } from './lib/client.js';
 
 suiteName(import.meta.url);
 
@@ -12,9 +12,10 @@ function client(user = 'demoadmin', kind = 'read') {
 		'Content-Type': 'application/json',
 		Authorization: `Bearer ${poolKey(user, kind)}`,
 	};
-	return async (method, path, status, body) => {
+	return async (method, path, status, body, volatile) => {
 		const response = await browser.send(`${method} ${path}`, method, `/api/v2/system/php/${path}`, {
 			headers,
+			volatile,
 			...(body !== undefined && { body: JSON.stringify(body) }),
 		});
 		assert.equal(response.status, status, path);
@@ -55,7 +56,9 @@ test('PHP ini inventory, validation and a missing backup', async () => {
 	const { data } = await read('GET', 'versions', 200);
 	const version = data.find((row) => row.installed).version;
 	const ini = `versions/${version}/ini/cli`;
-	const { data: file } = await read('GET', `${ini}?raw=1`, 200);
+	// The day the server was installed
+	const installed = volatileKeys('modified_at');
+	const { data: file } = await read('GET', `${ini}?raw=1`, 200, undefined, installed);
 	assert.ok(file.content);
 	await read('GET', `${ini}/backups`, 200);
 	const body = { content: '[PHP]\r\nmemory_limit=128M\r\n' };

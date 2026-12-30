@@ -9,7 +9,7 @@ import { after, test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server', 'time'] });
 
 const PAGE = '/server/services';
 const VSFTPD = `${PAGE}/vsftpd/config`;

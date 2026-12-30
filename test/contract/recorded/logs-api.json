@@ -1,0 +1,2040 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day"
+	],
+	"answers": [
+		{
+			"step": "the list",
+			"request": "GET /api/v2/notifications",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{second}\",\"title\":\"Contract two\",\"body\":\"See your domains.\",\"acknowledged\":false,\"created_at\":\"{time}\"},{\"id\":\"{first}\",\"title\":\"Contract one\",\"body\":\"The first & only.\",\"acknowledged\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/notifications?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{first}\",\"title\":\"Contract one\",\"body\":\"The first & only.\",\"acknowledged\":false,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2,\"limit\":1,\"offset\":1}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/notifications?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "plan one",
+			"request": "POST /api/v2/notifications/1/acknowledge?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Mark notification {first} read\",\"command\":\"v-acknowledge-user-notification\",\"args\":[\"demouser\",\"{first}\"]}]}}"
+		},
+		{
+			"step": "acknowledge one",
+			"request": "POST /api/v2/notifications/1/acknowledge",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "the list after it",
+			"request": "GET /api/v2/notifications",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{second}\",\"title\":\"Contract two\",\"body\":\"See your domains.\",\"acknowledged\":false,\"created_at\":\"{time}\"},{\"id\":\"{first}\",\"title\":\"Contract one\",\"body\":\"The first & only.\",\"acknowledged\":true,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "plan all",
+			"request": "POST /api/v2/notifications/acknowledge?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Mark all notifications read\",\"command\":\"v-acknowledge-user-notification\",\"args\":[\"demouser\",\"all\"]}]}}"
+		},
+		{
+			"step": "acknowledge all",
+			"request": "POST /api/v2/notifications/acknowledge",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "acknowledge none",
+			"request": "POST /api/v2/notifications/99999/acknowledge",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a deletion",
+			"request": "DELETE /api/v2/notifications/1?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete notification {first}\",\"command\":\"v-delete-user-notification\",\"args\":[\"demouser\",\"{first}\"]}]}}"
+		},
+		{
+			"step": "delete one",
+			"request": "DELETE /api/v2/notifications/1",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/notifications/1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "delete a word",
+			"request": "DELETE /api/v2/notifications/all",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan to delete all",
+			"request": "DELETE /api/v2/notifications?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete all notifications\",\"command\":\"v-delete-user-notification\",\"args\":[\"demouser\",\"all\"]}]}}"
+		},
+		{
+			"step": "delete all",
+			"request": "DELETE /api/v2/notifications",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "the empty list",
+			"request": "GET /api/v2/notifications",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "a read key deletes all",
+			"request": "DELETE /api/v2/notifications",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-delete-user-notification.\",\"commands\":[\"v-delete-user-notification\"]}}"
+		},
+		{
+			"step": "logs: the list",
+			"request": "GET /api/v2/users/demouser/logs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Web\",\"message\":\"Contract entry 3.\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Web\",\"message\":\"Contract entry 2.\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Web\",\"message\":\"Contract entry 1.\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Security\",\"message\":\"Log entries deleted.\"}],\"meta\":{\"limit\":100,\"offset\":0,\"more\":false}}"
+		},
+		{
+			"step": "logs: a page",
+			"request": "GET /api/v2/users/demouser/logs?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Web\",\"message\":\"Contract entry 2.\"}],\"meta\":{\"limit\":1,\"offset\":1,\"more\":true}}"
+		},
+		{
+			"step": "logs: after the end",
+			"request": "GET /api/v2/users/demouser/logs?offset=8999",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"limit\":100,\"offset\":8999,\"more\":false}}"
+		},
+		{
+			"step": "logs: limit=0",
+			"request": "GET /api/v2/users/demouser/logs?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "logs: limit=1001",
+			"request": "GET /api/v2/users/demouser/logs?limit=1001",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must not be greater than 1000.\"]}}}"
+		},
+		{
+			"step": "logs: limit=x",
+			"request": "GET /api/v2/users/demouser/logs?limit=x",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be an integer.\"]}}}"
+		},
+		{
+			"step": "logs: limit=",
+			"request": "GET /api/v2/users/demouser/logs?limit=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be an integer.\",\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "logs: offset=9000",
+			"request": "GET /api/v2/users/demouser/logs?offset=9000",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must not be greater than 8999.\"]}}}"
+		},
+		{
+			"step": "logs: offset=-1",
+			"request": "GET /api/v2/users/demouser/logs?offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "auth-logs: the list",
+			"request": "GET /api/v2/users/demouser/auth-logs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"time\":\"{time}\",\"ip\":\"192.0.2.3\",\"success\":true,\"user_agent\":\"Contract\\/1.0\"},{\"time\":\"{time}\",\"ip\":\"192.0.2.2\",\"success\":false,\"user_agent\":\"Contract\\/1.0\"},{\"time\":\"{time}\",\"ip\":\"192.0.2.1\",\"success\":true,\"user_agent\":\"Contract\\/1.0\"}],\"meta\":{\"limit\":100,\"offset\":0,\"more\":false}}"
+		},
+		{
+			"step": "auth-logs: a page",
+			"request": "GET /api/v2/users/demouser/auth-logs?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"time\":\"{time}\",\"ip\":\"192.0.2.2\",\"success\":false,\"user_agent\":\"Contract\\/1.0\"}],\"meta\":{\"limit\":1,\"offset\":1,\"more\":true}}"
+		},
+		{
+			"step": "auth-logs: after the end",
+			"request": "GET /api/v2/users/demouser/auth-logs?offset=8999",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"limit\":100,\"offset\":8999,\"more\":false}}"
+		},
+		{
+			"step": "auth-logs: limit=0",
+			"request": "GET /api/v2/users/demouser/auth-logs?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "auth-logs: limit=1001",
+			"request": "GET /api/v2/users/demouser/auth-logs?limit=1001",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must not be greater than 1000.\"]}}}"
+		},
+		{
+			"step": "auth-logs: limit=x",
+			"request": "GET /api/v2/users/demouser/auth-logs?limit=x",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be an integer.\"]}}}"
+		},
+		{
+			"step": "auth-logs: limit=",
+			"request": "GET /api/v2/users/demouser/auth-logs?limit=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be an integer.\",\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "auth-logs: offset=9000",
+			"request": "GET /api/v2/users/demouser/auth-logs?offset=9000",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must not be greater than 8999.\"]}}}"
+		},
+		{
+			"step": "auth-logs: offset=-1",
+			"request": "GET /api/v2/users/demouser/auth-logs?offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "42",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "its own logs",
+			"request": "GET /api/v2/users/demouser/logs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"API\",\"message\":\"[::1] Access key {key pool/demouser.write.3} successfully authenticated for API v2\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Web\",\"message\":\"Contract entry 3.\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Web\",\"message\":\"Contract entry 2.\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Web\",\"message\":\"Contract entry 1.\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Security\",\"message\":\"Log entries deleted.\"}],\"meta\":{\"limit\":100,\"offset\":0,\"more\":false}}"
+		},
+		{
+			"step": "plan a clear",
+			"request": "DELETE /api/v2/users/demouser/logs?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete the logs\",\"command\":\"v-delete-user-log\",\"args\":[\"demouser\"]}]}}"
+		},
+		{
+			"step": "clear",
+			"request": "DELETE /api/v2/users/demouser/logs",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "the cleared log",
+			"request": "GET /api/v2/users/demouser/logs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"API\",\"message\":\"[::1] Access key {key pool/demouser.write.3} successfully authenticated for API v2\"},{\"time\":\"{time}\",\"level\":\"Info\",\"category\":\"Security\",\"message\":\"Log entries deleted.\"}],\"meta\":{\"limit\":100,\"offset\":0,\"more\":false}}"
+		},
+		{
+			"step": "plan to clear logins",
+			"request": "DELETE /api/v2/users/demouser/auth-logs?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete the login history\",\"command\":\"v-delete-user-auth-log\",\"args\":[\"demouser\"]}]}}"
+		},
+		{
+			"step": "clear the logins",
+			"request": "DELETE /api/v2/users/demouser/auth-logs",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "the cleared logins",
+			"request": "GET /api/v2/users/demouser/auth-logs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"limit\":100,\"offset\":0,\"more\":false}}"
+		},
+		{
+			"step": "clear logs of democustomer",
+			"request": "DELETE /api/v2/users/democustomer/logs",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "clear auth-logs of democustomer",
+			"request": "DELETE /api/v2/users/democustomer/auth-logs",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "clear logs of demouser",
+			"request": "DELETE /api/v2/users/demouser/logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "clear auth-logs of demouser",
+			"request": "DELETE /api/v2/users/demouser/auth-logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "clear logs of nosuchuser",
+			"request": "DELETE /api/v2/users/nosuchuser/logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "clear auth-logs of nosuchuser",
+			"request": "DELETE /api/v2/users/nosuchuser/auth-logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a user reads another",
+			"request": "GET /api/v2/users/demoadmin/logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a read key clears",
+			"request": "DELETE /api/v2/users/demouser/logs",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-delete-user-log.\",\"commands\":[\"v-delete-user-log\"]}}"
+		},
+		{
+			"step": "the log of nobody",
+			"request": "GET /api/v2/users/nosuchuser/logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "finished days",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"01KDEM00000000000000000239\",\"time\":\"{time}\",\"request_id\":\"demo-239\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6a9b4fbf985d449125d3f129f1c633780d5be7f30a114e04aac8da4ff8e48c62\",\"hash\":\"83d7b23a3d67262c0bc6986e0d92e4bce6302ee9ab08a391b836bfcb759f4fc6\"},{\"id\":\"01KDEM00000000000000000238\",\"time\":\"{time}\",\"request_id\":\"demo-238\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"62102b31eea59d9f7cde7d3f49e22933bdb45054995fb573915bbf4e859feee2\",\"hash\":\"6a9b4fbf985d449125d3f129f1c633780d5be7f30a114e04aac8da4ff8e48c62\"},{\"id\":\"01KDEM00000000000000000237\",\"time\":\"{time}\",\"request_id\":\"demo-237\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"38e6360e6a8018513ffe9571137dd1fb3598f031020fd481b9dd408ea19c59e5\",\"hash\":\"62102b31eea59d9f7cde7d3f49e22933bdb45054995fb573915bbf4e859feee2\"},{\"id\":\"01KDEM00000000000000000236\",\"time\":\"{time}\",\"request_id\":\"demo-236\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[\"version\",\"profile\"],\"prev\":\"56c6d464d515a51cc61ee8f9860f1ab127790e68693c375707880ed50bbd1c7b\",\"hash\":\"38e6360e6a8018513ffe9571137dd1fb3598f031020fd481b9dd408ea19c59e5\"},{\"id\":\"01KDEM00000000000000000235\",\"time\":\"{time}\",\"request_id\":\"demo-235\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"93ed1204c3eeb161e43600cf18e614dd73e7dddbf97cecabdd9f01d0613068ba\",\"hash\":\"56c6d464d515a51cc61ee8f9860f1ab127790e68693c375707880ed50bbd1c7b\"},{\"id\":\"01KDEM00000000000000000234\",\"time\":\"{time}\",\"request_id\":\"demo-234\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"dc84c63d8d8332f2b802d67accb2de24b05e20e86bc918b25be479e0214a5d9a\",\"hash\":\"93ed1204c3eeb161e43600cf18e614dd73e7dddbf97cecabdd9f01d0613068ba\"},{\"id\":\"01KDEM00000000000000000233\",\"time\":\"{time}\",\"request_id\":\"demo-233\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"d8d2bf3a98add86bccaafee1aea39caee4339890ae7b1549da90beedb3f0b8a5\",\"hash\":\"dc84c63d8d8332f2b802d67accb2de24b05e20e86bc918b25be479e0214a5d9a\"},{\"id\":\"01KDEM00000000000000000232\",\"time\":\"{time}\",\"request_id\":\"demo-232\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8d6101a3edd15b41e3c73077c9457dc0633f4acb138cecadad7a6b378feed6b0\",\"hash\":\"d8d2bf3a98add86bccaafee1aea39caee4339890ae7b1549da90beedb3f0b8a5\"},{\"id\":\"01KDEM00000000000000000231\",\"time\":\"{time}\",\"request_id\":\"demo-231\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"22c4b5287dc9ad602a99ea806e269ca0aff87d895bae1cd504b147344eaaeb45\",\"hash\":\"8d6101a3edd15b41e3c73077c9457dc0633f4acb138cecadad7a6b378feed6b0\"},{\"id\":\"01KDEM00000000000000000230\",\"time\":\"{time}\",\"request_id\":\"demo-230\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"0776f1ce259a93bc5d8f8f3ea4817846ec9c7ec2b9e3acf90d2f051ba403c8cc\",\"hash\":\"22c4b5287dc9ad602a99ea806e269ca0aff87d895bae1cd504b147344eaaeb45\"},{\"id\":\"01KDEM00000000000000000229\",\"time\":\"{time}\",\"request_id\":\"demo-229\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5d586cfe47493887f56f0d3d952275143a9d33d3f58068a3433a6f93f639ff27\",\"hash\":\"0776f1ce259a93bc5d8f8f3ea4817846ec9c7ec2b9e3acf90d2f051ba403c8cc\"},{\"id\":\"01KDEM00000000000000000228\",\"time\":\"{time}\",\"request_id\":\"demo-228\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"70be01fd4e5969decfac264682c042055d3da986a789033767969b24daad1bb3\",\"hash\":\"5d586cfe47493887f56f0d3d952275143a9d33d3f58068a3433a6f93f639ff27\"},{\"id\":\"01KDEM00000000000000000227\",\"time\":\"{time}\",\"request_id\":\"demo-227\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8fa6bfc4d2ff67dbc95c488d8da4075b2d41457f52634899ec44a45bf026d4ce\",\"hash\":\"70be01fd4e5969decfac264682c042055d3da986a789033767969b24daad1bb3\"},{\"id\":\"01KDEM00000000000000000226\",\"time\":\"{time}\",\"request_id\":\"demo-226\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"9a0d3802193eebf2595d7e53cea4f90ea16fc5160c0c799598e16a3dfcf6c308\",\"hash\":\"8fa6bfc4d2ff67dbc95c488d8da4075b2d41457f52634899ec44a45bf026d4ce\"},{\"id\":\"01KDEM00000000000000000225\",\"time\":\"{time}\",\"request_id\":\"demo-225\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"e4704c1d24c739789924f9bf1d0ca6805b8ff865054b653e62e2882d2e26b93b\",\"hash\":\"9a0d3802193eebf2595d7e53cea4f90ea16fc5160c0c799598e16a3dfcf6c308\"},{\"id\":\"01KDEM00000000000000000224\",\"time\":\"{time}\",\"request_id\":\"demo-224\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"f814ed163c068775875f647355f643bb760fbe8e003732dafc01ff99609c6503\",\"hash\":\"e4704c1d24c739789924f9bf1d0ca6805b8ff865054b653e62e2882d2e26b93b\"},{\"id\":\"01KDEM00000000000000000223\",\"time\":\"{time}\",\"request_id\":\"demo-223\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"992bae242cc3bf32d3d8f95972a174b7772556790380769d9e56dd2854761b84\",\"hash\":\"f814ed163c068775875f647355f643bb760fbe8e003732dafc01ff99609c6503\"},{\"id\":\"01KDEM00000000000000000222\",\"time\":\"{time}\",\"request_id\":\"demo-222\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5ef58783b5c3403f37aa490883532773d1a735a897a2905caccd2307368fc15c\",\"hash\":\"992bae242cc3bf32d3d8f95972a174b7772556790380769d9e56dd2854761b84\"},{\"id\":\"01KDEM00000000000000000221\",\"time\":\"{time}\",\"request_id\":\"demo-221\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"5c2e15d6468a90e5fc7e900e60394be3b6e408e23af3e55dece3e592978dd237\",\"hash\":\"5ef58783b5c3403f37aa490883532773d1a735a897a2905caccd2307368fc15c\"},{\"id\":\"01KDEM00000000000000000220\",\"time\":\"{time}\",\"request_id\":\"demo-220\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c2397774ec58d260e1a329c89a73cd2b1760cd18c293a9d4ab4410cf383f8c17\",\"hash\":\"5c2e15d6468a90e5fc7e900e60394be3b6e408e23af3e55dece3e592978dd237\"},{\"id\":\"01KDEM00000000000000000219\",\"time\":\"{time}\",\"request_id\":\"demo-219\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"1b372859e062e479befba0423e8bc2cb5be64f786bca59e4dc2062b779739bed\",\"hash\":\"c2397774ec58d260e1a329c89a73cd2b1760cd18c293a9d4ab4410cf383f8c17\"},{\"id\":\"01KDEM00000000000000000218\",\"time\":\"{time}\",\"request_id\":\"demo-218\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8c3112de53a20a8950b1ea1ee5027179d9084b945c17a317b9cb34d332fc5208\",\"hash\":\"1b372859e062e479befba0423e8bc2cb5be64f786bca59e4dc2062b779739bed\"},{\"id\":\"01KDEM00000000000000000217\",\"time\":\"{time}\",\"request_id\":\"demo-217\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c83795e695bbaf7cafceb29caf70afbc379006b5f0708b6906f389cf081d700a\",\"hash\":\"8c3112de53a20a8950b1ea1ee5027179d9084b945c17a317b9cb34d332fc5208\"},{\"id\":\"01KDEM00000000000000000216\",\"time\":\"{time}\",\"request_id\":\"demo-216\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"0ec68a6b13517e1b156d89baf05443a3ad160f7e0cd96ee189b82262403df786\",\"hash\":\"c83795e695bbaf7cafceb29caf70afbc379006b5f0708b6906f389cf081d700a\"},{\"id\":\"01KDEM00000000000000000215\",\"time\":\"{time}\",\"request_id\":\"demo-215\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"d17237a22caa03df028a104294d6d298ff64841dc386d901f1b81a6efc9523ce\",\"hash\":\"0ec68a6b13517e1b156d89baf05443a3ad160f7e0cd96ee189b82262403df786\"},{\"id\":\"01KDEM00000000000000000214\",\"time\":\"{time}\",\"request_id\":\"demo-214\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"03c7fc98ad39a45250ea7518e640ba0b8225093511995f9efe5810fd13e1494c\",\"hash\":\"d17237a22caa03df028a104294d6d298ff64841dc386d901f1b81a6efc9523ce\"},{\"id\":\"01KDEM00000000000000000213\",\"time\":\"{time}\",\"request_id\":\"demo-213\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"7ede9bb77a28018f3697b0778faf66eaef7b778f91a2d6c44d502fd84626a13a\",\"hash\":\"03c7fc98ad39a45250ea7518e640ba0b8225093511995f9efe5810fd13e1494c\"},{\"id\":\"01KDEM00000000000000000212\",\"time\":\"{time}\",\"request_id\":\"demo-212\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"471e9218b281764f26faeaf5ca95ab8a1cebd288e0e0bf4d6cedad249913e5f8\",\"hash\":\"7ede9bb77a28018f3697b0778faf66eaef7b778f91a2d6c44d502fd84626a13a\"},{\"id\":\"01KDEM00000000000000000211\",\"time\":\"{time}\",\"request_id\":\"demo-211\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"c0e7d26f3d4c3297e7aa82bb9b65a92a0031e6cb31e2cf713cde1735a0c11485\",\"hash\":\"471e9218b281764f26faeaf5ca95ab8a1cebd288e0e0bf4d6cedad249913e5f8\"},{\"id\":\"01KDEM00000000000000000210\",\"time\":\"{time}\",\"request_id\":\"demo-210\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c31905c03a54868c5302c8bccf90b95e3e1f638dabf68f309181720eccc7f71a\",\"hash\":\"c0e7d26f3d4c3297e7aa82bb9b65a92a0031e6cb31e2cf713cde1735a0c11485\"},{\"id\":\"01KDEM00000000000000000209\",\"time\":\"{time}\",\"request_id\":\"demo-209\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"402899574d6a9584a4d385611a314eb462964d1d5e29d3116fb48ff86f60ed6a\",\"hash\":\"c31905c03a54868c5302c8bccf90b95e3e1f638dabf68f309181720eccc7f71a\"},{\"id\":\"01KDEM00000000000000000208\",\"time\":\"{time}\",\"request_id\":\"demo-208\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c3c98d27492bf428531da10a39de678a69e6f933d949e620cfe56508a0238e08\",\"hash\":\"402899574d6a9584a4d385611a314eb462964d1d5e29d3116fb48ff86f60ed6a\"},{\"id\":\"01KDEM00000000000000000207\",\"time\":\"{time}\",\"request_id\":\"demo-207\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6f25da4489ea65dfdedd627e31c78b80250e18aa720e166359e2a36bfd4526ec\",\"hash\":\"c3c98d27492bf428531da10a39de678a69e6f933d949e620cfe56508a0238e08\"},{\"id\":\"01KDEM00000000000000000206\",\"time\":\"{time}\",\"request_id\":\"demo-206\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"0c79ebf64804658d4a32319bb33dc5f95910e7da9e15f0b59909a917265fd310\",\"hash\":\"6f25da4489ea65dfdedd627e31c78b80250e18aa720e166359e2a36bfd4526ec\"},{\"id\":\"01KDEM00000000000000000205\",\"time\":\"{time}\",\"request_id\":\"demo-205\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"23e257e2d44e12432a563ede50e501e3d83b3b8f33b7fc812b13a753deb73a33\",\"hash\":\"0c79ebf64804658d4a32319bb33dc5f95910e7da9e15f0b59909a917265fd310\"},{\"id\":\"01KDEM00000000000000000204\",\"time\":\"{time}\",\"request_id\":\"demo-204\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6c869eabdabfbb8de4224bde7a1c6220fe3e8d284f66935aa0600809f41c5c66\",\"hash\":\"23e257e2d44e12432a563ede50e501e3d83b3b8f33b7fc812b13a753deb73a33\"},{\"id\":\"01KDEM00000000000000000203\",\"time\":\"{time}\",\"request_id\":\"demo-203\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"1c51d56923500fb12ad3ff1711bade923bdfb4632e25f0e0edc5ece54b0c92db\",\"hash\":\"6c869eabdabfbb8de4224bde7a1c6220fe3e8d284f66935aa0600809f41c5c66\"},{\"id\":\"01KDEM00000000000000000202\",\"time\":\"{time}\",\"request_id\":\"demo-202\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"64ac25701530f64cf819fc75925b27b20ca8f86f3232b8e8db62d47a1df7667c\",\"hash\":\"1c51d56923500fb12ad3ff1711bade923bdfb4632e25f0e0edc5ece54b0c92db\"},{\"id\":\"01KDEM00000000000000000201\",\"time\":\"{time}\",\"request_id\":\"demo-201\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"2eef2e2e2b3c3716448d521fe7636e79f865d5bc75207e6d1928bb8d9e838a15\",\"hash\":\"64ac25701530f64cf819fc75925b27b20ca8f86f3232b8e8db62d47a1df7667c\"},{\"id\":\"01KDEM00000000000000000200\",\"time\":\"{time}\",\"request_id\":\"demo-200\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"f670b2598285c7f1d7482e3d5603333294db5594db513fa372acec4805b27849\",\"hash\":\"2eef2e2e2b3c3716448d521fe7636e79f865d5bc75207e6d1928bb8d9e838a15\"},{\"id\":\"01KDEM00000000000000000199\",\"time\":\"{time}\",\"request_id\":\"demo-199\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"0073a1baeda5661ee796c22ac7e3bbb1f47dc676acce0a0976f2c42f1f012baa\",\"hash\":\"f670b2598285c7f1d7482e3d5603333294db5594db513fa372acec4805b27849\"},{\"id\":\"01KDEM00000000000000000198\",\"time\":\"{time}\",\"request_id\":\"demo-198\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"e2847b99e014912e84529cf74e5022700bb65274d00f3b934485cd817a3ca5c7\",\"hash\":\"0073a1baeda5661ee796c22ac7e3bbb1f47dc676acce0a0976f2c42f1f012baa\"},{\"id\":\"01KDEM00000000000000000197\",\"time\":\"{time}\",\"request_id\":\"demo-197\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"3558e2f9d3c0335cbce0fccabb365453205c807fb12227a937647c7a3a90fa72\",\"hash\":\"e2847b99e014912e84529cf74e5022700bb65274d00f3b934485cd817a3ca5c7\"},{\"id\":\"01KDEM00000000000000000196\",\"time\":\"{time}\",\"request_id\":\"demo-196\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"81d8238d151b0c0e1833418a128161b3f495da659e66a1b25fb36c229c23d34b\",\"hash\":\"3558e2f9d3c0335cbce0fccabb365453205c807fb12227a937647c7a3a90fa72\"},{\"id\":\"01KDEM00000000000000000195\",\"time\":\"{time}\",\"request_id\":\"demo-195\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"51d51b416c5ff1e2a7084ed22755992ab2670568bb902f0a7cd339ed64010c20\",\"hash\":\"81d8238d151b0c0e1833418a128161b3f495da659e66a1b25fb36c229c23d34b\"},{\"id\":\"01KDEM00000000000000000194\",\"time\":\"{time}\",\"request_id\":\"demo-194\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5154517cd7d0eefdc2ba9c056f3a716f2139cec9a129a4f3ce357a07f426101f\",\"hash\":\"51d51b416c5ff1e2a7084ed22755992ab2670568bb902f0a7cd339ed64010c20\"},{\"id\":\"01KDEM00000000000000000193\",\"time\":\"{time}\",\"request_id\":\"demo-193\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"a458d2e714b21dada573f54d3b238ccb02a8ee47db98d46576a7b60ec48548fe\",\"hash\":\"5154517cd7d0eefdc2ba9c056f3a716f2139cec9a129a4f3ce357a07f426101f\"},{\"id\":\"01KDEM00000000000000000192\",\"time\":\"{time}\",\"request_id\":\"demo-192\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"63c70590147e4569a0864958abc98bdf73f5c0598ea36125581c4f4f3c501e08\",\"hash\":\"a458d2e714b21dada573f54d3b238ccb02a8ee47db98d46576a7b60ec48548fe\"},{\"id\":\"01KDEM00000000000000000191\",\"time\":\"{time}\",\"request_id\":\"demo-191\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"b43dba7207a9779b82c594906103b47de2a3097754706b0ebd36e4306a16d7d3\",\"hash\":\"63c70590147e4569a0864958abc98bdf73f5c0598ea36125581c4f4f3c501e08\"},{\"id\":\"01KDEM00000000000000000190\",\"time\":\"{time}\",\"request_id\":\"demo-190\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c492761a60a9bf84cd11e3085788fd11a43d1b1387586ba8f5e9cd3c58312ce9\",\"hash\":\"b43dba7207a9779b82c594906103b47de2a3097754706b0ebd36e4306a16d7d3\"},{\"id\":\"01KDEM00000000000000000189\",\"time\":\"{time}\",\"request_id\":\"demo-189\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"2963859d8496334db804e5ba51394a5f6f82b9b656d8e24ffa16b80b85492eb1\",\"hash\":\"c492761a60a9bf84cd11e3085788fd11a43d1b1387586ba8f5e9cd3c58312ce9\"},{\"id\":\"01KDEM00000000000000000188\",\"time\":\"{time}\",\"request_id\":\"demo-188\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"05b15738176b00be5e219961b5b8ffdb6f600211bdf9e0ffc75320c9737dd4d8\",\"hash\":\"2963859d8496334db804e5ba51394a5f6f82b9b656d8e24ffa16b80b85492eb1\"},{\"id\":\"01KDEM00000000000000000187\",\"time\":\"{time}\",\"request_id\":\"demo-187\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"40a1ba2c5e24882d7ff3889a0e1ac7adda59c0d5da1cff4721bb95b8c09e9731\",\"hash\":\"05b15738176b00be5e219961b5b8ffdb6f600211bdf9e0ffc75320c9737dd4d8\"},{\"id\":\"01KDEM00000000000000000186\",\"time\":\"{time}\",\"request_id\":\"demo-186\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"01f9c8647e0e596f9c400d35d62cf2fbc2772fddbfbc16a512795a3ad9cf852d\",\"hash\":\"40a1ba2c5e24882d7ff3889a0e1ac7adda59c0d5da1cff4721bb95b8c09e9731\"},{\"id\":\"01KDEM00000000000000000185\",\"time\":\"{time}\",\"request_id\":\"demo-185\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"b8e9d7982bd596667ec4b8b85ebf9930ffda643aa2699514e58db4015960b7f0\",\"hash\":\"01f9c8647e0e596f9c400d35d62cf2fbc2772fddbfbc16a512795a3ad9cf852d\"},{\"id\":\"01KDEM00000000000000000184\",\"time\":\"{time}\",\"request_id\":\"demo-184\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"1112b0f3a18069c3c7a5ba273a388b49acb11245882a7f93220658e75e41ebc3\",\"hash\":\"b8e9d7982bd596667ec4b8b85ebf9930ffda643aa2699514e58db4015960b7f0\"},{\"id\":\"01KDEM00000000000000000183\",\"time\":\"{time}\",\"request_id\":\"demo-183\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"a22f2967d724510156d8b83218854c9dfff37e701266f3c911b69a863dbd3c4e\",\"hash\":\"1112b0f3a18069c3c7a5ba273a388b49acb11245882a7f93220658e75e41ebc3\"},{\"id\":\"01KDEM00000000000000000182\",\"time\":\"{time}\",\"request_id\":\"demo-182\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"2fb97f212ceb7b43c1d6605e7b6c8a31bafd8ad210cd281dcf52247c56d035cf\",\"hash\":\"a22f2967d724510156d8b83218854c9dfff37e701266f3c911b69a863dbd3c4e\"},{\"id\":\"01KDEM00000000000000000181\",\"time\":\"{time}\",\"request_id\":\"demo-181\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[\"version\",\"profile\"],\"prev\":\"150b9c26b80300a5f6850623f6fbe75135e6b69a5f7b826f89a95ee35f1adf79\",\"hash\":\"2fb97f212ceb7b43c1d6605e7b6c8a31bafd8ad210cd281dcf52247c56d035cf\"},{\"id\":\"01KDEM00000000000000000180\",\"time\":\"{time}\",\"request_id\":\"demo-180\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6f16214bdb27027eca64b718cee46ff7acf95cf71167f3ad314c1ecda2386604\",\"hash\":\"150b9c26b80300a5f6850623f6fbe75135e6b69a5f7b826f89a95ee35f1adf79\"},{\"id\":\"01KDEM00000000000000000179\",\"time\":\"{time}\",\"request_id\":\"demo-179\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"0e8cffaed6699e910f6ca8d966b0e0beb0a00c911f662f8b5e6a32e03615b5ef\",\"hash\":\"6f16214bdb27027eca64b718cee46ff7acf95cf71167f3ad314c1ecda2386604\"},{\"id\":\"01KDEM00000000000000000178\",\"time\":\"{time}\",\"request_id\":\"demo-178\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"2eddc073a065acdddd11337194da45feba8a7ec934e5cfeb8ee5493840392034\",\"hash\":\"0e8cffaed6699e910f6ca8d966b0e0beb0a00c911f662f8b5e6a32e03615b5ef\"},{\"id\":\"01KDEM00000000000000000177\",\"time\":\"{time}\",\"request_id\":\"demo-177\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8849938bb826047cddef9ad929243b23ea54e1d8fe21f46ed2014ff6e818752f\",\"hash\":\"2eddc073a065acdddd11337194da45feba8a7ec934e5cfeb8ee5493840392034\"},{\"id\":\"01KDEM00000000000000000176\",\"time\":\"{time}\",\"request_id\":\"demo-176\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"96407cb6154c399d116a309e909a47040c2ce0b26f07fe151cf75bd33c9db357\",\"hash\":\"8849938bb826047cddef9ad929243b23ea54e1d8fe21f46ed2014ff6e818752f\"},{\"id\":\"01KDEM00000000000000000175\",\"time\":\"{time}\",\"request_id\":\"demo-175\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"3051c862f3f09f294b22e7289e0204b3548fa866f7ef7a78da74ed0aceee0d64\",\"hash\":\"96407cb6154c399d116a309e909a47040c2ce0b26f07fe151cf75bd33c9db357\"},{\"id\":\"01KDEM00000000000000000174\",\"time\":\"{time}\",\"request_id\":\"demo-174\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"26f59ed93c4abb95218fde7d8e6649d3c6cfaf5f5ff76c6e37c5e3ca3c78d0ae\",\"hash\":\"3051c862f3f09f294b22e7289e0204b3548fa866f7ef7a78da74ed0aceee0d64\"},{\"id\":\"01KDEM00000000000000000173\",\"time\":\"{time}\",\"request_id\":\"demo-173\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"96c6459687a9dd4846cf3f9da44dc9c464efbaa5b3328201dce764df5780f1a5\",\"hash\":\"26f59ed93c4abb95218fde7d8e6649d3c6cfaf5f5ff76c6e37c5e3ca3c78d0ae\"},{\"id\":\"01KDEM00000000000000000172\",\"time\":\"{time}\",\"request_id\":\"demo-172\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"4eb127f1410dfe1e683570f8e627f3fa3c0db9a474225a1816bf4a102895097b\",\"hash\":\"96c6459687a9dd4846cf3f9da44dc9c464efbaa5b3328201dce764df5780f1a5\"},{\"id\":\"01KDEM00000000000000000171\",\"time\":\"{time}\",\"request_id\":\"demo-171\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"a30e6fd709f0c55abbda10d654ead67d369aeb46e326fbc9965a71f1102bff93\",\"hash\":\"4eb127f1410dfe1e683570f8e627f3fa3c0db9a474225a1816bf4a102895097b\"},{\"id\":\"01KDEM00000000000000000170\",\"time\":\"{time}\",\"request_id\":\"demo-170\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"60d4e15850800de3ebb346fd87df104e0c5f67607c5006214fcb6e0ce85f37c9\",\"hash\":\"a30e6fd709f0c55abbda10d654ead67d369aeb46e326fbc9965a71f1102bff93\"},{\"id\":\"01KDEM00000000000000000169\",\"time\":\"{time}\",\"request_id\":\"demo-169\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"cd5cf72534faf3066bdf280036bcba6a7da7f90610c7c39acf67db47c1fd35b5\",\"hash\":\"60d4e15850800de3ebb346fd87df104e0c5f67607c5006214fcb6e0ce85f37c9\"},{\"id\":\"01KDEM00000000000000000168\",\"time\":\"{time}\",\"request_id\":\"demo-168\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c5de7a185200e09d1236f437442ac2a63ca5a15e68dc83ae0157a87530ae443a\",\"hash\":\"cd5cf72534faf3066bdf280036bcba6a7da7f90610c7c39acf67db47c1fd35b5\"},{\"id\":\"01KDEM00000000000000000167\",\"time\":\"{time}\",\"request_id\":\"demo-167\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6b88024306c49f3e31e5893f4d4999f7f8a2ee35d41871d91dcf995c93f32b58\",\"hash\":\"c5de7a185200e09d1236f437442ac2a63ca5a15e68dc83ae0157a87530ae443a\"},{\"id\":\"01KDEM00000000000000000166\",\"time\":\"{time}\",\"request_id\":\"demo-166\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"5984907954753f1938a0b46d1551e00783e230754203f50ac41c416e450c62ec\",\"hash\":\"6b88024306c49f3e31e5893f4d4999f7f8a2ee35d41871d91dcf995c93f32b58\"},{\"id\":\"01KDEM00000000000000000165\",\"time\":\"{time}\",\"request_id\":\"demo-165\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"381ca2664f3342c29e700db20a907fb07d3428a8e879ceade905d26f079a59f9\",\"hash\":\"5984907954753f1938a0b46d1551e00783e230754203f50ac41c416e450c62ec\"},{\"id\":\"01KDEM00000000000000000164\",\"time\":\"{time}\",\"request_id\":\"demo-164\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c7f5d4ecec19d8b0df964088d4f3b82ceea5015fc7629dd1d122489222823e5e\",\"hash\":\"381ca2664f3342c29e700db20a907fb07d3428a8e879ceade905d26f079a59f9\"},{\"id\":\"01KDEM00000000000000000163\",\"time\":\"{time}\",\"request_id\":\"demo-163\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"bd11dcc073cd337e9d1d460ab7f0a616dddd83ec477d558cd65b82bf36cd35ea\",\"hash\":\"c7f5d4ecec19d8b0df964088d4f3b82ceea5015fc7629dd1d122489222823e5e\"},{\"id\":\"01KDEM00000000000000000162\",\"time\":\"{time}\",\"request_id\":\"demo-162\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"aef46b5cc1b564014409badf6c3b05e2e4f5aabf9065899a7249443f3a322de7\",\"hash\":\"bd11dcc073cd337e9d1d460ab7f0a616dddd83ec477d558cd65b82bf36cd35ea\"},{\"id\":\"01KDEM00000000000000000161\",\"time\":\"{time}\",\"request_id\":\"demo-161\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"efbabefc8a286ef8560450aec1af42b4cdf2e7e420d166a970f66548c72848c8\",\"hash\":\"aef46b5cc1b564014409badf6c3b05e2e4f5aabf9065899a7249443f3a322de7\"},{\"id\":\"01KDEM00000000000000000160\",\"time\":\"{time}\",\"request_id\":\"demo-160\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"4e179532f8c79879fb97c19a998695f330a417b015e517d2ecbf7b9871298421\",\"hash\":\"efbabefc8a286ef8560450aec1af42b4cdf2e7e420d166a970f66548c72848c8\"},{\"id\":\"01KDEM00000000000000000159\",\"time\":\"{time}\",\"request_id\":\"demo-159\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"33a362439ad8984179e410ac8e757c8e4666469b3c3630db94b5309668b3dcd1\",\"hash\":\"4e179532f8c79879fb97c19a998695f330a417b015e517d2ecbf7b9871298421\"},{\"id\":\"01KDEM00000000000000000158\",\"time\":\"{time}\",\"request_id\":\"demo-158\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"b7e18902457911c64d70a91f37ecb47313ac5bb79232d329ca9df5b6ccb4b96b\",\"hash\":\"33a362439ad8984179e410ac8e757c8e4666469b3c3630db94b5309668b3dcd1\"},{\"id\":\"01KDEM00000000000000000157\",\"time\":\"{time}\",\"request_id\":\"demo-157\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"4c5ad0bc7f4c0de2ebb47bd2c79a7eef3c7fd04bef2071baac94506e5e54353c\",\"hash\":\"b7e18902457911c64d70a91f37ecb47313ac5bb79232d329ca9df5b6ccb4b96b\"},{\"id\":\"01KDEM00000000000000000156\",\"time\":\"{time}\",\"request_id\":\"demo-156\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"d5b238de63ee234f72fe7f336e04bceb07cc2e805ff7a097570cb8687b6cf749\",\"hash\":\"4c5ad0bc7f4c0de2ebb47bd2c79a7eef3c7fd04bef2071baac94506e5e54353c\"},{\"id\":\"01KDEM00000000000000000155\",\"time\":\"{time}\",\"request_id\":\"demo-155\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"0d8a46d03590f362172620f440a827fda992662637d86408c40abf7035e7c3ee\",\"hash\":\"d5b238de63ee234f72fe7f336e04bceb07cc2e805ff7a097570cb8687b6cf749\"},{\"id\":\"01KDEM00000000000000000154\",\"time\":\"{time}\",\"request_id\":\"demo-154\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"cba083fbdfe7d22faf51536d6a4a001397c2fa20b77950759e1bef1489594201\",\"hash\":\"0d8a46d03590f362172620f440a827fda992662637d86408c40abf7035e7c3ee\"},{\"id\":\"01KDEM00000000000000000153\",\"time\":\"{time}\",\"request_id\":\"demo-153\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6265298393c7944af91f4bc8ec609ce006ba8d52afee265ae5257cae24c5bae1\",\"hash\":\"cba083fbdfe7d22faf51536d6a4a001397c2fa20b77950759e1bef1489594201\"},{\"id\":\"01KDEM00000000000000000152\",\"time\":\"{time}\",\"request_id\":\"demo-152\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"9a7b9f3b800bc0955f2930c0a21a924efdcde3a8c95e6b683f9ab645f9ec6c8e\",\"hash\":\"6265298393c7944af91f4bc8ec609ce006ba8d52afee265ae5257cae24c5bae1\"},{\"id\":\"01KDEM00000000000000000151\",\"time\":\"{time}\",\"request_id\":\"demo-151\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"e58b4f21855bb89a523ce0743282ff2bcd6d3447d2ceea1688b83161d7067612\",\"hash\":\"9a7b9f3b800bc0955f2930c0a21a924efdcde3a8c95e6b683f9ab645f9ec6c8e\"},{\"id\":\"01KDEM00000000000000000150\",\"time\":\"{time}\",\"request_id\":\"demo-150\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5f71538cd21951451c8abe78937c85ef5f3364f597c5882fb276940a642cbcca\",\"hash\":\"e58b4f21855bb89a523ce0743282ff2bcd6d3447d2ceea1688b83161d7067612\"},{\"id\":\"01KDEM00000000000000000149\",\"time\":\"{time}\",\"request_id\":\"demo-149\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8a97356e56dad0a57b451199962132730533c904a51dc13b7b9ef7119bfd148d\",\"hash\":\"5f71538cd21951451c8abe78937c85ef5f3364f597c5882fb276940a642cbcca\"},{\"id\":\"01KDEM00000000000000000148\",\"time\":\"{time}\",\"request_id\":\"demo-148\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"87f6841f1956a46f1d98e4c70e80f4a8585a9802185b1bfc658533e39e0e3036\",\"hash\":\"8a97356e56dad0a57b451199962132730533c904a51dc13b7b9ef7119bfd148d\"},{\"id\":\"01KDEM00000000000000000147\",\"time\":\"{time}\",\"request_id\":\"demo-147\",\"channel\":\"web\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"38aec2f8d648e3635495947c5abf6ee338fbcf7ab43127ae7ecb93da2d0071f2\",\"hash\":\"87f6841f1956a46f1d98e4c70e80f4a8585a9802185b1bfc658533e39e0e3036\"},{\"id\":\"01KDEM00000000000000000146\",\"time\":\"{time}\",\"request_id\":\"demo-146\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"c822a0869a800e0ad1e4d4c2e76d389409fba01898f2a90505d686b1f86e7cde\",\"hash\":\"38aec2f8d648e3635495947c5abf6ee338fbcf7ab43127ae7ecb93da2d0071f2\"},{\"id\":\"01KDEM00000000000000000145\",\"time\":\"{time}\",\"request_id\":\"demo-145\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"512832a822ccf9aaaf76b0d139b8519d468503f0b919bb4e5885fc0405b30ab5\",\"hash\":\"c822a0869a800e0ad1e4d4c2e76d389409fba01898f2a90505d686b1f86e7cde\"},{\"id\":\"01KDEM00000000000000000144\",\"time\":\"{time}\",\"request_id\":\"demo-144\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoadmin\",\"name\":\"demoadmin.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"23ef78d182b526ebbb1767729ea6dba07b00403514d8f529a5ad460893d503fc\",\"hash\":\"512832a822ccf9aaaf76b0d139b8519d468503f0b919bb4e5885fc0405b30ab5\"},{\"id\":\"01KDEM00000000000000000143\",\"time\":\"{time}\",\"request_id\":\"demo-143\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demouser\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demouser\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demouser\",\"name\":\"demouser.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"1e2fa73c503aa32a865414f8da556fe82758c362a015eef281b690007126ae92\",\"hash\":\"23ef78d182b526ebbb1767729ea6dba07b00403514d8f529a5ad460893d503fc\"},{\"id\":\"01KDEM00000000000000000142\",\"time\":\"{time}\",\"request_id\":\"demo-142\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"aa7169ea99854e321577490e0799c66624997a5b80c7e69534ab7b847391e7a8\",\"hash\":\"1e2fa73c503aa32a865414f8da556fe82758c362a015eef281b690007126ae92\"},{\"id\":\"01KDEM00000000000000000141\",\"time\":\"{time}\",\"request_id\":\"demo-141\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"4d1ba9eea0519aa17f0292dfc11a9f090e8e328abcef26ba2086658b4979de71\",\"hash\":\"aa7169ea99854e321577490e0799c66624997a5b80c7e69534ab7b847391e7a8\"},{\"id\":\"01KDEM00000000000000000140\",\"time\":\"{time}\",\"request_id\":\"demo-140\",\"channel\":\"web\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoadmin\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c36759259395f723c1b1761f5b34a63b2d32880808ba80ad09fe248f853d272f\",\"hash\":\"4d1ba9eea0519aa17f0292dfc11a9f090e8e328abcef26ba2086658b4979de71\"}],\"meta\":{\"total\":240,\"limit\":100,\"offset\":0,\"from\":\"{day-30}\",\"to\":\"{day-1}\"}}"
+		},
+		{
+			"step": "a page of them",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}&limit=2&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"01KDEM00000000000000000238\",\"time\":\"{time}\",\"request_id\":\"demo-238\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"62102b31eea59d9f7cde7d3f49e22933bdb45054995fb573915bbf4e859feee2\",\"hash\":\"6a9b4fbf985d449125d3f129f1c633780d5be7f30a114e04aac8da4ff8e48c62\"},{\"id\":\"01KDEM00000000000000000237\",\"time\":\"{time}\",\"request_id\":\"demo-237\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"38e6360e6a8018513ffe9571137dd1fb3598f031020fd481b9dd408ea19c59e5\",\"hash\":\"62102b31eea59d9f7cde7d3f49e22933bdb45054995fb573915bbf4e859feee2\"}],\"meta\":{\"total\":240,\"limit\":2,\"offset\":1,\"from\":\"{day-30}\",\"to\":\"{day-1}\"}}"
+		},
+		{
+			"step": "their results",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}&result=failed&channel=web&limit=3",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":3,\"offset\":0,\"from\":\"{day-30}\",\"to\":\"{day-1}\"}}"
+		},
+		{
+			"step": "a request",
+			"request": "POST /api/v2/notifications/acknowledge",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "its event",
+			"request": "GET /api/v2/audit?action=api.v2.notifications&actor=demoadmin&limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id}\",\"time\":\"{time}\",\"request_id\":\"{request_id}\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoadmin\",\"role\":\"admin\",\"ip\":\"::1\",\"access_key\":\"{access_key}\",\"user_agent_hash\":\"545ea538461003ef\"},\"effective_user\":\"demoadmin\",\"action\":\"api.v2.notifications.acknowledge-all\",\"object\":null,\"result\":\"ok\",\"status\":204,\"fields\":[],\"prev\":\"{prev}\",\"hash\":\"{hash}\"}],\"meta\":{\"total\":\"{total}\",\"limit\":1,\"offset\":0,\"from\":\"{day-6}\",\"to\":\"{day}\"}}"
+		},
+		{
+			"step": "a start after today",
+			"request": "GET /api/v2/audit?from={day+3}&user=contract-nobody",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":100,\"offset\":0,\"from\":\"{day}\",\"to\":\"{day}\"}}"
+		},
+		{
+			"step": "empty days",
+			"request": "GET /api/v2/audit?from=&to=&user=contract-nobody",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":100,\"offset\":0,\"from\":\"{day-6}\",\"to\":\"{day}\"}}"
+		},
+		{
+			"step": "refused: from={day-1}&to={day-2}",
+			"request": "GET /api/v2/audit?from={day-1}&to={day-2}",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"to\":[\"The to field must be a date after or equal to from.\"]}}}"
+		},
+		{
+			"step": "refused: from=2026-02-30",
+			"request": "GET /api/v2/audit?from=2026-02-30",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"from\":[\"The from field must match the format Y-m-d.\"]}}}"
+		},
+		{
+			"step": "refused: from=yesterday",
+			"request": "GET /api/v2/audit?from=yesterday",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"from\":[\"The from field must match the format Y-m-d.\"]}}}"
+		},
+		{
+			"step": "refused: actor=a%20b",
+			"request": "GET /api/v2/audit?actor=a%20b",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"actor\":[\"The actor field format is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: user=-a",
+			"request": "GET /api/v2/audit?user=-a",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: action=Web",
+			"request": "GET /api/v2/audit?action=Web",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"action\":[\"The action field format is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: result=fine",
+			"request": "GET /api/v2/audit?result=fine",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"result\":[\"The selected result is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: channel=ssh",
+			"request": "GET /api/v2/audit?channel=ssh",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"channel\":[\"The selected channel is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: limit=0",
+			"request": "GET /api/v2/audit?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "refused: limit=1001",
+			"request": "GET /api/v2/audit?limit=1001",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must not be greater than 1000.\"]}}}"
+		},
+		{
+			"step": "refused: offset=-1",
+			"request": "GET /api/v2/audit?offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "refused: offset=100000001",
+			"request": "GET /api/v2/audit?offset=100000001",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "42",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must not be greater than 100000000.\"]}}}"
+		},
+		{
+			"step": "refused: user[]=a",
+			"request": "GET /api/v2/audit?user[]=a",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "41",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field must be a string.\",\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "verify finished days",
+			"request": "GET /api/v2/audit/verify?from={day-30}&to={day-1}",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "40",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"ok\":true,\"from\":\"{day-30}\",\"to\":\"{day-1}\",\"count\":240,\"day\":null,\"line\":null,\"reason\":null}}"
+		},
+		{
+			"step": "verify an invalid day",
+			"request": "GET /api/v2/audit/verify?from=x",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "39",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"from\":[\"The from field must match the format Y-m-d.\"]}}}"
+		},
+		{
+			"step": "verify a wrong order",
+			"request": "GET /api/v2/audit/verify?from={day-1}&to={day-2}",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "38",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"to\":[\"The to field must be a date after or equal to from.\"]}}}"
+		},
+		{
+			"step": "finished days",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"01KDEM00000000000000000238\",\"time\":\"{time}\",\"request_id\":\"demo-238\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"62102b31eea59d9f7cde7d3f49e22933bdb45054995fb573915bbf4e859feee2\",\"hash\":\"6a9b4fbf985d449125d3f129f1c633780d5be7f30a114e04aac8da4ff8e48c62\"},{\"id\":\"01KDEM00000000000000000237\",\"time\":\"{time}\",\"request_id\":\"demo-237\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"38e6360e6a8018513ffe9571137dd1fb3598f031020fd481b9dd408ea19c59e5\",\"hash\":\"62102b31eea59d9f7cde7d3f49e22933bdb45054995fb573915bbf4e859feee2\"},{\"id\":\"01KDEM00000000000000000234\",\"time\":\"{time}\",\"request_id\":\"demo-234\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"dc84c63d8d8332f2b802d67accb2de24b05e20e86bc918b25be479e0214a5d9a\",\"hash\":\"93ed1204c3eeb161e43600cf18e614dd73e7dddbf97cecabdd9f01d0613068ba\"},{\"id\":\"01KDEM00000000000000000233\",\"time\":\"{time}\",\"request_id\":\"demo-233\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"d8d2bf3a98add86bccaafee1aea39caee4339890ae7b1549da90beedb3f0b8a5\",\"hash\":\"dc84c63d8d8332f2b802d67accb2de24b05e20e86bc918b25be479e0214a5d9a\"},{\"id\":\"01KDEM00000000000000000230\",\"time\":\"{time}\",\"request_id\":\"demo-230\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"0776f1ce259a93bc5d8f8f3ea4817846ec9c7ec2b9e3acf90d2f051ba403c8cc\",\"hash\":\"22c4b5287dc9ad602a99ea806e269ca0aff87d895bae1cd504b147344eaaeb45\"},{\"id\":\"01KDEM00000000000000000229\",\"time\":\"{time}\",\"request_id\":\"demo-229\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5d586cfe47493887f56f0d3d952275143a9d33d3f58068a3433a6f93f639ff27\",\"hash\":\"0776f1ce259a93bc5d8f8f3ea4817846ec9c7ec2b9e3acf90d2f051ba403c8cc\"},{\"id\":\"01KDEM00000000000000000226\",\"time\":\"{time}\",\"request_id\":\"demo-226\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"9a0d3802193eebf2595d7e53cea4f90ea16fc5160c0c799598e16a3dfcf6c308\",\"hash\":\"8fa6bfc4d2ff67dbc95c488d8da4075b2d41457f52634899ec44a45bf026d4ce\"},{\"id\":\"01KDEM00000000000000000225\",\"time\":\"{time}\",\"request_id\":\"demo-225\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"e4704c1d24c739789924f9bf1d0ca6805b8ff865054b653e62e2882d2e26b93b\",\"hash\":\"9a0d3802193eebf2595d7e53cea4f90ea16fc5160c0c799598e16a3dfcf6c308\"},{\"id\":\"01KDEM00000000000000000222\",\"time\":\"{time}\",\"request_id\":\"demo-222\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5ef58783b5c3403f37aa490883532773d1a735a897a2905caccd2307368fc15c\",\"hash\":\"992bae242cc3bf32d3d8f95972a174b7772556790380769d9e56dd2854761b84\"},{\"id\":\"01KDEM00000000000000000221\",\"time\":\"{time}\",\"request_id\":\"demo-221\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"5c2e15d6468a90e5fc7e900e60394be3b6e408e23af3e55dece3e592978dd237\",\"hash\":\"5ef58783b5c3403f37aa490883532773d1a735a897a2905caccd2307368fc15c\"},{\"id\":\"01KDEM00000000000000000218\",\"time\":\"{time}\",\"request_id\":\"demo-218\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8c3112de53a20a8950b1ea1ee5027179d9084b945c17a317b9cb34d332fc5208\",\"hash\":\"1b372859e062e479befba0423e8bc2cb5be64f786bca59e4dc2062b779739bed\"},{\"id\":\"01KDEM00000000000000000217\",\"time\":\"{time}\",\"request_id\":\"demo-217\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c83795e695bbaf7cafceb29caf70afbc379006b5f0708b6906f389cf081d700a\",\"hash\":\"8c3112de53a20a8950b1ea1ee5027179d9084b945c17a317b9cb34d332fc5208\"},{\"id\":\"01KDEM00000000000000000214\",\"time\":\"{time}\",\"request_id\":\"demo-214\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"03c7fc98ad39a45250ea7518e640ba0b8225093511995f9efe5810fd13e1494c\",\"hash\":\"d17237a22caa03df028a104294d6d298ff64841dc386d901f1b81a6efc9523ce\"},{\"id\":\"01KDEM00000000000000000213\",\"time\":\"{time}\",\"request_id\":\"demo-213\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"7ede9bb77a28018f3697b0778faf66eaef7b778f91a2d6c44d502fd84626a13a\",\"hash\":\"03c7fc98ad39a45250ea7518e640ba0b8225093511995f9efe5810fd13e1494c\"},{\"id\":\"01KDEM00000000000000000210\",\"time\":\"{time}\",\"request_id\":\"demo-210\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c31905c03a54868c5302c8bccf90b95e3e1f638dabf68f309181720eccc7f71a\",\"hash\":\"c0e7d26f3d4c3297e7aa82bb9b65a92a0031e6cb31e2cf713cde1735a0c11485\"},{\"id\":\"01KDEM00000000000000000209\",\"time\":\"{time}\",\"request_id\":\"demo-209\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"402899574d6a9584a4d385611a314eb462964d1d5e29d3116fb48ff86f60ed6a\",\"hash\":\"c31905c03a54868c5302c8bccf90b95e3e1f638dabf68f309181720eccc7f71a\"},{\"id\":\"01KDEM00000000000000000206\",\"time\":\"{time}\",\"request_id\":\"demo-206\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"0c79ebf64804658d4a32319bb33dc5f95910e7da9e15f0b59909a917265fd310\",\"hash\":\"6f25da4489ea65dfdedd627e31c78b80250e18aa720e166359e2a36bfd4526ec\"},{\"id\":\"01KDEM00000000000000000205\",\"time\":\"{time}\",\"request_id\":\"demo-205\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"23e257e2d44e12432a563ede50e501e3d83b3b8f33b7fc812b13a753deb73a33\",\"hash\":\"0c79ebf64804658d4a32319bb33dc5f95910e7da9e15f0b59909a917265fd310\"},{\"id\":\"01KDEM00000000000000000202\",\"time\":\"{time}\",\"request_id\":\"demo-202\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"64ac25701530f64cf819fc75925b27b20ca8f86f3232b8e8db62d47a1df7667c\",\"hash\":\"1c51d56923500fb12ad3ff1711bade923bdfb4632e25f0e0edc5ece54b0c92db\"},{\"id\":\"01KDEM00000000000000000201\",\"time\":\"{time}\",\"request_id\":\"demo-201\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"2eef2e2e2b3c3716448d521fe7636e79f865d5bc75207e6d1928bb8d9e838a15\",\"hash\":\"64ac25701530f64cf819fc75925b27b20ca8f86f3232b8e8db62d47a1df7667c\"},{\"id\":\"01KDEM00000000000000000198\",\"time\":\"{time}\",\"request_id\":\"demo-198\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"e2847b99e014912e84529cf74e5022700bb65274d00f3b934485cd817a3ca5c7\",\"hash\":\"0073a1baeda5661ee796c22ac7e3bbb1f47dc676acce0a0976f2c42f1f012baa\"},{\"id\":\"01KDEM00000000000000000197\",\"time\":\"{time}\",\"request_id\":\"demo-197\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"3558e2f9d3c0335cbce0fccabb365453205c807fb12227a937647c7a3a90fa72\",\"hash\":\"e2847b99e014912e84529cf74e5022700bb65274d00f3b934485cd817a3ca5c7\"},{\"id\":\"01KDEM00000000000000000194\",\"time\":\"{time}\",\"request_id\":\"demo-194\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5154517cd7d0eefdc2ba9c056f3a716f2139cec9a129a4f3ce357a07f426101f\",\"hash\":\"51d51b416c5ff1e2a7084ed22755992ab2670568bb902f0a7cd339ed64010c20\"},{\"id\":\"01KDEM00000000000000000193\",\"time\":\"{time}\",\"request_id\":\"demo-193\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"a458d2e714b21dada573f54d3b238ccb02a8ee47db98d46576a7b60ec48548fe\",\"hash\":\"5154517cd7d0eefdc2ba9c056f3a716f2139cec9a129a4f3ce357a07f426101f\"},{\"id\":\"01KDEM00000000000000000190\",\"time\":\"{time}\",\"request_id\":\"demo-190\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c492761a60a9bf84cd11e3085788fd11a43d1b1387586ba8f5e9cd3c58312ce9\",\"hash\":\"b43dba7207a9779b82c594906103b47de2a3097754706b0ebd36e4306a16d7d3\"},{\"id\":\"01KDEM00000000000000000189\",\"time\":\"{time}\",\"request_id\":\"demo-189\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"2963859d8496334db804e5ba51394a5f6f82b9b656d8e24ffa16b80b85492eb1\",\"hash\":\"c492761a60a9bf84cd11e3085788fd11a43d1b1387586ba8f5e9cd3c58312ce9\"},{\"id\":\"01KDEM00000000000000000186\",\"time\":\"{time}\",\"request_id\":\"demo-186\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"01f9c8647e0e596f9c400d35d62cf2fbc2772fddbfbc16a512795a3ad9cf852d\",\"hash\":\"40a1ba2c5e24882d7ff3889a0e1ac7adda59c0d5da1cff4721bb95b8c09e9731\"},{\"id\":\"01KDEM00000000000000000185\",\"time\":\"{time}\",\"request_id\":\"demo-185\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"b8e9d7982bd596667ec4b8b85ebf9930ffda643aa2699514e58db4015960b7f0\",\"hash\":\"01f9c8647e0e596f9c400d35d62cf2fbc2772fddbfbc16a512795a3ad9cf852d\"},{\"id\":\"01KDEM00000000000000000182\",\"time\":\"{time}\",\"request_id\":\"demo-182\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"2fb97f212ceb7b43c1d6605e7b6c8a31bafd8ad210cd281dcf52247c56d035cf\",\"hash\":\"a22f2967d724510156d8b83218854c9dfff37e701266f3c911b69a863dbd3c4e\"},{\"id\":\"01KDEM00000000000000000181\",\"time\":\"{time}\",\"request_id\":\"demo-181\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[\"version\",\"profile\"],\"prev\":\"150b9c26b80300a5f6850623f6fbe75135e6b69a5f7b826f89a95ee35f1adf79\",\"hash\":\"2fb97f212ceb7b43c1d6605e7b6c8a31bafd8ad210cd281dcf52247c56d035cf\"},{\"id\":\"01KDEM00000000000000000178\",\"time\":\"{time}\",\"request_id\":\"demo-178\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"2eddc073a065acdddd11337194da45feba8a7ec934e5cfeb8ee5493840392034\",\"hash\":\"0e8cffaed6699e910f6ca8d966b0e0beb0a00c911f662f8b5e6a32e03615b5ef\"},{\"id\":\"01KDEM00000000000000000177\",\"time\":\"{time}\",\"request_id\":\"demo-177\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8849938bb826047cddef9ad929243b23ea54e1d8fe21f46ed2014ff6e818752f\",\"hash\":\"2eddc073a065acdddd11337194da45feba8a7ec934e5cfeb8ee5493840392034\"},{\"id\":\"01KDEM00000000000000000174\",\"time\":\"{time}\",\"request_id\":\"demo-174\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"26f59ed93c4abb95218fde7d8e6649d3c6cfaf5f5ff76c6e37c5e3ca3c78d0ae\",\"hash\":\"3051c862f3f09f294b22e7289e0204b3548fa866f7ef7a78da74ed0aceee0d64\"},{\"id\":\"01KDEM00000000000000000173\",\"time\":\"{time}\",\"request_id\":\"demo-173\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"96c6459687a9dd4846cf3f9da44dc9c464efbaa5b3328201dce764df5780f1a5\",\"hash\":\"26f59ed93c4abb95218fde7d8e6649d3c6cfaf5f5ff76c6e37c5e3ca3c78d0ae\"},{\"id\":\"01KDEM00000000000000000170\",\"time\":\"{time}\",\"request_id\":\"demo-170\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"60d4e15850800de3ebb346fd87df104e0c5f67607c5006214fcb6e0ce85f37c9\",\"hash\":\"a30e6fd709f0c55abbda10d654ead67d369aeb46e326fbc9965a71f1102bff93\"},{\"id\":\"01KDEM00000000000000000169\",\"time\":\"{time}\",\"request_id\":\"demo-169\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"cd5cf72534faf3066bdf280036bcba6a7da7f90610c7c39acf67db47c1fd35b5\",\"hash\":\"60d4e15850800de3ebb346fd87df104e0c5f67607c5006214fcb6e0ce85f37c9\"},{\"id\":\"01KDEM00000000000000000166\",\"time\":\"{time}\",\"request_id\":\"demo-166\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"5984907954753f1938a0b46d1551e00783e230754203f50ac41c416e450c62ec\",\"hash\":\"6b88024306c49f3e31e5893f4d4999f7f8a2ee35d41871d91dcf995c93f32b58\"},{\"id\":\"01KDEM00000000000000000165\",\"time\":\"{time}\",\"request_id\":\"demo-165\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"381ca2664f3342c29e700db20a907fb07d3428a8e879ceade905d26f079a59f9\",\"hash\":\"5984907954753f1938a0b46d1551e00783e230754203f50ac41c416e450c62ec\"},{\"id\":\"01KDEM00000000000000000162\",\"time\":\"{time}\",\"request_id\":\"demo-162\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"aef46b5cc1b564014409badf6c3b05e2e4f5aabf9065899a7249443f3a322de7\",\"hash\":\"bd11dcc073cd337e9d1d460ab7f0a616dddd83ec477d558cd65b82bf36cd35ea\"},{\"id\":\"01KDEM00000000000000000161\",\"time\":\"{time}\",\"request_id\":\"demo-161\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"efbabefc8a286ef8560450aec1af42b4cdf2e7e420d166a970f66548c72848c8\",\"hash\":\"aef46b5cc1b564014409badf6c3b05e2e4f5aabf9065899a7249443f3a322de7\"},{\"id\":\"01KDEM00000000000000000158\",\"time\":\"{time}\",\"request_id\":\"demo-158\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"b7e18902457911c64d70a91f37ecb47313ac5bb79232d329ca9df5b6ccb4b96b\",\"hash\":\"33a362439ad8984179e410ac8e757c8e4666469b3c3630db94b5309668b3dcd1\"},{\"id\":\"01KDEM00000000000000000157\",\"time\":\"{time}\",\"request_id\":\"demo-157\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"4c5ad0bc7f4c0de2ebb47bd2c79a7eef3c7fd04bef2071baac94506e5e54353c\",\"hash\":\"b7e18902457911c64d70a91f37ecb47313ac5bb79232d329ca9df5b6ccb4b96b\"},{\"id\":\"01KDEM00000000000000000154\",\"time\":\"{time}\",\"request_id\":\"demo-154\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"cba083fbdfe7d22faf51536d6a4a001397c2fa20b77950759e1bef1489594201\",\"hash\":\"0d8a46d03590f362172620f440a827fda992662637d86408c40abf7035e7c3ee\"},{\"id\":\"01KDEM00000000000000000153\",\"time\":\"{time}\",\"request_id\":\"demo-153\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6265298393c7944af91f4bc8ec609ce006ba8d52afee265ae5257cae24c5bae1\",\"hash\":\"cba083fbdfe7d22faf51536d6a4a001397c2fa20b77950759e1bef1489594201\"},{\"id\":\"01KDEM00000000000000000150\",\"time\":\"{time}\",\"request_id\":\"demo-150\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5f71538cd21951451c8abe78937c85ef5f3364f597c5882fb276940a642cbcca\",\"hash\":\"e58b4f21855bb89a523ce0743282ff2bcd6d3447d2ceea1688b83161d7067612\"},{\"id\":\"01KDEM00000000000000000149\",\"time\":\"{time}\",\"request_id\":\"demo-149\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"8a97356e56dad0a57b451199962132730533c904a51dc13b7b9ef7119bfd148d\",\"hash\":\"5f71538cd21951451c8abe78937c85ef5f3364f597c5882fb276940a642cbcca\"},{\"id\":\"01KDEM00000000000000000146\",\"time\":\"{time}\",\"request_id\":\"demo-146\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"c822a0869a800e0ad1e4d4c2e76d389409fba01898f2a90505d686b1f86e7cde\",\"hash\":\"38aec2f8d648e3635495947c5abf6ee338fbcf7ab43127ae7ecb93da2d0071f2\"},{\"id\":\"01KDEM00000000000000000145\",\"time\":\"{time}\",\"request_id\":\"demo-145\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"512832a822ccf9aaaf76b0d139b8519d468503f0b919bb4e5885fc0405b30ab5\",\"hash\":\"c822a0869a800e0ad1e4d4c2e76d389409fba01898f2a90505d686b1f86e7cde\"},{\"id\":\"01KDEM00000000000000000142\",\"time\":\"{time}\",\"request_id\":\"demo-142\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"aa7169ea99854e321577490e0799c66624997a5b80c7e69534ab7b847391e7a8\",\"hash\":\"1e2fa73c503aa32a865414f8da556fe82758c362a015eef281b690007126ae92\"},{\"id\":\"01KDEM00000000000000000141\",\"time\":\"{time}\",\"request_id\":\"demo-141\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"4d1ba9eea0519aa17f0292dfc11a9f090e8e328abcef26ba2086658b4979de71\",\"hash\":\"aa7169ea99854e321577490e0799c66624997a5b80c7e69534ab7b847391e7a8\"},{\"id\":\"01KDEM00000000000000000138\",\"time\":\"{time}\",\"request_id\":\"demo-138\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"35fe216169f718a1c71d17c3892675cd55c167e857002c1a665778c6bbf56912\",\"hash\":\"41547104500ba6645be6f9870b58cd150af34ab01d813e854da0ac0b6beb8cdd\"},{\"id\":\"01KDEM00000000000000000137\",\"time\":\"{time}\",\"request_id\":\"demo-137\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"ac37af7fb4cc2ab1697c604bd255d0633131e1c32df44203da441b3dc7c330e2\",\"hash\":\"35fe216169f718a1c71d17c3892675cd55c167e857002c1a665778c6bbf56912\"},{\"id\":\"01KDEM00000000000000000134\",\"time\":\"{time}\",\"request_id\":\"demo-134\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"6442141799968909e512ea9c395b000f69ea5a26cfbc4a416b0f439ab4054785\",\"hash\":\"d3d0d4afabc7650fb4ec3646c01a602f2f44f445d6336ca7bea09965bd669efc\"},{\"id\":\"01KDEM00000000000000000133\",\"time\":\"{time}\",\"request_id\":\"demo-133\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"d414da9c9322f34f74f14ff0bcb2f4fe1bc57e2ac6e545d50cd483910950062a\",\"hash\":\"6442141799968909e512ea9c395b000f69ea5a26cfbc4a416b0f439ab4054785\"},{\"id\":\"01KDEM00000000000000000130\",\"time\":\"{time}\",\"request_id\":\"demo-130\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"65032ae725dae69d75041bcfc00e1d0f0f60a4ed1d5a707d724769fa6f86ab47\",\"hash\":\"25281273eb8bf78d09a7b1561df210be4fd008c944c5422868e07cd32a74845b\"},{\"id\":\"01KDEM00000000000000000129\",\"time\":\"{time}\",\"request_id\":\"demo-129\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"b7e79210b737aa746c51006af154a39c8ed762c6d2bcb9bc30acaea453a5323d\",\"hash\":\"65032ae725dae69d75041bcfc00e1d0f0f60a4ed1d5a707d724769fa6f86ab47\"},{\"id\":\"01KDEM00000000000000000126\",\"time\":\"{time}\",\"request_id\":\"demo-126\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[\"version\",\"profile\"],\"prev\":\"e5da913a6196488be901754abbaed5fab88bd04a89431dfb6e7a2468ebda346d\",\"hash\":\"b04196a8bcd490978bbefc2d702e63f1f6dfc23634c3e91331c1f6ee631d81b6\"},{\"id\":\"01KDEM00000000000000000125\",\"time\":\"{time}\",\"request_id\":\"demo-125\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"130c20cf18b9d745839447ff05670bd4d3290452876fce8b03c03d5c55ea1cdc\",\"hash\":\"e5da913a6196488be901754abbaed5fab88bd04a89431dfb6e7a2468ebda346d\"},{\"id\":\"01KDEM00000000000000000122\",\"time\":\"{time}\",\"request_id\":\"demo-122\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"92f72e13d7be3dd04d092daf931bfb937ba73ab96fd6415f025bdf8fc4c38c0e\",\"hash\":\"460ef0d512f5dafe15fdda6598f57386e77170e76c85d7845114b7ed164514f1\"},{\"id\":\"01KDEM00000000000000000121\",\"time\":\"{time}\",\"request_id\":\"demo-121\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"81514e354a16b9945115219bd4782af8aa06ee662b1303d9ff0e11e4012217b8\",\"hash\":\"92f72e13d7be3dd04d092daf931bfb937ba73ab96fd6415f025bdf8fc4c38c0e\"},{\"id\":\"01KDEM00000000000000000118\",\"time\":\"{time}\",\"request_id\":\"demo-118\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"30d0f7b15dd612c63a25351d1a823889983a55eb2aeea0482ee0394f0fcd4fee\",\"hash\":\"a8fb49058fab08dbcbd96de1db81c22c253825f855cf192f2256bf383a933c80\"},{\"id\":\"01KDEM00000000000000000117\",\"time\":\"{time}\",\"request_id\":\"demo-117\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"7a0f0a8799e3acec1fdf7c4faf6179e74aa32e164d2e79d87f2fc4d959a33b10\",\"hash\":\"30d0f7b15dd612c63a25351d1a823889983a55eb2aeea0482ee0394f0fcd4fee\"},{\"id\":\"01KDEM00000000000000000114\",\"time\":\"{time}\",\"request_id\":\"demo-114\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"b2b2d7ca325be7c7a47aa66d224d5eb0f1922433d455159c12d9e2d402abba26\",\"hash\":\"af3f3be4463b8b2907eff57c176a14b41727a16db6b146c04ddf3c4a12724552\"},{\"id\":\"01KDEM00000000000000000113\",\"time\":\"{time}\",\"request_id\":\"demo-113\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"31322c4c449b7f3006f6c1ebe99f32ad4aa133afd8402f7abeda716678ad4324\",\"hash\":\"b2b2d7ca325be7c7a47aa66d224d5eb0f1922433d455159c12d9e2d402abba26\"},{\"id\":\"01KDEM00000000000000000110\",\"time\":\"{time}\",\"request_id\":\"demo-110\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"a2e4bdb83d998dc4ddd42916218716f813bdc8985e14587097c1c2face582fb7\",\"hash\":\"ab339f3641e6186b132e36c5c6c464fa42d71eb3591d4f551f3bad3f2be71ffb\"},{\"id\":\"01KDEM00000000000000000109\",\"time\":\"{time}\",\"request_id\":\"demo-109\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"620a0dc4529b3203bc7669e675703c354a1fbae3124a4dc3d44c6f664478e757\",\"hash\":\"a2e4bdb83d998dc4ddd42916218716f813bdc8985e14587097c1c2face582fb7\"},{\"id\":\"01KDEM00000000000000000106\",\"time\":\"{time}\",\"request_id\":\"demo-106\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"3d227422c4e450a073017d9e7d320b5fd99eb49b587dc7c97c9908f7cc076272\",\"hash\":\"631a6ed290604243004dc1291857a3c38c7f3b613b159b54f8ffdd5c285859c5\"},{\"id\":\"01KDEM00000000000000000105\",\"time\":\"{time}\",\"request_id\":\"demo-105\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"76bc2cc8555cbca41fbcd46651e7a69efaad27b6cee8d5fba5412c7a8422d6b9\",\"hash\":\"3d227422c4e450a073017d9e7d320b5fd99eb49b587dc7c97c9908f7cc076272\"},{\"id\":\"01KDEM00000000000000000102\",\"time\":\"{time}\",\"request_id\":\"demo-102\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"45c7d4a31ebd8b07d2c0354e99dc523a38a9a24fae7864ae23b24a1f32551b14\",\"hash\":\"567c18ee5cb3a8dadcfec8c463810c82c41ed57227215ba25a1a3879ffd317a8\"},{\"id\":\"01KDEM00000000000000000101\",\"time\":\"{time}\",\"request_id\":\"demo-101\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"897cae0e539647c03891620d4926e21871869fc1f95cc3c3d77e7c83b525957d\",\"hash\":\"45c7d4a31ebd8b07d2c0354e99dc523a38a9a24fae7864ae23b24a1f32551b14\"},{\"id\":\"01KDEM00000000000000000098\",\"time\":\"{time}\",\"request_id\":\"demo-98\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"382d3597366f6ff639c204cc8504fe71bf76a802c10bc8b50c0ed66c7dbc6138\",\"hash\":\"b384627de2a48770bba19eb1b826b19a4a9149bc2cc1f1a9bf43122c5cf1b59a\"},{\"id\":\"01KDEM00000000000000000097\",\"time\":\"{time}\",\"request_id\":\"demo-97\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"687bb8e4bf7a599862bce0b6c1e931546e37c9c4855fda5a25a86ddb7f9367ca\",\"hash\":\"382d3597366f6ff639c204cc8504fe71bf76a802c10bc8b50c0ed66c7dbc6138\"},{\"id\":\"01KDEM00000000000000000094\",\"time\":\"{time}\",\"request_id\":\"demo-94\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"3621b4bb67ccf905c6da19e5465fac2851c40f3c7fc10aea714d0fae3572f72e\",\"hash\":\"c80b25b2812b596da5a9ab9686abf6c35bafe5e1d368af73f98fb69ebc21d89a\"},{\"id\":\"01KDEM00000000000000000093\",\"time\":\"{time}\",\"request_id\":\"demo-93\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"9f993082856a97216f220909beb184af918cfab514aa627ead270d2030bc7416\",\"hash\":\"3621b4bb67ccf905c6da19e5465fac2851c40f3c7fc10aea714d0fae3572f72e\"},{\"id\":\"01KDEM00000000000000000090\",\"time\":\"{time}\",\"request_id\":\"demo-90\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"33e18ed4566dd3cc5aff7e16afefea387ba9b688a15559122f0e124cbd0d3be4\",\"hash\":\"6c60115087441e4dde51c80306c6667a7ad72fc1e12a31044e62eb99d9b26ebd\"},{\"id\":\"01KDEM00000000000000000089\",\"time\":\"{time}\",\"request_id\":\"demo-89\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"fe340db7079ceae3c834b1a675f712c757ca9bae76c52f8a61ebfd6be5dd0593\",\"hash\":\"33e18ed4566dd3cc5aff7e16afefea387ba9b688a15559122f0e124cbd0d3be4\"},{\"id\":\"01KDEM00000000000000000086\",\"time\":\"{time}\",\"request_id\":\"demo-86\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"d0a335a9307ca14b4327ab56dc1da211c04983884a305cf6c9177584e615e7ca\",\"hash\":\"8070adbd9ebfe6d3abc3f211bd662f9b17d6c228760551f379e6d1f24792e29b\"},{\"id\":\"01KDEM00000000000000000085\",\"time\":\"{time}\",\"request_id\":\"demo-85\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"e1412b6d88a3666f54f1a5533eecf69514f612438417311b3158a816ab0b0fcf\",\"hash\":\"d0a335a9307ca14b4327ab56dc1da211c04983884a305cf6c9177584e615e7ca\"},{\"id\":\"01KDEM00000000000000000082\",\"time\":\"{time}\",\"request_id\":\"demo-82\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"79626159742336a63b2d7de61c0f95c268d38410843f934fae4359eb1a1379e5\",\"hash\":\"873387587fc34f4b3affbc7502128bf4890fb6bebe96aced47a165df801712b1\"},{\"id\":\"01KDEM00000000000000000081\",\"time\":\"{time}\",\"request_id\":\"demo-81\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"25d53dcaa8769fb6bf2b20cb82ff0c77d4bd65811df8b496d8a2c865d09a36f6\",\"hash\":\"79626159742336a63b2d7de61c0f95c268d38410843f934fae4359eb1a1379e5\"},{\"id\":\"01KDEM00000000000000000078\",\"time\":\"{time}\",\"request_id\":\"demo-78\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"a965c673b1883064cf8d455e8c8684f88615ee0224136d77d44b11c85908c975\",\"hash\":\"58963dbac938c620f9471b615cc43505567a71547fc63fd0302c2f31a31c805c\"},{\"id\":\"01KDEM00000000000000000077\",\"time\":\"{time}\",\"request_id\":\"demo-77\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"c5e9501d90a6dd5d4f86af37f6e8e349d9347691f0677d80aa174e9f356b3a59\",\"hash\":\"a965c673b1883064cf8d455e8c8684f88615ee0224136d77d44b11c85908c975\"},{\"id\":\"01KDEM00000000000000000074\",\"time\":\"{time}\",\"request_id\":\"demo-74\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"0377204b4b61c2fde5bb1cbf5185d7097f38f8d20b6b9505289c0ee3067ea667\",\"hash\":\"3252969eb816bf8e2b62f0ea87533f292b0b20e7ab3dcf80b78e8d3482b5cdee\"},{\"id\":\"01KDEM00000000000000000073\",\"time\":\"{time}\",\"request_id\":\"demo-73\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"622fe9c65c7f97953615a47d0c9b9f4b3d3c379d9dcc52254949858bf01a29a4\",\"hash\":\"0377204b4b61c2fde5bb1cbf5185d7097f38f8d20b6b9505289c0ee3067ea667\"},{\"id\":\"01KDEM00000000000000000070\",\"time\":\"{time}\",\"request_id\":\"demo-70\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"15c2f1fabd0b706eb76534bc856968a0de07be407433a411886e3123d5e8c251\",\"hash\":\"9b0ae99dd487c0ac47eb16f0aca844ff5c4d96a884ff766541139921b78a0593\"},{\"id\":\"01KDEM00000000000000000069\",\"time\":\"{time}\",\"request_id\":\"demo-69\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"5ce0f333fb445f72ccf48114ce9dc7730caa58923bcba5860d3df861803ff664\",\"hash\":\"15c2f1fabd0b706eb76534bc856968a0de07be407433a411886e3123d5e8c251\"},{\"id\":\"01KDEM00000000000000000066\",\"time\":\"{time}\",\"request_id\":\"demo-66\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"65218ae7314dcfdb73b7798cf25cb4aedadd37561c142ade0a0a01e05ef77857\",\"hash\":\"0ebd3828a5efdd5c5ea201c6aa8e88247d33c592329127f5653f4a747bd61c4b\"},{\"id\":\"01KDEM00000000000000000065\",\"time\":\"{time}\",\"request_id\":\"demo-65\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"647d869c1aa1efbd3bc77bd4ca833eefe78c0dc54f81a5b707c3d865c581aca4\",\"hash\":\"65218ae7314dcfdb73b7798cf25cb4aedadd37561c142ade0a0a01e05ef77857\"},{\"id\":\"01KDEM00000000000000000062\",\"time\":\"{time}\",\"request_id\":\"demo-62\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"42d6876254a37f2a01fbaab88a0a042502e5370cd99550f9213ebf5872ce3d30\",\"hash\":\"b4a6d62b9ba03c64ec3eb75baac575504806ccaccc0f28bfa0886c4064b7c8c9\"},{\"id\":\"01KDEM00000000000000000061\",\"time\":\"{time}\",\"request_id\":\"demo-61\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"c9dc6c450d48d59deeb1a4b64292655b65f0f685eefc9d57791fdf0708d2a884\",\"hash\":\"42d6876254a37f2a01fbaab88a0a042502e5370cd99550f9213ebf5872ce3d30\"},{\"id\":\"01KDEM00000000000000000058\",\"time\":\"{time}\",\"request_id\":\"demo-58\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"bd91c4e847187b275c6c9bcde87fbeaf3335486527c7e28a91bd0802e90ebaf9\",\"hash\":\"553b944b4821389e40384a13bd07ddde4d1f13381173a665f333894c312e4084\"},{\"id\":\"01KDEM00000000000000000057\",\"time\":\"{time}\",\"request_id\":\"demo-57\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"7056e7d5811cd09b580e07ef56a1e0b32c66c3b52e3f41dea9a6b927f4d34605\",\"hash\":\"bd91c4e847187b275c6c9bcde87fbeaf3335486527c7e28a91bd0802e90ebaf9\"},{\"id\":\"01KDEM00000000000000000054\",\"time\":\"{time}\",\"request_id\":\"demo-54\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"0564a268d23d4412143c6e9ff712f952ce0c88fbed8409d0f95659d299033082\",\"hash\":\"3bae8267ead7c346c7a89010e5e65d291445c4bc2f934f97d6eb8d502538f454\"},{\"id\":\"01KDEM00000000000000000053\",\"time\":\"{time}\",\"request_id\":\"demo-53\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"cron.delete\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"76f1720741f1352e30c448539830b84d2b8b3edb0c47f088eca71b81a2228868\",\"hash\":\"0564a268d23d4412143c6e9ff712f952ce0c88fbed8409d0f95659d299033082\"},{\"id\":\"01KDEM00000000000000000050\",\"time\":\"{time}\",\"request_id\":\"demo-50\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"665d215adacd49d70401860d3b9a1c99edb1cab19edcc6f5c5b8534a8183d2e6\",\"hash\":\"d847f478a60204b409aa7c009fe2a3565e6a6e2f9395648ddf85e80be5502e23\"},{\"id\":\"01KDEM00000000000000000049\",\"time\":\"{time}\",\"request_id\":\"demo-49\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"denied\",\"status\":403,\"fields\":[],\"prev\":\"5b2150e9affd1fc43228dcb6095fd866e5e359401ec907c333673c340eb984b5\",\"hash\":\"665d215adacd49d70401860d3b9a1c99edb1cab19edcc6f5c5b8534a8183d2e6\"},{\"id\":\"01KDEM00000000000000000046\",\"time\":\"{time}\",\"request_id\":\"demo-46\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"1841c8741fd35d77443981861538f798a44bf12e8e9b226a18600aecd2faa674\",\"hash\":\"b334a46f5df1943c075a5d4278c1f82f0d9d2456d35b8360ebf02e778d866893\"},{\"id\":\"01KDEM00000000000000000045\",\"time\":\"{time}\",\"request_id\":\"demo-45\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"auth.login\",\"object\":null,\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"13e4624d67d6242b7a9006a2eb8ede9e8efe1975f355079cbddbc319593af561\",\"hash\":\"1841c8741fd35d77443981861538f798a44bf12e8e9b226a18600aecd2faa674\"},{\"id\":\"01KDEM00000000000000000042\",\"time\":\"{time}\",\"request_id\":\"demo-42\",\"channel\":\"web\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"4e003c3e544d98711f97ddbbf3873733dfc40a147a7709b7744a327bc9e9f7b8\",\"hash\":\"3b5289c8c2d2c77662a588dbd06ff8b4781f56dcd4aefc8405f4ced8850a3178\"},{\"id\":\"01KDEM00000000000000000041\",\"time\":\"{time}\",\"request_id\":\"demo-41\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"web.update\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[\"version\",\"profile\"],\"prev\":\"308ef7af10f573ee6ee1c7d3f3416bc3853f03ebbc95d6af11169683b326ce14\",\"hash\":\"4e003c3e544d98711f97ddbbf3873733dfc40a147a7709b7744a327bc9e9f7b8\"}],\"meta\":{\"total\":120,\"limit\":100,\"offset\":0,\"from\":\"{day-30}\",\"to\":\"{day-1}\"}}"
+		},
+		{
+			"step": "a page of them",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}&limit=2&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"01KDEM00000000000000000237\",\"time\":\"{time}\",\"request_id\":\"demo-237\",\"channel\":\"web\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"demoreseller\",\"action\":\"db.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"demoreseller\",\"name\":\"demoreseller.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"38e6360e6a8018513ffe9571137dd1fb3598f031020fd481b9dd408ea19c59e5\",\"hash\":\"62102b31eea59d9f7cde7d3f49e22933bdb45054995fb573915bbf4e859feee2\"},{\"id\":\"01KDEM00000000000000000234\",\"time\":\"{time}\",\"request_id\":\"demo-234\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"democustomer\",\"role\":\"user\",\"ip\":\"203.0.113.7\",\"access_key\":null,\"user_agent_hash\":\"0123456789abcdef\"},\"effective_user\":\"democustomer\",\"action\":\"dns.record.create\",\"object\":{\"type\":\"web_domain\",\"user\":\"democustomer\",\"name\":\"democustomer.demo.test\"},\"result\":\"ok\",\"status\":302,\"fields\":[],\"prev\":\"dc84c63d8d8332f2b802d67accb2de24b05e20e86bc918b25be479e0214a5d9a\",\"hash\":\"93ed1204c3eeb161e43600cf18e614dd73e7dddbf97cecabdd9f01d0613068ba\"}],\"meta\":{\"total\":120,\"limit\":2,\"offset\":1,\"from\":\"{day-30}\",\"to\":\"{day-1}\"}}"
+		},
+		{
+			"step": "their results",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}&result=failed&channel=web&limit=3",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":3,\"offset\":0,\"from\":\"{day-30}\",\"to\":\"{day-1}\"}}"
+		},
+		{
+			"step": "a request",
+			"request": "POST /api/v2/notifications/acknowledge",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "its event",
+			"request": "GET /api/v2/audit?action=api.v2.notifications&actor=demoreseller&limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id}\",\"time\":\"{time}\",\"request_id\":\"{request_id}\",\"channel\":\"api_v2\",\"actor\":{\"user\":\"demoreseller\",\"role\":\"reseller\",\"ip\":\"::1\",\"access_key\":\"{access_key}\",\"user_agent_hash\":\"545ea538461003ef\"},\"effective_user\":\"demoreseller\",\"action\":\"api.v2.notifications.acknowledge-all\",\"object\":null,\"result\":\"ok\",\"status\":204,\"fields\":[],\"prev\":\"{prev}\",\"hash\":\"{hash}\"}],\"meta\":{\"total\":\"{total}\",\"limit\":1,\"offset\":0,\"from\":\"{day-6}\",\"to\":\"{day}\"}}"
+		},
+		{
+			"step": "a start after today",
+			"request": "GET /api/v2/audit?from={day+3}&user=contract-nobody",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":100,\"offset\":0,\"from\":\"{day}\",\"to\":\"{day}\"}}"
+		},
+		{
+			"step": "empty days",
+			"request": "GET /api/v2/audit?from=&to=&user=contract-nobody",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":100,\"offset\":0,\"from\":\"{day-6}\",\"to\":\"{day}\"}}"
+		},
+		{
+			"step": "refused: from={day-1}&to={day-2}",
+			"request": "GET /api/v2/audit?from={day-1}&to={day-2}",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"to\":[\"The to field must be a date after or equal to from.\"]}}}"
+		},
+		{
+			"step": "refused: from=2026-02-30",
+			"request": "GET /api/v2/audit?from=2026-02-30",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"from\":[\"The from field must match the format Y-m-d.\"]}}}"
+		},
+		{
+			"step": "refused: from=yesterday",
+			"request": "GET /api/v2/audit?from=yesterday",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"from\":[\"The from field must match the format Y-m-d.\"]}}}"
+		},
+		{
+			"step": "refused: actor=a%20b",
+			"request": "GET /api/v2/audit?actor=a%20b",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"actor\":[\"The actor field format is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: user=-a",
+			"request": "GET /api/v2/audit?user=-a",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: action=Web",
+			"request": "GET /api/v2/audit?action=Web",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"action\":[\"The action field format is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: result=fine",
+			"request": "GET /api/v2/audit?result=fine",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"result\":[\"The selected result is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: channel=ssh",
+			"request": "GET /api/v2/audit?channel=ssh",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"channel\":[\"The selected channel is invalid.\"]}}}"
+		},
+		{
+			"step": "refused: limit=0",
+			"request": "GET /api/v2/audit?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "refused: limit=1001",
+			"request": "GET /api/v2/audit?limit=1001",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must not be greater than 1000.\"]}}}"
+		},
+		{
+			"step": "refused: offset=-1",
+			"request": "GET /api/v2/audit?offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "refused: offset=100000001",
+			"request": "GET /api/v2/audit?offset=100000001",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "42",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must not be greater than 100000000.\"]}}}"
+		},
+		{
+			"step": "refused: user[]=a",
+			"request": "GET /api/v2/audit?user[]=a",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "41",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field must be a string.\",\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "verify finished days",
+			"request": "GET /api/v2/audit/verify?from={day-30}&to={day-1}",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "40",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "verify an invalid day",
+			"request": "GET /api/v2/audit/verify?from=x",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "39",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "verify a wrong order",
+			"request": "GET /api/v2/audit/verify?from={day-1}&to={day-2}",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "38",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "finished days",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a page of them",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}&limit=2&offset=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "their results",
+			"request": "GET /api/v2/audit?from={day-30}&to={day-1}&result=failed&channel=web&limit=3",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a request",
+			"request": "POST /api/v2/notifications/acknowledge",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "its event",
+			"request": "GET /api/v2/audit?action=api.v2.notifications&actor=demouser&limit=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a start after today",
+			"request": "GET /api/v2/audit?from={day+3}&user=contract-nobody",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "empty days",
+			"request": "GET /api/v2/audit?from=&to=&user=contract-nobody",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: from={day-1}&to={day-2}",
+			"request": "GET /api/v2/audit?from={day-1}&to={day-2}",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: from=2026-02-30",
+			"request": "GET /api/v2/audit?from=2026-02-30",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: from=yesterday",
+			"request": "GET /api/v2/audit?from=yesterday",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: actor=a%20b",
+			"request": "GET /api/v2/audit?actor=a%20b",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: user=-a",
+			"request": "GET /api/v2/audit?user=-a",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: action=Web",
+			"request": "GET /api/v2/audit?action=Web",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: result=fine",
+			"request": "GET /api/v2/audit?result=fine",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: channel=ssh",
+			"request": "GET /api/v2/audit?channel=ssh",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: limit=0",
+			"request": "GET /api/v2/audit?limit=0",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: limit=1001",
+			"request": "GET /api/v2/audit?limit=1001",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: offset=-1",
+			"request": "GET /api/v2/audit?offset=-1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: offset=100000001",
+			"request": "GET /api/v2/audit?offset=100000001",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "42",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "refused: user[]=a",
+			"request": "GET /api/v2/audit?user[]=a",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "41",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "verify finished days",
+			"request": "GET /api/v2/audit/verify?from={day-30}&to={day-1}",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "40",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "verify an invalid day",
+			"request": "GET /api/v2/audit/verify?from=x",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "39",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "verify a wrong order",
+			"request": "GET /api/v2/audit/verify?from={day-1}&to={day-2}",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "38",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		}
+	]
+}

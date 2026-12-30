@@ -9,6 +9,9 @@
 #   --record         records PHP and writes its answers to recorded/ (CONTRACT_RECORDED)
 #   --replay[=APP]   runs APP (rust, or php to prove a recording) and compares it with recorded/
 #
+# Both start on a fresh server (prepare-server.sh --fresh) and pause the jobs of the panel's crontab
+# that write on their own: alerts, Doctor, statistics, nightly work.
+#
 # Usage: bash run.sh [--record | --replay[=APP]] [SUITE...]   SUITE: a suite name (auth, shell, cron, api-v2, …; the README lists them)
 # CONTRACT_TWICE=yes records PHP twice instead and compares the two PHP records: it proves a new
 #   suite before any Rust exists (its volatile values, its setup and teardown).
@@ -132,8 +135,31 @@ restore() {
 		tr -d '\r' < "$HERE/setup-terminal.sh" | bash -s -- off
 	fi
 	refresh_settings
+	if [ -s "${crontab_copy:-}" ]; then
+		crontab -u arcpanelweb "$crontab_copy" && rm -f "$crontab_copy"
+	fi
 }
 trap restore EXIT
+
+# The lines of the panel's crontab that change what pages show while no test asked for it
+QUIET='v-check-sys-alerts|v-run-sys-doctor|autoupdate|v-update-sys-rrd|v-update-user-stats|v-update-sys-queue (daily|disk|traffic|webstats)|v-update-letsencrypt-ssl|v-update-sys-audit|v-update-reseller-counters|v-check-sys-ports|v-update-sys-node-releases|v-update-backup-jobs'
+crontab_copy=/root/contract-crontab
+if [ -s "$crontab_copy" ]; then
+	# A run that was killed left the short one
+	crontab -u arcpanelweb "$crontab_copy"
+	rm -f "$crontab_copy"
+fi
+if [ "$mode" != dual ]; then
+	crontab -l -u arcpanelweb > "$crontab_copy"
+	grep -vE "$QUIET" "$crontab_copy" | crontab -u arcpanelweb -
+	CONTRACT_SEEDED="$(date +%s)"
+	export CONTRACT_SEEDED
+	tr -d '\r' < "$HERE/prepare-server.sh" | bash -s -- --fresh "$CONTRACT_LOGINS"
+	if ! grep -q '^SEED_EXIT=0' /root/setup-08-demo.log || grep '^FAIL' /root/setup-08-demo.log; then
+		echo "the server could not be prepared: /root/setup-08-demo.log" >&2
+		exit 1
+	fi
+fi
 "$ARCPANEL/bin/v-change-sys-config-value" API_SYSTEM 2
 "$ARCPANEL/bin/v-change-sys-config-value" API_ALLOWED_IP allow-all
 # The password reset suite needs the pages on.
@@ -157,6 +183,22 @@ refresh_settings
 
 tr -d '\r' < "$HERE/setup-accounts.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null || exit 1
 tr -d '\r' < "$HERE/setup-keys.sh" | bash -s -- "$CONTRACT_LOGINS" > /dev/null || exit 1
+
+if [ "$mode" != dual ]; then
+	# The addresses and the certificate of this server: a recording holds their names
+	ip="$("$ARCPANEL/bin/v-list-sys-ips" json | jq -r 'keys[0]')"
+	cert="$ARCPANEL/ssl/certificate.crt"
+	jq -n --arg ip "$ip" \
+		--arg nat "$("$ARCPANEL/bin/v-list-sys-ips" json | jq -r --arg ip "$ip" '.[$ip].NAT // ""')" \
+		--arg resolver "$(awk '$1 == "nameserver" { print $2; exit }' /etc/resolv.conf)" \
+		--arg from "$(openssl x509 -in "$cert" -noout -startdate | cut -d= -f2)" \
+		--arg to "$(openssl x509 -in "$cert" -noout -enddate | cut -d= -f2)" \
+		'{"server ip": $ip, "public ip": $nat, "resolver": $resolver,
+		  "certificate from": $from, "certificate to": $to}' > "$CONTRACT_LOGINS/server.json"
+	# To write the recordings, or to compare again, after the keys are gone
+	(umask 077 && mkdir -p "$CONTRACT_OUT" && cp -a "$CONTRACT_LOGINS" "$CONTRACT_OUT/logins")
+	echo "$CONTRACT_RUN" > "$CONTRACT_OUT/run-id"
+fi
 
 rc=0
 for app in "${apps[@]}"; do

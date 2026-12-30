@@ -14,7 +14,15 @@ import { test } from 'node:test';
 
 import { csrfToken } from './lib/csrf.js';
 import { normalize } from './lib/dom.js';
-import { placeholders, runValues, shapeOf } from './lib/recording.js';
+import {
+	moments,
+	placeholders,
+	readRecording,
+	runValues,
+	serverValues,
+	shapeOf,
+	writtenValues,
+} from './lib/recording.js';
 
 const OUT = process.env.CONTRACT_OUT;
 const RECORDED = process.env.CONTRACT_RECORDED;
@@ -185,11 +193,11 @@ function load(app) {
 
 /**
  * What is compared of one exchange: `prepare` with the HTML as its normalized DOM and, for an
- * answer marked `shape`, the keys and types of its JSON. `values` are those of `runValues`.
+ * answer marked `shape`, the keys and types of its JSON. `steady` writes the values of the run in
+ * a recording as placeholders.
  */
-export function answer(file, record, values = []) {
+export function answer(file, record, steady = (text) => text) {
 	const { status, headers, cookies, type, body } = prepare(file, record);
-	const steady = (text) => placeholders(text, values);
 	let compared = type === 'html' ? normalize(body) : body;
 	if (record.shape && type === 'json') {
 		compared = shapeOf(body);
@@ -205,16 +213,35 @@ export function answer(file, record, values = []) {
 	};
 }
 
-/** The recording of one suite: the answers of `file`, and where they come from. */
-export function recording(file, values, source) {
-	const steady = (text) => placeholders(text, values);
+/** An archive holds times, random salts and compressed files: its recording names the entries. */
+function recordable(record) {
+	return record.entries
+		? { ...record, body: `${record.entries.join('\n')}\n`, volatile: [] }
+		: record;
+}
+
+/**
+ * The recording of one suite: the answers of `file`, where they come from, and the kinds of values
+ * that the suite says to differ between servers and moments.
+ * @param {object} file
+ * @param {Array} values of `runValues`
+ * @param {object} source
+ * @param {object} [run] `server` of `serverValues` and `written` of `writtenValues`
+ */
+export function recording(file, values, source, run = {}) {
+	const moment = moments({ differs: [], since: file.seeded ?? 0, ...file.moments, ...run });
+	const { differs = [] } = file.moments ?? {};
 	return {
 		source,
-		answers: file.records.map((record) => ({
-			step: steady(record.step),
-			request: `${record.request.method} ${steady(record.request.path)}`,
-			...answer(file, record, values),
-		})),
+		differs,
+		answers: file.records.map((record) => {
+			const steady = (text) => moment(placeholders(text, values), record.at ?? 0);
+			return {
+				step: steady(record.step),
+				request: `${record.request.method} ${steady(record.request.path)}`,
+				...answer(file, recordable(record), steady),
+			};
+		}),
 	};
 }
 
@@ -228,23 +255,23 @@ function assertSame(got, want) {
 }
 
 /**
- * Compares the run `file` of a suite with `answers`: those of the PHP run, or a recording.
+ * Compares the answers `got` of the run `file` of a suite with `answers`: those of the PHP run, or
+ * a recording.
  * @param {object} t the test of the suite
  * @param {object} file
- * @param {object[]} answers each with its `step`
- * @param {Array} values of the run of `file`
+ * @param {object[]} got each with its `step`
+ * @param {object[]} answers
  */
-async function compareSuite(t, file, answers, values) {
+async function compareSuite(t, file, got, answers) {
 	assert.deepEqual(
-		file.records.map((r) => placeholders(r.step, values)),
+		got.map((a) => a.step),
 		answers.map((a) => a.step),
 		'both runs made the same exchanges',
 	);
 	for (const [index, want] of answers.entries()) {
-		const record = file.records[index];
 		await t.test(want.step, () => {
-			assert.equal(sessionCookieRule(record, file.app), '', 'the Rust session cookie');
-			assertSame(answer(file, record, values), want);
+			assert.equal(sessionCookieRule(file.records[index], file.app), '', 'the Rust session cookie');
+			assertSame(got[index], want);
 		});
 	}
 }
@@ -258,7 +285,16 @@ if (OUT && RECORDED) {
 		test(suite, async (t) => {
 			const path = join(RECORDED, `${suite}.json`);
 			assert.ok(existsSync(path), `no recording of ${suite}: run.sh --record ${suite}`);
-			await compareSuite(t, file, JSON.parse(readFileSync(path, 'utf8')).answers, values);
+			const written = writtenValues(join(import.meta.dirname, `${suite}.contract.js`));
+			const got = recording(
+				file,
+				values,
+				{},
+				{ server: serverValues(process.env.CONTRACT_LOGINS), written },
+			);
+			const want = readRecording(RECORDED, suite);
+			assert.deepEqual(got.differs, want.differs, 'the suite names the same kinds of values');
+			await compareSuite(t, file, got.answers, want.answers);
 		});
 	}
 } else if (OUT) {
@@ -274,8 +310,10 @@ if (OUT && RECORDED) {
 			continue;
 		}
 		test(suite, async (t) => {
-			const answers = phpFile.records.map((r) => ({ step: r.step, ...answer(phpFile, r) }));
-			await compareSuite(t, rustFile, answers, []);
+			const [want, got] = [phpFile, rustFile].map((file) =>
+				file.records.map((record) => ({ step: record.step, ...answer(file, record) })),
+			);
+			await compareSuite(t, rustFile, got, want);
 		});
 	}
 }

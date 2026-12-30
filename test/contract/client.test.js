@@ -251,3 +251,16 @@ test('a TOTP code is that of RFC 6238', () => {
 	assert.equal(hotp(secret, Math.floor(59 / PERIOD)), '287082');
 	assert.equal(hotp(secret, Math.floor(1111111109 / PERIOD)), '081804');
 });
+
+test('the kept state of a suspended account is not compared', async () => {
+	const { keptUsers } = await import('./lib/client.js');
+	const user = (name, suspended) =>
+		`{\\u0022name\\u0022:\\u0022${name}\\u0022,\\u0022role\\u0022:\\u0022user\\u0022,\\u0022suspended\\u0022:${suspended}}`;
+	const page = (state) =>
+		keptUsers('ann').reduce(
+			(text, [pattern, to]) => text.replace(pattern, to),
+			`[${user('ann', state)},${user('bob', true)}]`,
+		);
+	assert.equal(page(true), page(false));
+	assert.ok(page(true).includes(user('bob', true)));
+});

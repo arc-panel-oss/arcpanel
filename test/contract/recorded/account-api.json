@@ -1,0 +1,1684 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"month"
+	],
+	"answers": [
+		{
+			"step": "its own months",
+			"request": "GET /api/v2/users/demoadmin/stats",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":2,\"web_ssl\":0,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "a customer of the reseller",
+			"request": "GET /api/v2/users/democustomer/stats",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":2,\"web_ssl\":0,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an account of the administrator",
+			"request": "GET /api/v2/users/demouser/stats",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":3,\"web_ssl\":1,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an unknown account",
+			"request": "GET /api/v2/users/nosuchuser/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a name no account can have",
+			"request": "GET /api/v2/users/-bad-/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/users/demoadmin/stats?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":2,\"web_ssl\":0,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "a page past the end",
+			"request": "GET /api/v2/users/demoadmin/stats?limit=5&offset=50",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":1,\"limit\":5,\"offset\":50}}"
+		},
+		{
+			"step": "a limit that is no number",
+			"request": "GET /api/v2/users/demoadmin/stats?limit=abc",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be an integer.\"]}}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demoadmin/stats?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a negative offset",
+			"request": "GET /api/v2/users/demoadmin/stats?limit=1&offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "the demo objects",
+			"request": "GET /api/v2/search?q=demo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"},{\"name\":\"demoreseller\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\"},{\"name\":\"demouser\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\"}]},{\"type\":\"web_domains\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/web-domains\\/admin.demo.test\"},{\"name\":\"status.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/web-domains\\/status.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"agency.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/agency.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"},{\"name\":\"landing.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/landing.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"},{\"name\":\"blog.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/blog.demo.test\"},{\"name\":\"deploy.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/deploy.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/dns-zones\\/admin.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/mail-domains\\/admin.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/mail-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/mail-domains\\/customer.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/mail-domains\\/shop.demo.test\"}]},{\"type\":\"databases\",\"items\":[{\"name\":\"demoadmin_app\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/databases\\/demoadmin_app\"},{\"name\":\"demoreseller_app\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/databases\\/demoreseller_app\"},{\"name\":\"democustomer_app\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/databases\\/democustomer_app\"},{\"name\":\"demouser_app\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/databases\\/demouser_app\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demoadmin\\/web\\/admin.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "spaces around the text",
+			"request": "GET /api/v2/search?q=%20demo%20",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"},{\"name\":\"demoreseller\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\"},{\"name\":\"demouser\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\"}]},{\"type\":\"web_domains\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/web-domains\\/admin.demo.test\"},{\"name\":\"status.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/web-domains\\/status.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"agency.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/agency.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"},{\"name\":\"landing.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/landing.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"},{\"name\":\"blog.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/blog.demo.test\"},{\"name\":\"deploy.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/deploy.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/dns-zones\\/admin.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/mail-domains\\/admin.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/mail-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/mail-domains\\/customer.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/mail-domains\\/shop.demo.test\"}]},{\"type\":\"databases\",\"items\":[{\"name\":\"demoadmin_app\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/databases\\/demoadmin_app\"},{\"name\":\"demoreseller_app\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/databases\\/demoreseller_app\"},{\"name\":\"democustomer_app\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/databases\\/democustomer_app\"},{\"name\":\"demouser_app\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/databases\\/demouser_app\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demoadmin\\/web\\/admin.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "capitals",
+			"request": "GET /api/v2/search?q=DEMO",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"},{\"name\":\"demoreseller\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\"},{\"name\":\"demouser\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\"}]}]}"
+		},
+		{
+			"step": "a domain",
+			"request": "GET /api/v2/search?q=demo.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"},{\"name\":\"demoreseller\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\"},{\"name\":\"demouser\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\"}]},{\"type\":\"web_domains\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/web-domains\\/admin.demo.test\"},{\"name\":\"status.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/web-domains\\/status.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"agency.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/agency.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"},{\"name\":\"landing.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/landing.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"},{\"name\":\"blog.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/blog.demo.test\"},{\"name\":\"deploy.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/deploy.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/dns-zones\\/admin.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/mail-domains\\/admin.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/mail-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/mail-domains\\/customer.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/mail-domains\\/shop.demo.test\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demoadmin\\/web\\/admin.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "the records of a zone",
+			"request": "GET /api/v2/search?q=www",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"web_domains\",\"items\":[{\"name\":\"admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/web-domains\\/admin.demo.test\"},{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"},{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"}]},{\"type\":\"dns_records\",\"items\":[{\"name\":\"www.admin.demo.test\",\"owner\":\"demoadmin\",\"parent\":\"admin.demo.test\",\"path\":\"\\/api\\/v2\\/users\\/demoadmin\\/dns-zones\\/admin.demo.test\\/records\\/10\"},{\"name\":\"www.reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":\"reseller.demo.test\",\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\\/records\\/10\"},{\"name\":\"www.customer.demo.test\",\"owner\":\"democustomer\",\"parent\":\"customer.demo.test\",\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\\/records\\/10\"},{\"name\":\"www.shop.demo.test\",\"owner\":\"demouser\",\"parent\":\"shop.demo.test\",\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\\/records\\/10\"}]}]}"
+		},
+		{
+			"step": "a mail address",
+			"request": "GET /api/v2/search?q=info@",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "a command",
+			"request": "GET /api/v2/search?q=echo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "nothing found",
+			"request": "GET /api/v2/search?q=zzz-nothing-zzz",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "no text",
+			"request": "GET /api/v2/search",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "an empty text",
+			"request": "GET /api/v2/search?q=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "only spaces",
+			"request": "GET /api/v2/search?q=%20%20%20",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "one character",
+			"request": "GET /api/v2/search?q=d",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "one character and spaces",
+			"request": "GET /api/v2/search?q=%20d%20",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "100 characters",
+			"request": "GET /api/v2/search?q=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "101 characters",
+			"request": "GET /api/v2/search?q=ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must not be greater than 100 characters.\"]}}}"
+		},
+		{
+			"step": "a list",
+			"request": "GET /api/v2/search?q[]=demo",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be a string.\",\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "two words",
+			"request": "GET /api/v2/search?q=demo%20user",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"demouser\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\"}]}]}"
+		},
+		{
+			"step": "a slash",
+			"request": "GET /api/v2/search?q=demo/test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "letters outside ASCII",
+			"request": "GET /api/v2/search?q=d%C3%A9mo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "markup",
+			"request": "GET /api/v2/search?q=%3Cb%3E",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "its own months",
+			"request": "GET /api/v2/users/demoreseller/stats",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"demo-reseller\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":2,\"web_ssl\":0,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "a customer of the reseller",
+			"request": "GET /api/v2/users/democustomer/stats",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":2,\"web_ssl\":0,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an account of the administrator",
+			"request": "GET /api/v2/users/demouser/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "an unknown account",
+			"request": "GET /api/v2/users/nosuchuser/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a name no account can have",
+			"request": "GET /api/v2/users/-bad-/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/users/demoreseller/stats?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"demo-reseller\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":2,\"web_ssl\":0,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "a page past the end",
+			"request": "GET /api/v2/users/demoreseller/stats?limit=5&offset=50",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":1,\"limit\":5,\"offset\":50}}"
+		},
+		{
+			"step": "a limit that is no number",
+			"request": "GET /api/v2/users/demoreseller/stats?limit=abc",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be an integer.\"]}}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demoreseller/stats?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a negative offset",
+			"request": "GET /api/v2/users/demoreseller/stats?limit=1&offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "the demo objects",
+			"request": "GET /api/v2/search?q=demo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"}]},{\"type\":\"web_domains\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"agency.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/agency.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"},{\"name\":\"landing.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/landing.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/mail-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/mail-domains\\/customer.demo.test\"}]},{\"type\":\"databases\",\"items\":[{\"name\":\"demoreseller_app\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/databases\\/demoreseller_app\"},{\"name\":\"democustomer_app\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/databases\\/democustomer_app\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "spaces around the text",
+			"request": "GET /api/v2/search?q=%20demo%20",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"}]},{\"type\":\"web_domains\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"agency.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/agency.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"},{\"name\":\"landing.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/landing.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/mail-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/mail-domains\\/customer.demo.test\"}]},{\"type\":\"databases\",\"items\":[{\"name\":\"demoreseller_app\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/databases\\/demoreseller_app\"},{\"name\":\"democustomer_app\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/databases\\/democustomer_app\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "capitals",
+			"request": "GET /api/v2/search?q=DEMO",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"}]}]}"
+		},
+		{
+			"step": "a domain",
+			"request": "GET /api/v2/search?q=demo.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"users\",\"items\":[{\"name\":\"democustomer\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\"}]},{\"type\":\"web_domains\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"agency.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/agency.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"},{\"name\":\"landing.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/landing.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/mail-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/mail-domains\\/customer.demo.test\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/cron-jobs\\/1\"},{\"name\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "the records of a zone",
+			"request": "GET /api/v2/search?q=www",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"web_domains\",\"items\":[{\"name\":\"reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/web-domains\\/reseller.demo.test\"},{\"name\":\"customer.demo.test\",\"owner\":\"democustomer\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/web-domains\\/customer.demo.test\"}]},{\"type\":\"dns_records\",\"items\":[{\"name\":\"www.reseller.demo.test\",\"owner\":\"demoreseller\",\"parent\":\"reseller.demo.test\",\"path\":\"\\/api\\/v2\\/users\\/demoreseller\\/dns-zones\\/reseller.demo.test\\/records\\/10\"},{\"name\":\"www.customer.demo.test\",\"owner\":\"democustomer\",\"parent\":\"customer.demo.test\",\"path\":\"\\/api\\/v2\\/users\\/democustomer\\/dns-zones\\/customer.demo.test\\/records\\/10\"}]}]}"
+		},
+		{
+			"step": "a mail address",
+			"request": "GET /api/v2/search?q=info@",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "a command",
+			"request": "GET /api/v2/search?q=echo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "nothing found",
+			"request": "GET /api/v2/search?q=zzz-nothing-zzz",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "no text",
+			"request": "GET /api/v2/search",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "an empty text",
+			"request": "GET /api/v2/search?q=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "only spaces",
+			"request": "GET /api/v2/search?q=%20%20%20",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "one character",
+			"request": "GET /api/v2/search?q=d",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "one character and spaces",
+			"request": "GET /api/v2/search?q=%20d%20",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "100 characters",
+			"request": "GET /api/v2/search?q=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "101 characters",
+			"request": "GET /api/v2/search?q=ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must not be greater than 100 characters.\"]}}}"
+		},
+		{
+			"step": "a list",
+			"request": "GET /api/v2/search?q[]=demo",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be a string.\",\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "two words",
+			"request": "GET /api/v2/search?q=demo%20user",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "a slash",
+			"request": "GET /api/v2/search?q=demo/test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "letters outside ASCII",
+			"request": "GET /api/v2/search?q=d%C3%A9mo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "markup",
+			"request": "GET /api/v2/search?q=%3Cb%3E",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "its own months",
+			"request": "GET /api/v2/users/demouser/stats",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":3,\"web_ssl\":1,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "a customer of the reseller",
+			"request": "GET /api/v2/users/democustomer/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "an account of the administrator",
+			"request": "GET /api/v2/users/demouser/stats",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":3,\"web_ssl\":1,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an unknown account",
+			"request": "GET /api/v2/users/nosuchuser/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a name no account can have",
+			"request": "GET /api/v2/users/-bad-/stats",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/users/demouser/stats?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"month\":\"{month}\",\"package\":\"default\",\"disk_mb\":{\"used\":0,\"limit\":null,\"web\":0,\"mail\":0,\"databases\":0,\"directories\":0},\"bandwidth_mb\":{\"used\":0,\"limit\":null},\"ip_addresses\":0,\"users\":null,\"web_domains\":3,\"web_ssl\":1,\"web_aliases\":1,\"dns_domains\":1,\"dns_records\":16,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"backups\":1}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "a page past the end",
+			"request": "GET /api/v2/users/demouser/stats?limit=5&offset=50",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":1,\"limit\":5,\"offset\":50}}"
+		},
+		{
+			"step": "a limit that is no number",
+			"request": "GET /api/v2/users/demouser/stats?limit=abc",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be an integer.\"]}}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demouser/stats?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a negative offset",
+			"request": "GET /api/v2/users/demouser/stats?limit=1&offset=-1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"offset\":[\"The offset field must be at least 0.\"]}}}"
+		},
+		{
+			"step": "the demo objects",
+			"request": "GET /api/v2/search?q=demo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"web_domains\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"},{\"name\":\"blog.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/blog.demo.test\"},{\"name\":\"deploy.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/deploy.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/mail-domains\\/shop.demo.test\"}]},{\"type\":\"databases\",\"items\":[{\"name\":\"demouser_app\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/databases\\/demouser_app\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "spaces around the text",
+			"request": "GET /api/v2/search?q=%20demo%20",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"web_domains\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"},{\"name\":\"blog.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/blog.demo.test\"},{\"name\":\"deploy.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/deploy.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/mail-domains\\/shop.demo.test\"}]},{\"type\":\"databases\",\"items\":[{\"name\":\"demouser_app\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/databases\\/demouser_app\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "capitals",
+			"request": "GET /api/v2/search?q=DEMO",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "a domain",
+			"request": "GET /api/v2/search?q=demo.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"web_domains\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"},{\"name\":\"blog.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/blog.demo.test\"},{\"name\":\"deploy.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/deploy.demo.test\"}]},{\"type\":\"dns_zones\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\"}]},{\"type\":\"mail_domains\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/mail-domains\\/shop.demo.test\"}]},{\"type\":\"cron_jobs\",\"items\":[{\"name\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/cron-jobs\\/1\"}]}]}"
+		},
+		{
+			"step": "the records of a zone",
+			"request": "GET /api/v2/search?q=www",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"type\":\"web_domains\",\"items\":[{\"name\":\"shop.demo.test\",\"owner\":\"demouser\",\"parent\":null,\"path\":\"\\/api\\/v2\\/users\\/demouser\\/web-domains\\/shop.demo.test\"}]},{\"type\":\"dns_records\",\"items\":[{\"name\":\"www.shop.demo.test\",\"owner\":\"demouser\",\"parent\":\"shop.demo.test\",\"path\":\"\\/api\\/v2\\/users\\/demouser\\/dns-zones\\/shop.demo.test\\/records\\/10\"}]}]}"
+		},
+		{
+			"step": "a mail address",
+			"request": "GET /api/v2/search?q=info@",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "a command",
+			"request": "GET /api/v2/search?q=echo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "nothing found",
+			"request": "GET /api/v2/search?q=zzz-nothing-zzz",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "no text",
+			"request": "GET /api/v2/search",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "an empty text",
+			"request": "GET /api/v2/search?q=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "only spaces",
+			"request": "GET /api/v2/search?q=%20%20%20",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field is required.\"]}}}"
+		},
+		{
+			"step": "one character",
+			"request": "GET /api/v2/search?q=d",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "one character and spaces",
+			"request": "GET /api/v2/search?q=%20d%20",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "100 characters",
+			"request": "GET /api/v2/search?q=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "101 characters",
+			"request": "GET /api/v2/search?q=ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must not be greater than 100 characters.\"]}}}"
+		},
+		{
+			"step": "a list",
+			"request": "GET /api/v2/search?q[]=demo",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"q\":[\"The q field must be a string.\",\"The q field must be at least 2 characters.\"]}}}"
+		},
+		{
+			"step": "two words",
+			"request": "GET /api/v2/search?q=demo%20user",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "a slash",
+			"request": "GET /api/v2/search?q=demo/test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "letters outside ASCII",
+			"request": "GET /api/v2/search?q=d%C3%A9mo",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "markup",
+			"request": "GET /api/v2/search?q=%3Cb%3E",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[]}"
+		},
+		{
+			"step": "search without a key",
+			"request": "GET /api/v2/search?q=demo",
+			"status": 401,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_UNAUTHENTICATED\",\"message\":\"Authentication failed.\"}}"
+		},
+		{
+			"step": "POST search",
+			"request": "POST /api/v2/search?q=demo",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD",
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_METHOD_NOT_ALLOWED\",\"message\":\"Method not allowed.\"}}"
+		},
+		{
+			"step": "POST stats",
+			"request": "POST /api/v2/users/demouser/stats",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD",
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_METHOD_NOT_ALLOWED\",\"message\":\"Method not allowed.\"}}"
+		},
+		{
+			"step": "demoadmin: search with a key of another area",
+			"request": "GET /api/v2/search?q=demo",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-search-object.\",\"commands\":[\"v-search-object\"]}}"
+		},
+		{
+			"step": "demoadmin: stats with it",
+			"request": "GET /api/v2/users/demoadmin/stats",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-list-user-stats.\",\"commands\":[\"v-list-user-stats\"]}}"
+		},
+		{
+			"step": "demoreseller: search with a key of another area",
+			"request": "GET /api/v2/search?q=demo",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-search-object.\",\"commands\":[\"v-search-object\"]}}"
+		},
+		{
+			"step": "demoreseller: stats with it",
+			"request": "GET /api/v2/users/demoreseller/stats",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-list-user-stats.\",\"commands\":[\"v-list-user-stats\"]}}"
+		},
+		{
+			"step": "demouser: search with a key of another area",
+			"request": "GET /api/v2/search?q=demo",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-search-user-object.\",\"commands\":[\"v-search-user-object\"]}}"
+		},
+		{
+			"step": "demouser: stats with it",
+			"request": "GET /api/v2/users/demouser/stats",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-list-user-stats.\",\"commands\":[\"v-list-user-stats\"]}}"
+		}
+	]
+}
