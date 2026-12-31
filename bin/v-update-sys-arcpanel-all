@@ -35,7 +35,7 @@ source_conf "$ARCPANEL/conf/arcpanel.conf"
 
 # The packages of this server: the engines and, when installed, the web terminal
 installed_packages() {
-	echo arcpanel arcpanel-nginx arcpanel-php
+	echo arcpanel arcpanel-nginx
 	if dpkg-query -W -f='${Status}' arcpanel-web-terminal 2> /dev/null | grep -q 'install ok installed'; then
 		echo arcpanel-web-terminal
 	fi

@@ -44,7 +44,7 @@ web-app/
 /panel/public/build/
 /panel/lang/
 
-# OpenAPI document of API v2, written by `php artisan arcpanel:api-docs` (E34)
+# OpenAPI document of API v2, a copy of the file arcpanel-rust writes (npm run docs:api:v2)
 /docs/api/v2/openapi.json
 
 # Patch files

@@ -678,6 +678,21 @@ key() {
 	grep -q "^TARGET='$PATCH'" "$UPD_DIR/baseline-1.conf"
 }
 
+# The entry of a 4.x release names no arcpanel-php (E55 §4.1); on an upgraded
+# server the empty package of that name stays until 4.1
+@test "update center: a release without arcpanel-php installs the engines it names" {
+	library
+	printf '#!/bin/bash\necho "install ok installed"\n' > "$TMP/stubs/dpkg-query"
+	chmod +x "$TMP/stubs/dpkg-query"
+	offer arcpanel 4.0.1-1+ubuntu24.04
+	offer arcpanel-nginx 1.30.5-5-1+ubuntu24.04
+	offer arcpanel-php 9.0-1+ubuntu24.04
+	run upd_release_packages "$(release 4.0.1 2027-02-01 '.engines = {"arcpanel-nginx": "1.30.5-5-1"}')"
+	assert_success
+	assert_output "arcpanel=4.0.1-1+ubuntu24.04
+arcpanel-nginx=1.30.5-5-1+ubuntu24.04"
+}
+
 @test "update center: a failed patch without steps is rolled back and checked again" {
 	server_setup
 	apt_installs

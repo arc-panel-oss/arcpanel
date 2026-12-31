@@ -77,7 +77,6 @@ shell_list() {
 # Checking official latest version
 arcpanel_v=$(apt-cache policy arcpanel | grep Candidate | cut -d ':' -f 2 | xargs)
 nginx_v=$(apt-cache policy arcpanel-nginx | grep Candidate | cut -d ':' -f 2 | xargs)
-php_v=$(apt-cache policy arcpanel-php | grep Candidate | cut -d ':' -f 2 | xargs)
 
 # Checking installed arcpanel version
 check_installed_deb arcpanel
@@ -89,18 +88,6 @@ fi
 
 data="NAME='arcpanel' VERSION='$VERSION' ARCH='$ARCH'"
 data="$data UPDATED='$UPDATED' DESCR='ArcPanel core package' TIME='$TIME' DATE='$DATE'"
-
-# Checking installed arcpanel-php version
-check_installed_deb arcpanel-php
-
-UPDATED='yes'
-if [ -n "$php_v" ] && dpkg --compare-versions "$php_v" gt "$VERSION"; then
-	UPDATED='no'
-fi
-
-data="$data\nNAME='arcpanel-php' VERSION='$VERSION'"
-data="$data ARCH='$ARCH' UPDATED='$UPDATED' DESCR='ArcPanel internal php interpreter'"
-data="$data TIME='$TIME' DATE='$DATE'"
 
 # Checking installed arcpanel-nginx version
 check_installed_deb arcpanel-nginx

@@ -41306,10 +41306,13 @@ paths:
         This function installs the newest version of an ArcPanel package from the
         ArcPanel APT repository, or VERSION when given (the repository keeps every
         version, docs/features/specs/2026-10-20-005-e33-update-center-phase-1-design.md
-        §6). Valid packages: arcpanel, arcpanel-nginx, arcpanel-php and
-        arcpanel-web-terminal. The output of apt-get is printed. It fails when the
-        ArcPanel APT source or its keyring is missing or apt cannot read the
-        repository, rather than report that nothing needs an update.
+        §6). Valid packages: arcpanel, arcpanel-nginx and arcpanel-web-terminal. The
+        output of apt-get is printed. It fails when the ArcPanel APT source or its
+        keyring is missing or apt cannot read the repository, rather than report that
+        nothing needs an update. The name arcpanel-php stays accepted and does
+        nothing: the package is no longer part of ArcPanel, and the 3.x
+        v-update-sys-arcpanel-all calls this command with it right after it installed
+        4.0.0 (docs/features/specs/2026-12-29-001-e55-php-removed-design.md §4.1).
 
         **Arguments**
 
@@ -70304,7 +70307,7 @@ components:
               title: PACKAGE
               description: "`PACKAGE`"
               examples:
-                - arcpanel-php
+                - arcpanel-nginx
             arg2:
               type: string
               title: VERSION

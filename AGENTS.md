@@ -134,7 +134,7 @@ Run from the repository root unless noted. The panel's PHP suites need PHP 8.4 o
 | HTTP smoke test (test server, root)   | `bash test/arcpanel-login-smoke.sh`                                                                                     |
 | Browser e2e (from the workstation)    | `bash test/e2e/prepare.sh prepare <password>` on the server, then `E2E_BASE_URL=https://<server>:8083 npm run test:e2e` |
 | Regenerate the REST API document      | `npm run docs:api` (CI runs `npm run docs:api:check`; see `../docs/api/README.md`)                                      |
-| Regenerate the REST API v2 document   | `cd web-app && php artisan arcpanel:api-docs` (CI runs it with `--check`)                                               |
+| Regenerate the REST API v2 document   | `npm run docs:api:v2` copies it from `../arcpanel-rust` at the commit of `src/rust.json` (CI runs `docs:api:v2:check`)  |
 | REST API v2 smoke (test server, root) | `bash test/arcpanel-api-v2-smoke.sh`                                                                                    |
 | Sync the checkout to a test server    | `bash test/dev-sync.sh [--no-composer] [--no-restart] [--rust-bin=DIR]` as root on the server                           |
 
@@ -164,7 +164,7 @@ A change is verified when the suites it touches pass **and** the smoke or e2e fl
 - [ ] Spec decisions and milestones are reflected in code; nothing in scope was dropped without saying so.
 - [ ] New commands: header, validation, demo mode, logging, `json` output, BATS cases, entry in the panel's allow-list when the panel calls them, `docs/api/openapi.yaml` regenerated (`npm run docs:api`).
 - [ ] New routes: policy + `Capabilities` entry, `effective-user` / `not-readonly` middleware where applicable, Pest feature test for admin, reseller A, reseller B and user.
-- [ ] New REST API v2 endpoints: a stable camelCase `@operationId`, the Pest matrix of admin, reseller A, reseller B and user with cross-tenant 404, a dry run that runs nothing and a `v2-read` key refused before any command. The route declares its area. Its commands are listed in that area set and, through the union, in `v2-read` or `v2-write`. The main path passes with a key that holds only that area set. `docs/api/v2/openapi.json` is regenerated (`php artisan arcpanel:api-docs`) and the smoke script is extended.
+- [ ] New REST API v2 endpoints: a stable camelCase `@operationId`, the Pest matrix of admin, reseller A, reseller B and user with cross-tenant 404, a dry run that runs nothing and a `v2-read` key refused before any command. The route declares its area. Its commands are listed in that area set and, through the union, in `v2-read` or `v2-write`. The main path passes with a key that holds only that area set. `docs/api/v2/openapi.json` is updated from the pinned commit of `arcpanel-rust` (`npm run docs:api:v2`) and the smoke script is extended.
 - [ ] Owner scoping proven: cross-tenant access returns 404 in a test.
 - [ ] A changelog fragment in `changelog/unreleased/` for every change users can notice (`attention: true` and an item in `src/release.json` when administrators must act); `npm run release -- check` passes.
 - [ ] Documentation updated: design doc status, **13**, **15** (if data changed), the epic in `../docs/product-status.yaml` (then `npm run status`), spec implementation notes.

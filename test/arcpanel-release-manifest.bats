@@ -35,10 +35,11 @@ metadata() {
 		"$version" "$attention" "$items" > "$file"
 }
 
-# Builds the four packages of a release with SUFFIX into DIR/<codename>
+# Builds the packages of a release with SUFFIX into DIR/<codename>; arcpanel-php
+# is the empty package that 4.0 ships for upgrades from 3.x (E55 D5)
 release_debs() {
 	local dir="$1" codename="$2" suffix="$3" package version root
-	for package in arcpanel:2.2.2-1 arcpanel-nginx:1.30.5-3-1 arcpanel-php:8.5.11-1-1 arcpanel-web-terminal:1.0.5-1-1; do
+	for package in arcpanel:2.2.2-1 arcpanel-nginx:1.30.5-3-1 arcpanel-php:9.0-1 arcpanel-web-terminal:1.0.5-1-1; do
 		version="${package#*:}+$suffix"
 		package="${package%%:*}"
 		root="$(mktemp -d "$TMP/pkg.XXXXXX")"
@@ -90,7 +91,7 @@ release_debs() {
 	run jq -r '[.format, .channel, .generated, (.releases | map(.version) | join(","))] | join(" ")' "$TMP/m.json"
 	assert_output "1 stable 2026-10-23T10:00:00Z 2.2.2,2.2.1"
 	run jq -c '.releases[0] | {line, date, steps, engines, notes, withdrawn}' "$TMP/m.json"
-	assert_output '{"line":"2.2","date":"2026-10-23","steps":true,"engines":{"arcpanel-nginx":"1.30.5-3-1","arcpanel-php":"8.5.11-1-1","arcpanel-web-terminal":"1.0.5-1-1"},"notes":"https://arcpanel.org/changelog#2.2.2","withdrawn":null}'
+	assert_output '{"line":"2.2","date":"2026-10-23","steps":true,"engines":{"arcpanel-nginx":"1.30.5-3-1","arcpanel-web-terminal":"1.0.5-1-1"},"notes":"https://arcpanel.org/changelog#2.2.2","withdrawn":null}'
 }
 
 @test "manifest: a release without an upgrade step has no steps" {
@@ -149,10 +150,10 @@ release_debs() {
 @test "manifest: a release without an engine package is refused" {
 	metadata "$TMP/release.json" 2.2.2
 	release_debs "$TMP/debs" noble ubuntu24.04
-	rm "$TMP/debs/noble/"arcpanel-php_*.deb
+	rm "$TMP/debs/noble/"arcpanel-nginx_*.deb
 	run bash "$MANIFEST" add - "$TMP/release.json" "$TMP/debs" stable
 	assert_failure
-	assert_output --partial "no arcpanel-php package"
+	assert_output --partial "no arcpanel-nginx package"
 }
 
 @test "manifest: withdraw marks one version and moves generated" {

@@ -24,7 +24,7 @@
 			"cookies": [],
 			"once": [],
 			"type": "json",
-			"body": "{\"data\":[{\"name\":\"arcpanel\",\"version\":\"3.0.0-1+ubuntu24.04~alpha\",\"arch\":\"amd64\",\"description\":\"ArcPanel core package\",\"up_to_date\":true,\"built_at\":{built_at}},{\"name\":\"arcpanel-php\",\"version\":\"8.5.11-1-1+ubuntu24.04\",\"arch\":\"amd64\",\"description\":\"ArcPanel internal php interpreter\",\"up_to_date\":true,\"built_at\":{built_at}},{\"name\":\"arcpanel-nginx\",\"version\":\"1.30.5-3-1+ubuntu24.04\",\"arch\":\"amd64\",\"description\":\"ArcPanel internal web server\",\"up_to_date\":true,\"built_at\":{built_at}}],\"meta\":{\"auto_update\":true,\"send_email\":true,\"send_log\":false}}"
+			"body": "{\"data\":[{\"name\":\"arcpanel\",\"version\":\"3.0.0-1+ubuntu24.04~alpha\",\"arch\":\"amd64\",\"description\":\"ArcPanel core package\",\"up_to_date\":true,\"built_at\":{built_at}},{\"name\":\"arcpanel-nginx\",\"version\":\"1.30.5-3-1+ubuntu24.04\",\"arch\":\"amd64\",\"description\":\"ArcPanel internal web server\",\"up_to_date\":true,\"built_at\":{built_at}}],\"meta\":{\"auto_update\":true,\"send_email\":true,\"send_log\":false}}"
 		},
 		{
 			"step": "POST ?dry_run=1",
