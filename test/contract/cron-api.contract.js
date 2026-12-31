@@ -2,7 +2,6 @@
 // to deletion with every refusal, the dry runs and the e-mail reports, for the administrator, a
 // reseller and a user. Jobs are made for `ctrnote` (setup-accounts.sh, owned by the
 // administrator), which has none before and after each test.
-// Follows: web-app/app/Http/Controllers/Api/V2/CronController.php
 import { after, beforeEach, test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName } from './lib/client.js';

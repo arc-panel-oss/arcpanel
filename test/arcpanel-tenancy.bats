@@ -273,16 +273,10 @@ teardown_file() {
     assert_output "1"
 }
 
-# The limit table shared with the panel's Pest suite (E39 W4 spec §8.2)
+# The limit table of the package tenancy keys (E39 W4 spec §8.2)
 limit_table() {
-    local file
-    for file in "$BATS_TEST_DIRNAME/../web-app/tests/Fixtures/package-limits.tsv" "$ARCPANEL/web-app/tests/Fixtures/package-limits.tsv"; do
-        if [ -f "$file" ]; then
-            echo "$file"
-            return 0
-        fi
-    done
-    return 1
+    local file="$BATS_TEST_DIRNAME/fixtures/package-limits.tsv"
+    [ -f "$file" ] && echo "$file"
 }
 
 @test "Limits of reseller packages compare after their units" {

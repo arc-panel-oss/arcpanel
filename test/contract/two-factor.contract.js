@@ -2,7 +2,6 @@
 // code page, wrong and right codes, new recovery codes, and the sign-in with the new second
 // factor. The account is `ctrnote`, whose 2FA is off before and after each run. The key, the QR
 // code and the recovery codes are taken out of every record.
-// Follows: web-app/app/Http/Controllers/Users/TwoFactorSetupController.php
 import assert from 'node:assert/strict';
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -2,7 +2,6 @@
 // its job in the browser and must read it to its end after arcpanel-web was restarted, with the
 // session it had before. The job is a test type of its own that only sleeps; it is removed
 // afterwards. On PHP the panel service is not restarted, so both records hold the same steps.
-// Follows: web-app/app/Http/Controllers/JobController.php
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

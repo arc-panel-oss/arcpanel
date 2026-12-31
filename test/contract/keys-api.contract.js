@@ -1,8 +1,6 @@
 // The groups Access keys and SSH keys of REST API v2 (E51 T14): the lists, a key from creation
 // to deletion, its restrictions, the sets a key may give, and the refusals of each role. Every
 // key of this suite is deleted at the end, the calling key of one test by itself.
-// Follows: web-app/app/Http/Controllers/Api/V2/AccessKeyController.php,
-// web-app/app/Http/Controllers/Api/V2/SshKeyController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

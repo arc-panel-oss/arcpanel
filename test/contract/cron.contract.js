@@ -4,7 +4,6 @@
 // (setup-accounts.sh), which has none before and after each run.
 // One answer of PHP is an error (500) and is left out, see the E52 spec §7.2: the form shown again
 // after a list was sent for a text field.
-// Follows: web-app/app/Http/Controllers/Cron/CronController.php, CronActionController.php
 import { after, beforeEach, test } from 'node:test';
 
 import { Browser, cli, keptUsers, suiteName } from './lib/client.js';

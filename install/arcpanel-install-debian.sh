@@ -102,7 +102,7 @@ node_v="24"
 # Defining software pack for all distros
 software="7zip acl apache2 apache2-suexec-custom apache2-utils at awstats bc bind9 bsdmainutils bsdutils
   clamav-daemon cron curl dnsutils dovecot-imapd dovecot-managesieved dovecot-pop3d dovecot-sieve e2fslibs e2fsprogs
-  exim4 exim4-daemon-heavy expect fail2ban flex ftp git arcpanel=${ARCPANEL_INSTALL_BUILD} arcpanel-nginx arcpanel-php arcpanel-web-terminal
+  exim4 exim4-daemon-heavy expect fail2ban flex ftp git arcpanel=${ARCPANEL_INSTALL_BUILD} arcpanel-nginx arcpanel-web-terminal
   idn2 imagemagick nftables jq libapache2-mod-fcgid libapache2-mod-php$fpm_v libapache2-mpm-itk libmail-dkim-perl lsb-release
   lsof mariadb-client mariadb-common mariadb-server mc mysql-client mysql-common mysql-server net-tools nginx nodejs openssh-server
   php$fpm_v php$fpm_v-apcu php$fpm_v-bz2 php$fpm_v-cgi php$fpm_v-cli php$fpm_v-common php$fpm_v-curl php$fpm_v-gd
@@ -1308,7 +1308,6 @@ if [ "$phpfpm" = 'yes' ]; then
 fi
 if [ -d "$withdebs" ]; then
 	software=$(echo "$software" | sed -e "s/arcpanel-nginx//")
-	software=$(echo "$software" | sed -e "s/arcpanel-php//")
 	software=$(echo "$software" | sed -e "s/arcpanel-web-terminal//")
 	software=$(echo "$software" | sed -e "s/arcpanel=${ARCPANEL_INSTALL_BUILD}//")
 fi
@@ -1355,14 +1354,6 @@ if [ -n "$withdebs" ] && [ -d "$withdebs" ]; then
 	echo "[ * ] Installing local package files..."
 	echo "    - arcpanel core package"
 	dpkg -i $withdebs/arcpanel_*.deb > /dev/null 2>&1
-
-	if [ -z $(ls $withdebs/arcpanel-php_*.deb 2> /dev/null) ]; then
-		echo "    - arcpanel-php backend package (from apt)"
-		apt-get -y install arcpanel-php > /dev/null 2>&1
-	else
-		echo "    - arcpanel-php backend package"
-		dpkg -i $withdebs/arcpanel-php_*.deb > /dev/null 2>&1
-	fi
 
 	if [ -z $(ls $withdebs/arcpanel-nginx_*.deb 2> /dev/null) ]; then
 		echo "    - arcpanel-nginx backend package (from apt)"
@@ -1497,8 +1488,7 @@ ln -s /var/log/arcpanel $ARCPANEL/log
 
 # Building directory tree and creating some blank files for ArcPanel
 mkdir -p $ARCPANEL/conf $ARCPANEL/ssl $ARCPANEL/data/ips \
-	$ARCPANEL/data/queue $ARCPANEL/data/users $ARCPANEL/data/firewall \
-	$ARCPANEL/data/sessions
+	$ARCPANEL/data/queue $ARCPANEL/data/users $ARCPANEL/data/firewall
 touch $ARCPANEL/data/queue/backup.pipe $ARCPANEL/data/queue/disk.pipe \
 	$ARCPANEL/data/queue/webstats.pipe $ARCPANEL/data/queue/restart.pipe \
 	$ARCPANEL/data/queue/traffic.pipe $ARCPANEL/data/queue/daily.pipe $ARCPANEL/log/system.log \
@@ -1506,7 +1496,6 @@ touch $ARCPANEL/data/queue/backup.pipe $ARCPANEL/data/queue/disk.pipe \
 chmod 750 $ARCPANEL/conf $ARCPANEL/data/users $ARCPANEL/data/ips $ARCPANEL/log
 chmod -R 750 $ARCPANEL/data/queue
 chmod 660 /var/log/arcpanel/*
-chmod 770 $ARCPANEL/data/sessions
 
 # Generating ArcPanel configuration
 rm -f $ARCPANEL/conf/arcpanel.conf > /dev/null 2>&1
@@ -1971,7 +1960,6 @@ done
 # Cleanup php session files not changed in the last 7 days (60*24*7 minutes)
 echo '#!/bin/sh' > /etc/cron.daily/php-session-cleanup
 echo "find -O3 /home/*/tmp/ -ignore_readdir_race -depth -mindepth 1 -name 'sess_*' -type f -cmin '+10080' -delete > /dev/null 2>&1" >> /etc/cron.daily/php-session-cleanup
-echo "find -O3 $ARCPANEL/data/sessions/ -ignore_readdir_race -depth -mindepth 1 -name 'sess_*' -type f -cmin '+10080' -delete > /dev/null 2>&1" >> /etc/cron.daily/php-session-cleanup
 chmod 755 /etc/cron.daily/php-session-cleanup
 
 #----------------------------------------------------------#
@@ -2533,7 +2521,7 @@ fi
 #                       Configure API                      #
 #----------------------------------------------------------#
 
-# Access keys and REST API v2 with --api; REST API v1 (lib/api) and its
+# Access keys and REST API v2 with --api; REST API v1 and its
 # legacy hash login only with --api-v1 (E39 W4 D9)
 if [ "$api" = "yes" ]; then
 	write_config_value "API" "$api_v1"
@@ -2752,7 +2740,6 @@ else
 	systemctl start arcpanel
 fi
 check_result $? "arcpanel start failed"
-chown arcpanelweb:arcpanelweb $ARCPANEL/data/sessions
 
 # Create backup folder and set correct permission
 mkdir -p /backup/

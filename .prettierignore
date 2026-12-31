@@ -28,6 +28,9 @@
 # Quick Install library (PSR-12, see phpcs.xml)
 lib/quickinstall/
 
+# Answers of the commands, as they print them (BATS and scripts/build-openapi.js)
+/test/fixtures/commands/
+
 # Recorded answers of the PHP panel, written by test/contract/run.sh --record
 /test/contract/recorded/
 

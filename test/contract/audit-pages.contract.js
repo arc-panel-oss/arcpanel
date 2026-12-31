@@ -1,7 +1,6 @@
 // The audit log page (E53 T8): the list, its filters and pages, the export and the check of the
 // chain for each role. Every request adds an event, so the suite compares a fixed past range,
 // whose files nobody writes any more; the pages without a range are compared without their rows.
-// Follows: web-app/app/Http/Controllers/Audit/AuditController.php
 import { test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';

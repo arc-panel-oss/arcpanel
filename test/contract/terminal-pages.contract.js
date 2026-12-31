@@ -1,7 +1,6 @@
 // The web terminal (E53 T18): the page and the ticket for each role. A ticket is compared by its
 // shape and by the fields it signs; the signature itself is checked by the terminal server in the
 // Playwright suite.
-// Follows: web-app/app/Http/Controllers/TerminalController.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

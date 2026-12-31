@@ -1,5 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/{BackupController,BackupDestinationController,BackupJobController,BackupJobRunController}.php
-//
 // Reads the archives, runs, exclusions, destinations, jobs and job runs of arcpanel-test as they
 // are. Every write is a dry run or a refusal, so no backup, restore, snapshot or run is queued
 // and no destination or job changes. The package of demouser has no incremental backups: every

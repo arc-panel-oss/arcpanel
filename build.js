@@ -32,12 +32,10 @@ async function bundleCSS(inputFile) {
 }
 
 // The panel (panel/, docs/design/05 §7): hashed CSS and JS, bundled fonts and
-// public/build/manifest.json, read by arcpanel-web and by the @apAsset Blade directive.
+// public/build/manifest.json, read by arcpanel-web.
 const panelSource = './panel/resources';
 const panelPublic = './panel/public';
 const panelOutput = `${panelPublic}/build`;
-// The PHP app serves a copy until it is deleted (E55 R1)
-const phpPublic = './web-app/public';
 const panelFonts = {
 	inter: [400, 500, 600, 700],
 	'jetbrains-mono': [400, 500, 600],
@@ -127,17 +125,11 @@ async function buildPanelApp() {
 		}
 
 		await fs.writeFile(`${panelOutput}/manifest.json`, `${JSON.stringify(manifest, null, '\t')}\n`);
-		await copyToPhpApp();
 		console.log('✅ Panel app build completed');
 	} catch (error) {
 		console.error('❌ Error building the panel app:', error);
 		process.exit(1);
 	}
-}
-
-async function copyToPhpApp() {
-	await fs.rm(`${phpPublic}/build`, { recursive: true, force: true });
-	await fs.cp(panelPublic, phpPublic, { recursive: true });
 }
 
 // Token and contrast checks of the panel app stylesheet (docs/design/05 §6)

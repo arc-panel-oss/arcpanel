@@ -2,9 +2,6 @@
 // conflicts and refusals, an upload in chunks, a download through nginx and the refusals of
 // downloads from URLs, for the administrator, a reseller and a user. The changes stay in the
 // folder `tmp/ctr-files` of `demouser` (the home folder itself is read-only), made again before each test and removed at the end.
-// Follows: web-app/app/Http/Controllers/Api/V2/FileController.php,
-// web-app/app/Http/Controllers/Api/V2/FileTransferController.php,
-// web-app/app/Http/Controllers/Api/V2/FileFetchController.php
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { after, beforeEach, test } from 'node:test';

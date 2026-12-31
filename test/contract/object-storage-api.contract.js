@@ -1,5 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/{ObjectStorageController,BucketController,S3KeyController}.php
-//
 // arcpanel-test has no Silo (OBJECT_STORAGE_SYSTEM is empty): the suite compares the service of
 // the server, the validation and dry runs of its writes, and the 404 of every bucket and S3 key
 // route. Every write of the administrator is a dry run, so nothing is installed. The bucket and

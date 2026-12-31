@@ -4,8 +4,6 @@
 // own X-Real-IP to the Rust app as X-ArcPanel-Client-Real-IP (E50 spec D9), so a client that
 // sends one is refused by both apps, and a forged X-ArcPanel-Server-Addr is overwritten.
 // Neither route starts a session in Rust: the PHP cookie is a listed difference (compare.js).
-// Follows: web-app/app/Http/Controllers/Auth/MailPasswordController.php,
-// web-app/app/Http/Controllers/Auth/MailSsoController.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

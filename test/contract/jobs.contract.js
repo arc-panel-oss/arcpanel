@@ -4,7 +4,6 @@
 // its own (backup job runs and Doctor runs started by cron), so the exchanges name finished ones
 // that both runs see alike; the jobs of `ctrnote` are records this suite writes, with the same ids
 // and times in both runs.
-// Follows: web-app/app/Http/Controllers/Jobs/JobController.php
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';

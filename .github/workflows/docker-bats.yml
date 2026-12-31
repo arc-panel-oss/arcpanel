@@ -1,8 +1,8 @@
 name: Docker BATS
 
 # Installs ArcPanel in a systemd container on Ubuntu 24.04 and runs test/test.bats.
-# Called by pr-docker-bats.yml (amd64, the arcpanel package built from the checkout, the
-# engines from the APT repository) and arm64-trial.yml (arm64, every package from the
+# Called by pr-docker-bats.yml (amd64, the arcpanel and arcpanel-nginx packages built from the
+# checkout, the web terminal from the APT repository) and arm64-trial.yml (arm64, every package from the
 # artifact of the run's build). See E47
 # (docs/features/specs/2026-10-20-003-e47-arm64-packages-design.md §5.4).
 
@@ -103,7 +103,7 @@ jobs:
       - name: Install ArcPanel
         env:
           DEBS_ARTIFACT: ${{ inputs.debs-artifact }}
-          # The engine packages come from the stable repository, even on a line between tags
+          # The web terminal comes from the stable repository, even on a line between tags
           ARCPANEL_APT_CHANNEL: stable
         run: |
           docker exec -e DEBS_ARTIFACT -e ARCPANEL_APT_CHANNEL arcpanel-ci bash -lc '
@@ -119,7 +119,9 @@ jobs:
               cd /arcpanel-git/src
               # The build folder must be owned by root with mode 0700 (E39 W1 D13)
               install -d -m 700 /tmp/arcpanel-src
-              BUILD_DIR=/tmp/arcpanel-src RUST_SRC_DIR=/arcpanel-git/rust-src bash ./arcpanel-build.sh --arcpanel --noinstall --keepbuild "~localsrc"
+              # arcpanel-nginx too: the one of a 3.x release starts PHP, which the panel no
+              # longer has (E55)
+              BUILD_DIR=/tmp/arcpanel-src RUST_SRC_DIR=/arcpanel-git/rust-src bash ./arcpanel-build.sh --arcpanel --nginx --noinstall --keepbuild "~localsrc"
               DEB_PATH=""
               if [[ -f "/tmp/arcpanel-src/deb" ]]; then
                 pkg="$(dpkg-deb -f /tmp/arcpanel-src/deb Package)"
@@ -140,7 +142,7 @@ jobs:
                 ls -la /tmp/arcpanel-src/debs || true
                 exit 1
               fi
-              # The engine packages come from the stable APT repository.
+              # The web terminal comes from the stable APT repository.
             fi
             cd /arcpanel-git
             bash install/arcpanel-install-ubuntu.sh \
@@ -159,9 +161,8 @@ jobs:
         run: |
           docker exec arcpanel-ci bash -lc '
             set -euxo pipefail
-            # The arcpanel-nginx package of this line ships the header files that
-            # nginx.conf includes; CI installs the engine of the stable channel.
-            install -m 0644 /arcpanel-git/src/deb/nginx/security-headers.conf /arcpanel-git/src/deb/nginx/security-headers-files.conf /usr/local/arcpanel/nginx/conf/
+            # The files that nginx.conf includes, as this checkout has them
+            install -m 0644 /arcpanel-git/src/deb/nginx/security-headers.conf /arcpanel-git/src/deb/nginx/security-headers-files.conf /arcpanel-git/src/deb/nginx/panel-proxy.conf /usr/local/arcpanel/nginx/conf/
             install -m 0644 /arcpanel-git/src/deb/nginx/nginx.conf /usr/local/arcpanel/nginx/conf/nginx-ci.conf
             /usr/local/arcpanel/nginx/sbin/arcpanel-nginx -t -c /usr/local/arcpanel/nginx/conf/nginx-ci.conf
             rm -f /usr/local/arcpanel/nginx/conf/nginx-ci.conf

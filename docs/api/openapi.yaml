@@ -9327,14 +9327,14 @@ paths:
       summary: Enable / Disable API access
       description: |-
         # Enable access keys and REST API v2 (API_SYSTEM)
-        # Enable REST API v1 (lib/api, API_V1)
+        # Enable REST API v1 (API_V1)
         # Enable REST API v1 with the legacy hash and password login (API)
         # All of the above
 
         # Disable every API and clear the allowed addresses
 
-        The switches are configuration keys only; lib/api/index.php ships in the
-        package and reads API_V1 (E39 W4 D9).
+        The switches are configuration keys only; arcpanel-web answers REST API v1
+        and reads API_V1 (E39 W4 D9).
 
         **Arguments**
 
@@ -26066,13 +26066,6 @@ paths:
                       UPDATED: "yes"
                       DESCR: ArcPanel core package
                       TIME: "21:41:08"
-                      DATE: "2026-10-04"
-                    arcpanel-php:
-                      VERSION: "8.5.11-1+ubuntu24.04"
-                      ARCH: amd64
-                      UPDATED: "no"
-                      DESCR: ArcPanel internal php interpreter
-                      TIME: "21:41:09"
                       DATE: "2026-10-04"
         "204":
           $ref: "#/components/responses/NoContent"

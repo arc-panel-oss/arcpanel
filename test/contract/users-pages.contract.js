@@ -3,7 +3,6 @@
 // its password confirmations, and single and bulk actions. Accounts are made under names that
 // start with `ctrp`, one name per test: both apps keep the list of users for a minute, so a name
 // of an earlier test could still be in it.
-// Follows: web-app/app/Http/Controllers/Users/{UserController,UserEditController,UserActionController}.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

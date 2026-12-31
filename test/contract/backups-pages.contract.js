@@ -3,7 +3,6 @@
 // routes answer 404 and the tab explains itself. The exclusions of demouser are changed and put
 // back. No backup, restore or snapshot is queued, since the queue starts it at once: those are
 // covered by the Rust integration tests.
-// Follows: web-app/app/Http/Controllers/Backups/*.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

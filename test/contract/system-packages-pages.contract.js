@@ -1,6 +1,5 @@
 // The system packages and the graphs of the server (E53 T14) for each role, with their refusals.
 // Installing and removing a package takes minutes of APT work: the Playwright suite does it.
-// Follows: web-app/app/Http/Controllers/Server/{SystemPackageController,RrdPageController}.php
 import { test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';

@@ -10,14 +10,6 @@ updates:
       interval: weekly
     target-branch: develop
 
-  - package-ecosystem: composer
-    directories:
-      - /web-app
-      - /lib
-    schedule:
-      interval: weekly
-    target-branch: develop
-
   - package-ecosystem: github-actions
     directory: /
     schedule:

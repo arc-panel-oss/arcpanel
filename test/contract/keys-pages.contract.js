@@ -2,8 +2,6 @@
 // without restrictions from creation to deletion, the bulk action, refused forms, and an SSH key.
 // Every key of this suite belongs to demouser and is deleted at the end; the id and the secret
 // of a new key reach no record.
-// Follows: web-app/app/Http/Controllers/Keys/AccessKeyController.php,
-// web-app/app/Http/Controllers/Keys/SshKeyController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

@@ -1,7 +1,6 @@
 // The firewall pages of the server (E53 T12): the rules, the address lists and the bans for each
 // role, their validation errors and refusals, and the life of a rule, a list and a ban on
 // documentation addresses. The suite removes what it added.
-// Follows: web-app/app/Http/Controllers/Firewall/*.php
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 

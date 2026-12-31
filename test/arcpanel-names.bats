@@ -39,7 +39,7 @@ PANEL="https://127.0.0.1:8083"
 @test "Packages and units: arcpanel only" {
 	run bash -c "dpkg-query -W -f='\${Package}\n' | grep -i hestia"
 	assert_output ''
-	run dpkg-query -W -f='${Status}' arcpanel arcpanel-nginx arcpanel-php
+	run dpkg-query -W -f='${Status}' arcpanel arcpanel-nginx
 	assert_success
 	run bash -c "systemctl list-unit-files --no-legend | awk '{print \$1}' | grep -i hestia"
 	assert_output ''
@@ -52,7 +52,7 @@ PANEL="https://127.0.0.1:8083"
 	# not name it; [h] keeps the grep from matching itself
 	run bash -c "ps -eo args= | grep -i '[h]estia'"
 	assert_output ''
-	run bash -c "ps -eo args= | grep -c '[a]rcpanel-nginx\|[a]rcpanel-php'"
+	run bash -c "ps -eo args= | grep -c '[a]rcpanel-nginx\|[a]rcpanel-web'"
 	refute_output '0'
 }
 
@@ -79,9 +79,6 @@ PANEL="https://127.0.0.1:8083"
 }
 
 @test "API: answers carry ArcPanel-Exit-Code" {
-	if grep -q '^die("Error: Disabled");' /usr/local/arcpanel/lib/api/index.php; then
-		skip "the API is disabled on this server"
-	fi
 	# header names are case-insensitive, and HTTP/2 sends them in lower case
 	run bash -c "curl -sk -D - -o /dev/null -X POST --data-urlencode 'access_key=ARCNAMESNOKEY00000000' \
 		--data-urlencode 'secret_key=x' --data-urlencode 'cmd=v-list-sys-info' '$PANEL/api/index.php' | tr 'A-Z' 'a-z'"

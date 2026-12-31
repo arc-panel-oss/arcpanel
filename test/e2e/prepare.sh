@@ -714,7 +714,7 @@ if (preg_match('#^/file/(\d+)#', $path, $m)) {
 }
 PHP
 		cd "$dir" || exit 1
-		PHP_CLI_SERVER_WORKERS=8 setsid nohup "$ARCPANEL/php/bin/php" -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
+		PHP_CLI_SERVER_WORKERS=8 setsid nohup php -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
 		# Ready when the port answers as this server: another listener on the
 		# port (a stub of another spec) would serve every download instead
 		for _ in $(seq 1 25); do
@@ -878,7 +878,7 @@ PHP
 		# The reset code of the newest mail in the reset mailbox (empty until it arrives)
 		latest=$(ls -t "$RESET_MAILDIR"/new/* "$RESET_MAILDIR"/cur/* 2> /dev/null | head -n1 || true)
 		if [ -n "$latest" ]; then
-			"$ARCPANEL/php/bin/php" -r 'echo quoted_printable_decode(file_get_contents($argv[1]));' "$latest" \
+			php -r 'echo quoted_printable_decode(file_get_contents($argv[1]));' "$latest" \
 				| grep -oE 'code=[A-Za-z0-9]{12}' | tail -n1 | cut -d= -f2 || true
 		fi
 		exit 0
@@ -899,7 +899,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 echo 'ok';
 PHP
 		cd "$dir" || exit 1
-		setsid nohup "$ARCPANEL/php/bin/php" -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
+		setsid nohup php -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
 		for _ in $(seq 1 25); do
 			if [ "$(curl -s --noproxy '*' --max-time 2 "http://127.0.0.1:$port/")" = ok ]; then
 				exit 0
@@ -1124,6 +1124,6 @@ forget_config_cache
 dir="$(mktemp -d)"
 openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=e2e-site.example" \
 	-keyout "$dir/key.pem" -out "$dir/crt.pem" > /dev/null 2>&1
-"$ARCPANEL/php/bin/php" -r 'echo json_encode(["certificate" => file_get_contents($argv[1]), "key" => file_get_contents($argv[2])]);' \
+php -r 'echo json_encode(["certificate" => file_get_contents($argv[1]), "key" => file_get_contents($argv[2])]);' \
 	"$dir/crt.pem" "$dir/key.pem"
 rm -rf "$dir"

@@ -2,7 +2,6 @@
 // changes that the suite takes back. The host name, the time zone, the certificate of the panel,
 // the default PHP version, the password of a database host, the plugins and the logo are compared
 // on their refusals only (spec §6.4).
-// Follows: web-app/app/Http/Controllers/Server/ServerSettingsController.php
 import { readFileSync, writeFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 

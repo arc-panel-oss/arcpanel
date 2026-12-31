@@ -1,4 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/DatabaseController.php
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { after, before, test } from 'node:test';

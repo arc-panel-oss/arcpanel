@@ -1,7 +1,6 @@
 // The statistics of one account and the object search of REST API v2 (E51 T11), for the
 // administrator, a reseller and a user over the demo accounts of setup-accounts.sh. Reads only.
 // /me and /stats are in api-v2.contract.js.
-// Follows: web-app/app/Http/Controllers/Api/V2/StatsController.php (show), SearchController.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

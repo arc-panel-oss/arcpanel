@@ -7,7 +7,6 @@
 // Rust tests compare the arguments of the command (E52 spec §7.2).
 // A private key is posted only in forms that succeed: PHP shows a refused one again, the Rust
 // panel does not (E52 spec, as-built notes of T7).
-// Follows: web-app/app/Http/Controllers/WebDomains/{WebDomainController,WebDomainEditController,WebDomainActionController,WebDomainLogController}.php
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';

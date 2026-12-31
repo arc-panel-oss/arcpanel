@@ -192,6 +192,20 @@ install_rust() {
 	install -d -m 755 "$1" && install -m 755 "$bins/arcpanel-web" "$bins/arcpanel-tool" "$1/"
 }
 
+# Writes panel/lang/<language>.json below FOLDER, an installation folder with its
+# binaries and lib/locale in place (E55 spec D12)
+build_panel_lang() {
+	local i18n="$BUILD_DIR/i18n.json" lang
+	install -d -m 755 "$1/panel/lang" || return 1
+	"$1/libexec/arcpanel-tool" i18n --locale-dir="$1/lib/locale" > "$i18n" || return 1
+	for lang in $(jq -r 'keys[]' "$i18n"); do
+		jq --arg l "$lang" '.[$l]' "$i18n" > "$1/panel/lang/$lang.json" || return 1
+		chmod 644 "$1/panel/lang/$lang.json"
+	done
+	rm -f "$i18n"
+	compgen -G "$1/panel/lang/*.json" > /dev/null
+}
+
 usage() {
 	echo "Usage:"
 	echo "    $0 (--all|--arcpanel|--nginx|--php|--web-terminal) [options] [branch] [Y]"
@@ -199,7 +213,7 @@ usage() {
 	echo "    --all           Build all ArcPanel packages."
 	echo "    --arcpanel        Build only the Control Panel package."
 	echo "    --nginx         Build only the backend nginx engine package."
-	echo "    --php           Build only the backend php engine package"
+	echo "    --php           Build only the transitional arcpanel-php package (no files)"
 	echo "    --web-terminal  Build only the backend web terminal websocket package"
 	echo "  Options:"
 	echo "    --install       Install generated packages"
@@ -283,40 +297,6 @@ apply_distro_version() {
 	fi
 
 	sed -i "s/^Version: \(.*\)/Version: ${base_version}${release_suffix}/" "$control_file"
-}
-
-# Detects the package that provides a shared library required by arcpanel-php
-detect_pkg_from_elf() {
-	local bin="$1"
-	local lib_pattern="$2"
-
-	local so_name
-	so_name=$(readelf -d "$bin" 2> /dev/null \
-		| awk '/NEEDED/ {gsub(/\[|\]/,"",$5); print $5}' \
-		| grep "$lib_pattern" \
-		| head -n1)
-
-	[[ -z "$so_name" ]] && return 0
-
-	# Try to resolve the real library path
-	local so_path=""
-	so_path=$(ldconfig -p 2> /dev/null \
-		| awk -v lib="$so_name" '$1 == lib {print $NF; exit}')
-
-	# Fallback if ldconfig does not return a result
-	if [[ -z "$so_path" ]]; then
-		so_path=$(find /lib /usr/lib -name "$so_name" 2> /dev/null | head -n1)
-	fi
-
-	[[ -z "$so_path" ]] && return 0
-
-	# Use basename because dpkg-query expects only the file name, not the full path
-	local pkg
-	pkg=$(dpkg-query -S "$(basename "$so_path")" 2> /dev/null \
-		| cut -d: -f1 \
-		| head -n1)
-
-	echo "$pkg"
 }
 
 # Set compiling directory
@@ -529,7 +509,7 @@ timestamp() {
 if [ "$dontinstalldeps" != 'true' ]; then
 	# Install needed software
 	# Set package dependencies for compiling
-	SOFTWARE='wget tar git curl ca-certificates gnupg build-essential libxml2-dev libz-dev libzip-dev libgmp-dev libcurl4-gnutls-dev unzip openssl libssl-dev pkg-config libsqlite3-dev libonig-dev lsb-release jq'
+	SOFTWARE='wget tar git curl ca-certificates gnupg build-essential unzip openssl lsb-release jq'
 	echo "Updating system APT repositories..."
 	apt-get -qq update
 	echo "Installing dependencies for compilation..."
@@ -580,19 +560,6 @@ if [ "$dontinstalldeps" != 'true' ]; then
 		exit 1
 	fi
 
-	# Composer installs the panel app (web-app/) dependencies; the distro
-	# package and its PHP are enough because no package script runs at build.
-	if [ -z "$(which "composer")" ]; then
-		echo "Installing Composer..."
-		apt-get -qq install -y composer php-cli php-xml php-mbstring php-curl > /dev/null
-	fi
-
-	# Fix for Debian PHP environment
-	if [ $BUILD_ARCH == "amd64" ]; then
-		if [ ! -L /usr/local/include/curl ]; then
-			ln -s /usr/include/x86_64-linux-gnu/curl /usr/local/include/curl
-		fi
-	fi
 fi
 
 # Number of parallel make jobs: the "cpu cores" of /proc/cpuinfo, or the number
@@ -640,12 +607,6 @@ fi
 OPENSSL='https://github.com/openssl/openssl/releases/download/openssl-'$OPENSSL_V'/openssl-'$OPENSSL_V'.tar.gz'
 PCRE='https://github.com/PCRE2Project/pcre2/releases/download/pcre2-'$PCRE_V'/pcre2-'$PCRE_V'.tar.gz'
 ZLIB='https://github.com/madler/zlib/releases/download/v'$ZLIB_V'/zlib-'$ZLIB_V'.tar.gz'
-
-if [[ $PHP_V =~ - ]]; then
-	PHP='https://www.php.net/distributions/php-'$(echo $PHP_V | cut -d"-" -f1)'.tar.gz'
-else
-	PHP='https://www.php.net/distributions/php-'$(echo $PHP_V | cut -d"~" -f1)'.tar.gz'
-fi
 
 # Forward slashes in branchname are replaced with dashes to match foldername in github archive.
 branch_dash=$(echo "$branch" | sed 's/\//-/g')
@@ -789,115 +750,29 @@ fi
 #
 #################################################################################
 
+# The panel holds no PHP of its own from 4.0 on. This transitional package has no
+# files and no maintainer scripts: an upgrade from 3.x replaces the PHP with it,
+# and 4.1 removes it (E55 spec D5,
+# docs/features/specs/2026-12-29-001-e55-php-removed-design.md).
 if [ "$PHP_B" = true ]; then
 	echo "Building arcpanel-php package..."
 
 	BUILD_DIR_ARCPANELPHP=$BUILD_DIR/arcpanel-php_$PHP_V
-
-	BUILD_DIR_PHP=$BUILD_DIR/php-$(echo $PHP_V | cut -d"~" -f1)
-
-	if [[ $PHP_V =~ - ]]; then
-		BUILD_DIR_PHP=$BUILD_DIR/php-$(echo $PHP_V | cut -d"-" -f1)
-	else
-		BUILD_DIR_PHP=$BUILD_DIR/php-$(echo $PHP_V | cut -d"~" -f1)
-	fi
-
-	if [ "$KEEPBUILD" != 'true' ] || [ ! -d "$BUILD_DIR_ARCPANELPHP" ] || [ ! -f "$BUILD_DIR_PHP/Makefile" ]; then
-		# Check if target directory exist
-		if [ -d $BUILD_DIR_ARCPANELPHP ]; then
-			rm -r $BUILD_DIR_ARCPANELPHP
-		fi
-
-		# Create directory
-		mkdir -p $BUILD_DIR_ARCPANELPHP
-
-		# Download and unpack source files
-		cd $BUILD_DIR
-		get_source "$PHP"
-
-		# Change to untarred php directory
-		cd $BUILD_DIR_PHP
-
-		# Configure PHP
-		./configure --prefix=/usr/local/arcpanel/php \
-			--with-libdir=lib/$(arch)-linux-gnu \
-			--enable-fpm --with-fpm-user=admin --with-fpm-group=admin \
-			--with-openssl \
-			--with-mysqli \
-			--with-gettext \
-			--with-curl \
-			--with-zip \
-			--with-gmp \
-			--enable-mbstring
-	fi
-
-	cd $BUILD_DIR_PHP
-
-	# Create the files and install them
-	make -j $NUM_CPUS && make INSTALL_ROOT=$BUILD_DIR install
-
-	# Copy local arcpanel source files
-	if [ "$use_src_folder" == 'true' ] && [ -d $SRC_DIR ]; then
-		[ "$ARCPANEL_DEBUG" ] && echo DEBUG: cp -rf "$SRC_DIR/" $BUILD_DIR/arcpanel-$branch_dash
-		cp -rf "$SRC_DIR/" $BUILD_DIR/arcpanel-$branch_dash
-	fi
-	# Move php directory
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: mkdir -p $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel
-	mkdir -p $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel
-
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: rm -r $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php
-	if [ -d $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php ]; then
-		rm -r $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php
-	fi
-
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: mv ${BUILD_DIR}/usr/local/arcpanel/php ${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/
-	mv ${BUILD_DIR}/usr/local/arcpanel/php ${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/
-
-	# copy binary
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: cp $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/php-fpm $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/arcpanel-php
-	cp $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/php-fpm $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/arcpanel-php
-
-	# Change permissions and build the package
-	chown -R root:root $BUILD_DIR_ARCPANELPHP
-	# Get Debian package files
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: mkdir -p $BUILD_DIR_ARCPANELPHP/DEBIAN
-	mkdir -p $BUILD_DIR_ARCPANELPHP/DEBIAN
+	rm -rf "$BUILD_DIR_ARCPANELPHP"
+	mkdir -p "$BUILD_DIR_ARCPANELPHP/DEBIAN"
 	get_branch_file 'src/deb/php/control' "$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
 	if [ "$BUILD_ARCH" != "amd64" ]; then
 		sed -i "s/amd64/${BUILD_ARCH}/g" "$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
 	fi
 	apply_distro_version "$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
-
-	# Extract correct libs as depends
-	PHP_BIN="$BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/arcpanel-php"
-	LIBZIP_DEP=$(detect_pkg_from_elf "$PHP_BIN" "libzip")
-	ONIG_DEP=$(detect_pkg_from_elf "$PHP_BIN" "libonig")
-	sed -i \
-		-e "s/@LIBZIP_DEP@/${LIBZIP_DEP}/g" \
-		-e "s/@ONIG_DEP@/${ONIG_DEP}/g" \
-		"$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
-
 	get_branch_file 'src/deb/php/copyright' "$BUILD_DIR_ARCPANELPHP/DEBIAN/copyright"
-	get_branch_file 'src/deb/php/postinst' "$BUILD_DIR_ARCPANELPHP/DEBIAN/postinst"
-	chmod +x $BUILD_DIR_ARCPANELPHP/DEBIAN/postinst
-	# Get custom config
-	get_branch_file 'src/deb/php/php-fpm.conf' "${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/php/etc/php-fpm.conf"
-	get_branch_file 'src/deb/php/php.ini' "${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/php/lib/php.ini"
+	chown -R root:root "$BUILD_DIR_ARCPANELPHP"
 
-	# Build the package
 	echo Building PHP DEB
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: dpkg-deb -Zxz --build $BUILD_DIR_ARCPANELPHP $DEB_DIR
-	dpkg-deb -Zxz --build $BUILD_DIR_ARCPANELPHP $DEB_DIR
+	dpkg-deb -Zxz --build "$BUILD_DIR_ARCPANELPHP" "$DEB_DIR"
 
-	rm -r $BUILD_DIR/usr
-
-	# clear up the source folder
 	if [ "$KEEPBUILD" != 'true' ]; then
-		rm -r "$BUILD_DIR_PHP"
-		rm -r $BUILD_DIR_ARCPANELPHP
-		if [ "$use_src_folder" == 'true' ] && [ -d $BUILD_DIR/arcpanel-$branch_dash ]; then
-			rm -r $BUILD_DIR/arcpanel-$branch_dash
-		fi
+		rm -rf "$BUILD_DIR_ARCPANELPHP"
 	fi
 fi
 
@@ -1010,20 +885,14 @@ if [ "$ARCPANEL_B" = true ]; then
 	npm ci --ignore-scripts
 	npm run build
 
-	# Panel app (web-app/): production dependencies only. Scripts need PHP 8.5
-	# and run on the server instead (v-add-sys-arcpanel: allow-list,
-	# translations, caches).
-	if ! command -v composer > /dev/null 2>&1; then
-		echo "Composer is required to build the ArcPanel panel app (web-app/)." >&2
-		exit 1
-	fi
-	composer install --working-dir=web-app --no-dev --no-scripts --prefer-dist \
-		--classmap-authoritative --no-interaction --no-progress
-	rm -rf web-app/storage/logs/* web-app/bootstrap/cache/*.php
 	for BUILD_ARCH in $arch; do
 		for os in $supported_os; do
 			mkdir -p $BUILD_DIR_ARCPANEL/usr/local/arcpanel
-			cp -rf bin func install lib web-app $BUILD_DIR_ARCPANEL/usr/local/arcpanel/
+			cp -rf bin func install lib $BUILD_DIR_ARCPANEL/usr/local/arcpanel/
+			# The PHP that the panel had before 4.0 stays out, also from a checkout
+			# that still holds it (E55)
+			rm -rf $BUILD_DIR_ARCPANEL/usr/local/arcpanel/lib/{api,vendor,quoteshellarg} \
+				$BUILD_DIR_ARCPANEL/usr/local/arcpanel/lib/composer.{json,lock}
 			# The files the panel serves; their sources and tests stay out
 			mkdir -p $BUILD_DIR_ARCPANEL/usr/local/arcpanel/panel
 			cp -rf panel/public $BUILD_DIR_ARCPANEL/usr/local/arcpanel/panel/
@@ -1039,9 +908,14 @@ if [ "$ARCPANEL_B" = true ]; then
 			chmod -x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/install/*.sh
 
 			# The binaries of arcpanel-rust and the units of the panel service, which
-			# nothing enables until E55 R1 (E49 P3)
+			# v-add-sys-arcpanel enables (E49 P3)
 			if ! install_rust "$BUILD_DIR_ARCPANEL/usr/local/arcpanel/libexec"; then
 				echo "[!] No binaries of arcpanel-rust, stopping the build" >&2
+				exit 1
+			fi
+			# The translations of the panel, from the catalogues of lib/locale (E55 D12)
+			if ! build_panel_lang "$BUILD_DIR_ARCPANEL/usr/local/arcpanel"; then
+				echo "[!] The translations of the panel could not be built, stopping the build" >&2
 				exit 1
 			fi
 			mkdir -p "$BUILD_DIR_ARCPANEL/lib/systemd/system"

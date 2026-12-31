@@ -124,23 +124,10 @@ jobs:
         with:
           node-version: "lts/*"
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: "8.4"
-          tools: composer:v2
-          coverage: none
-
       - name: npm audit of the panel assets and the web terminal
         run: |
           npm audit --omit=dev --audit-level=high
           (cd src/deb/web-terminal && npm audit --omit=dev --audit-level=high)
-
-      - name: composer audit of the panel app and lib
-        run: |
-          for dir in web-app lib; do
-            (cd "$dir" && composer audit --locked --no-interaction --ignore-severity=low --ignore-severity=medium)
-          done
 
   shellcheck:
     name: ShellCheck
@@ -267,6 +254,9 @@ jobs:
 
       - name: Test the build, installer and APT repository scripts (E47)
         run: test/test_helper/bats-core/bin/bats test/arcpanel-arm64.bats
+
+      - name: Test the packages and installers of a panel without PHP (E55; the build case skips)
+        run: test/test_helper/bats-core/bin/bats test/arcpanel-panel-packages.bats
 
       - name: Test the release branch script
         run: test/test_helper/bats-core/bin/bats test/arcpanel-release-branches.bats

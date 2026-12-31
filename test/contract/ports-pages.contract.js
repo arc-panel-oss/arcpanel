@@ -1,7 +1,6 @@
 // The port pages (E53 T15) for each role: the own ports, the pool of a reseller, Server › Ports,
 // every refusal, and the life of an allocation, a reserved port and a request. The suite works
 // on ports 35000-35009 and 35500 and checks at its end that the registry is as it found it.
-// Follows: web-app/app/Http/Controllers/Ports/*.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

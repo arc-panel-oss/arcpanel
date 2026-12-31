@@ -6,6 +6,8 @@ of the last panel in PHP, which are recorded in `recorded/`
 ([E49 spec §6 and §7](https://github.com/arc-panel-oss/docs/blob/main/features/specs/2026-12-10-001-e49-rust-panel-foundation-design.md),
 [E55 spec §8](https://github.com/arc-panel-oss/docs/blob/main/features/specs/2026-12-29-001-e55-php-removed-design.md)).
 They run as root on the WSL test server `arcpanel-test`, never against a customer panel.
+Each suite follows the routes of one controller of the PHP panel; the files of 3.x name it, and
+`arcpanel-rust` holds the route that answers it now.
 
 ## Files
 

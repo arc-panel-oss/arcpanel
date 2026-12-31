@@ -1,5 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/DockerAppController.php,
-// web-app/app/Http/Controllers/Api/V2/DockerCatalogController.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

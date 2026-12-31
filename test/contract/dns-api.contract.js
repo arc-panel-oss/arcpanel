@@ -1,4 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/DnsController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

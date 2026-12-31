@@ -1,7 +1,6 @@
 // The shell endpoints and pages of the signed-in panel (E50 S2, S3) for each role: the command
 // palette, the notification tray, the interface language, the server graphs and the style
 // guide, and the guest answers of the same routes.
-// Follows: web-app/app/Http/Controllers/Shell/*.php, StyleguideController.php
 import { test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';

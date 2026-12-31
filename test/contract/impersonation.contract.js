@@ -1,8 +1,6 @@
 // Impersonation (E50 S4, T21): an administrator and a reseller act as a customer and stop, the
 // user switcher's form, the refusals (403 by role or tree, 404 for an unknown user, 419), and
 // the shell while impersonating, seen through the palette and a page that does not exist.
-// Follows: web-app/app/Http/Controllers/ImpersonationController.php,
-// app/Policies/ImpersonationPolicy.php
 import { test } from 'node:test';
 
 import { Browser, RUN, suiteName } from './lib/client.js';

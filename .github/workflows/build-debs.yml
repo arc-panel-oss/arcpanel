@@ -5,8 +5,8 @@ name: Build packages
 # publish) and arm64-trial.yml (to test only); see E47
 # (docs/features/specs/2026-10-20-003-e47-arm64-packages-design.md §5.2).
 #
-# arcpanel-nginx, arcpanel-php and arcpanel-web-terminal come from the Actions cache while
-# their sources, src/arcpanel-build.sh, src/sources.sha256 and func/download.sh are
+# arcpanel-nginx, arcpanel-php (transitional, without files) and arcpanel-web-terminal come
+# from the Actions cache while their sources, src/arcpanel-build.sh, src/sources.sha256 and func/download.sh are
 # unchanged. A cache is scoped to the ref that saved it, so a release tag reads only its own
 # entries and those of the default branch.
 
@@ -56,7 +56,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # arcpanel-nginx, arcpanel-php and arcpanel-web-terminal are compiled from source and rarely change:
+      # arcpanel-nginx and arcpanel-web-terminal are built from source and, with the empty
+      # arcpanel-php, rarely change:
       # reuse them while their sources (src/deb/<package>/) and the build script (library versions) are unchanged.
       # The build script stamps every package with the pre-release tag (~alpha.4), so each channel has its own
       # cache: a stable release never ships engines labelled with a pre-release.

@@ -80,7 +80,7 @@ report 'unchecked download (use fetch_verified or install_apt_key of func/downlo
 	< <(scan '(curl|wget)' | grep -E '(\.tar\.(gz|xz|bz2)|\.tgz|\.zip|\.gpg|\.asc|\.key|gpgkey|b2lnk|_URL"?|\|[[:space:]]*gpg)')
 report 'key from a key server (use install_apt_key)' < <(scan 'recv-keys')
 report 'engine source without its pin (use fetch_pinned with src/sources.sha256)' \
-	< <(grep -nE 'download_file "?\$\{?(NGINX|OPENSSL|PCRE|ZLIB|PHP)\b' src/arcpanel-build.sh | tr -d '\r' | sed 's|^|src/arcpanel-build.sh:|')
+	< <(grep -nE 'download_file "?\$\{?(NGINX|OPENSSL|PCRE|ZLIB)\b' src/arcpanel-build.sh | tr -d '\r' | sed 's|^|src/arcpanel-build.sh:|')
 
 #----------------------------------------------------------#
 #   4. Every downloaded third-party version has a SHA-256   #

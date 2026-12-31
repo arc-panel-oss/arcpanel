@@ -3,7 +3,6 @@
 // administrator, a reseller and a user, with the refusals: no token (419), another tenant (404), a
 // suspended owner (403), validation errors. The domain is made for `ctrnote` (setup-accounts.sh).
 // No record keeps a password of an account or a ticket: they are replaced before it is written.
-// Follows: web-app/app/Http/Controllers/Mail/{MailAccountController,MailActionController}.php
 import { randomBytes } from 'node:crypto';
 import { after, beforeEach, test } from 'node:test';
 

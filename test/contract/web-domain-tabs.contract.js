@@ -3,8 +3,6 @@
 // Pull mode deploys from a bare repository of the throw-away system user `ctrgit` over SSH to
 // localhost; nothing leaves the server. No application is installed: the suite compares the
 // pages and the refusals, and Playwright installs DokuWiki (E52 spec §7.2).
-// Follows: web-app/app/Http/Controllers/WebDomains/{WebDomainPhpController,WebDomainPhpSettingsController,WebDomainDeployController,QuickInstallController}.php,
-// web-app/app/Http/Controllers/CsrController.php
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';

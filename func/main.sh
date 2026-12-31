@@ -1457,7 +1457,7 @@ is_notification_notice_valid() {
 
 # Cron validator: one crontab field, a comma list of *, */STEP, N, N-M or
 # N-M/STEP with numbers in the field's range (E39 W5 §6.1; the same rule as
-# web-app/app/Rules/CronField.php)
+# the cron forms of arcpanel-rust, arcpanel-services)
 is_cron_format_valid() {
 	local value="$1" min=0 max=59 item low high step
 	local -a items
@@ -2126,7 +2126,7 @@ change_sys_value() {
 
 # Tells the panel app that arcpanel.conf changed: a new stamp makes it read the
 # config again at its next request instead of when its cache ends
-# (web-app/app/Arc/SysConfig.php). Call it after every write of arcpanel.conf.
+# (arcpanel-web). Call it after every write of arcpanel.conf.
 # The folder is root:arcpanelweb 0750, so arcpanelweb reads the stamp but can
 # neither replace it nor plant a link in its place. Never fails the caller.
 sys_config_changed() {

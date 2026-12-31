@@ -1,7 +1,6 @@
 // The secret store of REST API v2 (E51 T15): a secret from creation to deletion, its value and
 // versions, the names a path takes, the validation and the refusals of each role. No record holds
 // a value, because no answer does. The secrets of the suite are deleted at the end.
-// Follows: web-app/app/Http/Controllers/Api/V2/SecretController.php
 import { after, before, test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName, volatileKeys } from './lib/client.js';

@@ -2,7 +2,6 @@
 // its aliases, certificate, templates and logs, and every field with its refusals. Domains are
 // made under names that start with `ctrw`. No Let's Encrypt certificate is queued: the queue
 // would ask the real service for it, so that request is compared as a plan.
-// Follows: web-app/app/Http/Controllers/Api/V2/WebDomainController.php
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';

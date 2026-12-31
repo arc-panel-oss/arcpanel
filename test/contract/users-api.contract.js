@@ -2,7 +2,6 @@
 // with every refusal, the dry runs and every tab of a change, for the administrator, a reseller
 // and a user. Accounts are made under names that start with `ctru`, one name per test: both apps
 // keep the list of users for a minute, so a name of an earlier test could still be in it.
-// Follows: web-app/app/Http/Controllers/Api/V2/UserController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

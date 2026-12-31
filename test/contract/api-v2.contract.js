@@ -1,7 +1,6 @@
 // REST API v2 routes Rust serves (E49 P0): /api/v2/me and /api/v2/stats for each role's key,
 // and the errors of the group: no key, a bad key, an unknown path, a method it does not take.
 // Paths Rust does not serve yet are left out: they answer 404 there by design (E49 spec §6).
-// Follows: web-app/app/Http/Controllers/Api/V2/MeController.php, StatsController.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

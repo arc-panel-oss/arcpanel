@@ -1,4 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/{Update,UpdateCenter}Controller.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Browser, poolKey, suiteName, volatileKeys } from './lib/client.js';

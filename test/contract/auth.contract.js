@@ -1,6 +1,5 @@
 // Sign-in at the routes of Laravel (E49 P0, E50 S1): the login page, the password step, its
 // validation, CSRF and limits, and sign-out.
-// Follows: web-app/app/Http/Controllers/Auth/LoginController.php, LogoutController.php
 import { test } from 'node:test';
 
 import { Browser, freshTotp, password, RUN, suiteName } from './lib/client.js';

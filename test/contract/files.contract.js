@@ -3,9 +3,6 @@
 // upload in chunks, a download by ticket through nginx, downloads from URLs and the refusals of
 // snapshot mode, for the administrator, a reseller and a user. The changes stay in the folder
 // `tmp/ctr-pages` of `demouser`, made again before each test and removed at the end.
-// Follows: web-app/app/Http/Controllers/Files/{FilePageController,FileController}.php,
-// web-app/app/Http/Controllers/Files/{FileTransferController,FileFetchController}.php,
-// web-app/app/Http/Controllers/Files/SnapshotFileController.php
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { after, beforeEach, test } from 'node:test';

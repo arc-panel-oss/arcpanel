@@ -31,26 +31,26 @@ teardown_file() {
 @test "the build stops when an engine source does not match its pin" {
     local repo="$BATS_TEST_DIRNAME/.."
     [ -f "$repo/src/arcpanel-build.sh" ] || skip "no build script next to the suite"
-    # A copy of the build inputs with the pin of the PHP source changed
+    # A copy of the build inputs with the pin of the nginx source changed
     local tree="$SC_ROOT/tree"
     mkdir -p "$tree/src/deb" "$tree/func"
     cp "$repo/src/arcpanel-build.sh" "$repo/src/sources.sha256" "$tree/src/"
     cp -r "$repo/src/deb/." "$tree/src/deb/"
     cp "$repo/func/download.sh" "$tree/func/"
-    local php_v archive
-    php_v=$(awk '/^Version:/ { print $2 }' "$tree/src/deb/php/control" | cut -d- -f1)
-    archive="php-$php_v.tar.gz"
+    local nginx_v archive
+    nginx_v=$(awk '/^Version:/ { print $2 }' "$tree/src/deb/nginx/control" | cut -d- -f1)
+    archive="nginx-$nginx_v.tar.gz"
     grep -q "  $archive\$" "$tree/src/sources.sha256" || fail "$archive is not pinned"
     sed -i "s/^[0-9a-f]\{64\}  $archive\$/$(printf '0%.0s' $(seq 1 64))  $archive/" "$tree/src/sources.sha256"
 
     install -d -m 700 "$SC_ROOT/build"
     run env TERM=dumb BUILD_DIR="$SC_ROOT/build" bash "$tree/src/arcpanel-build.sh" \
-        --php --noinstall --keepbuild --dontinstalldeps '~localsrc'
+        --nginx --noinstall --keepbuild --dontinstalldeps '~localsrc'
     assert_failure
     assert_output --partial "checksum mismatch for $archive"
     assert_output --partial "Engine source $archive failed its check, stopping the build"
     # Nothing was unpacked or compiled, and no unchecked archive is kept
-    assert_dir_not_exist "$SC_ROOT/build/php-$php_v"
+    assert_dir_not_exist "$SC_ROOT/build/nginx-$nginx_v"
     assert_file_not_exist "$tree/src/archive/$archive"
 }
 
@@ -58,8 +58,6 @@ teardown_file() {
     local repo="$BATS_TEST_DIRNAME/.."
     [ -f "$repo/src/arcpanel-build.sh" ] || skip "no build script next to the suite"
     local v
-    v=$(awk '/^Version:/ { print $2 }' "$repo/src/deb/php/control" | cut -d- -f1)
-    assert_file_contains "$repo/src/sources.sha256" "  php-$v.tar.gz\$"
     v=$(awk '/^Version:/ { print $2 }' "$repo/src/deb/nginx/control" | cut -d- -f1)
     assert_file_contains "$repo/src/sources.sha256" "  nginx-$v.tar.gz\$"
     for v in OPENSSL_V PCRE_V ZLIB_V; do

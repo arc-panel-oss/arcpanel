@@ -4,8 +4,6 @@
 // The issuer of the tokens is a small HTTPS server of this suite. Its authority is in the
 // certificate store of the server while the suite runs, which both apps read. Nothing leaves the
 // server: pull mode deploys from a repository that does not exist.
-// Follows: web-app/app/Http/Controllers/Deploy/DeployEndpointController.php,
-// web-app/app/Services/Deploy/**, web-app/bootstrap/app.php (`_deploy`)
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHmac, generateKeyPairSync, sign } from 'node:crypto';

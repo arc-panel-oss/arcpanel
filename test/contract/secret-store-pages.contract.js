@@ -1,7 +1,6 @@
 // The secret store pages (E53 T6): the lists for each role, a secret from creation to deletion with
 // its value, versions, reference and description, refused forms, and the refusals. No record holds
 // a value, because no page shows one. The secrets of the suite are deleted at the end.
-// Follows: web-app/app/Http/Controllers/Keys/SecretController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

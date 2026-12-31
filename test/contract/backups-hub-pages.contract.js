@@ -3,7 +3,6 @@
 // this server whose host key is confirmed and whose sign-in fails, and the settings, put back at
 // the end. No job is started: a run takes minutes and leaves archives; the Rust integration tests
 // cover Run now.
-// Follows: web-app/app/Http/Controllers/Server/Backups/*.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

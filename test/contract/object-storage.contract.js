@@ -3,8 +3,6 @@
 // install, and the 404 of every other route. The install itself changes the server (E52 §7.4), so
 // no accepted form is sent. The pages of an account and of an installed service are covered by the
 // Rust integration tests and run for real with the close of the batch.
-// Follows: web-app/app/Http/Controllers/ObjectStorage/ObjectStoragePageController.php,
-// web-app/app/Http/Controllers/ObjectStorage/ObjectStorageServerController.php
 import { test } from 'node:test';
 
 import { Browser, keptUsers, suiteName } from './lib/client.js';

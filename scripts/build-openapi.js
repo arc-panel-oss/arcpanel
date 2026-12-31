@@ -1,6 +1,6 @@
-// Generates the OpenAPI 3.1 document of the REST API at /api/ (lib/api/index.php)
-// from the headers of the v-* commands, the permission sets and the panel's
-// command fixtures (docs/features/specs/2026-10-07-001-e29-openapi-design.md).
+// Generates the OpenAPI 3.1 document of the REST API at /api/ (arcpanel-web,
+// crates/arcpanel-web/src/api/v1) from the headers of the v-* commands, the
+// permission sets and the command fixtures of test/fixtures/commands (docs/features/specs/2026-10-07-001-e29-openapi-design.md).
 // Writes docs/api/openapi.yaml; with --check, exits non-zero when that file is
 // missing, stale or invalid.
 import { promises as fs } from 'node:fs';
@@ -10,10 +10,10 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const binDir = path.join(root, 'bin');
 const setsDir = path.join(root, 'install/common/api');
-const fixturesDir = path.join(root, 'web-app/tests/Fixtures/commands');
+const fixturesDir = path.join(root, 'test/fixtures/commands');
 const outputFile = path.join(root, 'docs/api/openapi.yaml');
 
-// The API passes at most 13 arguments (lib/api/index.php)
+// The API passes at most 13 arguments (arcpanel-rust, api/v1/access_key.rs)
 const maxArgs = 13;
 
 // Tags in display order, with the object words (the word after the verb) they hold
@@ -128,7 +128,8 @@ const tags = [
 	},
 ];
 
-// Commands the API runs itself, without a script in bin/ (lib/api/index.php)
+// Commands the API runs itself, without a script in bin/ (arcpanel-rust,
+// api/v1/tmp_file.rs)
 const builtinCommands = [
 	{
 		name: 'v-make-tmp-file',
@@ -145,7 +146,8 @@ const builtinCommands = [
 	},
 ];
 
-// Exit codes of func/main.sh and lib/api/helpers.php, with the HTTP status of exit_code_to_http_code()
+// Exit codes of func/main.sh, with the HTTP status the API answers them with (arcpanel-rust,
+// api/v1/answer.rs)
 const exitCodes = [
 	[0, 'OK', '200, or 204 without output'],
 	[1, 'E_ARGS', '400'],

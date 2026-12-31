@@ -1,7 +1,6 @@
 // The Doctor (E53 T22) for each role: Server › Doctor, the domains of each account, the checks of
 // one domain, the refusals, and one run of a domain and of the server followed to its end. No fix
 // runs: the server decides which checks have one, and the Rust integration tests cover it.
-// Follows: web-app/app/Http/Controllers/Doctor/DoctorController.php
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';

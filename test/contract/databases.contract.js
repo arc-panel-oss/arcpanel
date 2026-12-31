@@ -3,7 +3,6 @@
 // administrator, a reseller and a user, with the refusals: no token (419), another tenant (404), a
 // suspended owner (403), validation errors and a command that fails. The databases are made for
 // `ctrnote` (setup-accounts.sh). No record keeps a password or a sign-on token.
-// Follows: web-app/app/Http/Controllers/Databases/{DatabaseController,DatabaseActionController}.php
 import { randomBytes } from 'node:crypto';
 import { after, beforeEach, test } from 'node:test';
 

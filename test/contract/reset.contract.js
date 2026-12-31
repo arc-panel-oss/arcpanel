@@ -3,7 +3,6 @@
 // requests per address. run.sh turns POLICY_SYSTEM_PASSWORD_RESET on for the run.
 // The limit counts every validated POST to /reset and /reset/confirm from 127.0.0.1, so the
 // tests below make exactly five before the last one, which answers 429.
-// Follows: web-app/app/Http/Controllers/Auth/ResetController.php, app/Auth/PasswordReset.php
 import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
 

@@ -1,13 +1,13 @@
 Source: arcpanel-php
 Package: arcpanel-php
 Priority: optional
-Version: 8.5.11-2
-Section: admin
+Version: 9.0
+Section: oldlibs
 Maintainer: ArcPanel <support@arcpanel.org>
 Homepage: https://arcpanel.org
 Architecture: amd64
-Depends: arcpanel, unzip, @LIBZIP_DEP@, @ONIG_DEP@
-Conflicts: hestia-php
-Description: ArcPanel internal PHP interpreter (php-fpm)
- ArcPanel is an open-source web hosting control panel for Debian and Ubuntu.
- It is based on HestiaCP, a fork of VestaCP. Thanks to both projects.
+Depends: arcpanel
+Description: transitional package, the panel needs no PHP of its own
+ From ArcPanel 4.0 on the panel runs without PHP. This package holds no files:
+ it replaces the PHP of an upgraded server and can be removed. ArcPanel 4.1
+ removes it.

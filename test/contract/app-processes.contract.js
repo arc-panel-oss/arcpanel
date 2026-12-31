@@ -3,7 +3,6 @@
 // administrator, a reseller and a user, with the refusals: no token (419), another tenant (404), a
 // package without the grant and a suspended owner (403), and validation errors. The owner is
 // `ctrnote` (setup-accounts.sh) on the package developer, with a worker that sleeps.
-// Follows: web-app/app/Http/Controllers/AppProcesses/{AppProcessController,AppProcessPageController}.php
 import { after, before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 

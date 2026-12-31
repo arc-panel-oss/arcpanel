@@ -4,7 +4,6 @@
 // (419), another tenant (404), a package without Docker apps and a suspended owner (403), and
 // validation errors. The owner is `ctrnote` (setup-accounts.sh) on the package developer; its app
 // is Redis, the smallest one of the catalog. No record keeps the password of the app.
-// Follows: web-app/app/Http/Controllers/Docker/{DockerAppController,DockerAppPageController,DockerEngineController}.php
 import { after, before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 

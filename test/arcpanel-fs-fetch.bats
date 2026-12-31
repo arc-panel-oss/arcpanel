@@ -14,7 +14,8 @@ load 'test_helper/bats-assert/load'
 load 'test_helper/bats-file/load'
 
 ARCPANEL=/usr/local/arcpanel
-PHP=$ARCPANEL/php/bin/php
+# The PHP of hosted sites; the panel has none of its own
+PHP=$(command -v php)
 TOOL=$ARCPANEL/libexec/arcpanel-tool
 PASS="Tff-Pass-4815162342"
 U1=tffu1
