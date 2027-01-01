@@ -5,7 +5,8 @@
 # example: v-change-user-port-public-ok alice 30100-30109 yes
 #
 # This function sets whether a user may open ports to the internet (yes or
-# no). Turning it off closes the ports that are public.
+# no). Turning it off closes the ports that are public; running Docker apps
+# among them are started again on 127.0.0.1.
 
 #----------------------------------------------------------#
 #                Variables & Functions                     #
@@ -27,6 +28,8 @@ source $ARCPANEL/func/tenancy.sh
 source $ARCPANEL/func/ports.sh
 # load config file
 source_conf "$ARCPANEL/conf/arcpanel.conf"
+# shellcheck source=/usr/local/arcpanel/func/docker.sh
+source $ARCPANEL/func/docker.sh
 
 #----------------------------------------------------------#
 #                    Verifications                         #
@@ -45,6 +48,10 @@ check_arcpanel_demo_mode
 #                       Action                             #
 #----------------------------------------------------------#
 
+DOCKERAPP_PORT_APPS=''
+if [ "$public_ok" = 'no' ]; then
+	dockerapp_ports_prepare "$user" "$PSTART" "$PEND"
+fi
 ports_lock
 size=$((PEND - PSTART + 1))
 if [ "$(ports_read "$user" | ports_overlap_size "$PSTART" "$PEND")" -ne "$size" ]; then
@@ -60,12 +67,17 @@ ports_read "$user" | ports_carve "$PSTART" "$PEND" | awk -F'|' -v OFS='|' -v S="
 		if (ok == "no") { $5 = "no"; $7 = "" }
 	}
 	{ print }' | ports_write "$user"
+ports_unlock
 
 #----------------------------------------------------------#
 #                         ArcPanel                         #
 #----------------------------------------------------------#
 
 $BIN/v-log-action "system" "Info" "Firewall" "Public ports setting changed (User: $user, Ports: $range, Public allowed: $public_ok)."
+
+# A running Docker app moves to its new address now
+out=$(dockerapp_ports_apply "$user")
+check_result $? "$out"
 log_event "$OK" "$ARGUMENTS"
 
 exit

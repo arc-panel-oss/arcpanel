@@ -11,7 +11,8 @@
 # to it (it gets the tag) instead of a new one; RULE is for administrators,
 # so the panel and API v2 pass it for them only. With the firewall off the
 # flag is stored and the rule is written by v-check-sys-ports repair once
-# it is on.
+# it is on. The port of a Docker app is published on 0.0.0.0 (yes) or
+# 127.0.0.1 (no): a running app is started again on the new address.
 
 #----------------------------------------------------------#
 #                Variables & Functions                     #
@@ -34,6 +35,8 @@ source $ARCPANEL/func/tenancy.sh
 source $ARCPANEL/func/ports.sh
 # load config file
 source_conf "$ARCPANEL/conf/arcpanel.conf"
+# shellcheck source=/usr/local/arcpanel/func/docker.sh
+source $ARCPANEL/func/docker.sh
 
 #----------------------------------------------------------#
 #                    Verifications                         #
@@ -58,6 +61,7 @@ check_arcpanel_demo_mode
 #                       Action                             #
 #----------------------------------------------------------#
 
+dockerapp_ports_prepare "$user" "$port" "$port"
 ports_lock
 record=$(ports_record "$user" "$port")
 IFS='|' read -r s e proto app current public_ok fw comment suspended t d <<< "$record"
@@ -93,12 +97,17 @@ else
 	ports_fw_close "$user" "$port"
 	ports_set_fields "$user" "$port" "5=no"
 fi
+ports_unlock
 
 #----------------------------------------------------------#
 #                         ArcPanel                         #
 #----------------------------------------------------------#
 
 $BIN/v-log-action "system" "Info" "Firewall" "Port visibility changed (User: $user, Port: $port, Public: $public)."
+
+# A running Docker app moves to its new address now
+out=$(dockerapp_ports_apply "$user")
+check_result $? "$out"
 log_event "$OK" "$ARGUMENTS"
 
 exit

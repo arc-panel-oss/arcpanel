@@ -63,6 +63,17 @@ ports_lock() {
 	export ARC_PORTS_LOCKED=1
 }
 
+# Give the lock back before something slow; the caller's lock (a nested
+# command) stays
+ports_unlock() {
+	if [ -z "$PORTS_LOCK_FD" ]; then
+		return 0
+	fi
+	flock -u "$PORTS_LOCK_FD"
+	exec {PORTS_LOCK_FD}>&-
+	unset PORTS_LOCK_FD ARC_PORTS_LOCKED
+}
+
 ports_now() {
 	PORTS_TIME=$(date +'%T')
 	PORTS_DATE=$(date +'%F')
