@@ -155,7 +155,7 @@ container_of() {
 # A docker in front of the real one on the PATH of the commands: writes when
 # images are pulled (compose pull and up) and pruned to $SHIM_DIR/log. While
 # $SHIM_DIR/hold-pull or hold-prune exists that step does not go on (at most
-# 60 seconds). It prunes nothing.
+# 60 seconds). While fail-pull exists that step fails. It prunes nothing.
 SHIM=/usr/local/sbin/docker
 SHIM_DIR=/run/tdk-docker-shim
 docker_shim() {
@@ -180,6 +180,10 @@ case " $* " in
         ;;
     *" compose "*" pull "* | *" compose "*" up "*)
         step pull
+        if [ -e "$dir/fail-pull" ]; then
+            echo "shim: no start"
+            exit 1
+        fi
         /usr/bin/docker "$@"
         rc=$?
         echo pull-end >> "$dir/log"
@@ -201,6 +205,26 @@ teardown() {
         rm -f "$SHIM"
     fi
     rm -rf "$SHIM_DIR"
+}
+
+# Address and host port on which Docker publishes PORT of the container of
+# USER's NAME
+published() {
+    docker port "$(container_of "$1" "$2")" "$3" | head -n1
+}
+
+# An HTTP request to PORT of the server's own address, as from outside: a port
+# on 127.0.0.1 does not answer there
+from_outside() {
+    curl -s --noproxy '*' --max-time 5 "http://$(hostname -I | cut -d' ' -f1):$1/" || echo closed
+}
+
+port_value() {
+    grep "^PORT='$2' " "$PORTS_DIR/$1.conf" | grep -o " $3='[^']*'" | cut -d"'" -f2
+}
+
+port_rules() {
+    grep -c "COMMENT='arcpanel-port-$2-$1'" "$ARCPANEL/data/firewall/rules.conf" || true
 }
 
 # A nologin user gets an SFTP jail, which makes the home root-owned
@@ -761,6 +785,94 @@ teardown_file() {
     assert_equal "$(eventually "running" app_status $U1 upd)" "running"
 }
 
+@test "Ports: opening and closing a port moves the running app at once" {
+    run v-add-docker-app $U2 tiny pub $DC '' 1.0.0
+    assert_success
+    assert_equal "$(wait_task $U2 pub)" "done"
+    port=$(app_field $U2 pub WEB_PORT)
+    assert_equal "$(published $U2 pub 8080)" "127.0.0.1:$port"
+    v-change-user-port-public-ok $U2 "$port" yes
+
+    run v-change-user-port-public $U2 "$port" yes
+    assert_success
+    assert_equal "$(published $U2 pub 8080)" "0.0.0.0:$port"
+    assert_equal "$(eventually "hello v1" from_outside "$port")" "hello v1"
+
+    run v-change-user-port-public $U2 "$port" no
+    assert_success
+    assert_equal "$(published $U2 pub 8080)" "127.0.0.1:$port"
+    assert_equal "$(from_outside "$port")" "closed"
+    assert_equal "$(eventually "hello v1" fetch $U2 $DC)" "hello v1"
+
+    # a flag that does not change leaves the container alone
+    cid=$(container_of $U2 pub)
+    run v-change-user-port-public $U2 "$port" no
+    assert_success
+    assert_equal "$(container_of $U2 pub)" "$cid"
+}
+
+@test "Ports: forbidding public use closes the port of a running app at once" {
+    port=$(app_field $U2 pub WEB_PORT)
+    v-change-user-port-public $U2 "$port" yes
+    assert_equal "$(published $U2 pub 8080)" "0.0.0.0:$port"
+    run v-change-user-port-public-ok $U2 "$port" no
+    assert_success
+    assert_equal "$(published $U2 pub 8080)" "127.0.0.1:$port"
+    assert_equal "$(from_outside "$port")" "closed"
+}
+
+@test "Ports: an app that cannot start again is reported and the check makes up for it" {
+    port=$(app_field $U2 pub WEB_PORT)
+    v-change-user-port-public-ok $U2 "$port" yes
+    v-change-user-port-public $U2 "$port" yes
+    docker_shim
+    touch "$SHIM_DIR/fail-pull"
+    run v-change-user-port-public $U2 "$port" no
+    assert_failure 20
+    assert_output --partial "pub"
+    assert_output --partial "shim: no start"
+    # the wish is kept, so the next check can carry it out
+    assert_equal "$(port_value $U2 "$port" PUBLIC)" "no"
+    assert_equal "$(port_rules $U2 "$port")" "0"
+    rm -f "$SHIM_DIR/fail-pull"
+    v-check-sys-docker repair > /dev/null
+    assert_equal "$(published $U2 pub 8080)" "127.0.0.1:$port"
+}
+
+@test "Ports: a restarting app does not hold up the ports of other users" {
+    port=$(app_field $U2 pub WEB_PORT)
+    docker_shim
+    touch "$SHIM_DIR/hold-pull"
+    v-change-user-port-public $U2 "$port" yes > /dev/null 2>&1 3>&- &
+    change=$!
+    assert_equal "$(eventually 1 shim_count pull-start)" "1"
+    run timeout 15 v-allocate-user-port $U1 manual
+    rm -f "$SHIM_DIR/hold-pull"
+    assert_success
+    v-release-user-port $U1 "$output"
+    wait "$change"
+    assert_equal "$(published $U2 pub 8080)" "0.0.0.0:$port"
+}
+
+@test "Ports: no change while a task of the app runs, and a stopped app stays stopped" {
+    port=$(app_field $U2 pub WEB_PORT)
+    run v-start-docker-app-task $U2 pub update 2.0.0
+    assert_success
+    run v-change-user-port-public $U2 "$port" no
+    assert_failure 7
+    assert_equal "$(port_value $U2 "$port" PUBLIC)" "yes"
+    assert_equal "$(wait_task $U2 pub)" "done"
+
+    v-stop-docker-app $U2 pub
+    run v-change-user-port-public $U2 "$port" no
+    assert_success
+    assert_equal "$(container_of $U2 pub)" ""
+    v-start-docker-app $U2 pub
+    assert_equal "$(published $U2 pub 8080)" "127.0.0.1:$port"
+    run v-delete-docker-app $U2 pub
+    assert_success
+}
+
 @test "Check: stopped apps, orphan containers and public ports are repaired" {
     docker stop "$(container_of $U1 upd)" > /dev/null
     docker run -d --label top.arcpanel.user=nobody-tdk --label top.arcpanel.app=ghost \
@@ -777,11 +889,19 @@ teardown_file() {
     extra=$(app_field $U1 upd EXTRA_PORTS)
     port=${extra#extra:}
     v-change-user-port-public-ok $U1 "$port" yes > /dev/null
-    v-change-user-port-public $U1 "$port" yes > /dev/null
+    # the change could not start the app again, so the container differs
+    docker_shim
+    touch "$SHIM_DIR/fail-pull"
+    run v-change-user-port-public $U1 "$port" yes
+    assert_failure 20
+    rm -f "$SHIM_DIR/fail-pull"
     run v-check-sys-docker repair json
     echo "$output" | jq -e '[.FINDINGS[] | select(.TYPE == "public-mismatch")] | length == 1'
     docker port "$(container_of $U1 upd)" 8081 | grep -q "^0.0.0.0:$port"
-    v-change-user-port-public $U1 "$port" no > /dev/null
+    touch "$SHIM_DIR/fail-pull"
+    run v-change-user-port-public $U1 "$port" no
+    assert_failure 20
+    rm -f "$SHIM_DIR/fail-pull"
     run v-check-sys-docker repair
     docker port "$(container_of $U1 upd)" 8081 | grep -q "^127.0.0.1:$port"
 }
