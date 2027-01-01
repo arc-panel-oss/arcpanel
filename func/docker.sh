@@ -2024,8 +2024,8 @@ dockerapp_published() {
 		| tr ',' '\n' | grep -oE '[0-9.]+:[0-9]+->' | sed 's/->//' | sort -u
 }
 
-# Whether the rendered bindings of USER's NAME differ from the public flags
-# of its ports in the registry
+# Whether the published ports of the running containers of USER's NAME differ
+# from the public flags of its ports in the registry
 dockerapp_public_mismatch() {
 	local user="$1" name="$2" word pname port public want published
 	published=$(dockerapp_published "$user" "$name")
@@ -2041,4 +2041,47 @@ dockerapp_public_mismatch() {
 		fi
 	done
 	return 1
+}
+
+# Before the public flag of USER's ports [START, END] changes: lock the Docker
+# apps that hold them and refuse while a task of one runs. Sets
+# DOCKERAPP_PORT_APPS to their names. Call it before ports_lock: the Docker
+# commands take the two locks in this order.
+dockerapp_ports_prepare() {
+	local user="$1" name
+	DOCKERAPP_PORT_APPS=$(ports_read "$user" | awk -F'|' -v S="$2" -v E="$3" '
+		$1 <= E && $2 >= S && index($4, "docker:") == 1 {
+			name = substr($4, 8); sub(/\..*/, "", name); print name
+		}' | sort -u | tr '\n' ' ')
+	if [ -z "$DOCKERAPP_PORT_APPS" ] || [ "$DOCKER_SYSTEM" != 'yes' ]; then
+		DOCKERAPP_PORT_APPS=''
+		return 0
+	fi
+	dockerapp_lock "$user"
+	for name in $DOCKERAPP_PORT_APPS; do
+		dockerapp_check_no_task "$user" "$name"
+	done
+}
+
+# After the change, without the lock of the registry: start the running apps
+# of DOCKERAPP_PORT_APPS again on the address that the flags ask for. The
+# firewall does not filter published ports, so a port is closed only when its
+# container left 0.0.0.0. Prints the reason on failure; v-check-sys-docker
+# repair tries again every 5 minutes.
+dockerapp_ports_apply() {
+	local user="$1" name out rc=0
+	if [ -n "$DOCKERAPP_PORT_APPS" ] && ! docker_cmd ps -q > /dev/null 2>&1; then
+		echo "the change is saved, but Docker does not answer: the port of ${DOCKERAPP_PORT_APPS% } is as before"
+		return "$E_CONNECT"
+	fi
+	for name in $DOCKERAPP_PORT_APPS; do
+		if ! dockerapp_exists "$user" "$name" || ! dockerapp_public_mismatch "$user" "$name"; then
+			continue
+		fi
+		if ! out=$(dockerapp_up "$user" "$name"); then
+			echo "the change is saved, but the Docker app $name could not be started on its new address: $out"
+			rc="$E_RESTART"
+		fi
+	done
+	return "$rc"
 }
