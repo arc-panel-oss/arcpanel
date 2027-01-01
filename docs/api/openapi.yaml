@@ -10449,7 +10449,8 @@ paths:
         to it (it gets the tag) instead of a new one; RULE is for administrators,
         so the panel and API v2 pass it for them only. With the firewall off the
         flag is stored and the rule is written by v-check-sys-ports repair once
-        it is on.
+        it is on. The port of a Docker app is published on 0.0.0.0 (yes) or
+        127.0.0.1 (no): a running app is started again on the new address.
 
         **Arguments**
 
@@ -10499,7 +10500,8 @@ paths:
       summary: Allow or forbid public ports
       description: |-
         This function sets whether a user may open ports to the internet (yes or
-        no). Turning it off closes the ports that are public.
+        no). Turning it off closes the ports that are public; running Docker apps
+        among them are started again on 127.0.0.1.
 
         **Arguments**
 
