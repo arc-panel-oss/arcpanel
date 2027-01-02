@@ -32,6 +32,8 @@ jobs:
   build:
     name: Build
     uses: ./.github/workflows/build-debs.yml
+    secrets:
+      RUST_DEPLOY_KEY: ${{ secrets.RUST_DEPLOY_KEY }}
     with:
       matrix: ${{ format('{{"image":{0},"arch":["arm64"]}}', inputs.images || '["debian:12","debian:13","ubuntu:22.04","ubuntu:24.04","ubuntu:26.04"]') }}
       channel: trial
@@ -43,6 +45,8 @@ jobs:
     # The CI container is Ubuntu 24.04, so the test needs its packages
     if: contains(inputs.images || 'ubuntu:24.04', 'ubuntu:24.04')
     uses: ./.github/workflows/docker-bats.yml
+    secrets:
+      RUST_DEPLOY_KEY: ${{ secrets.RUST_DEPLOY_KEY }}
     with:
       runner: ubuntu-24.04-arm
       debs-artifact: debs-noble-arm64

@@ -1,0 +1,1792 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "SSH keys of demoreseller",
+			"request": "GET /api/v2/users/demoreseller/ssh-keys",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "SSH keys of democustomer",
+			"request": "GET /api/v2/users/democustomer/ssh-keys",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "SSH keys of demouser",
+			"request": "GET /api/v2/users/demouser/ssh-keys",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "SSH keys of nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser/ssh-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "no key",
+			"request": "GET /api/v2/users/demouser/access-keys/Nosuchkey00000000000",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a short key",
+			"request": "GET /api/v2/users/demouser/access-keys/short",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demouser/access-keys?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "its sets",
+			"request": "GET /api/v2/access-key-sets",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "sets of a user",
+			"request": "GET /api/v2/access-key-sets?user=demouser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "sets of nobody",
+			"request": "GET /api/v2/access-key-sets?user=nosuchuser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "sets of an invalid name",
+			"request": "GET /api/v2/access-key-sets?user=-a",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "sets of no name",
+			"request": "GET /api/v2/access-key-sets?user=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field must be a string.\",\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a page of sets",
+			"request": "GET /api/v2/access-key-sets?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "SSH keys of demoreseller",
+			"request": "GET /api/v2/users/demoreseller/ssh-keys",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "SSH keys of democustomer",
+			"request": "GET /api/v2/users/democustomer/ssh-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "SSH keys of demouser",
+			"request": "GET /api/v2/users/demouser/ssh-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "SSH keys of nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser/ssh-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "no key",
+			"request": "GET /api/v2/users/demouser/access-keys/Nosuchkey00000000000",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a short key",
+			"request": "GET /api/v2/users/demouser/access-keys/short",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demouser/access-keys?limit=0",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "its sets",
+			"request": "GET /api/v2/access-key-sets",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "sets of a user",
+			"request": "GET /api/v2/access-key-sets?user=demouser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "sets of nobody",
+			"request": "GET /api/v2/access-key-sets?user=nosuchuser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "sets of an invalid name",
+			"request": "GET /api/v2/access-key-sets?user=-a",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "sets of no name",
+			"request": "GET /api/v2/access-key-sets?user=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field must be a string.\",\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a page of sets",
+			"request": "GET /api/v2/access-key-sets?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "SSH keys of demoreseller",
+			"request": "GET /api/v2/users/demoreseller/ssh-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "SSH keys of democustomer",
+			"request": "GET /api/v2/users/democustomer/ssh-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "SSH keys of demouser",
+			"request": "GET /api/v2/users/demouser/ssh-keys",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "SSH keys of nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser/ssh-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "no key",
+			"request": "GET /api/v2/users/demouser/access-keys/Nosuchkey00000000000",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a short key",
+			"request": "GET /api/v2/users/demouser/access-keys/short",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demouser/access-keys?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "its sets",
+			"request": "GET /api/v2/access-key-sets",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "sets of a user",
+			"request": "GET /api/v2/access-key-sets?user=demouser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "sets of nobody",
+			"request": "GET /api/v2/access-key-sets?user=nosuchuser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "sets of an invalid name",
+			"request": "GET /api/v2/access-key-sets?user=-a",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "sets of no name",
+			"request": "GET /api/v2/access-key-sets?user=",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"user\":[\"The user field must be a string.\",\"The user field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a page of sets",
+			"request": "GET /api/v2/access-key-sets?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"v2-read\",\"api\":2,\"description\":\"REST API v2 only: every read endpoint, no change.\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "plan a create",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create an access key\",\"command\":\"v-add-access-key\",\"args\":[\"demouser\",\"v2-read,v2-web\",\"contract-keys\",\"127.0.0.1,::1\\/128\",\"{expiry}\",\"json\"]}]}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users/demouser/access-keys",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-store, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/access-keys/{once:id}",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [
+				"id",
+				"secret"
+			],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"{once:id}\",\"permissions\":[\"v2-read\",\"v2-web\"],\"comment\":\"contract-keys\",\"created_at\":\"{time}\",\"allowed_ips\":[\"127.0.0.1\",\"::1\\/128\"],\"expires_at\":\"{expiry}\",\"secret\":\"{once:secret}\"}}"
+		},
+		{
+			"step": "read it",
+			"request": "GET /api/v2/users/demouser/access-keys/{once:id}",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"{once:id}\",\"permissions\":[\"v2-read\",\"v2-web\"],\"comment\":\"contract-keys\",\"created_at\":\"{time}\",\"allowed_ips\":[\"127.0.0.1\",\"::1\\/128\"],\"expires_at\":\"{expiry}\"}}"
+		},
+		{
+			"step": "read it under another user",
+			"request": "GET /api/v2/users/demoadmin/access-keys/{once:id}",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan its deletion",
+			"request": "DELETE /api/v2/users/demouser/access-keys/{once:id}?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete access key {once:id}\",\"command\":\"v-delete-access-key\",\"args\":[\"{once:id}\"]}]}}"
+		},
+		{
+			"step": "delete it",
+			"request": "DELETE /api/v2/users/demouser/access-keys/{once:id}",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/users/demouser/access-keys/{once:id}",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "without restrictions",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"A key limited to addresses may only create keys limited to addresses inside its own list.\"}}"
+		},
+		{
+			"step": "an address and an expiry",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create an access key\",\"command\":\"v-add-access-key\",\"args\":[\"demouser\",\"v2-read\",\"contract-keys\",\"::1\",\"{expiry}\",\"json\"]}]}}"
+		},
+		{
+			"step": "only addresses",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create an access key\",\"command\":\"v-add-access-key\",\"args\":[\"demouser\",\"v2-read\",\"contract-keys\",\"::1\",\"\",\"json\"]}]}}"
+		},
+		{
+			"step": "addresses outside its own",
+			"request": "POST /api/v2/users/demouser/access-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"A key limited to addresses may only create keys limited to addresses inside its own list.\"}}"
+		},
+		{
+			"step": "nothing",
+			"request": "POST /api/v2/users/demouser/access-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions\":[\"The permissions field must be present.\"]}}}"
+		},
+		{
+			"step": "no sets",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions\":[\"Field \\\"Permissions\\\" can not be blank.\"]}}}"
+		},
+		{
+			"step": "a text as sets",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions\":[\"The permissions field must be an array.\",\"The permissions field must be a list.\"]}}}"
+		},
+		{
+			"step": "an object as sets",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions\":[\"The permissions field must be a list.\"]}}}"
+		},
+		{
+			"step": "lists written as objects",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The access key may only give the permission sets it holds; it does not hold v2-read.\"}}"
+		},
+		{
+			"step": "sets of other types",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions.0\":[\"The permissions.0 field must be a string.\"],\"permissions.1\":[\"The permissions.1 field must be a string.\",\"The permissions.1 field format is invalid.\"],\"permissions.2\":[\"The permissions.2 field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a set twice",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions.0\":[\"The permissions.0 field has a duplicate value.\"],\"permissions.1\":[\"The permissions.1 field has a duplicate value.\"]}}}"
+		},
+		{
+			"step": "an unknown set",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions\":[\"API nosuchset not allowed\"]}}}"
+		},
+		{
+			"step": "a set of administrators",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions\":[\"API billing not allowed\"]}}}"
+		},
+		{
+			"step": "a quote in the comment",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"comment\":[\"The comment field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a tab in the comment",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"comment\":[\"The comment field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a line break in the comment",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"comment\":[\"The comment field format is invalid.\",\"Line breaks and NUL bytes are not allowed here.\"]}}}"
+		},
+		{
+			"step": "spaces around the comment",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create an access key\",\"command\":\"v-add-access-key\",\"args\":[\"demouser\",\"v2-write\",\"a\",\"127.0.0.1\",\"\",\"json\"]}]}}"
+		},
+		{
+			"step": "addresses that are none",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allowed_ips.0\":[\"Use an IPv4 or IPv6 address or a network such as 203.0.113.0\\/24.\"],\"allowed_ips.1\":[\"Use an IPv4 or IPv6 address or a network such as 203.0.113.0\\/24.\"],\"allowed_ips.2\":[\"Use an IPv4 or IPv6 address or a network such as 203.0.113.0\\/24.\"],\"allowed_ips.3\":[\"Use an IPv4 or IPv6 address or a network such as 203.0.113.0\\/24.\"],\"allowed_ips.4\":[\"Use an IPv4 or IPv6 address or a network such as 203.0.113.0\\/24.\"]}}}"
+		},
+		{
+			"step": "an address twice",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allowed_ips.0\":[\"The allowed_ips.0 field has a duplicate value.\"],\"allowed_ips.1\":[\"The allowed_ips.1 field has a duplicate value.\"]}}}"
+		},
+		{
+			"step": "an empty address",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allowed_ips.0\":[\"The allowed_ips.0 field must be a string.\",\"Use an IPv4 or IPv6 address or a network such as 203.0.113.0\\/24.\"]}}}"
+		},
+		{
+			"step": "a text as addresses",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allowed_ips\":[\"The allowed ips field must be an array.\",\"The allowed ips field must be a list.\"]}}}"
+		},
+		{
+			"step": "an expiry in the past",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"expires_at\":[\"Choose a time at least an hour and at most three years ahead.\"]}}}"
+		},
+		{
+			"step": "an expiry that is too late",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"expires_at\":[\"Choose a time at least an hour and at most three years ahead.\"]}}}"
+		},
+		{
+			"step": "an expiry that is no time",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"expires_at\":[\"Use a date and time.\"]}}}"
+		},
+		{
+			"step": "an expiry without a time",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"expires_at\":[\"Use a date and time.\"]}}}"
+		},
+		{
+			"step": "an expiry on a day that is none",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create an access key\",\"command\":\"v-add-access-key\",\"args\":[\"demouser\",\"v2-write\",\"\",\"127.0.0.1\",\"{expiry}\",\"json\"]}]}}"
+		},
+		{
+			"step": "an expiry in month 13",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"expires_at\":[\"Use a date and time.\"]}}}"
+		},
+		{
+			"step": "an expiry with an offset",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create an access key\",\"command\":\"v-add-access-key\",\"args\":[\"demouser\",\"v2-write\",\"\",\"127.0.0.1\",\"{expiry}\",\"json\"]}]}}"
+		},
+		{
+			"step": "a key with sets plans one",
+			"request": "POST /api/v2/users/demoadmin/access-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"A key with permission sets cannot create a key without sets.\"}}"
+		},
+		{
+			"step": "a key without sets plans one",
+			"request": "POST /api/v2/users/arcadmin/access-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Create an access key\",\"command\":\"v-add-access-key\",\"args\":[\"arcadmin\",\"\",\"\",\"127.0.0.1\",\"\",\"json\"]}]}}"
+		},
+		{
+			"step": "for a user",
+			"request": "POST /api/v2/users/demouser/access-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"permissions\":[\"Field \\\"Permissions\\\" can not be blank.\"]}}}"
+		},
+		{
+			"step": "plan one",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"A key limited to addresses may only create keys limited to addresses inside its own list.\"}}"
+		},
+		{
+			"step": "a set it does not hold",
+			"request": "POST /api/v2/users/demouser/access-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The access key may only give the permission sets it holds; it does not hold v2-web.\"}}"
+		},
+		{
+			"step": "of another user",
+			"request": "POST /api/v2/users/demoreseller/access-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "of a customer",
+			"request": "POST /api/v2/users/democustomer/access-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "the keys of a customer",
+			"request": "GET /api/v2/users/democustomer/access-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a read key plans one",
+			"request": "POST /api/v2/users/demouser/access-keys?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-access-key.\",\"commands\":[\"v-add-access-key\"]}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users/demouser/access-keys",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-store, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/access-keys/{once:id}",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [
+				"id",
+				"secret"
+			],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"{once:id}\",\"permissions\":[\"v2-read\"],\"comment\":\"contract-keys\",\"created_at\":\"{time}\",\"allowed_ips\":[\"127.0.0.1\",\"::1\"],\"expires_at\":null,\"secret\":\"{once:secret}\"}}"
+		},
+		{
+			"step": "it plans a key",
+			"request": "POST /api/v2/users/demouser/access-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"A key limited to addresses may only create keys limited to addresses inside its own list.\"}}"
+		},
+		{
+			"step": "it plans its deletion",
+			"request": "DELETE /api/v2/users/demouser/access-keys/{once:id}?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete access key {once:id}\",\"command\":\"v-delete-access-key\",\"args\":[\"{once:id}\"]}]}}"
+		},
+		{
+			"step": "it deletes itself",
+			"request": "DELETE /api/v2/users/demouser/access-keys/{once:id}",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "it is gone",
+			"request": "GET /api/v2/users/demouser/access-keys/{once:id}",
+			"status": 401,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_UNAUTHENTICATED\",\"message\":\"Authentication failed.\"}}"
+		},
+		{
+			"step": "plan a key",
+			"request": "POST /api/v2/users/demouser/ssh-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add the SSH key\",\"command\":\"v-add-user-ssh-key\",\"args\":[\"demouser\",\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g contract one\"]}]}}"
+		},
+		{
+			"step": "add it",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/ssh-keys",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"contract one\",\"fingerprint\":\"SHA256:mKqU+0K8OhKmA8bBQi9Rz0Q5l7\\/g160hIP+rJYSTNj4\"}}"
+		},
+		{
+			"step": "add it again",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"SSH Key already exists.\"}}"
+		},
+		{
+			"step": "add it under another comment",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"SSH Key already exists.\"}}"
+		},
+		{
+			"step": "the keys",
+			"request": "GET /api/v2/users/demouser/ssh-keys",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"contract one\",\"fingerprint\":\"SHA256:mKqU+0K8OhKmA8bBQi9Rz0Q5l7\\/g160hIP+rJYSTNj4\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "nothing",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"key\":[\"The key field is required.\"]}}}"
+		},
+		{
+			"step": "no key line",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"key\":[\"The key is not an SSH public key line (type, key, optional comment).\"]}}}"
+		},
+		{
+			"step": "an unknown type",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"key\":[\"The key is not an SSH public key line (type, key, optional comment).\"]}}}"
+		},
+		{
+			"step": "a quote in the comment",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"key\":[\"The key is not an SSH public key line (type, key, optional comment).\"]}}}"
+		},
+		{
+			"step": "two lines",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"key\":[\"The key is not an SSH public key line (type, key, optional comment).\",\"Line breaks and NUL bytes are not allowed here.\"]}}}"
+		},
+		{
+			"step": "a key that is none",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The key is not a valid SSH public key.\",\"fields\":{\"key\":[\"The key is not a valid SSH public key.\"]}}}"
+		},
+		{
+			"step": "plan a deletion",
+			"request": "DELETE /api/v2/users/demouser/ssh-keys/contract%20one?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete SSH key contract one\",\"command\":\"v-delete-user-ssh-key\",\"args\":[\"demouser\",\"contract one\"]}]}}"
+		},
+		{
+			"step": "delete it",
+			"request": "DELETE /api/v2/users/demouser/ssh-keys/contract%20one",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/users/demouser/ssh-keys/contract%20one",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a key without a comment",
+			"request": "POST /api/v2/users/demouser/ssh-keys?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add the SSH key\",\"command\":\"v-add-user-ssh-key\",\"args\":[\"demouser\",\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g {comment}\"]}]}}"
+		},
+		{
+			"step": "a read key adds",
+			"request": "POST /api/v2/users/demouser/ssh-keys",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-user-ssh-key.\",\"commands\":[\"v-add-user-ssh-key\"]}}"
+		},
+		{
+			"step": "a user adds to another",
+			"request": "POST /api/v2/users/demoadmin/ssh-keys",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

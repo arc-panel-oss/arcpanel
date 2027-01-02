@@ -65,7 +65,7 @@ failures=0
 
 # The panel caches arcpanel.conf for a minute
 clear_panel_cache() {
-	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
+	systemctl restart arcpanel-web.service
 }
 
 cleanup() {
@@ -1096,7 +1096,7 @@ check "the PHP user is deleted" 204 "$(call "$ADMIN" DELETE "/users/$PHP_USER")"
 check "the PHP package is deleted" 204 "$(call "$ADMIN" DELETE "/packages/$PHP_PACKAGE")"
 
 # Malware scan (E25 batch 1 spec §9): a key with only v2-security. The sample
-# is base64 only (tests/Fixtures/malware/samples.php "eval-post").
+# is base64 only ("eval-post" of test/arcpanel-malware.bats).
 "$ARCPANEL/bin/v-add-sys-malware-scan" quiet
 clear_panel_cache
 check "a user for the malware scan" 201 "$(call "$ADMIN" POST /users "{\"username\": \"$MALWARE_USER\", \"password\": \"$SMOKE_PASS\", \"email\": \"$MALWARE_USER@example.invalid\", \"name\": \"Smoke malware\", \"package\": \"default\"}")"

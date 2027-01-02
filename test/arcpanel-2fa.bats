@@ -27,18 +27,9 @@ teardown_file() {
     rm -f /tmp/arcbats-2fa-*
 }
 
-# The TOTP code of SECRET for the time step STEP (default: now); the
-# library's QR code provider is never asked to draw
+# The TOTP code of SECRET for the time step STEP (default: now)
 totp() {
-    "$ARCPANEL/php/bin/php" -r '
-        require "/usr/local/arcpanel/lib/vendor/autoload.php";
-        $qr = new class implements RobThree\Auth\Providers\Qr\IQRCodeProvider {
-            public function getQRCodeImage(string $t, int $s): string { throw new LogicException(); }
-            public function getMimeType(): string { return "image/svg+xml"; }
-        };
-        $t = new RobThree\Auth\TwoFactorAuth($qr, "ArcPanel");
-        echo $t->getCode($argv[1], isset($argv[2]) ? (int) $argv[2] * 30 : null);
-    ' "$@"
+    python3 "$BATS_TEST_DIRNAME/totp.py" "$@"
 }
 
 user_value() {
@@ -225,7 +216,5 @@ enrol() {
 }
 
 @test "the TOTP helper names no QR code service (E39 W5 N18)" {
-    run grep -c 'QRServerProvider' "$ARCPANEL/lib/2fa/check.php"
-    assert_output 0
-    [ ! -e "$ARCPANEL/lib/2fa/secret.php" ]
+    [ ! -e "$ARCPANEL/lib/2fa" ]
 }

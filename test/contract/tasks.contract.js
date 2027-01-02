@@ -4,12 +4,12 @@
 // cron), so the exchanges name finished jobs that both runs see alike and filters that a new run
 // of cron does not change. No exchange starts or stops a job: cancel and retry are compared on
 // the answers that run no command (a finished job, a type that cannot be retried, another
-// tenant). Follows: web-app/app/Http/Controllers/Api/V2/TaskController.php
+// tenant).
 import { before, test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time', 'id'] });
 
 const ACCEPT = { Accept: 'application/json' };
 

@@ -38,6 +38,8 @@ setup() {
 	printf "ARCPANEL_INSTALL_VER='2.2.1~alpha'\n" > install/arcpanel-install-debian.sh
 	printf "ARCPANEL_INSTALL_VER='2.2.1~alpha'\n" > install/arcpanel-install-ubuntu.sh
 	printf '{\n\t"version": "2.2.1",\n\t"security": false,\n\t"attention": false,\n\t"attention_items": [],\n\t"min_from": null\n}\n' > src/release.json
+	# A release needs a tag of arcpanel-rust in its pin
+	sed 's/"tag": .*/"tag": "v1.0.0",/' "$REPO_ROOT/src/rust.json" | tr -d '\r' > src/rust.json
 	printf '# Changelog\n\nAll notable changes.\n' > changelog/header.md
 	printf '## 2.2.0 — 2026-10-17\n\n### Added\n\n- The 2.2 line.\n' > changelog/2.2.0.md
 	touch changelog/unreleased/.gitkeep

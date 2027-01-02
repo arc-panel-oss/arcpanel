@@ -7,7 +7,7 @@
 # This function is started by v-add-fs-fetch (through the queue) and
 # downloads the URL of the fetch into its folder as the user: curl runs in a
 # transient unit in the user's slice, pinned to an address that
-# func/fetch.php allowed, for at most 6 requests (5 redirects). The file is
+# the address checks allowed, for at most 6 requests (5 redirects). The file is
 # written as a hidden partial file and renamed when complete, with the
 # conflict rule of the fetch. Then the next queued fetch of the user starts.
 # Not meant to be called directly.
@@ -114,14 +114,14 @@ watchdog() {
 if ! fs_user_test -d "$folder" || ! fs_user_test -w "$folder"; then
 	finish failed exists
 fi
-if ! url=$(fetch_php get "$request" url 2> /dev/null); then
+if ! url=$(fetch_tool get "$request" url 2> /dev/null); then
 	finish failed bad-url
 fi
 mapfile -t own < <(fetch_own_addresses)
 fetch_set "$user" "$id" "TEMP=$temp"
 
 for ((hop = 1; hop <= FETCH_HOPS; hop++)); do
-	target=$(FETCH_URL="$url" fetch_php check "$private" "${own[@]}" 2> /dev/null)
+	target=$(FETCH_URL="$url" fetch_tool check "$private" "${own[@]}" 2> /dev/null)
 	case $? in
 		0) ;;
 		3) finish failed dns ;;
@@ -137,7 +137,7 @@ for ((hop = 1; hop <= FETCH_HOPS; hop++)); do
 	chmod 600 "$headers"
 	watchdog &
 	watcher=$!
-	FETCH_URL="$url" fetch_php config "$request" \
+	FETCH_URL="$url" fetch_tool config "$request" \
 		| fetch_curl "$user" "$id" "$temp" "$host" "$port" "$address" "$remaining" "$max" > "$headers" 2> /dev/null
 	rc=${PIPESTATUS[1]}
 	kill "$watcher" > /dev/null 2>&1
@@ -163,7 +163,7 @@ for ((hop = 1; hop <= FETCH_HOPS; hop++)); do
 			;;
 		301 | 302 | 303 | 307 | 308)
 			location=$(fetch_header_value "$headers" location)
-			if [ -z "$location" ] || ! url=$(FETCH_URL="$url" FETCH_LOCATION="$location" fetch_php location 2> /dev/null); then
+			if [ -z "$location" ] || ! url=$(FETCH_URL="$url" FETCH_LOCATION="$location" fetch_tool location 2> /dev/null); then
 				finish failed bad-url
 			fi
 			;;
@@ -179,7 +179,7 @@ fi
 # The file name: asked for, or from the response and the final URL
 name=$(fetch_get "$user" "$id" NAME)
 if [ -z "$name" ]; then
-	name=$(FETCH_URL="$url" fetch_php name "$headers" 2> /dev/null)
+	name=$(FETCH_URL="$url" fetch_tool name "$headers" 2> /dev/null)
 fi
 if ! fs_name_valid "$name"; then
 	name=download

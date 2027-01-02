@@ -1,7 +1,6 @@
 #!/bin/bash
 # shellcheck disable=SC2034
-# ArcPanel: security headers of the panel's own web server and the
-# open_basedir of its PHP pool (E39 W5 spec §9 and §10.1,
+# ArcPanel: security headers of the panel's own web server (E39 W5 spec §9,
 # docs/features/specs/2026-10-21-002-e39-w5-resources-and-hardening-design.md).
 #
 # The arcpanel-nginx package ships security-headers.conf, which includes two
@@ -61,51 +60,6 @@ panel_nginx_reload() {
 	"$PANEL_NGINX" -t -c "$PANEL_NGINX_CONF_DIR/nginx.conf" > /dev/null 2>&1 || return "$E_UPDATE"
 	if [ -s /run/arcpanel-nginx.pid ]; then
 		"$PANEL_NGINX" -c "$PANEL_NGINX_CONF_DIR/nginx.conf" -s reload > /dev/null 2>&1 || true
-	fi
-}
-
-# Extra folders of the panel pool, one absolute path per line; the
-# administrator's file, which upgrades leave alone (spec §10.1, risks)
-PANEL_PHP_BASEDIR_EXTRA="${PANEL_PHP_BASEDIR_EXTRA:-/etc/arcpanel/panel-php-basedir.conf}"
-
-# Whether $1 is a folder that may go into the open_basedir list
-panel_php_basedir_valid() {
-	[[ "$1" =~ ^/[A-Za-z0-9._/-]+/$ && "$1" != *..* ]]
-}
-
-# The open_basedir of the panel's PHP pool ends with the backup folder, BACKUP
-# of arcpanel.conf (E39 W5 spec §10.1), and the folders of
-# $PANEL_PHP_BASEDIR_EXTRA; a backup folder with characters that do not
-# belong in the list falls back to /backup/, such an extra folder is left
-# out. Sets PANEL_PHP_CHANGED
-panel_php_basedir_write() {
-	local conf="$ARCPANEL/php/etc/php-fpm.conf" dir line extra
-	PANEL_PHP_CHANGED=no
-	[ -f "$conf" ] || return 0
-	grep -q '^php_admin_value\[open_basedir\]' "$conf" || return 0
-	dir=$(grep -m1 "^BACKUP=" "$ARCPANEL/conf/arcpanel.conf" 2> /dev/null | cut -d"'" -f2)
-	dir="${dir%/}/"
-	panel_php_basedir_valid "$dir" || dir=/backup/
-	line="php_admin_value[open_basedir] = $ARCPANEL/web-app/:$ARCPANEL/lib/:$ARCPANEL/data/:/etc/arcpanel/:/tmp/:$dir"
-	if [ -f "$PANEL_PHP_BASEDIR_EXTRA" ]; then
-		while IFS= read -r extra || [ -n "$extra" ]; do
-			extra="${extra%$'\r'}"
-			[ -n "$extra" ] || continue
-			extra="${extra%/}/"
-			panel_php_basedir_valid "$extra" && line="$line:$extra"
-		done < "$PANEL_PHP_BASEDIR_EXTRA"
-	fi
-	grep -qxF "$line" "$conf" && return 0
-	sed -i "s|^php_admin_value\[open_basedir\].*|$line|" "$conf"
-	PANEL_PHP_CHANGED=yes
-}
-
-# Reload the panel's PHP pool gracefully when it runs
-panel_php_reload() {
-	local pid
-	pid=$(cat /run/arcpanel-php.pid 2> /dev/null)
-	if [[ "$pid" =~ ^[0-9]+$ ]]; then
-		kill -USR2 "$pid" 2> /dev/null || true
 	fi
 }
 

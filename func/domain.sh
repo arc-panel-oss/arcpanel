@@ -514,38 +514,7 @@ parse_dns_record_line() {
 	local line="$1"
 	local json
 
-	json=$(
-		$ARCPANEL_PHP -- "$line" << 'EOPHP'
-<?php
-$line = $argv[1];
-$allowed_keys = array('ID','RECORD','TYPE','PRIORITY','VALUE','SUSPENDED','TIME','DATE','TTL');
-$pattern = "/([A-Za-z](?:[A-Za-z0-9_]{0,64}[A-Za-z])?)='([^']*)'/";
-
-$matches = [];
-if (!preg_match_all($pattern, $line, $matches, PREG_SET_ORDER)) {
-	fwrite(STDERR, "no key/value pairs");
-	exit(1);
-}
-
-$remainder = trim(preg_replace($pattern, '', $line));
-if ($remainder !== '') {
-	fwrite(STDERR, "leftover content");
-	exit(1);
-}
-
-$result = [];
-foreach ($matches as $match) {
-	[, $key, $value] = $match;
-	if (!in_array($key, $allowed_keys, true)) {
-		fwrite(STDERR, "invalid key $key");
-		exit(1);
-	}
-	$result[$key] = $value;
-}
-
-echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-EOPHP
-	)
+	json=$("$ARCPANEL_TOOL" parse-dns-line "$line")
 	check_result $? "invalid dns record format in $USER_DATA/dns/$domain.conf line: $line" $E_INVALID
 
 	RECORD=$(jq -r '.RECORD // empty' <<< "$json")

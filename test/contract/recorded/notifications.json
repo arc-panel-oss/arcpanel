@@ -1,0 +1,192 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "tray",
+			"request": "GET /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"notifications\":[{\"id\":\"{id}\",\"title\":\"Contract two\",\"body\":\"See your domains.\",\"parts\":[{\"text\":\"See \",\"url\":null,\"external\":false},{\"text\":\"your domains\",\"url\":\"\\/web\\/domains\",\"external\":false},{\"text\":\".\",\"url\":null,\"external\":false}],\"acknowledged\":false,\"date\":\"{moment}\",\"time\":\"{moment}\"},{\"id\":\"{id}\",\"title\":\"Contract one\",\"body\":\"The first notice.\",\"parts\":[{\"text\":\"The first notice.\",\"url\":null,\"external\":false}],\"acknowledged\":false,\"date\":\"{moment}\",\"time\":\"{moment}\"}]}"
+		},
+		{
+			"step": "acknowledge one",
+			"request": "POST /_notifications/1/acknowledge",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "tray after acknowledging",
+			"request": "GET /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"notifications\":[{\"id\":\"{id}\",\"title\":\"Contract two\",\"body\":\"See your domains.\",\"parts\":[{\"text\":\"See \",\"url\":null,\"external\":false},{\"text\":\"your domains\",\"url\":\"\\/web\\/domains\",\"external\":false},{\"text\":\".\",\"url\":null,\"external\":false}],\"acknowledged\":false,\"date\":\"{moment}\",\"time\":\"{moment}\"},{\"id\":\"{id}\",\"title\":\"Contract one\",\"body\":\"The first notice.\",\"parts\":[{\"text\":\"The first notice.\",\"url\":null,\"external\":false}],\"acknowledged\":true,\"date\":\"{moment}\",\"time\":\"{moment}\"}]}"
+		},
+		{
+			"step": "delete one",
+			"request": "DELETE /_notifications/2",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "tray after deleting",
+			"request": "GET /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"notifications\":[{\"id\":\"{id}\",\"title\":\"Contract one\",\"body\":\"The first notice.\",\"parts\":[{\"text\":\"The first notice.\",\"url\":null,\"external\":false}],\"acknowledged\":true,\"date\":\"{moment}\",\"time\":\"{moment}\"}]}"
+		},
+		{
+			"step": "delete the deleted one",
+			"request": "DELETE /_notifications/2",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "acknowledge all",
+			"request": "POST /_notifications/acknowledge",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "delete all",
+			"request": "DELETE /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "tray when empty",
+			"request": "GET /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"notifications\":[]}"
+		},
+		{
+			"step": "an invalid id",
+			"request": "DELETE /_notifications/abc",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The route _notifications/abc could not be found.\"\n}"
+		},
+		{
+			"step": "acknowledge one as a page",
+			"request": "POST /_notifications/1/acknowledge",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		}
+	]
+}

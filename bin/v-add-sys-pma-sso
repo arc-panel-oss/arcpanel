@@ -46,8 +46,8 @@ if [ -f "/usr/share/phpmyadmin/arcpanel-sso.php" ]; then
 	exit 2
 fi
 
-if [ ! -f "$ARCPANEL/lib/api/index.php" ]; then
-	echo "Error: API script not installed"
+if [ ! -x "$ARCPANEL/libexec/arcpanel-web" ]; then
+	echo "Error: the panel service is not installed"
 	exit 2
 fi
 

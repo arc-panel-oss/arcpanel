@@ -1,0 +1,451 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "demoadmin: app processes",
+			"request": "GET /api/v2/users/demouser/app-processes",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"allowed\":false,\"totals\":{\"running\":0,\"stopped\":0,\"failed\":0,\"suspended\":0},\"limit\":\"3\",\"room\":true,\"max_memory_mb\":8192,\"default_memory_mb\":512,\"max_cpus\":\"1\"}}"
+		},
+		{
+			"step": "demoadmin: presets",
+			"request": "GET /api/v2/users/demouser/app-process-presets",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"octane-swoole\",\"title\":\"Laravel Octane (Swoole)\",\"kind\":\"web\",\"template\":\"laravel-octane\",\"runtime\":\"php\",\"start\":\"%php% artisan octane:start --server=swoole --host=127.0.0.1 --port=%port% --workers=%workers% --task-workers=%workers% --max-requests=500\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"octane-roadrunner\",\"title\":\"Laravel Octane (RoadRunner)\",\"kind\":\"web\",\"template\":\"laravel-octane\",\"runtime\":\"php\",\"start\":\"%php% artisan octane:start --server=roadrunner --host=127.0.0.1 --port=%port% --workers=%workers% --max-requests=500\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"octane-frankenphp\",\"title\":\"Laravel Octane (FrankenPHP)\",\"kind\":\"web\",\"template\":\"laravel-octane\",\"runtime\":\"php\",\"start\":\"%php% artisan octane:start --server=frankenphp --host=127.0.0.1 --port=%port% --workers=%workers% --max-requests=500\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"laravel-queue\",\"title\":\"Laravel queue worker\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"php\",\"start\":\"%php% artisan queue:work --sleep=3 --tries=3 --max-time=3600\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"laravel-horizon\",\"title\":\"Laravel Horizon\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"php\",\"start\":\"%php% artisan horizon\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"laravel-scheduler\",\"title\":\"Laravel scheduler\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"php\",\"start\":\"%php% artisan schedule:work\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"gunicorn\",\"title\":\"Gunicorn (Django)\",\"kind\":\"web\",\"template\":\"django\",\"runtime\":\"python\",\"start\":\"%python%\\/gunicorn --bind 127.0.0.1:%port% --workers %workers% %module%.wsgi\",\"reload\":\"signal:HUP\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"uvicorn\",\"title\":\"Uvicorn (FastAPI, Flask)\",\"kind\":\"web\",\"template\":\"flask-fastapi\",\"runtime\":\"python\",\"start\":\"%python%\\/uvicorn --host 127.0.0.1 --port %port% main:app\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"celery\",\"title\":\"Celery worker\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"python\",\"start\":\"%python%\\/celery -A %module% worker --loglevel=info\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"go-binary\",\"title\":\"Go binary\",\"kind\":\"web\",\"template\":\"golang-proxy\",\"runtime\":\"any\",\"start\":\".\\/app\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"puma\",\"title\":\"Puma (Rails)\",\"kind\":\"web\",\"template\":\"rails\",\"runtime\":\"ruby\",\"start\":\"bundle exec puma -b tcp:\\/\\/127.0.0.1:%port% -e production\",\"reload\":\"signal:USR1\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"sidekiq\",\"title\":\"Sidekiq\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"ruby\",\"start\":\"bundle exec sidekiq -e production\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"custom\",\"title\":\"Custom command\",\"kind\":\"either\",\"template\":null,\"runtime\":\"any\",\"start\":\"\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true}]}"
+		},
+		{
+			"step": "demoadmin: last task",
+			"request": "GET /api/v2/users/demouser/app-process-task",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":null}"
+		},
+		{
+			"step": "demoreseller: app processes",
+			"request": "GET /api/v2/users/demouser/app-processes",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: presets",
+			"request": "GET /api/v2/users/demouser/app-process-presets",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: last task",
+			"request": "GET /api/v2/users/demouser/app-process-task",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demouser: app processes",
+			"request": "GET /api/v2/users/demouser/app-processes",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"allowed\":false,\"totals\":{\"running\":0,\"stopped\":0,\"failed\":0,\"suspended\":0},\"limit\":\"3\",\"room\":true,\"max_memory_mb\":8192,\"default_memory_mb\":512,\"max_cpus\":\"1\"}}"
+		},
+		{
+			"step": "demouser: presets",
+			"request": "GET /api/v2/users/demouser/app-process-presets",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"octane-swoole\",\"title\":\"Laravel Octane (Swoole)\",\"kind\":\"web\",\"template\":\"laravel-octane\",\"runtime\":\"php\",\"start\":\"%php% artisan octane:start --server=swoole --host=127.0.0.1 --port=%port% --workers=%workers% --task-workers=%workers% --max-requests=500\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"octane-roadrunner\",\"title\":\"Laravel Octane (RoadRunner)\",\"kind\":\"web\",\"template\":\"laravel-octane\",\"runtime\":\"php\",\"start\":\"%php% artisan octane:start --server=roadrunner --host=127.0.0.1 --port=%port% --workers=%workers% --max-requests=500\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"octane-frankenphp\",\"title\":\"Laravel Octane (FrankenPHP)\",\"kind\":\"web\",\"template\":\"laravel-octane\",\"runtime\":\"php\",\"start\":\"%php% artisan octane:start --server=frankenphp --host=127.0.0.1 --port=%port% --workers=%workers% --max-requests=500\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"laravel-queue\",\"title\":\"Laravel queue worker\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"php\",\"start\":\"%php% artisan queue:work --sleep=3 --tries=3 --max-time=3600\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"laravel-horizon\",\"title\":\"Laravel Horizon\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"php\",\"start\":\"%php% artisan horizon\",\"reload\":\"command\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"laravel-scheduler\",\"title\":\"Laravel scheduler\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"php\",\"start\":\"%php% artisan schedule:work\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"gunicorn\",\"title\":\"Gunicorn (Django)\",\"kind\":\"web\",\"template\":\"django\",\"runtime\":\"python\",\"start\":\"%python%\\/gunicorn --bind 127.0.0.1:%port% --workers %workers% %module%.wsgi\",\"reload\":\"signal:HUP\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"uvicorn\",\"title\":\"Uvicorn (FastAPI, Flask)\",\"kind\":\"web\",\"template\":\"flask-fastapi\",\"runtime\":\"python\",\"start\":\"%python%\\/uvicorn --host 127.0.0.1 --port %port% main:app\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"celery\",\"title\":\"Celery worker\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"python\",\"start\":\"%python%\\/celery -A %module% worker --loglevel=info\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"go-binary\",\"title\":\"Go binary\",\"kind\":\"web\",\"template\":\"golang-proxy\",\"runtime\":\"any\",\"start\":\".\\/app\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"puma\",\"title\":\"Puma (Rails)\",\"kind\":\"web\",\"template\":\"rails\",\"runtime\":\"ruby\",\"start\":\"bundle exec puma -b tcp:\\/\\/127.0.0.1:%port% -e production\",\"reload\":\"signal:USR1\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"sidekiq\",\"title\":\"Sidekiq\",\"kind\":\"worker\",\"template\":null,\"runtime\":\"ruby\",\"start\":\"bundle exec sidekiq -e production\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true},{\"name\":\"custom\",\"title\":\"Custom command\",\"kind\":\"either\",\"template\":null,\"runtime\":\"any\",\"start\":\"\",\"reload\":\"restart\",\"detected\":false,\"runtime_missing\":null,\"template_available\":true}]}"
+		},
+		{
+			"step": "demouser: last task",
+			"request": "GET /api/v2/users/demouser/app-process-task",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":null}"
+		},
+		{
+			"step": "presets for a missing domain",
+			"request": "GET /api/v2/users/demouser/app-process-presets?domain=CTR-proc-missing.test&cwd=.",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: web domain ctr-proc-missing.test doesn't exist\"}}"
+		},
+		{
+			"step": "presets refuse a parent path",
+			"request": "GET /api/v2/users/demouser/app-process-presets?domain=x.test&cwd=../etc",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"cwd\":[\"The cwd field format is invalid.\"]}}}"
+		},
+		{
+			"step": "process does not exist",
+			"request": "GET /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-proc-missing.test has no app process named web\"}}"
+		},
+		{
+			"step": "environment of a missing process",
+			"request": "GET /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/env",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-proc-missing.test has no app process named web\"}}"
+		},
+		{
+			"step": "logs of a missing process",
+			"request": "GET /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-proc-missing.test has no app process named web\"}}"
+		},
+		{
+			"step": "stop a missing process",
+			"request": "POST /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/stop?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-proc-missing.test has no app process named web\"}}"
+		},
+		{
+			"step": "delete a missing process",
+			"request": "DELETE /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-proc-missing.test has no app process named web\"}}"
+		},
+		{
+			"step": "restart without the grant",
+			"request": "POST /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/restart?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"App processes are not included in your package.\"}}"
+		},
+		{
+			"step": "a task without the grant",
+			"request": "POST /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/tasks?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"App processes are not included in your package.\"}}"
+		},
+		{
+			"step": "a process needs a domain, a name and a preset",
+			"request": "POST /api/v2/users/demouser/app-processes?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field is required.\"],\"name\":[\"The name field is required.\"],\"preset\":[\"The preset field is required.\"]}}}"
+		},
+		{
+			"step": "a custom preset needs a command",
+			"request": "POST /api/v2/users/demouser/app-processes?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"start\":[\"The start field is required when preset is custom.\"],\"cpus\":[\"The cpus field format is invalid.\"],\"template\":[\"The template field is required when kind is web.\"]}}}"
+		},
+		{
+			"step": "a new process without the grant",
+			"request": "POST /api/v2/users/demouser/app-processes?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"App processes are not included in your package.\"}}"
+		},
+		{
+			"step": "reserved environment names",
+			"request": "PUT /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/env?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"entries.0.name\":[\"The selected entries.0.name is invalid.\"],\"entries.1.name\":[\"The entries.1.name field has a duplicate value.\"],\"entries.2.name\":[\"The entries.2.name field has a duplicate value.\"],\"entries.2.value\":[\"The entries.2.value field format is invalid.\"]}}}"
+		},
+		{
+			"step": "limits need the CPUs",
+			"request": "PATCH /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"cpus\":[\"The cpus field is required when memory mb is present.\"]}}}"
+		},
+		{
+			"step": "a custom task needs a command",
+			"request": "POST /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/tasks?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"command\":[\"The command field is required when task is custom.\"]}}}"
+		},
+		{
+			"step": "an unknown task",
+			"request": "POST /api/v2/users/demouser/app-processes/ctr-proc-missing.test/web/tasks?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"task\":[\"The selected task is invalid.\"]}}}"
+		},
+		{
+			"step": "a read key cannot create a process",
+			"request": "POST /api/v2/users/demouser/app-processes",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"App processes are not included in your package.\"}}"
+		}
+	]
+}

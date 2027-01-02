@@ -1,0 +1,2494 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time",
+		"id"
+	],
+	"answers": [
+		{
+			"step": "tray",
+			"request": "GET /jobs/tray",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_AUTH\",\"message\":\"Unauthenticated\"}}"
+		},
+		{
+			"step": "status",
+			"request": "GET /jobs/{id 1}/status",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "rebuild",
+			"request": "POST /jobs/rebuild",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs\">",
+				"      \"{origin}/jobs\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "after the rebuild",
+			"request": "GET /jobs?user=nobody",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 618e3f23bba07ed0}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  {part 0c6c9024b5cb91f4}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-user\">",
+				"                      <span>",
+				"                        \"User\"",
+				"                    <input class=\"ap-input ap-input-mono\" id=\"f-user\" name=\"user\" type=\"text\" value=\"nobody\">",
+				"                  {part f18b272ab34f7c03}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            {part 21095d83444fda45}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the jobs of an account",
+			"request": "GET /jobs?user=ctrnote",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part d385c4d5ef231d39}",
+				""
+			]
+		},
+		{
+			"step": "one status",
+			"request": "GET /jobs?user=ctrnote&status=failed",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 618e3f23bba07ed0}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-status\">",
+				"                      <span>",
+				"                        \"Status\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select class=\"ap-select\" id=\"f-status\" name=\"status\">",
+				"                        <option value=\"\">",
+				"                          \"Any status\"",
+				"                        <option value=\"queued\">",
+				"                          \"Queued\"",
+				"                        <option value=\"running\">",
+				"                          \"Running\"",
+				"                        <option value=\"succeeded\">",
+				"                          \"Succeeded\"",
+				"                        <option selected=\"\" value=\"failed\">",
+				"                          \"Failed\"",
+				"                        <option value=\"cancelled\">",
+				"                          \"Cancelled\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-user\">",
+				"                      <span>",
+				"                        \"User\"",
+				"                    <input class=\"ap-input ap-input-mono\" id=\"f-user\" name=\"user\" type=\"text\" value=\"ctrnote\">",
+				"                  {part f18b272ab34f7c03}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'jobs', perPage: 0 })\">",
+				"                {part e85f8e8ef285fae1}",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"jobs\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Jobs\"",
+				"                    {part 650ff3378b1b1217}",
+				"                    <tbody>",
+				"                      {part 81810462d9ccdef2}",
+				"                      {part 05ebe3c2b0c8545a}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span>",
+				"                    \"1–2 of 2\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "one type",
+			"request": "GET /jobs?user=ctrnote&type=docker.rollback",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 618e3f23bba07ed0}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  {part 0c6c9024b5cb91f4}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"docker.rollback\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-user\">",
+				"                      <span>",
+				"                        \"User\"",
+				"                    <input class=\"ap-input ap-input-mono\" id=\"f-user\" name=\"user\" type=\"text\" value=\"ctrnote\">",
+				"                  {part f18b272ab34f7c03}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'jobs', perPage: 0 })\">",
+				"                {part e85f8e8ef285fae1}",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"jobs\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Jobs\"",
+				"                    {part 650ff3378b1b1217}",
+				"                    <tbody>",
+				"                      {part 6c75520439ca508d}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span>",
+				"                    \"1–1 of 1\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a type prefix",
+			"request": "GET /jobs?user=ctrnote&type=backup.*",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 618e3f23bba07ed0}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  {part 0c6c9024b5cb91f4}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"backup.*\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-user\">",
+				"                      <span>",
+				"                        \"User\"",
+				"                    <input class=\"ap-input ap-input-mono\" id=\"f-user\" name=\"user\" type=\"text\" value=\"ctrnote\">",
+				"                  {part f18b272ab34f7c03}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'jobs', perPage: 0 })\">",
+				"                {part e85f8e8ef285fae1}",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"jobs\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Jobs\"",
+				"                    {part 650ff3378b1b1217}",
+				"                    <tbody>",
+				"                      {part 05ebe3c2b0c8545a}",
+				"                      {part 98ed1ef7fdeb1e44}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span>",
+				"                    \"1–2 of 2\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a period",
+			"request": "GET /jobs?user=ctrnote&period=day",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 618e3f23bba07ed0}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  {part 0c6c9024b5cb91f4}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-user\">",
+				"                      <span>",
+				"                        \"User\"",
+				"                    <input class=\"ap-input ap-input-mono\" id=\"f-user\" name=\"user\" type=\"text\" value=\"ctrnote\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-period\">",
+				"                      <span>",
+				"                        \"Period\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select class=\"ap-select\" id=\"f-period\" name=\"period\">",
+				"                        <option value=\"\">",
+				"                          \"Any time\"",
+				"                        <option selected=\"\" value=\"day\">",
+				"                          \"Last 24 hours\"",
+				"                        <option value=\"week\">",
+				"                          \"Last 7 days\"",
+				"                        <option value=\"month\">",
+				"                          \"Last 30 days\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            {part 34351c58c9c1db0a}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "every filter",
+			"request": "GET /jobs?user=ctrnote&period=week&status=succeeded&type=backup.user",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 618e3f23bba07ed0}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-status\">",
+				"                      <span>",
+				"                        \"Status\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select class=\"ap-select\" id=\"f-status\" name=\"status\">",
+				"                        <option value=\"\">",
+				"                          \"Any status\"",
+				"                        <option value=\"queued\">",
+				"                          \"Queued\"",
+				"                        <option value=\"running\">",
+				"                          \"Running\"",
+				"                        <option selected=\"\" value=\"succeeded\">",
+				"                          \"Succeeded\"",
+				"                        <option value=\"failed\">",
+				"                          \"Failed\"",
+				"                        <option value=\"cancelled\">",
+				"                          \"Cancelled\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"backup.user\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-user\">",
+				"                      <span>",
+				"                        \"User\"",
+				"                    <input class=\"ap-input ap-input-mono\" id=\"f-user\" name=\"user\" type=\"text\" value=\"ctrnote\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-period\">",
+				"                      <span>",
+				"                        \"Period\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select class=\"ap-select\" id=\"f-period\" name=\"period\">",
+				"                        <option value=\"\">",
+				"                          \"Any time\"",
+				"                        <option value=\"day\">",
+				"                          \"Last 24 hours\"",
+				"                        <option selected=\"\" value=\"week\">",
+				"                          \"Last 7 days\"",
+				"                        <option value=\"month\">",
+				"                          \"Last 30 days\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            <section class=\"ap-card ap-card-flush\">",
+				"              <div class=\"ap-table-block\" x-data=\"apTable({ id: 'jobs', perPage: 0 })\">",
+				"                {part e85f8e8ef285fae1}",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table ap-table-cards\" id=\"jobs\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Jobs\"",
+				"                    {part 650ff3378b1b1217}",
+				"                    <tbody>",
+				"                      {part 98ed1ef7fdeb1e44}",
+				"                  <p class=\"ap-table-nomatch\" data-table-empty=\"\" hidden=\"\">",
+				"                    \"No results\"",
+				"                <div class=\"ap-card-foot\">",
+				"                  <span>",
+				"                    \"1–1 of 1\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a page past the end",
+			"request": "GET /jobs?user=ctrnote&page=3",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 618e3f23bba07ed0}",
+				"          {part ad465ff0d3dff9c8}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a page that is no number",
+			"request": "GET /jobs?user=ctrnote&page=x",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part d385c4d5ef231d39}",
+				""
+			]
+		},
+		{
+			"step": "empty filters",
+			"request": "GET /jobs?user=ctrnote&status=&type=&period=",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part d385c4d5ef231d39}",
+				""
+			]
+		},
+		{
+			"step": "an unknown status",
+			"request": "GET /jobs?status=bogus",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs?period=&status=&type=&user=ctrnote",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs?period=&status=&type=&user=ctrnote'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs?period=&status=&type=&user=ctrnote\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs?period=&status=&type=&user=ctrnote\">",
+				"      \"{origin}/jobs?period=&status=&type=&user=ctrnote\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "a bad type",
+			"request": "GET /jobs?type=A%20b",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs?status=bogus",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs?status=bogus'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs?status=bogus\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs?status=bogus\">",
+				"      \"{origin}/jobs?status=bogus\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "a bad user",
+			"request": "GET /jobs?user=a%2Fb",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs?type=A%20b",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs?type=A%20b'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs?type=A%20b\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs?type=A%20b\">",
+				"      \"{origin}/jobs?type=A%20b\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "an unknown period",
+			"request": "GET /jobs?period=year",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs?user=a%2Fb",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs?user=a%2Fb'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs?user=a%2Fb\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs?user=a%2Fb\">",
+				"      \"{origin}/jobs?user=a%2Fb\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "a long type",
+			"request": "GET /jobs?type=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs?period=year",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs?period=year'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs?period=year\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs?period=year\">",
+				"      \"{origin}/jobs?period=year\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "the end of the log",
+			"request": "GET /jobs/{id 1}/status",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id 1}\",\"type\":\"doctor.run\",\"kind\":\"doctor.run\",\"user\":\"system\",\"object\":\"doctor:system\",\"args\":\"system  cli job\",\"status\":\"succeeded\",\"finished\":true,\"exit_code\":0,\"error\":null,\"queued_at\":\"{day}T{time}\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"log\":\"server: score {score}\\n\",\"offset\":40,\"size\":40,\"url\":\"{origin}\\/jobs\\/{id 1}\"}}"
+		},
+		{
+			"step": "from the start",
+			"request": "GET /jobs/{id 1}/status?offset=0",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id 1}\",\"type\":\"doctor.run\",\"kind\":\"doctor.run\",\"user\":\"system\",\"object\":\"doctor:system\",\"args\":\"system  cli job\",\"status\":\"succeeded\",\"finished\":true,\"exit_code\":0,\"error\":null,\"queued_at\":\"{day}T{time}\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"log\":\"server: score {score}\\n\",\"offset\":40,\"size\":40,\"url\":\"{origin}\\/jobs\\/{id 1}\"}}"
+		},
+		{
+			"step": "from an offset",
+			"request": "GET /jobs/{id 1}/status?offset=40",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id 1}\",\"type\":\"doctor.run\",\"kind\":\"doctor.run\",\"user\":\"system\",\"object\":\"doctor:system\",\"args\":\"system  cli job\",\"status\":\"succeeded\",\"finished\":true,\"exit_code\":0,\"error\":null,\"queued_at\":\"{day}T{time}\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"log\":\"\",\"offset\":40,\"size\":40,\"url\":\"{origin}\\/jobs\\/{id 1}\"}}"
+		},
+		{
+			"step": "past the end",
+			"request": "GET /jobs/{id 1}/status?offset=99999999",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id 1}\",\"type\":\"doctor.run\",\"kind\":\"doctor.run\",\"user\":\"system\",\"object\":\"doctor:system\",\"args\":\"system  cli job\",\"status\":\"succeeded\",\"finished\":true,\"exit_code\":0,\"error\":null,\"queued_at\":\"{day}T{time}\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"log\":\"\",\"offset\":40,\"size\":40,\"url\":\"{origin}\\/jobs\\/{id 1}\"}}"
+		},
+		{
+			"step": "an empty offset",
+			"request": "GET /jobs/{id 1}/status?offset=",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id 1}\",\"type\":\"doctor.run\",\"kind\":\"doctor.run\",\"user\":\"system\",\"object\":\"doctor:system\",\"args\":\"system  cli job\",\"status\":\"succeeded\",\"finished\":true,\"exit_code\":0,\"error\":null,\"queued_at\":\"{day}T{time}\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"log\":\"server: score {score}\\n\",\"offset\":40,\"size\":40,\"url\":\"{origin}\\/jobs\\/{id 1}\"}}"
+		},
+		{
+			"step": "a negative offset",
+			"request": "GET /jobs/{id 1}/status?offset=-1",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The offset field must be at least 0.\",\"errors\":{\"offset\":[\"The offset field must be at least 0.\"]}}"
+		},
+		{
+			"step": "an offset that is not a number",
+			"request": "GET /jobs/{id 1}/status?offset=x",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The offset field must be an integer.\",\"errors\":{\"offset\":[\"The offset field must be an integer.\"]}}"
+		},
+		{
+			"step": "a gone job",
+			"request": "GET /jobs/17000000000000/status",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "a malformed id",
+			"request": "GET /jobs/123/status",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The route jobs/123/status could not be found.\"\n}"
+		},
+		{
+			"step": "the tray",
+			"request": "GET /jobs/tray",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"running\":0,\"items\":[{\"id\":\"{id 6}\",\"type\":\"doctor.run\",\"object\":\"doctor:system\",\"user\":\"system\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 6}\"},{\"id\":\"{id 7}\",\"type\":\"doctor.run\",\"object\":\"doctor:demouser:shop.demo.test\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 7}\"},{\"id\":\"{id 8}\",\"type\":\"doctor.run\",\"object\":\"doctor:system\",\"user\":\"system\",\"status\":\"failed\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 8}\"},{\"id\":\"{id 1}\",\"type\":\"doctor.run\",\"object\":\"doctor:system\",\"user\":\"system\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 1}\"},{\"id\":\"{id 9}\",\"type\":\"backup.download\",\"object\":\"user:demouser\",\"user\":\"demouser\",\"status\":\"failed\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 9}\"},{\"id\":\"{id 10}\",\"type\":\"backup.user\",\"object\":\"user:demouser\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 10}\"},{\"id\":\"{id 11}\",\"type\":\"backup.user\",\"object\":\"user:democustomer\",\"user\":\"democustomer\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 11}\"},{\"id\":\"{id 12}\",\"type\":\"backup.user\",\"object\":\"user:demoreseller\",\"user\":\"demoreseller\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 12}\"},{\"id\":\"{id 13}\",\"type\":\"backup.user\",\"object\":\"user:demoadmin\",\"user\":\"demoadmin\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 13}\"},{\"id\":\"{id 14}\",\"type\":\"deploy.run\",\"object\":\"deploy:deploy.demo.test\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 14}\"}]}"
+		},
+		{
+			"step": "the tray as a page",
+			"request": "GET /jobs/tray",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"running\":0,\"items\":[{\"id\":\"{id 6}\",\"type\":\"doctor.run\",\"object\":\"doctor:system\",\"user\":\"system\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 6}\"},{\"id\":\"{id 7}\",\"type\":\"doctor.run\",\"object\":\"doctor:demouser:shop.demo.test\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 7}\"},{\"id\":\"{id 8}\",\"type\":\"doctor.run\",\"object\":\"doctor:system\",\"user\":\"system\",\"status\":\"failed\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 8}\"},{\"id\":\"{id 1}\",\"type\":\"doctor.run\",\"object\":\"doctor:system\",\"user\":\"system\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 1}\"},{\"id\":\"{id 9}\",\"type\":\"backup.download\",\"object\":\"user:demouser\",\"user\":\"demouser\",\"status\":\"failed\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 9}\"},{\"id\":\"{id 10}\",\"type\":\"backup.user\",\"object\":\"user:demouser\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 10}\"},{\"id\":\"{id 11}\",\"type\":\"backup.user\",\"object\":\"user:democustomer\",\"user\":\"democustomer\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 11}\"},{\"id\":\"{id 12}\",\"type\":\"backup.user\",\"object\":\"user:demoreseller\",\"user\":\"demoreseller\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 12}\"},{\"id\":\"{id 13}\",\"type\":\"backup.user\",\"object\":\"user:demoadmin\",\"user\":\"demoadmin\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 13}\"},{\"id\":\"{id 14}\",\"type\":\"deploy.run\",\"object\":\"deploy:deploy.demo.test\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 14}\"}]}"
+		},
+		{
+			"step": "a job of the server",
+			"request": "GET /jobs/{id 1}/status",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "the tray",
+			"request": "GET /jobs/tray",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"running\":0,\"items\":[{\"id\":\"{id 11}\",\"type\":\"backup.user\",\"object\":\"user:democustomer\",\"user\":\"democustomer\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 11}\"},{\"id\":\"{id 12}\",\"type\":\"backup.user\",\"object\":\"user:demoreseller\",\"user\":\"demoreseller\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 12}\"}]}"
+		},
+		{
+			"step": "a job of the server",
+			"request": "GET /jobs/{id 1}/status",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "the tray",
+			"request": "GET /jobs/tray",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"running\":0,\"items\":[{\"id\":\"{id 7}\",\"type\":\"doctor.run\",\"object\":\"doctor:demouser:shop.demo.test\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 7}\"},{\"id\":\"{id 9}\",\"type\":\"backup.download\",\"object\":\"user:demouser\",\"user\":\"demouser\",\"status\":\"failed\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 9}\"},{\"id\":\"{id 10}\",\"type\":\"backup.user\",\"object\":\"user:demouser\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 10}\"},{\"id\":\"{id 14}\",\"type\":\"deploy.run\",\"object\":\"deploy:deploy.demo.test\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 14}\"},{\"id\":\"{id 15}\",\"type\":\"deploy.run\",\"object\":\"deploy:deploy.demo.test\",\"user\":\"demouser\",\"status\":\"succeeded\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"url\":\"{origin}\\/jobs\\/{id 15}\"}]}"
+		},
+		{
+			"step": "list",
+			"request": "GET /jobs",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "job",
+			"request": "GET /jobs/{id 5}",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "cancel",
+			"request": "POST /jobs/{id 5}/cancel",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "a finished job",
+			"request": "GET /jobs/{id 5}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 49adab32e14db8b2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 6144d7467026f971}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a failed job",
+			"request": "GET /jobs/{id 4}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 49adab32e14db8b2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <a href=\"{origin}/jobs\">",
+				"                    \"Jobs\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"{id 4}\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 9796d81231edb292}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"backup.user\"",
+				"                <p>",
+				"                  \"A long operation of the panel and its output. The output is masked: secrets show as ***.\"",
+				"              <div class=\"ap-actions\">",
+				"                <form action=\"{origin}/jobs/{id 4}/retry\" class=\"ap-inline-form\" data-confirm=\"Run job {id 4} again as a new job?\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <button class=\"ap-btn\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-refresh\">",
+				"                    \"Retry\"",
+				"            <div class=\"ap-stack\" data-job=\"{id 4}\" x-data=\"apJob({ url: '{origin}\\\\/jobs\\\\/{id 4}\\\\/status', status: 'failed', offset: 36, log: 'Error: user ctrghost does not exist' })\">",
+				"              <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"                {part 4781d62fd73ef661}",
+				"                <dl class=\"ap-dl\">",
+				"                  <dt>",
+				"                    \"Status\"",
+				"                  <dd data-job-status=\"\">",
+				"                    <span class=\"ap-badge is-danger\">",
+				"                      <span class=\"dot\">",
+				"                      \"Failed\"",
+				"                  <dt>",
+				"                    \"Type\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"backup.user\"",
+				"                  <dt>",
+				"                    \"Object\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    <a href=\"{origin}/backups\">",
+				"                      \"user:ctrghost\"",
+				"                  <dt>",
+				"                    \"User\"",
+				"                  <dd>",
+				"                    \"ctrnote\"",
+				"                  <dt>",
+				"                    \"Actor\"",
+				"                  <dd>",
+				"                    \"cli\"",
+				"                  <dt>",
+				"                    \"Arguments\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"ctrghost\"",
+				"                  <dt>",
+				"                    \"Queued\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{day} {time}\"",
+				"                  <dt>",
+				"                    \"Started\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{day} {time}\"",
+				"                  <dt>",
+				"                    \"Finished\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{day} {time}\"",
+				"                  <dt>",
+				"                    \"Exit code\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"3\"",
+				"                <div class=\"ap-alert is-danger\" data-job-error=\"data-job-error\" role=\"alert\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-x-circle\">",
+				"                  <div class=\"ap-alert-body\">",
+				"                    <b>",
+				"                      \"Error\"",
+				"                    <p>",
+				"                      \"user ctrghost does not exist\"",
+				"              <div class=\"ap-log\">",
+				"                <div class=\"ap-log-head\">",
+				"                  <span class=\"mono muted ap-log-title\">",
+				"                    \"Output\"",
+				"                <pre aria-label=\"Job output\" aria-live=\"polite\" class=\"ap-log-body ap-task-log\" role=\"log\" tabindex=\"0\" x-ref=\"log\" x-text=\"log\">",
+				"                  \"Error: user ctrghost does not exist\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a cancelled job of an app",
+			"request": "GET /jobs/{id 3}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 2c8d468cf135bc7e}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part a7a6e1d06bbb2930}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a retried job of a domain",
+			"request": "GET /jobs/{id 2}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 85757041c7e1909f}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 23ad49ba73f9ed28}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a job of the server",
+			"request": "GET /jobs/{id 1}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  <head>",
+				"    <meta charset=\"utf-8\">",
+				"    <meta content=\"width=device-width, initial-scale=1\" name=\"viewport\">",
+				"    <meta content=\"noindex, nofollow\" name=\"robots\">",
+				"    <meta content=\"{csrf}\" name=\"csrf-token\">",
+				"    <title>",
+				"      \"doctor.run · ArcPanel\"",
+				"    <link href=\"/images/favicon.png\" rel=\"icon\" type=\"image/png\">",
+				"    <link href=\"{origin}/build/app.b048ae4c08.css\" rel=\"stylesheet\">",
+				"    <script id=\"ap-i18n\" type=\"application/json\">",
+				"      \"{\\\"Are you sure?\\\":\\\"Are you sure?\\\",\\\"Confirm\\\":\\\"Confirm\\\",\\\"Dismiss\\\":\\\"Dismiss\\\",\\\"Load Average\\\":\\\"Load Average\\\",\\\"Medium\\\":\\\"Medium\\\",\\\"Strong\\\":\\\"Strong\\\",\\\"Too weak\\\":\\\"Too weak\\\",\\\"Weak\\\":\\\"Weak\\\"}\"",
+				"    <script src=\"{origin}/build/app.XYMXF54S.js\" type=\"module\">",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <a href=\"{origin}/jobs\">",
+				"                    \"Jobs\"",
+				"                  <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                    <use href=\"#i-chevron-right\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"{id 1}\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 9796d81231edb292}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"doctor.run\"",
+				"                <p>",
+				"                  \"A long operation of the panel and its output. The output is masked: secrets show as ***.\"",
+				"              <div class=\"ap-actions\">",
+				"            <div class=\"ap-stack\" data-job=\"{id 1}\" x-data=\"apJob({ url: '{origin}\\\\/jobs\\\\/{id 1}\\\\/status', status: 'succeeded', offset: 40, log: 'server: score 82 (0 failed, 5 warnings)' })\">",
+				"              <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"                {part 4781d62fd73ef661}",
+				"                <dl class=\"ap-dl\">",
+				"                  <dt>",
+				"                    \"Status\"",
+				"                  <dd data-job-status=\"\">",
+				"                    <span class=\"ap-badge is-ok\">",
+				"                      <span class=\"dot\">",
+				"                      \"Succeeded\"",
+				"                  <dt>",
+				"                    \"Type\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"doctor.run\"",
+				"                  <dt>",
+				"                    \"Object\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"doctor:system\"",
+				"                  <dt>",
+				"                    \"User\"",
+				"                  <dd>",
+				"                    \"Server\"",
+				"                  <dt>",
+				"                    \"Actor\"",
+				"                  <dd>",
+				"                    \"cli\"",
+				"                  <dt>",
+				"                    \"Arguments\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"system cli job\"",
+				"                  <dt>",
+				"                    \"Queued\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{day} {time}\"",
+				"                  <dt>",
+				"                    \"Started\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{day} {time}\"",
+				"                  <dt>",
+				"                    \"Finished\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{day} {time}\"",
+				"                  <dt>",
+				"                    \"Exit code\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"0\"",
+				"              <div class=\"ap-log\">",
+				"                <div class=\"ap-log-head\">",
+				"                  <span class=\"mono muted ap-log-title\">",
+				"                    \"Output\"",
+				"                <pre aria-label=\"Job output\" aria-live=\"polite\" class=\"ap-log-body ap-task-log\" role=\"log\" tabindex=\"0\" x-ref=\"log\" x-text=\"log\">",
+				"                  \"server: score 82 (0 failed, 5 warnings)\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a gone job",
+			"request": "GET /jobs/17000000000000",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part bd6d2498fdefb11a}",
+				""
+			]
+		},
+		{
+			"step": "a malformed id",
+			"request": "GET /jobs/123",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "cancel a finished job",
+			"request": "POST /jobs/{id 5}/cancel",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs/{id 5}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6d8bca698b896e77}",
+				""
+			]
+		},
+		{
+			"step": "cancel a finished job: the page after",
+			"request": "GET /jobs/{id 5}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 49adab32e14db8b2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 6144d7467026f971}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-danger\" role=\"alert\" x-data=\"apToast({ sticky: true })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-x-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"The job has finished and cannot be cancelled.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "retry a finished job",
+			"request": "POST /jobs/{id 5}/retry",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs/{id 5}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6d8bca698b896e77}",
+				""
+			]
+		},
+		{
+			"step": "retry a finished job: the page after",
+			"request": "GET /jobs/{id 5}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 49adab32e14db8b2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 6144d7467026f971}",
+				"      {part e6ab0a316c81779c}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "retry a type without retry",
+			"request": "POST /jobs/{id 3}/retry",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs/{id 3}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs/{id 3}'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs/{id 3}\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs/{id 3}\">",
+				"      \"{origin}/jobs/{id 3}\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "retry a type without retry: the page after",
+			"request": "GET /jobs/{id 3}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 2c8d468cf135bc7e}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part a7a6e1d06bbb2930}",
+				"      {part e6ab0a316c81779c}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "retry without its command",
+			"request": "POST /jobs/{id 2}/retry",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs/{id 2}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs/{id 2}'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs/{id 2}\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs/{id 2}\">",
+				"      \"{origin}/jobs/{id 2}\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "retry without its command: the page after",
+			"request": "GET /jobs/{id 2}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 85757041c7e1909f}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 23ad49ba73f9ed28}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-danger\" role=\"alert\" x-data=\"apToast({ sticky: true })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-x-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"The job could not be retried.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "cancel a gone job",
+			"request": "POST /jobs/17000000000000/cancel",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part bd6d2498fdefb11a}",
+				""
+			]
+		},
+		{
+			"step": "a queued job",
+			"request": "GET /jobs/{id 16}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 49adab32e14db8b2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 4400ef6b3508656e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"backup.user\"",
+				"                <p>",
+				"                  \"A long operation of the panel and its output. The output is masked: secrets show as ***.\"",
+				"              <div class=\"ap-actions\">",
+				"                <form action=\"{origin}/jobs/{id 16}/cancel\" class=\"ap-inline-form\" data-confirm=\"Cancel job {id 16}? A running job is stopped.\" data-confirm-danger=\"\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <button class=\"ap-btn ap-btn-danger\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-x\">",
+				"                    \"Cancel\"",
+				"            <div class=\"ap-stack\" data-job=\"{id 16}\" x-data=\"apJob({ url: '{origin}\\\\/jobs\\\\/{id 16}\\\\/status', status: 'queued', offset: 0, log: '' })\">",
+				"              <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"                {part 4781d62fd73ef661}",
+				"                <dl class=\"ap-dl\">",
+				"                  <dt>",
+				"                    \"Status\"",
+				"                  <dd data-job-status=\"\">",
+				"                    <span class=\"ap-badge is-info\">",
+				"                      <span class=\"dot\">",
+				"                      \"Queued\"",
+				"                  <dt>",
+				"                    \"Type\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"backup.user\"",
+				"                  <dt>",
+				"                    \"Object\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    <a href=\"{origin}/backups\">",
+				"                      \"user:ctrnote\"",
+				"                  <dt>",
+				"                    \"User\"",
+				"                  <dd>",
+				"                    \"ctrnote\"",
+				"                  <dt>",
+				"                    \"Actor\"",
+				"                  <dd>",
+				"                    \"cli\"",
+				"                  <dt>",
+				"                    \"Arguments\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"ctrnote\"",
+				"                  <dt>",
+				"                    \"Queued\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{day} {time}\"",
+				"                  <dt>",
+				"                    \"Started\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"—\"",
+				"                  <dt>",
+				"                    \"Finished\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"—\"",
+				"              <div class=\"ap-log\">",
+				"                <div class=\"ap-log-head\">",
+				"                  <span class=\"mono muted ap-log-title\">",
+				"                    \"Output\"",
+				"                <pre aria-label=\"Job output\" aria-live=\"polite\" class=\"ap-log-body ap-task-log\" role=\"log\" tabindex=\"0\" x-ref=\"log\" x-text=\"log\">",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "cancel a queued job",
+			"request": "POST /jobs/{id 16}/cancel",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/jobs/{id 16}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs/{id 16}'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs/{id 16}\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs/{id 16}\">",
+				"      \"{origin}/jobs/{id 16}\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "cancel a queued job: the page after",
+			"request": "GET /jobs/{id 16}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 49adab32e14db8b2}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 577ce906ec41528d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 4400ef6b3508656e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"backup.user\"",
+				"                <p>",
+				"                  \"A long operation of the panel and its output. The output is masked: secrets show as ***.\"",
+				"              <div class=\"ap-actions\">",
+				"                <form action=\"{origin}/jobs/{id 16}/retry\" class=\"ap-inline-form\" data-confirm=\"Run job {id 16} again as a new job?\" method=\"post\">",
+				"                  <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                  <button class=\"ap-btn\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-refresh\">",
+				"                    \"Retry\"",
+				"            <div class=\"ap-stack\" data-job=\"{id 16}\" x-data=\"apJob({ url: '{origin}\\\\/jobs\\\\/{id 16}\\\\/status', status: 'cancelled', offset: 0, log: '' })\">",
+				"              <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"                {part 4781d62fd73ef661}",
+				"                <dl class=\"ap-dl\">",
+				"                  <dt>",
+				"                    \"Status\"",
+				"                  <dd data-job-status=\"\">",
+				"                    <span class=\"ap-badge\">",
+				"                      <span class=\"dot\">",
+				"                      \"Cancelled\"",
+				"                  <dt>",
+				"                    \"Type\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"backup.user\"",
+				"                  <dt>",
+				"                    \"Object\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    <a href=\"{origin}/backups\">",
+				"                      \"user:ctrnote\"",
+				"                  <dt>",
+				"                    \"User\"",
+				"                  <dd>",
+				"                    \"ctrnote\"",
+				"                  <dt>",
+				"                    \"Actor\"",
+				"                  <dd>",
+				"                    \"cli\"",
+				"                  <dt>",
+				"                    \"Arguments\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"ctrnote\"",
+				"                  <dt>",
+				"                    \"Queued\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{time}\"",
+				"                  <dt>",
+				"                    \"Started\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"—\"",
+				"                  <dt>",
+				"                    \"Finished\"",
+				"                  <dd class=\"ap-mono\">",
+				"                    \"{time}\"",
+				"                <div class=\"ap-alert is-danger\" data-job-error=\"data-job-error\" role=\"alert\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-x-circle\">",
+				"                  <div class=\"ap-alert-body\">",
+				"                    <b>",
+				"                      \"Error\"",
+				"                    <p>",
+				"                      \"cancelled by demoadmin\"",
+				"              <div class=\"ap-log\">",
+				"                <div class=\"ap-log-head\">",
+				"                  <span class=\"mono muted ap-log-title\">",
+				"                    \"Output\"",
+				"                <pre aria-label=\"Job output\" aria-live=\"polite\" class=\"ap-log-body ap-task-log\" role=\"log\" tabindex=\"0\" x-ref=\"log\" x-text=\"log\">",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "retry a failed job",
+			"request": "POST /jobs/{id 4}/retry",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{present}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/jobs/{id}'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/jobs/{id}\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/jobs/{id}\">",
+				"      \"{origin}/jobs/{id}\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "the list",
+			"request": "GET /jobs?type=no.such-type",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 86b8591c800feb83}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 2ab79bbcc89f4f56}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  {part 0c6c9024b5cb91f4}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"no.such-type\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-user\">",
+				"                      <span>",
+				"                        \"User\"",
+				"                    <input class=\"ap-input ap-input-mono\" id=\"f-user\" name=\"user\" type=\"text\" value=\"\">",
+				"                  {part f18b272ab34f7c03}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            {part 21095d83444fda45}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "another tenant",
+			"request": "GET /jobs?user=ctrnote",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 86b8591c800feb83}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 2ab79bbcc89f4f56}",
+				"          {part ad465ff0d3dff9c8}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a job of another tenant",
+			"request": "GET /jobs/{id 5}",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c3b75a0ce993b50b}",
+				""
+			]
+		},
+		{
+			"step": "cancel it",
+			"request": "POST /jobs/{id 5}/cancel",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c3b75a0ce993b50b}",
+				""
+			]
+		},
+		{
+			"step": "retry it",
+			"request": "POST /jobs/{id 4}/retry",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c3b75a0ce993b50b}",
+				""
+			]
+		},
+		{
+			"step": "rebuild",
+			"request": "POST /jobs/rebuild",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 7bf88bc21cb3b8c6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 86b8591c800feb83}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        {part e525e0c31dae00f9}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "the list",
+			"request": "GET /jobs?type=no.such-type",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part d8ab04bdefbf53d9}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 2c34992b1097e40e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  {part 0c6c9024b5cb91f4}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"no.such-type\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  {part f18b272ab34f7c03}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            {part 21095d83444fda45}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "another tenant",
+			"request": "GET /jobs?user=ctrnote",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 5c2ff0718a0c9333}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part d8ab04bdefbf53d9}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 2c34992b1097e40e}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Jobs\"",
+				"                <p>",
+				"                  \"Long operations of the panel: backups, restores, certificates, installs, updates and deploys. Finished jobs are kept for 30 days.\"",
+				"            <section class=\"ap-card\">",
+				"              <form action=\"{origin}/jobs\" aria-label=\"Filter the jobs\" class=\"ap-stack\" method=\"GET\">",
+				"                <div class=\"ap-form-grid\">",
+				"                  {part 0c6c9024b5cb91f4}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-type\">",
+				"                      <span>",
+				"                        \"Type\"",
+				"                    <input aria-describedby=\"f-type-hint\" class=\"ap-input ap-input-mono\" id=\"f-type\" name=\"type\" type=\"text\" value=\"\">",
+				"                    <span class=\"ap-hint\" id=\"f-type-hint\">",
+				"                      \"A job type, or the start of one with .*, for example backup.*\"",
+				"                  {part f18b272ab34f7c03}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-filter\">",
+				"                    \"Filter\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/jobs\">",
+				"                    \"Reset\"",
+				"            {part 21095d83444fda45}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a job of another tenant",
+			"request": "GET /jobs/{id 5}",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 9a11f6979eb1c13f}",
+				""
+			]
+		},
+		{
+			"step": "cancel it",
+			"request": "POST /jobs/{id 5}/cancel",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 9a11f6979eb1c13f}",
+				""
+			]
+		},
+		{
+			"step": "retry it",
+			"request": "POST /jobs/{id 4}/retry",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 9a11f6979eb1c13f}",
+				""
+			]
+		},
+		{
+			"step": "rebuild",
+			"request": "POST /jobs/rebuild",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 7bf88bc21cb3b8c6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part d8ab04bdefbf53d9}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        {part c1b0db87c617aa55}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		}
+	]
+}

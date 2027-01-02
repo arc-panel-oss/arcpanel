@@ -4,7 +4,6 @@
 // its own (backup job runs and Doctor runs started by cron), so the exchanges name finished ones
 // that both runs see alike; the jobs of `ctrnote` are records this suite writes, with the same ids
 // and times in both runs.
-// Follows: web-app/app/Http/Controllers/Jobs/JobController.php
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
@@ -12,7 +11,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 import { Browser, cli, removeJobs, RUN, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time', 'id'], since: (Number(RUN) - 3600) * 1000 });
 
 const JSON_ACCEPT = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
 
@@ -70,7 +69,7 @@ function writeJob(number, fields, log = '', argv = []) {
 
 /** v-update-sys-jobs starts queued jobs each minute: a queued record waits for a quiet moment. */
 async function awayFromCron() {
-	while (new Date().getSeconds() > 50 || new Date().getSeconds() < 5) {
+	while (new Date().getSeconds() > 50 || new Date().getSeconds() < 15) {
 		await sleep(1000);
 	}
 }
@@ -86,6 +85,9 @@ function clean() {
 }
 
 after(clean);
+
+/** The job is a Doctor run: its log ends with the score of the server at that moment. */
+const SCORE = [[/server: score \d+ \(\d+ failed, \d+ warnings\)/g, 'server: score {score}']];
 
 /** The oldest finished job of the server, read once before the runs. */
 let job;
@@ -171,7 +173,8 @@ test('administrator: rebuild, then the list with its filters', async () => {
 
 test('administrator: the status of a job and the tray', async () => {
 	const browser = await new Browser().signIn('demoadmin');
-	const get = (step, path) => browser.send(step, 'GET', path, { headers: JSON_ACCEPT });
+	const get = (step, path) =>
+		browser.send(step, 'GET', path, { headers: JSON_ACCEPT, volatile: SCORE });
 	await get('the end of the log', `/jobs/${job}/status`);
 	await get('from the start', `/jobs/${job}/status?offset=0`);
 	await get('from an offset', `/jobs/${job}/status?offset=40`);

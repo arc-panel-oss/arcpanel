@@ -1,0 +1,2721 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "a role",
+			"request": "GET /api/v2/users?role=reseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"demoreseller\",\"name\":\"Demo Reseller\",\"email\":\"demoreseller@demo.test\",\"role\":\"reseller\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an empty role",
+			"request": "GET /api/v2/users?role=&owner=demoreseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an unknown role",
+			"request": "GET /api/v2/users?role=root",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"The selected role is invalid.\"]}}}"
+		},
+		{
+			"step": "a list as role",
+			"request": "GET /api/v2/users?role[]=user",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"The selected role is invalid.\"]}}}"
+		},
+		{
+			"step": "an owner",
+			"request": "GET /api/v2/users?owner=demoreseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an unknown owner",
+			"request": "GET /api/v2/users?owner=nosuchuser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "an owner with a slash",
+			"request": "GET /api/v2/users?owner=a/b",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"owner\":[\"The owner field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/users?role=user&owner=demoreseller&limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "the account demoadmin",
+			"request": "GET /api/v2/users/demoadmin",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"demoadmin\",\"name\":\"Demo Admin\",\"email\":\"demoadmin@demo.test\",\"role\":\"admin\",\"owner\":null,\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the account demoreseller",
+			"request": "GET /api/v2/users/demoreseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"demoreseller\",\"name\":\"Demo Reseller\",\"email\":\"demoreseller@demo.test\",\"role\":\"reseller\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the account democustomer",
+			"request": "GET /api/v2/users/democustomer",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the account demouser",
+			"request": "GET /api/v2/users/demouser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"demouser\",\"name\":\"Demo User\",\"email\":\"demouser@demo.test\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":3,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the account nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a name no account can have",
+			"request": "GET /api/v2/users/-bad-",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a role",
+			"request": "GET /api/v2/users?role=reseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "an empty role",
+			"request": "GET /api/v2/users?role=&owner=demoreseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an unknown role",
+			"request": "GET /api/v2/users?role=root",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"The selected role is invalid.\"]}}}"
+		},
+		{
+			"step": "a list as role",
+			"request": "GET /api/v2/users?role[]=user",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"The selected role is invalid.\"]}}}"
+		},
+		{
+			"step": "an owner",
+			"request": "GET /api/v2/users?owner=demoreseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an unknown owner",
+			"request": "GET /api/v2/users?owner=nosuchuser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "an owner with a slash",
+			"request": "GET /api/v2/users?owner=a/b",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"owner\":[\"The owner field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/users?role=user&owner=demoreseller&limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "the account demoadmin",
+			"request": "GET /api/v2/users/demoadmin",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the account demoreseller",
+			"request": "GET /api/v2/users/demoreseller",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"demoreseller\",\"name\":\"Demo Reseller\",\"email\":\"demoreseller@demo.test\",\"role\":\"reseller\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the account democustomer",
+			"request": "GET /api/v2/users/democustomer",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"democustomer\",\"name\":\"Demo Customer\",\"email\":\"democustomer@demo.test\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":2,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the account demouser",
+			"request": "GET /api/v2/users/demouser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the account nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a name no account can have",
+			"request": "GET /api/v2/users/-bad-",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a role",
+			"request": "GET /api/v2/users?role=reseller",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "an empty role",
+			"request": "GET /api/v2/users?role=&owner=demoreseller",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "an unknown role",
+			"request": "GET /api/v2/users?role=root",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a list as role",
+			"request": "GET /api/v2/users?role[]=user",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "an owner",
+			"request": "GET /api/v2/users?owner=demoreseller",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "an unknown owner",
+			"request": "GET /api/v2/users?owner=nosuchuser",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "an owner with a slash",
+			"request": "GET /api/v2/users?owner=a/b",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/users?role=user&owner=demoreseller&limit=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users?limit=0",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "the account demoadmin",
+			"request": "GET /api/v2/users/demoadmin",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the account demoreseller",
+			"request": "GET /api/v2/users/demoreseller",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the account democustomer",
+			"request": "GET /api/v2/users/democustomer",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the account demouser",
+			"request": "GET /api/v2/users/demouser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"demouser\",\"name\":\"Demo User\",\"email\":\"demouser@demo.test\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":3,\"dns_domains\":1,\"mail_domains\":1,\"mail_accounts\":1,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the account nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a name no account can have",
+			"request": "GET /api/v2/users/-bad-",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a create",
+			"request": "POST /api/v2/users?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add user ctruadmin\",\"command\":\"v-add-user\",\"args\":[\"ctruadmin\",\"******\",\"ctruadmin@example.com\",\"default\",\"Contract ctruadmin\"]},{\"label\":\"Set the language\",\"command\":\"v-change-user-language\",\"args\":[\"ctruadmin\",\"de\"]},{\"label\":\"Set the owner\",\"command\":\"v-change-user-owner\",\"args\":[\"ctruadmin\",\"demoreseller\"]},{\"label\":\"Disable the login\",\"command\":\"v-change-user-config-value\",\"args\":[\"ctruadmin\",\"LOGIN_DISABLED\",\"yes\"]}]}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/ctruadmin",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctruadmin\",\"name\":\"Contract ctruadmin\",\"email\":\"ctruadmin@example.com\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"de\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":true,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "create it again",
+			"request": "POST /api/v2/users",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"This username is already taken.\"}}"
+		},
+		{
+			"step": "read it",
+			"request": "GET /api/v2/users/ctruadmin",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctruadmin\",\"name\":\"Contract ctruadmin\",\"email\":\"ctruadmin@example.com\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"de\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":true,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "plan a deletion",
+			"request": "DELETE /api/v2/users/ctruadmin?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete user ctruadmin\",\"command\":\"v-delete-user\",\"args\":[\"ctruadmin\"]}]}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/users/ctruadmin",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/users/ctruadmin",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "nothing",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"username\":[\"The username field is required.\"],\"password\":[\"The password field is required.\"],\"email\":[\"The email field is required.\"],\"name\":[\"The name field is required.\"],\"package\":[\"The package field is required.\"]}}}"
+		},
+		{
+			"step": "a short name",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"username\":[\"The username field must be at least 2 characters.\",\"The username field format is invalid.\"]}}}"
+		},
+		{
+			"step": "capitals and spaces around an existing name",
+			"request": "POST /api/v2/users",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"This username is already taken.\"}}"
+		},
+		{
+			"step": "a name that ends with a dash",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"username\":[\"The username field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a weak password",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"password\":[\"The password field must be at least 8 characters.\",\"Password does not match the minimum requirements.\"]}}}"
+		},
+		{
+			"step": "a password without a digit",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"password\":[\"Password does not match the minimum requirements.\"]}}}"
+		},
+		{
+			"step": "an invalid address",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"email\":[\"The email field must be a valid email address.\"]}}}"
+		},
+		{
+			"step": "a full name with markup",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a full name with a line break",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field format is invalid.\",\"Line breaks and NUL bytes are not allowed here.\"]}}}"
+		},
+		{
+			"step": "an unknown package",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"Please select a valid package.\"]}}}"
+		},
+		{
+			"step": "the package of the system",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"Please select a valid package.\"]}}}"
+		},
+		{
+			"step": "an unknown language",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"language\":[\"Please select a valid language.\"]}}}"
+		},
+		{
+			"step": "an unknown owner",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"owner\":[\"Please select a valid owner.\"]}}}"
+		},
+		{
+			"step": "an unknown role",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"The selected role is invalid.\"]}}}"
+		},
+		{
+			"step": "a reseller without customers",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"A reseller needs a package that allows customers (USERS above 0).\"]}}}"
+		},
+		{
+			"step": "several choices",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"Please select a valid package.\"],\"language\":[\"Please select a valid language.\"],\"owner\":[\"Please select a valid owner.\"]}}}"
+		},
+		{
+			"step": "values of other types",
+			"request": "POST /api/v2/users",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"username\":[\"The username field must be a string.\",\"The username field must be at least 2 characters.\",\"The username field format is invalid.\"],\"password\":[\"The password field is required.\"],\"email\":[\"The email field must be a valid email address.\"],\"name\":[\"The name field is required.\"],\"package\":[\"The package field must be a string.\"],\"language\":[\"The language field must be a string.\",\"The language field format is invalid.\"],\"owner\":[\"The owner field must be a string.\",\"The owner field format is invalid.\"],\"login_disabled\":[\"The login disabled field must be true or false.\"]}}}"
+		},
+		{
+			"step": "plan",
+			"request": "PATCH /api/v2/users/ctrugen?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the language\",\"command\":\"v-change-user-language\",\"args\":[\"ctrugen\",\"de\"]},{\"label\":\"Change the contact e-mail\",\"command\":\"v-change-user-contact\",\"args\":[\"ctrugen\",\"new@example.com\"]},{\"label\":\"Change the name\",\"command\":\"v-change-user-name\",\"args\":[\"ctrugen\",\"New\"]}]}}"
+		},
+		{
+			"step": "change nothing",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrugen\",\"name\":\"Contract\",\"email\":\"ctrugen@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the name, address and language",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrugen\",\"name\":\"New\",\"email\":\"new@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"de\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "name servers",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrugen\",\"name\":\"New\",\"email\":\"new@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"de\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the same name servers",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrugen\",\"name\":\"New\",\"email\":\"new@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"de\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "one name server",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers\":[\"The nameservers field must have at least 2 items.\"]}}}"
+		},
+		{
+			"step": "an invalid name server",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers.1\":[\"The nameservers.1 field format is invalid.\"]}}}"
+		},
+		{
+			"step": "name servers by key",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers\":[\"The nameservers field must be a list.\"]}}}"
+		},
+		{
+			"step": "empty fields",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field is required.\"],\"email\":[\"The email field is required.\"],\"language\":[\"The language field is required.\"]}}}"
+		},
+		{
+			"step": "an unknown language",
+			"request": "PATCH /api/v2/users/ctrugen",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"language\":[\"Please select a valid language.\"]}}}"
+		},
+		{
+			"step": "allowed addresses",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrusec\",\"name\":\"Contract\",\"email\":\"ctrusec@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":[\"203.0.113.5\",\"198.51.100.7\"],\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "a network",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allowed_ips.0\":[\"The allowed_ips.0 field must be a valid IPv4 address.\"]}}}"
+		},
+		{
+			"step": "an address twice",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allowed_ips.0\":[\"The allowed_ips.0 field has a duplicate value.\"],\"allowed_ips.1\":[\"The allowed_ips.1 field has a duplicate value.\"]}}}"
+		},
+		{
+			"step": "no address",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"allowed_ips\":[\"The allowed ips field must have at least 1 items.\"]}}}"
+		},
+		{
+			"step": "every address",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrusec\",\"name\":\"Contract\",\"email\":\"ctrusec@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "disable the login",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrusec\",\"name\":\"Contract\",\"email\":\"ctrusec@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":true,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "not a boolean",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"login_disabled\":[\"The login disabled field must be true or false.\"]}}}"
+		},
+		{
+			"step": "enable the login",
+			"request": "PATCH /api/v2/users/ctrusec",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrusec\",\"name\":\"Contract\",\"email\":\"ctrusec@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "two-factor is off",
+			"request": "DELETE /api/v2/users/ctrusec/two-factor",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "plan it",
+			"request": "DELETE /api/v2/users/ctrusec/two-factor?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[]}}"
+		},
+		{
+			"step": "plan a password",
+			"request": "PUT /api/v2/users/ctrusec/password?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the password\",\"command\":\"v-change-user-password\",\"args\":[\"ctrusec\",\"******\"]}]}}"
+		},
+		{
+			"step": "a password",
+			"request": "PUT /api/v2/users/ctrusec/password",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "a weak password",
+			"request": "PUT /api/v2/users/ctrusec/password",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"password\":[\"The password field must be at least 8 characters.\",\"Password does not match the minimum requirements.\"]}}}"
+		},
+		{
+			"step": "no password",
+			"request": "PUT /api/v2/users/ctrusec/password",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"password\":[\"The password field is required.\"]}}}"
+		},
+		{
+			"step": "the shell",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrutab\",\"name\":\"Contract\",\"email\":\"ctrutab@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"bash\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "an unknown shell",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"shell\":[\"Please select a valid shell.\"]}}}"
+		},
+		{
+			"step": "the PHP version",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrutab\",\"name\":\"Contract\",\"email\":\"ctrutab@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"bash\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":\"8.4\",\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "an unknown PHP version",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"php_cli\":[\"Please select a valid PHP version.\"]}}}"
+		},
+		{
+			"step": "a PHP version of another form",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"php_cli\":[\"The php cli field format is invalid.\"]}}}"
+		},
+		{
+			"step": "an owner",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrutab\",\"name\":\"Contract\",\"email\":\"ctrutab@example.com\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"bash\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":\"8.4\",\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "an unknown owner",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"owner\":[\"Please select a valid owner.\"]}}}"
+		},
+		{
+			"step": "a reseller without customers",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"A reseller needs a package that allows customers (USERS above 0).\"]}}}"
+		},
+		{
+			"step": "several",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"A reseller needs a package that allows customers (USERS above 0).\"],\"owner\":[\"Please select a valid owner.\"],\"shell\":[\"Please select a valid shell.\"],\"php_cli\":[\"Please select a valid PHP version.\"]}}}"
+		},
+		{
+			"step": "an unknown role",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"The selected role is invalid.\"]}}}"
+		},
+		{
+			"step": "no role",
+			"request": "PATCH /api/v2/users/ctrutab",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"The selected role is invalid.\"]}}}"
+		},
+		{
+			"step": "a reseller with customers",
+			"request": "PATCH /api/v2/users/demoreseller",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"role\":[\"Move or delete the customers of this reseller first.\"]}}}"
+		},
+		{
+			"step": "its own role",
+			"request": "PATCH /api/v2/users/demoadmin",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field role of this user.\"}}"
+		},
+		{
+			"step": "its own login",
+			"request": "PATCH /api/v2/users/demoadmin",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field login_disabled of this user.\"}}"
+		},
+		{
+			"step": "the owner of a reseller",
+			"request": "PATCH /api/v2/users/demoreseller",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field owner of this user.\"}}"
+		},
+		{
+			"step": "plan a package",
+			"request": "PUT /api/v2/users/ctrupkg/package?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the package\",\"command\":\"v-change-user-package\",\"args\":[\"ctrupkg\",\"demo-reseller\"]}]}}"
+		},
+		{
+			"step": "the same package",
+			"request": "PUT /api/v2/users/ctrupkg/package",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrupkg\",\"name\":\"Contract\",\"email\":\"ctrupkg@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "another package",
+			"request": "PUT /api/v2/users/ctrupkg/package",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrupkg\",\"name\":\"Contract\",\"email\":\"ctrupkg@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "an unknown package",
+			"request": "PUT /api/v2/users/ctrupkg/package",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"Please select a valid package.\"]}}}"
+		},
+		{
+			"step": "no package",
+			"request": "PUT /api/v2/users/ctrupkg/package",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"The package field is required.\"]}}}"
+		},
+		{
+			"step": "plan a suspension",
+			"request": "POST /api/v2/users/ctrupkg/suspend?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Suspend user ctrupkg\",\"command\":\"v-suspend-user\",\"args\":[\"ctrupkg\"]}]}}"
+		},
+		{
+			"step": "suspend",
+			"request": "POST /api/v2/users/ctrupkg/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrupkg\",\"name\":\"Contract\",\"email\":\"ctrupkg@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":true,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "suspend it again",
+			"request": "POST /api/v2/users/ctrupkg/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrupkg\",\"name\":\"Contract\",\"email\":\"ctrupkg@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":true,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend",
+			"request": "POST /api/v2/users/ctrupkg/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrupkg\",\"name\":\"Contract\",\"email\":\"ctrupkg@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend it again",
+			"request": "POST /api/v2/users/ctrupkg/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrupkg\",\"name\":\"Contract\",\"email\":\"ctrupkg@example.com\",\"role\":\"user\",\"owner\":\"arcadmin\",\"package\":\"demo-reseller\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete a reseller",
+			"request": "DELETE /api/v2/users/demoreseller",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INUSE\",\"message\":\"Move or delete the customers of this reseller first.\"}}"
+		},
+		{
+			"step": "its role",
+			"request": "PATCH /api/v2/users/arcadmin",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "its shell",
+			"request": "PATCH /api/v2/users/arcadmin",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "suspend it",
+			"request": "POST /api/v2/users/arcadmin/suspend",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "delete it",
+			"request": "DELETE /api/v2/users/arcadmin",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "plan a create",
+			"request": "POST /api/v2/users?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add customer ctrures\",\"command\":\"v-add-reseller-user\",\"args\":[\"demoreseller\",\"ctrures\",\"******\",\"ctrures@example.com\",\"default\",\"Contract ctrures\"]}]}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/ctrures",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrures\",\"name\":\"Contract ctrures\",\"email\":\"ctrures@example.com\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "change it",
+			"request": "PATCH /api/v2/users/ctrures",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrures\",\"name\":\"Customer\",\"email\":\"ctrures@example.com\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "it may not change login_disabled",
+			"request": "PATCH /api/v2/users/ctrures",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field login_disabled of this user.\"}}"
+		},
+		{
+			"step": "it may not change role",
+			"request": "PATCH /api/v2/users/ctrures",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field role of this user.\"}}"
+		},
+		{
+			"step": "it may not change owner",
+			"request": "PATCH /api/v2/users/ctrures",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field owner of this user.\"}}"
+		},
+		{
+			"step": "it may not change shell",
+			"request": "PATCH /api/v2/users/ctrures",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field shell of this user.\"}}"
+		},
+		{
+			"step": "it may not change php_cli",
+			"request": "PATCH /api/v2/users/ctrures",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field php_cli of this user.\"}}"
+		},
+		{
+			"step": "two-factor",
+			"request": "DELETE /api/v2/users/ctrures/two-factor",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a package it may not give",
+			"request": "PUT /api/v2/users/ctrures/package",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"Please select a valid package.\"]}}}"
+		},
+		{
+			"step": "suspend",
+			"request": "POST /api/v2/users/ctrures/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrures\",\"name\":\"Customer\",\"email\":\"ctrures@example.com\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":true,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend",
+			"request": "POST /api/v2/users/ctrures/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"username\":\"ctrures\",\"name\":\"Customer\",\"email\":\"ctrures@example.com\",\"role\":\"user\",\"owner\":\"demoreseller\",\"package\":\"default\",\"language\":\"en\",\"shell\":\"nologin\",\"suspended\":false,\"login_disabled\":false,\"two_factor\":false,\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"allowed_ips\":null,\"php_cli\":null,\"limits\":{\"web_domains\":null,\"dns_domains\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null},\"usage\":{\"web_domains\":0,\"dns_domains\":0,\"mail_domains\":0,\"mail_accounts\":0,\"databases\":0,\"cron_jobs\":0,\"disk_mb\":0,\"bandwidth_mb\":0},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/users/ctrures",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "change",
+			"request": "PATCH /api/v2/users/demouser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the password",
+			"request": "PUT /api/v2/users/demouser/password",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package",
+			"request": "PUT /api/v2/users/demouser/package",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "suspend",
+			"request": "POST /api/v2/users/demouser/suspend",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "two-factor",
+			"request": "DELETE /api/v2/users/demouser/two-factor",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/users/demouser",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "its own package",
+			"request": "PUT /api/v2/users/demoreseller/package",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "suspend itself",
+			"request": "POST /api/v2/users/demoreseller/suspend",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "delete itself",
+			"request": "DELETE /api/v2/users/demoreseller",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "plan its name",
+			"request": "PATCH /api/v2/users/demouser?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the name\",\"command\":\"v-change-user-name\",\"args\":[\"demouser\",\"Other\"]}]}}"
+		},
+		{
+			"step": "its name servers",
+			"request": "PATCH /api/v2/users/demouser",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field nameservers of this user.\"}}"
+		},
+		{
+			"step": "its shell",
+			"request": "PATCH /api/v2/users/demouser",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"You may not change the field shell of this user.\"}}"
+		},
+		{
+			"step": "its package",
+			"request": "PUT /api/v2/users/demouser/package",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "suspend itself",
+			"request": "POST /api/v2/users/demouser/suspend",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "delete itself",
+			"request": "DELETE /api/v2/users/demouser",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "another account",
+			"request": "PATCH /api/v2/users/democustomer",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan two-factor",
+			"request": "DELETE /api/v2/users/demouser/two-factor?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[]}}"
+		},
+		{
+			"step": "a read key creates",
+			"request": "POST /api/v2/users",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-user.\",\"commands\":[\"v-add-user\"]}}"
+		},
+		{
+			"step": "a read key changes",
+			"request": "PATCH /api/v2/users/demouser",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-change-user-name, v-change-user-config-value.\",\"commands\":[\"v-change-user-name\",\"v-change-user-config-value\"]}}"
+		},
+		{
+			"step": "a read key suspends",
+			"request": "POST /api/v2/users/demouser/suspend",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-suspend-user, v-update-reseller-counters.\",\"commands\":[\"v-suspend-user\",\"v-update-reseller-counters\"]}}"
+		},
+		{
+			"step": "a read key plans a deletion",
+			"request": "DELETE /api/v2/users/demouser?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-delete-user, v-update-reseller-counters.\",\"commands\":[\"v-delete-user\",\"v-update-reseller-counters\"]}}"
+		},
+		{
+			"step": "a reseller creates",
+			"request": "POST /api/v2/users",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-reseller-user, v-update-reseller-counters.\",\"commands\":[\"v-add-reseller-user\",\"v-update-reseller-counters\"]}}"
+		},
+		{
+			"step": "a key of another area changes",
+			"request": "PATCH /api/v2/users/demouser",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-change-user-name.\",\"commands\":[\"v-change-user-name\"]}}"
+		}
+	]
+}

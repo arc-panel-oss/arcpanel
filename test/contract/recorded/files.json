@@ -1,0 +1,3172 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"id"
+	],
+	"answers": [
+		{
+			"step": "entry",
+			"request": "GET /files",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "page",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "list",
+			"request": "GET /files/demouser/api/list",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_AUTH\",\"message\":\"Unauthenticated\"}}"
+		},
+		{
+			"step": "mkdir without a token",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"CSRF token mismatch.\"\n}"
+		},
+		{
+			"step": "entry",
+			"request": "GET /files",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/files/demouser",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/files/demouser'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/files/demouser\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/files/demouser\">",
+				"      \"{origin}/files/demouser\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "entry with a folder",
+			"request": "GET /files?path=tmp/ctr-pages",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/files/demouser?path=tmp%2Fctr-pages",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/files/demouser?path=tmp%2Fctr-pages'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/files/demouser?path=tmp%2Fctr-pages\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/files/demouser?path=tmp%2Fctr-pages\">",
+				"      \"{origin}/files/demouser?path=tmp%2Fctr-pages\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "folder",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6e2486dae1f824b9}",
+				""
+			]
+		},
+		{
+			"step": "empty folder",
+			"request": "GET /files/demouser?path=tmp/ctr-pages/site&edit=tmp/ctr-pages/site/index.php",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 704997ed2e49098c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part b1d326a9478cd4dd}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 2e34d52eb3184c1a}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <span class=\"eyebrow\">",
+				"                  \"File manager · demouser\"",
+				"                <h1>",
+				"                  \"Files\"",
+				"            <div class=\"ap-stack\" data-island=\"file-manager\" data-props=\"{\\\"user\\\":\\\"demouser\\\",\\\"page\\\":\\\"{origin}/files/demouser\\\",\\\"base\\\":\\\"{origin}/files/demouser/api\\\",\\\"abilities\\\":{\\\"manage\\\":true},\\\"readOnly\\\":false,\\\"limits\\\":{\\\"uploadMax\\\":4294967296,\\\"chunkSize\\\":8388608,\\\"editMax\\\":2097152},\\\"quota\\\":{\\\"used\\\":{used},\\\"quota\\\":null},\\\"fetch\\\":{\\\"enabled\\\":true,\\\"maxBytes\\\":2147483648,\\\"private\\\":false},\\\"listing\\\":{\\\"path\\\":\\\"tmp/ctr-pages/site\\\",\\\"dir\\\":{\\\"name\\\":\\\"site\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true,\\\"mime\\\":\\\"inode/directory\\\",\\\"writable\\\":true},\\\"total\\\":1,\\\"offset\\\":0,\\\"entries\\\":[{\\\"name\\\":\\\"index.php\\\",\\\"type\\\":\\\"f\\\",\\\"dir\\\":false,\\\"size\\\":0,\\\"mode\\\":\\\"0644\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true}]},\\\"edit\\\":\\\"tmp/ctr-pages/site/index.php\\\",\\\"strings\\\":{\\\"%d items\\\":\\\"%d items\\\",\\\"%d items already exist in the destination.\\\":\\\"%d items already exist in the destination.\\\",\\\"%d items copied.\\\":\\\"%d items copied.\\\",\\\"%d items cut; paste them in another folder.\\\":\\\"%d items cut; paste them in another folder.\\\",\\\"%d items have been deleted.\\\":\\\"%d items have been deleted.\\\",\\\"%d results for \\\\\\\"%s\\\\\\\"\\\":\\\"%d results for \\\\\\\"%s\\\\\\\"\\\",\\\"%d selected\\\":\\\"%d selected\\\",\\\"%s already exists here.\\\":\\\"%s already exists here.\\\",\\\"%s already exists in the destination.\\\":\\\"%s already exists in the destination.\\\",\\\"%s has been deleted.\\\":\\\"%s has been deleted.\\\",\\\"%s has been extracted.\\\":\\\"%s has been extracted.\\\",\\\"%s has been saved.\\\":\\\"%s has been saved.\\\",\\\"A file with this name exists\\\":\\\"A file with this name exists\\\",\\\"Actions\\\":\\\"Actions\\\",\\\"Actions for %s\\\":\\\"Actions for %s\\\",\\\"and %d more\\\":\\\"and %d more\\\",\\\"Apache reads .htaccess on the next request; no restart is needed. NGINX-only domains ignore it.\\\":\\\"Apache reads .htaccess on the next request; no restart is needed. NGINX-only domains ignore it.\\\",\\\"Apply\\\":\\\"Apply\\\",\\\"Apply to all\\\":\\\"Apply to all\\\",\\\"Apply to everything inside the folder\\\":\\\"Apply to everything inside the folder\\\",\\\"Archive\\\":\\\"Archive\\\",\\\"Archive name\\\":\\\"Archive name\\\",\\\"Audio\\\":\\\"Audio\\\",\\\"Back to the backups\\\":\\\"Back to the backups\\\",\\\"Back to the folder\\\":\\\"Back to the folder\\\",\\\"Calculate size\\\":\\\"Calculate size\\\",\\\"Cancel\\\":\\\"Cancel\\\",\\\"Cancel %s\\\":\\\"Cancel %s\\\",\\\"Cancel all\\\":\\\"Cancel all\\\",\\\"Cancelled\\\":\\\"Cancelled\\\",\\\"Close\\\":\\\"Close\\\",\\\"Close search\\\":\\\"Close search\\\",\\\"Compress\\\":\\\"Compress\\\",\\\"Compress to zip\\\":\\\"Compress to zip\\\",\\\"Content of %s\\\":\\\"Content of %s\\\",\\\"Contents of ~/%s\\\":\\\"Contents of ~/%s\\\",\\\"Copied to ~/%s\\\":\\\"Copied to ~/%s\\\",\\\"Copy\\\":\\\"Copy\\\",\\\"Copy here\\\":\\\"Copy here\\\",\\\"Copy to\\\":\\\"Copy to\\\",\\\"Copy to\\\\u2026\\\":\\\"Copy to\\\\u2026\\\",\\\"Copy, cut, paste\\\":\\\"Copy, cut, paste\\\",\\\"Counting\\\\u2026\\\":\\\"Counting\\\\u2026\\\",\\\"Create\\\":\\\"Create\\\",\\\"Current folder\\\":\\\"Current folder\\\",\\\"Cut\\\":\\\"Cut\\\",\\\"Delete\\\":\\\"Delete\\\",\\\"Delete %d items? This cannot be undone.\\\":\\\"Delete %d items? This cannot be undone.\\\",\\\"Delete %s? This cannot be undone.\\\":\\\"Delete %s? This cannot be undone.\\\",\\\"Destination folder\\\":\\\"Destination folder\\\",\\\"Discard changes\\\":\\\"Discard changes\\\",\\\"Disk %s of %s\\\":\\\"Disk %s of %s\\\",\\\"Disk %s used\\\":\\\"Disk %s used\\\",\\\"Disk used\\\":\\\"Disk used\\\",\\\"Done\\\":\\\"Done\\\",\\\"Download\\\":\\\"Download\\\",\\\"Download as zip\\\":\\\"Download as zip\\\",\\\"Drop files anywhere on the list to upload them here.\\\":\\\"Drop files anywhere on the list to upload them here.\\\",\\\"Drop files here or use Upload.\\\":\\\"Drop files here or use Upload.\\\",\\\"Drop to upload\\\":\\\"Drop to upload\\\",\\\"Edit\\\":\\\"Edit\\\",\\\"Enter a valid name: no slash, not . or ..\\\":\\\"Enter a valid name: no slash, not . or ..\\\",\\\"Execute\\\":\\\"Execute\\\",\\\"Extract\\\":\\\"Extract\\\",\\\"Extract here\\\":\\\"Extract here\\\",\\\"Extract to a new folder\\\":\\\"Extract to a new folder\\\",\\\"File\\\":\\\"File\\\",\\\"File mode\\\":\\\"File mode\\\",\\\"File name\\\":\\\"File name\\\",\\\"Files\\\":\\\"Files\\\",\\\"Files and folders go into ~/%s\\\":\\\"Files and folders go into ~/%s\\\",\\\"Find\\\":\\\"Find\\\",\\\"Folder\\\":\\\"Folder\\\",\\\"Folder mode\\\":\\\"Folder mode\\\",\\\"Folder name\\\":\\\"Folder name\\\",\\\"Folders\\\":\\\"Folders\\\",\\\"Folders get the folder mode, files the file mode. Links are left as they are.\\\":\\\"Folders get the folder mode, files the file mode. Links are left as they are.\\\",\\\"Grid\\\":\\\"Grid\\\",\\\"Group\\\":\\\"Group\\\",\\\"Hidden files\\\":\\\"Hidden files\\\",\\\"Home folder of %s\\\":\\\"Home folder of %s\\\",\\\"Image\\\":\\\"Image\\\",\\\"Into\\\":\\\"Into\\\",\\\"Keep both\\\":\\\"Keep both\\\",\\\"Keep editing\\\":\\\"Keep editing\\\",\\\"Keyboard shortcuts\\\":\\\"Keyboard shortcuts\\\",\\\"Larger than the limit of %s\\\":\\\"Larger than the limit of %s\\\",\\\"Leave without saving?\\\":\\\"Leave without saving?\\\",\\\"Line %d, column %d\\\":\\\"Line %d, column %d\\\",\\\"Link to\\\":\\\"Link to\\\",\\\"List\\\":\\\"List\\\",\\\"Loading\\\\u2026\\\":\\\"Loading\\\\u2026\\\",\\\"Mode\\\":\\\"Mode\\\",\\\"Modified\\\":\\\"Modified\\\",\\\"Move here\\\":\\\"Move here\\\",\\\"Move the selection\\\":\\\"Move the selection\\\",\\\"Move to\\\":\\\"Move to\\\",\\\"Move to\\\\u2026\\\":\\\"Move to\\\\u2026\\\",\\\"Moved to ~/%s\\\":\\\"Moved to ~/%s\\\",\\\"Name\\\":\\\"Name\\\",\\\"New file\\\":\\\"New file\\\",\\\"New folder\\\":\\\"New folder\\\",\\\"New name\\\":\\\"New name\\\",\\\"Next\\\":\\\"Next\\\",\\\"No folders here.\\\":\\\"No folders here.\\\",\\\"Nothing found.\\\":\\\"Nothing found.\\\",\\\"Only the first results are shown; narrow your search.\\\":\\\"Only the first results are shown; narrow your search.\\\",\\\"Open\\\":\\\"Open\\\",\\\"Others\\\":\\\"Others\\\",\\\"outside home\\\":\\\"outside home\\\",\\\"Overwrite\\\":\\\"Overwrite\\\",\\\"Owner\\\":\\\"Owner\\\",\\\"Paste\\\":\\\"Paste\\\",\\\"Path\\\":\\\"Path\\\",\\\"PDF document\\\":\\\"PDF document\\\",\\\"Permissions\\\":\\\"Permissions\\\",\\\"Permissions of %d items\\\":\\\"Permissions of %d items\\\",\\\"Permissions of %s\\\":\\\"Permissions of %s\\\",\\\"Plain text\\\":\\\"Plain text\\\",\\\"Preview\\\":\\\"Preview\\\",\\\"Previous\\\":\\\"Previous\\\",\\\"Progress of %s\\\":\\\"Progress of %s\\\",\\\"Read\\\":\\\"Read\\\",\\\"Read-only: changes are disabled.\\\":\\\"Read-only: changes are disabled.\\\",\\\"Refresh\\\":\\\"Refresh\\\",\\\"Reload\\\":\\\"Reload\\\",\\\"Rename\\\":\\\"Rename\\\",\\\"Restore\\\":\\\"Restore\\\",\\\"Restore %s from the snapshot? The current file is overwritten.\\\":\\\"Restore %s from the snapshot? The current file is overwritten.\\\",\\\"Resume\\\":\\\"Resume\\\",\\\"Save\\\":\\\"Save\\\",\\\"Save in the editor\\\":\\\"Save in the editor\\\",\\\"Saving\\\\u2026\\\":\\\"Saving\\\\u2026\\\",\\\"Search in this folder\\\":\\\"Search in this folder\\\",\\\"Search results\\\":\\\"Search results\\\",\\\"Select %s\\\":\\\"Select %s\\\",\\\"Select a file or folder to see its details.\\\":\\\"Select a file or folder to see its details.\\\",\\\"Select all\\\":\\\"Select all\\\",\\\"Selection details\\\":\\\"Selection details\\\",\\\"Shortcuts\\\":\\\"Shortcuts\\\",\\\"Size\\\":\\\"Size\\\",\\\"Skip\\\":\\\"Skip\\\",\\\"Snapshot %s \\\\u00b7 %s \\\\u00b7 read-only\\\":\\\"Snapshot %s \\\\u00b7 %s \\\\u00b7 read-only\\\",\\\"Some items already exist\\\":\\\"Some items already exist\\\",\\\"Someone saved %s after you opened it. Reload to see their version, or overwrite it with yours.\\\":\\\"Someone saved %s after you opened it. Reload to see their version, or overwrite it with yours.\\\",\\\"Something went wrong\\\":\\\"Something went wrong\\\",\\\"Source code\\\":\\\"Source code\\\",\\\"Text\\\":\\\"Text\\\",\\\"The archive name ends with .zip.\\\":\\\"The archive name ends with .zip.\\\",\\\"The file changed on disk\\\":\\\"The file changed on disk\\\",\\\"The search took too long; narrow your search.\\\":\\\"The search took too long; narrow your search.\\\",\\\"This file is not UTF-8 text. It is shown read-only so nothing is changed by accident.\\\":\\\"This file is not UTF-8 text. It is shown read-only so nothing is changed by accident.\\\",\\\"This file is too large to edit; download it instead.\\\":\\\"This file is too large to edit; download it instead.\\\",\\\"This folder is empty.\\\":\\\"This folder is empty.\\\",\\\"This link points outside the home directory and cannot be opened.\\\":\\\"This link points outside the home directory and cannot be opened.\\\",\\\"This name is not valid UTF-8; rename it over SSH or FTP.\\\":\\\"This name is not valid UTF-8; rename it over SSH or FTP.\\\",\\\"Unsaved changes\\\":\\\"Unsaved changes\\\",\\\"Up one folder\\\":\\\"Up one folder\\\",\\\"Upload\\\":\\\"Upload\\\",\\\"Upload a folder\\\":\\\"Upload a folder\\\",\\\"Upload files\\\":\\\"Upload files\\\",\\\"Upload progress\\\":\\\"Upload progress\\\",\\\"Uploaded\\\":\\\"Uploaded\\\",\\\"Uploaded as %s\\\":\\\"Uploaded as %s\\\",\\\"Uploads\\\":\\\"Uploads\\\",\\\"Video\\\":\\\"Video\\\",\\\"View\\\":\\\"View\\\",\\\"Waiting\\\":\\\"Waiting\\\",\\\"Who\\\":\\\"Who\\\",\\\"Wrap lines\\\":\\\"Wrap lines\\\",\\\"Write\\\":\\\"Write\\\",\\\"You cannot open this folder.\\\":\\\"You cannot open this folder.\\\",\\\"Your changes to %s are not saved.\\\":\\\"Your changes to %s are not saved.\\\",\\\"A folder cannot go inside itself.\\\":\\\"A folder cannot go inside itself.\\\",\\\"Could not copy\\\":\\\"Could not copy\\\",\\\"Could not move\\\":\\\"Could not move\\\",\\\"Read-only folder\\\":\\\"Read-only folder\\\",\\\"The items are already in this folder.\\\":\\\"The items are already in this folder.\\\",\\\"This folder is read-only. Open a folder inside it, such as public_html.\\\":\\\"This folder is read-only. Open a folder inside it, such as public_html.\\\",\\\"This folder is read-only: you can open, copy and download what is in it, but not add, move, rename or delete. Your site files go in public_html.\\\":\\\"This folder is read-only: you can open, copy and download what is in it, but not add, move, rename or delete. Your site files go in public_html.\\\",\\\"Upload from URL\\\":\\\"Upload from URL\\\",\\\"Files go into ~/%s\\\":\\\"Files go into ~/%s\\\",\\\"How to describe the download\\\":\\\"How to describe the download\\\",\\\"Simple\\\":\\\"Simple\\\",\\\"cURL\\\":\\\"cURL\\\",\\\"Custom\\\":\\\"Custom\\\",\\\"URL\\\":\\\"URL\\\",\\\"Paste one curl command\\\":\\\"Paste one curl command\\\",\\\"The command is read, never run: only the URL, headers and credentials are used.\\\":\\\"The command is read, never run: only the URL, headers and credentials are used.\\\",\\\"HTTP headers\\\":\\\"HTTP headers\\\",\\\"Value\\\":\\\"Value\\\",\\\"Header name %d\\\":\\\"Header name %d\\\",\\\"Header value %d\\\":\\\"Header value %d\\\",\\\"Remove header %d\\\":\\\"Remove header %d\\\",\\\"Add header\\\":\\\"Add header\\\",\\\"Authentication\\\":\\\"Authentication\\\",\\\"None\\\":\\\"None\\\",\\\"Basic (user name and password)\\\":\\\"Basic (user name and password)\\\",\\\"Bearer token\\\":\\\"Bearer token\\\",\\\"User name\\\":\\\"User name\\\",\\\"Password\\\":\\\"Password\\\",\\\"Token\\\":\\\"Token\\\",\\\"File name (optional)\\\":\\\"File name (optional)\\\",\\\"The name the server sends\\\":\\\"The name the server sends\\\",\\\"If the name exists\\\":\\\"If the name exists\\\",\\\"Keep both (name_(1).ext)\\\":\\\"Keep both (name_(1).ext)\\\",\\\"Allow private addresses\\\":\\\"Allow private addresses\\\",\\\"Lets the server reach its own network and local services. Only administrators can choose this.\\\":\\\"Lets the server reach its own network and local services. Only administrators can choose this.\\\",\\\"Files up to %s; up to 3 downloads run at once.\\\":\\\"Files up to %s; up to 3 downloads run at once.\\\",\\\"Add\\\":\\\"Add\\\",\\\"Downloads\\\":\\\"Downloads\\\",\\\"Clear finished\\\":\\\"Clear finished\\\",\\\"Files you add from a URL appear here.\\\":\\\"Files you add from a URL appear here.\\\",\\\"Open the folder of %s\\\":\\\"Open the folder of %s\\\",\\\"Remove %s from the list\\\":\\\"Remove %s from the list\\\",\\\"%d downloads running\\\":\\\"%d downloads running\\\",\\\"Skipped: a file with this name exists\\\":\\\"Skipped: a file with this name exists\\\",\\\"Blocked: private and local addresses are not allowed\\\":\\\"Blocked: private and local addresses are not allowed\\\",\\\"Not a valid http or https address\\\":\\\"Not a valid http or https address\\\",\\\"The host name could not be found\\\":\\\"The host name could not be found\\\",\\\"The server answered %d\\\":\\\"The server answered %d\\\",\\\"Too many redirects\\\":\\\"Too many redirects\\\",\\\"Larger than the size limit\\\":\\\"Larger than the size limit\\\",\\\"Not enough disk space or quota\\\":\\\"Not enough disk space or quota\\\",\\\"Timed out\\\":\\\"Timed out\\\",\\\"A folder with this name exists, or the folder is not writable\\\":\\\"A folder with this name exists, or the folder is not writable\\\",\\\"Interrupted\\\":\\\"Interrupted\\\",\\\"Could not connect\\\":\\\"Could not connect\\\",\\\"Downloading\\\":\\\"Downloading\\\",\\\"Skipped\\\":\\\"Skipped\\\",\\\"Failed\\\":\\\"Failed\\\"}}\">",
+				"              <section aria-labelledby=\"card-{id-1}\" class=\"ap-card ap-card-flush\">",
+				"                <div class=\"ap-card-head\">",
+				"                  <div class=\"ap-card-title\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-folder\">",
+				"                    <h2 id=\"card-{id-1}\">",
+				"                      \"~/tmp/ctr-pages/site\"",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Files\"",
+				"                    {part f41123aa8fd24dbf}",
+				"                    <tbody>",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <span class=\"mono\">",
+				"                            \"index.php\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"0\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0644\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "file",
+			"request": "GET /files/demouser?path=tmp/ctr-pages/site/index.php",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/files/demouser?path=tmp%2Fctr-pages%2Fsite&edit=tmp%2Fctr-pages%2Fsite%2Findex.php",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html>",
+				"  <head>",
+				"    <meta charset=\"UTF-8\">",
+				"    <meta content=\"0;url='{origin}/files/demouser?path=tmp%2Fctr-pages%2Fsite&edit=tmp%2Fctr-pages%2Fsite%2Findex.php'\" http-equiv=\"refresh\">",
+				"    <title>",
+				"      \"Redirecting to {origin}/files/demouser?path=tmp%2Fctr-pages%2Fsite&edit=tmp%2Fctr-pages%2Fsite%2Findex.php\"",
+				"  <body>",
+				"    \"Redirecting to\"",
+				"    <a href=\"{origin}/files/demouser?path=tmp%2Fctr-pages%2Fsite&edit=tmp%2Fctr-pages%2Fsite%2Findex.php\">",
+				"      \"{origin}/files/demouser?path=tmp%2Fctr-pages%2Fsite&edit=tmp%2Fctr-pages%2Fsite%2Findex.php\"",
+				"    \".\"",
+				""
+			]
+		},
+		{
+			"step": "missing",
+			"request": "GET /files/demouser?path=tmp/ctr-pages/missing",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f7738d948490a49}",
+				""
+			]
+		},
+		{
+			"step": "outside",
+			"request": "GET /files/demouser?path=../demoadmin",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f7738d948490a49}",
+				""
+			]
+		},
+		{
+			"step": "a list as path",
+			"request": "GET /files/demouser?path[]=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 704997ed2e49098c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part b1d326a9478cd4dd}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 2e34d52eb3184c1a}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <span class=\"eyebrow\">",
+				"                  \"File manager · demouser\"",
+				"                <h1>",
+				"                  \"Files\"",
+				"            <div class=\"ap-stack\" data-island=\"file-manager\" data-props=\"{\\\"user\\\":\\\"demouser\\\",\\\"page\\\":\\\"{origin}/files/demouser\\\",\\\"base\\\":\\\"{origin}/files/demouser/api\\\",\\\"abilities\\\":{\\\"manage\\\":true},\\\"readOnly\\\":false,\\\"limits\\\":{\\\"uploadMax\\\":4294967296,\\\"chunkSize\\\":8388608,\\\"editMax\\\":2097152},\\\"quota\\\":{\\\"used\\\":{used},\\\"quota\\\":null},\\\"fetch\\\":{\\\"enabled\\\":true,\\\"maxBytes\\\":2147483648,\\\"private\\\":false},\\\"listing\\\":{\\\"path\\\":\\\"\\\",\\\"dir\\\":{\\\"name\\\":\\\"demouser\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0751\\\",\\\"owner\\\":\\\"root\\\",\\\"group\\\":\\\"root\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true,\\\"mime\\\":\\\"inode/directory\\\",\\\"writable\\\":false},\\\"total\\\":15,\\\"offset\\\":0,\\\"entries\\\":[{\\\"name\\\":\\\".cache\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".composer\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".config\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".local\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".npm\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".ssh\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".vscode-server\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".wp-cli\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\"conf\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0755\\\",\\\"owner\\\":\\\"root\\\",\\\"group\\\":\\\"root\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\"mail\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0751\\\",\\\"owner\\\":\\\"root\\\",\\\"group\\\":\\\"root\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\"tmp\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0700\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\"web\\\",\\\"type\\\":\\\"d\\\",\\\"dir\\\":true,\\\"size\\\":4096,\\\"mode\\\":\\\"0751\\\",\\\"owner\\\":\\\"root\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".bash_logout\\\",\\\"type\\\":\\\"f\\\",\\\"dir\\\":false,\\\"size\\\":220,\\\"mode\\\":\\\"0644\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".bashrc\\\",\\\"type\\\":\\\"f\\\",\\\"dir\\\":false,\\\"size\\\":3771,\\\"mode\\\":\\\"0644\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true},{\\\"name\\\":\\\".profile\\\",\\\"type\\\":\\\"f\\\",\\\"dir\\\":false,\\\"size\\\":807,\\\"mode\\\":\\\"0644\\\",\\\"owner\\\":\\\"demouser\\\",\\\"group\\\":\\\"demouser\\\",\\\"mtime\\\":{mtime},\\\"link\\\":\\\"\\\",\\\"linkType\\\":\\\"\\\",\\\"linkInside\\\":false,\\\"validName\\\":true}]},\\\"edit\\\":null,\\\"strings\\\":{\\\"%d items\\\":\\\"%d items\\\",\\\"%d items already exist in the destination.\\\":\\\"%d items already exist in the destination.\\\",\\\"%d items copied.\\\":\\\"%d items copied.\\\",\\\"%d items cut; paste them in another folder.\\\":\\\"%d items cut; paste them in another folder.\\\",\\\"%d items have been deleted.\\\":\\\"%d items have been deleted.\\\",\\\"%d results for \\\\\\\"%s\\\\\\\"\\\":\\\"%d results for \\\\\\\"%s\\\\\\\"\\\",\\\"%d selected\\\":\\\"%d selected\\\",\\\"%s already exists here.\\\":\\\"%s already exists here.\\\",\\\"%s already exists in the destination.\\\":\\\"%s already exists in the destination.\\\",\\\"%s has been deleted.\\\":\\\"%s has been deleted.\\\",\\\"%s has been extracted.\\\":\\\"%s has been extracted.\\\",\\\"%s has been saved.\\\":\\\"%s has been saved.\\\",\\\"A file with this name exists\\\":\\\"A file with this name exists\\\",\\\"Actions\\\":\\\"Actions\\\",\\\"Actions for %s\\\":\\\"Actions for %s\\\",\\\"and %d more\\\":\\\"and %d more\\\",\\\"Apache reads .htaccess on the next request; no restart is needed. NGINX-only domains ignore it.\\\":\\\"Apache reads .htaccess on the next request; no restart is needed. NGINX-only domains ignore it.\\\",\\\"Apply\\\":\\\"Apply\\\",\\\"Apply to all\\\":\\\"Apply to all\\\",\\\"Apply to everything inside the folder\\\":\\\"Apply to everything inside the folder\\\",\\\"Archive\\\":\\\"Archive\\\",\\\"Archive name\\\":\\\"Archive name\\\",\\\"Audio\\\":\\\"Audio\\\",\\\"Back to the backups\\\":\\\"Back to the backups\\\",\\\"Back to the folder\\\":\\\"Back to the folder\\\",\\\"Calculate size\\\":\\\"Calculate size\\\",\\\"Cancel\\\":\\\"Cancel\\\",\\\"Cancel %s\\\":\\\"Cancel %s\\\",\\\"Cancel all\\\":\\\"Cancel all\\\",\\\"Cancelled\\\":\\\"Cancelled\\\",\\\"Close\\\":\\\"Close\\\",\\\"Close search\\\":\\\"Close search\\\",\\\"Compress\\\":\\\"Compress\\\",\\\"Compress to zip\\\":\\\"Compress to zip\\\",\\\"Content of %s\\\":\\\"Content of %s\\\",\\\"Contents of ~/%s\\\":\\\"Contents of ~/%s\\\",\\\"Copied to ~/%s\\\":\\\"Copied to ~/%s\\\",\\\"Copy\\\":\\\"Copy\\\",\\\"Copy here\\\":\\\"Copy here\\\",\\\"Copy to\\\":\\\"Copy to\\\",\\\"Copy to\\\\u2026\\\":\\\"Copy to\\\\u2026\\\",\\\"Copy, cut, paste\\\":\\\"Copy, cut, paste\\\",\\\"Counting\\\\u2026\\\":\\\"Counting\\\\u2026\\\",\\\"Create\\\":\\\"Create\\\",\\\"Current folder\\\":\\\"Current folder\\\",\\\"Cut\\\":\\\"Cut\\\",\\\"Delete\\\":\\\"Delete\\\",\\\"Delete %d items? This cannot be undone.\\\":\\\"Delete %d items? This cannot be undone.\\\",\\\"Delete %s? This cannot be undone.\\\":\\\"Delete %s? This cannot be undone.\\\",\\\"Destination folder\\\":\\\"Destination folder\\\",\\\"Discard changes\\\":\\\"Discard changes\\\",\\\"Disk %s of %s\\\":\\\"Disk %s of %s\\\",\\\"Disk %s used\\\":\\\"Disk %s used\\\",\\\"Disk used\\\":\\\"Disk used\\\",\\\"Done\\\":\\\"Done\\\",\\\"Download\\\":\\\"Download\\\",\\\"Download as zip\\\":\\\"Download as zip\\\",\\\"Drop files anywhere on the list to upload them here.\\\":\\\"Drop files anywhere on the list to upload them here.\\\",\\\"Drop files here or use Upload.\\\":\\\"Drop files here or use Upload.\\\",\\\"Drop to upload\\\":\\\"Drop to upload\\\",\\\"Edit\\\":\\\"Edit\\\",\\\"Enter a valid name: no slash, not . or ..\\\":\\\"Enter a valid name: no slash, not . or ..\\\",\\\"Execute\\\":\\\"Execute\\\",\\\"Extract\\\":\\\"Extract\\\",\\\"Extract here\\\":\\\"Extract here\\\",\\\"Extract to a new folder\\\":\\\"Extract to a new folder\\\",\\\"File\\\":\\\"File\\\",\\\"File mode\\\":\\\"File mode\\\",\\\"File name\\\":\\\"File name\\\",\\\"Files\\\":\\\"Files\\\",\\\"Files and folders go into ~/%s\\\":\\\"Files and folders go into ~/%s\\\",\\\"Find\\\":\\\"Find\\\",\\\"Folder\\\":\\\"Folder\\\",\\\"Folder mode\\\":\\\"Folder mode\\\",\\\"Folder name\\\":\\\"Folder name\\\",\\\"Folders\\\":\\\"Folders\\\",\\\"Folders get the folder mode, files the file mode. Links are left as they are.\\\":\\\"Folders get the folder mode, files the file mode. Links are left as they are.\\\",\\\"Grid\\\":\\\"Grid\\\",\\\"Group\\\":\\\"Group\\\",\\\"Hidden files\\\":\\\"Hidden files\\\",\\\"Home folder of %s\\\":\\\"Home folder of %s\\\",\\\"Image\\\":\\\"Image\\\",\\\"Into\\\":\\\"Into\\\",\\\"Keep both\\\":\\\"Keep both\\\",\\\"Keep editing\\\":\\\"Keep editing\\\",\\\"Keyboard shortcuts\\\":\\\"Keyboard shortcuts\\\",\\\"Larger than the limit of %s\\\":\\\"Larger than the limit of %s\\\",\\\"Leave without saving?\\\":\\\"Leave without saving?\\\",\\\"Line %d, column %d\\\":\\\"Line %d, column %d\\\",\\\"Link to\\\":\\\"Link to\\\",\\\"List\\\":\\\"List\\\",\\\"Loading\\\\u2026\\\":\\\"Loading\\\\u2026\\\",\\\"Mode\\\":\\\"Mode\\\",\\\"Modified\\\":\\\"Modified\\\",\\\"Move here\\\":\\\"Move here\\\",\\\"Move the selection\\\":\\\"Move the selection\\\",\\\"Move to\\\":\\\"Move to\\\",\\\"Move to\\\\u2026\\\":\\\"Move to\\\\u2026\\\",\\\"Moved to ~/%s\\\":\\\"Moved to ~/%s\\\",\\\"Name\\\":\\\"Name\\\",\\\"New file\\\":\\\"New file\\\",\\\"New folder\\\":\\\"New folder\\\",\\\"New name\\\":\\\"New name\\\",\\\"Next\\\":\\\"Next\\\",\\\"No folders here.\\\":\\\"No folders here.\\\",\\\"Nothing found.\\\":\\\"Nothing found.\\\",\\\"Only the first results are shown; narrow your search.\\\":\\\"Only the first results are shown; narrow your search.\\\",\\\"Open\\\":\\\"Open\\\",\\\"Others\\\":\\\"Others\\\",\\\"outside home\\\":\\\"outside home\\\",\\\"Overwrite\\\":\\\"Overwrite\\\",\\\"Owner\\\":\\\"Owner\\\",\\\"Paste\\\":\\\"Paste\\\",\\\"Path\\\":\\\"Path\\\",\\\"PDF document\\\":\\\"PDF document\\\",\\\"Permissions\\\":\\\"Permissions\\\",\\\"Permissions of %d items\\\":\\\"Permissions of %d items\\\",\\\"Permissions of %s\\\":\\\"Permissions of %s\\\",\\\"Plain text\\\":\\\"Plain text\\\",\\\"Preview\\\":\\\"Preview\\\",\\\"Previous\\\":\\\"Previous\\\",\\\"Progress of %s\\\":\\\"Progress of %s\\\",\\\"Read\\\":\\\"Read\\\",\\\"Read-only: changes are disabled.\\\":\\\"Read-only: changes are disabled.\\\",\\\"Refresh\\\":\\\"Refresh\\\",\\\"Reload\\\":\\\"Reload\\\",\\\"Rename\\\":\\\"Rename\\\",\\\"Restore\\\":\\\"Restore\\\",\\\"Restore %s from the snapshot? The current file is overwritten.\\\":\\\"Restore %s from the snapshot? The current file is overwritten.\\\",\\\"Resume\\\":\\\"Resume\\\",\\\"Save\\\":\\\"Save\\\",\\\"Save in the editor\\\":\\\"Save in the editor\\\",\\\"Saving\\\\u2026\\\":\\\"Saving\\\\u2026\\\",\\\"Search in this folder\\\":\\\"Search in this folder\\\",\\\"Search results\\\":\\\"Search results\\\",\\\"Select %s\\\":\\\"Select %s\\\",\\\"Select a file or folder to see its details.\\\":\\\"Select a file or folder to see its details.\\\",\\\"Select all\\\":\\\"Select all\\\",\\\"Selection details\\\":\\\"Selection details\\\",\\\"Shortcuts\\\":\\\"Shortcuts\\\",\\\"Size\\\":\\\"Size\\\",\\\"Skip\\\":\\\"Skip\\\",\\\"Snapshot %s \\\\u00b7 %s \\\\u00b7 read-only\\\":\\\"Snapshot %s \\\\u00b7 %s \\\\u00b7 read-only\\\",\\\"Some items already exist\\\":\\\"Some items already exist\\\",\\\"Someone saved %s after you opened it. Reload to see their version, or overwrite it with yours.\\\":\\\"Someone saved %s after you opened it. Reload to see their version, or overwrite it with yours.\\\",\\\"Something went wrong\\\":\\\"Something went wrong\\\",\\\"Source code\\\":\\\"Source code\\\",\\\"Text\\\":\\\"Text\\\",\\\"The archive name ends with .zip.\\\":\\\"The archive name ends with .zip.\\\",\\\"The file changed on disk\\\":\\\"The file changed on disk\\\",\\\"The search took too long; narrow your search.\\\":\\\"The search took too long; narrow your search.\\\",\\\"This file is not UTF-8 text. It is shown read-only so nothing is changed by accident.\\\":\\\"This file is not UTF-8 text. It is shown read-only so nothing is changed by accident.\\\",\\\"This file is too large to edit; download it instead.\\\":\\\"This file is too large to edit; download it instead.\\\",\\\"This folder is empty.\\\":\\\"This folder is empty.\\\",\\\"This link points outside the home directory and cannot be opened.\\\":\\\"This link points outside the home directory and cannot be opened.\\\",\\\"This name is not valid UTF-8; rename it over SSH or FTP.\\\":\\\"This name is not valid UTF-8; rename it over SSH or FTP.\\\",\\\"Unsaved changes\\\":\\\"Unsaved changes\\\",\\\"Up one folder\\\":\\\"Up one folder\\\",\\\"Upload\\\":\\\"Upload\\\",\\\"Upload a folder\\\":\\\"Upload a folder\\\",\\\"Upload files\\\":\\\"Upload files\\\",\\\"Upload progress\\\":\\\"Upload progress\\\",\\\"Uploaded\\\":\\\"Uploaded\\\",\\\"Uploaded as %s\\\":\\\"Uploaded as %s\\\",\\\"Uploads\\\":\\\"Uploads\\\",\\\"Video\\\":\\\"Video\\\",\\\"View\\\":\\\"View\\\",\\\"Waiting\\\":\\\"Waiting\\\",\\\"Who\\\":\\\"Who\\\",\\\"Wrap lines\\\":\\\"Wrap lines\\\",\\\"Write\\\":\\\"Write\\\",\\\"You cannot open this folder.\\\":\\\"You cannot open this folder.\\\",\\\"Your changes to %s are not saved.\\\":\\\"Your changes to %s are not saved.\\\",\\\"A folder cannot go inside itself.\\\":\\\"A folder cannot go inside itself.\\\",\\\"Could not copy\\\":\\\"Could not copy\\\",\\\"Could not move\\\":\\\"Could not move\\\",\\\"Read-only folder\\\":\\\"Read-only folder\\\",\\\"The items are already in this folder.\\\":\\\"The items are already in this folder.\\\",\\\"This folder is read-only. Open a folder inside it, such as public_html.\\\":\\\"This folder is read-only. Open a folder inside it, such as public_html.\\\",\\\"This folder is read-only: you can open, copy and download what is in it, but not add, move, rename or delete. Your site files go in public_html.\\\":\\\"This folder is read-only: you can open, copy and download what is in it, but not add, move, rename or delete. Your site files go in public_html.\\\",\\\"Upload from URL\\\":\\\"Upload from URL\\\",\\\"Files go into ~/%s\\\":\\\"Files go into ~/%s\\\",\\\"How to describe the download\\\":\\\"How to describe the download\\\",\\\"Simple\\\":\\\"Simple\\\",\\\"cURL\\\":\\\"cURL\\\",\\\"Custom\\\":\\\"Custom\\\",\\\"URL\\\":\\\"URL\\\",\\\"Paste one curl command\\\":\\\"Paste one curl command\\\",\\\"The command is read, never run: only the URL, headers and credentials are used.\\\":\\\"The command is read, never run: only the URL, headers and credentials are used.\\\",\\\"HTTP headers\\\":\\\"HTTP headers\\\",\\\"Value\\\":\\\"Value\\\",\\\"Header name %d\\\":\\\"Header name %d\\\",\\\"Header value %d\\\":\\\"Header value %d\\\",\\\"Remove header %d\\\":\\\"Remove header %d\\\",\\\"Add header\\\":\\\"Add header\\\",\\\"Authentication\\\":\\\"Authentication\\\",\\\"None\\\":\\\"None\\\",\\\"Basic (user name and password)\\\":\\\"Basic (user name and password)\\\",\\\"Bearer token\\\":\\\"Bearer token\\\",\\\"User name\\\":\\\"User name\\\",\\\"Password\\\":\\\"Password\\\",\\\"Token\\\":\\\"Token\\\",\\\"File name (optional)\\\":\\\"File name (optional)\\\",\\\"The name the server sends\\\":\\\"The name the server sends\\\",\\\"If the name exists\\\":\\\"If the name exists\\\",\\\"Keep both (name_(1).ext)\\\":\\\"Keep both (name_(1).ext)\\\",\\\"Allow private addresses\\\":\\\"Allow private addresses\\\",\\\"Lets the server reach its own network and local services. Only administrators can choose this.\\\":\\\"Lets the server reach its own network and local services. Only administrators can choose this.\\\",\\\"Files up to %s; up to 3 downloads run at once.\\\":\\\"Files up to %s; up to 3 downloads run at once.\\\",\\\"Add\\\":\\\"Add\\\",\\\"Downloads\\\":\\\"Downloads\\\",\\\"Clear finished\\\":\\\"Clear finished\\\",\\\"Files you add from a URL appear here.\\\":\\\"Files you add from a URL appear here.\\\",\\\"Open the folder of %s\\\":\\\"Open the folder of %s\\\",\\\"Remove %s from the list\\\":\\\"Remove %s from the list\\\",\\\"%d downloads running\\\":\\\"%d downloads running\\\",\\\"Skipped: a file with this name exists\\\":\\\"Skipped: a file with this name exists\\\",\\\"Blocked: private and local addresses are not allowed\\\":\\\"Blocked: private and local addresses are not allowed\\\",\\\"Not a valid http or https address\\\":\\\"Not a valid http or https address\\\",\\\"The host name could not be found\\\":\\\"The host name could not be found\\\",\\\"The server answered %d\\\":\\\"The server answered %d\\\",\\\"Too many redirects\\\":\\\"Too many redirects\\\",\\\"Larger than the size limit\\\":\\\"Larger than the size limit\\\",\\\"Not enough disk space or quota\\\":\\\"Not enough disk space or quota\\\",\\\"Timed out\\\":\\\"Timed out\\\",\\\"A folder with this name exists, or the folder is not writable\\\":\\\"A folder with this name exists, or the folder is not writable\\\",\\\"Interrupted\\\":\\\"Interrupted\\\",\\\"Could not connect\\\":\\\"Could not connect\\\",\\\"Downloading\\\":\\\"Downloading\\\",\\\"Skipped\\\":\\\"Skipped\\\",\\\"Failed\\\":\\\"Failed\\\"}}\">",
+				"              <section aria-labelledby=\"card-{id-1}\" class=\"ap-card ap-card-flush\">",
+				"                <div class=\"ap-card-head\">",
+				"                  <div class=\"ap-card-title\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-folder\">",
+				"                    <h2 id=\"card-{id-1}\">",
+				"                      \"~/\"",
+				"                <div class=\"ap-table-wrap\">",
+				"                  <table class=\"ap-table\">",
+				"                    <caption class=\"sr-only\">",
+				"                      \"Files\"",
+				"                    {part f41123aa8fd24dbf}",
+				"                    <tbody>",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.cache\">",
+				"                            \".cache/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.composer\">",
+				"                            \".composer/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.config\">",
+				"                            \".config/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.local\">",
+				"                            \".local/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.npm\">",
+				"                            \".npm/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.ssh\">",
+				"                            \".ssh/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.vscode-server\">",
+				"                            \".vscode-server/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=.wp-cli\">",
+				"                            \".wp-cli/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=conf\">",
+				"                            \"conf/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0755\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=mail\">",
+				"                            \"mail/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0751\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=tmp\">",
+				"                            \"tmp/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0700\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <a class=\"mono\" href=\"{origin}/files/demouser?path=web\">",
+				"                            \"web/\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"—\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0751\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <span class=\"mono\">",
+				"                            \".bash_logout\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"220\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0644\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <span class=\"mono\">",
+				"                            \".bashrc\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"3,771\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0644\"",
+				"                      <tr>",
+				"                        <td data-label=\"Name\">",
+				"                          <span class=\"mono\">",
+				"                            \".profile\"",
+				"                        <td class=\"col-num mono\" data-label=\"Size\">",
+				"                          \"807\"",
+				"                        <td class=\"mono\" data-label=\"Permissions\">",
+				"                          \"0644\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "snapshot",
+			"request": "GET /files/demouser?snapshot=4f8a7c21",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f7738d948490a49}",
+				""
+			]
+		},
+		{
+			"step": "empty snapshot",
+			"request": "GET /files/demouser?snapshot=",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f7738d948490a49}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: page",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 704997ed2e49098c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 294155a376f9c45f}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 25aeb2353559c5e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <span class=\"eyebrow\">",
+				"                  \"File manager · demouser\"",
+				"                <h1>",
+				"                  \"Files\"",
+				"            <div class=\"ap-alert is-warn\" role=\"status\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <b>",
+				"                  \"Browsing the files of demouser\"",
+				"                <p>",
+				"                  \"Owner arcadmin ·\"",
+				"                  <span class=\"mono\">",
+				"                    \"/home/demouser\"",
+				"                  \". Changes run as demouser.\"",
+				"            {part 0d7b58a7e61753df}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: nobody",
+			"request": "GET /files/nobody",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4150c17e2a97e790}",
+				""
+			]
+		},
+		{
+			"step": "demoadmin: list",
+			"request": "GET /files/demouser/api/list?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\",\"dir\":{\"name\":\"ctr-pages\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true,\"mime\":\"inode\\/directory\",\"writable\":true},\"total\":3,\"offset\":0,\"entries\":[{\"name\":\"site\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true},{\"name\":\"a.txt\",\"type\":\"f\",\"dir\":false,\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true},{\"name\":\"pack.zip\",\"type\":\"f\",\"dir\":false,\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true}]}"
+		},
+		{
+			"step": "demoadmin: mkdir",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/demoadmin\"}"
+		},
+		{
+			"step": "demoreseller: page",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4a0e867216bb776b}",
+				""
+			]
+		},
+		{
+			"step": "demoreseller: nobody",
+			"request": "GET /files/nobody",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4a0e867216bb776b}",
+				""
+			]
+		},
+		{
+			"step": "demoreseller: list",
+			"request": "GET /files/demouser/api/list?path=tmp/ctr-pages",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "demoreseller: mkdir",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "another tenant",
+			"request": "GET /files/demoadmin",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f7738d948490a49}",
+				""
+			]
+		},
+		{
+			"step": "another tenant: list",
+			"request": "GET /files/demoadmin/api/list",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "another tenant: mkdir",
+			"request": "POST /files/demoadmin/api/mkdir",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "list",
+			"request": "GET /files/demouser/api/list?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\",\"dir\":{\"name\":\"ctr-pages\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true,\"mime\":\"inode\\/directory\",\"writable\":true},\"total\":3,\"offset\":0,\"entries\":[{\"name\":\"site\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true},{\"name\":\"a.txt\",\"type\":\"f\",\"dir\":false,\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true},{\"name\":\"pack.zip\",\"type\":\"f\",\"dir\":false,\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true}]}"
+		},
+		{
+			"step": "sorted page",
+			"request": "GET /files/demouser/api/list?path=tmp/ctr-pages&sort=size&order=desc&hidden=no&offset=1&limit=1",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\",\"dir\":{\"name\":\"ctr-pages\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true,\"mime\":\"inode\\/directory\",\"writable\":true},\"total\":3,\"offset\":1,\"entries\":[{\"name\":\"pack.zip\",\"type\":\"f\",\"dir\":false,\"size\":316,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true}]}"
+		},
+		{
+			"step": "refused: sort=color",
+			"request": "GET /files/demouser/api/list?sort=color",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The selected sort is invalid.\",\"errors\":{\"sort\":[\"The selected sort is invalid.\"]}}"
+		},
+		{
+			"step": "refused: order=up",
+			"request": "GET /files/demouser/api/list?order=up",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The selected order is invalid.\",\"errors\":{\"order\":[\"The selected order is invalid.\"]}}"
+		},
+		{
+			"step": "refused: hidden=maybe",
+			"request": "GET /files/demouser/api/list?hidden=maybe",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The selected hidden is invalid.\",\"errors\":{\"hidden\":[\"The selected hidden is invalid.\"]}}"
+		},
+		{
+			"step": "refused: limit=5001",
+			"request": "GET /files/demouser/api/list?limit=5001",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The limit field must not be greater than 5000.\",\"errors\":{\"limit\":[\"The limit field must not be greater than 5000.\"]}}"
+		},
+		{
+			"step": "refused: limit=0",
+			"request": "GET /files/demouser/api/list?limit=0",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The limit field must be at least 1.\",\"errors\":{\"limit\":[\"The limit field must be at least 1.\"]}}"
+		},
+		{
+			"step": "refused: offset=-1",
+			"request": "GET /files/demouser/api/list?offset=-1",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The offset field must be at least 0.\",\"errors\":{\"offset\":[\"The offset field must be at least 0.\"]}}"
+		},
+		{
+			"step": "refused: path[]=x",
+			"request": "GET /files/demouser/api/list?path[]=x",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The path field must be a string.\",\"errors\":{\"path\":[\"The path field must be a string.\"]}}"
+		},
+		{
+			"step": "info",
+			"request": "GET /files/demouser/api/info?path=tmp/ctr-pages/a.txt",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/a.txt\",\"entry\":{\"name\":\"a.txt\",\"type\":\"f\",\"dir\":false,\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true,\"mime\":\"inode\\/x-empty\",\"writable\":true}}"
+		},
+		{
+			"step": "info of nothing",
+			"request": "GET /files/demouser/api/info?path=tmp/ctr-pages/missing",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: \\/home\\/demouser\\/tmp\\/ctr-pages\\/missing doesn't exist\"}}"
+		},
+		{
+			"step": "info outside",
+			"request": "GET /files/demouser/api/info?path=../demoadmin",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"This file or folder does not exist.\"\n}"
+		},
+		{
+			"step": "read",
+			"request": "GET /files/demouser/api/read?path=tmp/ctr-pages/a.txt",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/a.txt\",\"content\":\"\",\"hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"size\":0,\"mtime\":{mtime},\"mime\":\"inode\\/x-empty\",\"utf8\":true}"
+		},
+		{
+			"step": "read a folder",
+			"request": "GET /files/demouser/api/read?path=tmp/ctr-pages/site",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: \\/home\\/demouser\\/tmp\\/ctr-pages\\/site is not a file\"}}"
+		},
+		{
+			"step": "size",
+			"request": "GET /files/demouser/api/size?path=tmp/ctr-pages/site",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/site\",\"size\":0}"
+		},
+		{
+			"step": "search",
+			"request": "GET /files/demouser/api/search?path=tmp/ctr-pages&q=index",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\",\"results\":[{\"path\":\"tmp\\/ctr-pages\\/site\\/index.php\",\"type\":\"f\",\"size\":0}],\"truncated\":false}"
+		},
+		{
+			"step": "search refused: 0",
+			"request": "GET /files/demouser/api/search?q=",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The q field is required.\",\"errors\":{\"q\":[\"The q field is required.\"]}}"
+		},
+		{
+			"step": "search refused: 3",
+			"request": "GET /files/demouser/api/search?q=a/b",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The q field format is invalid.\",\"errors\":{\"q\":[\"The q field format is invalid.\"]}}"
+		},
+		{
+			"step": "search refused: 101",
+			"request": "GET /files/demouser/api/search?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The q field must not be greater than 100 characters.\",\"errors\":{\"q\":[\"The q field must not be greater than 100 characters.\"]}}"
+		},
+		{
+			"step": "read",
+			"request": "GET /files/demouser/api/read?path=tmp/ctr-pages/a.txt",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/a.txt\",\"content\":\"\",\"hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"size\":0,\"mtime\":{mtime},\"mime\":\"inode\\/x-empty\",\"utf8\":true}"
+		},
+		{
+			"step": "save",
+			"request": "PUT /files/demouser/api/save",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/a.txt\",\"hash\":\"25ef8d47228abb4defd94cef1c81a69329a927ec27292f61c62464b567637409\",\"size\":15,\"mtime\":{mtime}}"
+		},
+		{
+			"step": "read it back",
+			"request": "GET /files/demouser/api/read?path=tmp/ctr-pages/a.txt",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/a.txt\",\"content\":\"  one\\r\\n\\ttwo  \\n\\n\",\"hash\":\"25ef8d47228abb4defd94cef1c81a69329a927ec27292f61c62464b567637409\",\"size\":15,\"mtime\":{mtime},\"mime\":\"text\\/plain\",\"utf8\":true}"
+		},
+		{
+			"step": "stale hash",
+			"request": "PUT /files/demouser/api/save",
+			"status": 409,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INUSE\",\"message\":\"Error: \\/home\\/demouser\\/tmp\\/ctr-pages\\/a.txt changed since it was read\"}}"
+		},
+		{
+			"step": "new file",
+			"request": "PUT /files/demouser/api/save",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/new.txt\",\"hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"size\":0,\"mtime\":{mtime}}"
+		},
+		{
+			"step": "new file over one",
+			"request": "PUT /files/demouser/api/save",
+			"status": 409,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Error: \\/home\\/demouser\\/tmp\\/ctr-pages\\/a.txt already exists\"}}"
+		},
+		{
+			"step": "no content",
+			"request": "PUT /files/demouser/api/save",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The content field must be present.\",\"errors\":{\"content\":[\"The content field must be present.\"]}}"
+		},
+		{
+			"step": "no path",
+			"request": "PUT /files/demouser/api/save",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The path field is required.\",\"errors\":{\"path\":[\"The path field is required.\"]}}"
+		},
+		{
+			"step": "bad hash",
+			"request": "PUT /files/demouser/api/save",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The hash field format is invalid.\",\"errors\":{\"hash\":[\"The hash field format is invalid.\"]}}"
+		},
+		{
+			"step": "read-only folder",
+			"request": "PUT /files/demouser/api/save",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDEN\",\"message\":\"Error: cannot create \\/home\\/demouser\\/x.txt\"}}"
+		},
+		{
+			"step": "mkdir",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/new\"}"
+		},
+		{
+			"step": "mkdir again",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 409,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"new\"]}}"
+		},
+		{
+			"step": "mkdir with a slash",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Enter a valid name.\",\"errors\":{\"name\":[\"Enter a valid name.\"]}}"
+		},
+		{
+			"step": "mkdir in a read-only folder",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDEN\",\"message\":\"~ is read-only.\"}}"
+		},
+		{
+			"step": "touch",
+			"request": "POST /files/demouser/api/touch",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/new\\/a.txt\"}"
+		},
+		{
+			"step": "rename",
+			"request": "POST /files/demouser/api/rename",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/dst\"}"
+		},
+		{
+			"step": "rename over one",
+			"request": "POST /files/demouser/api/rename",
+			"status": 409,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"site\"]}}"
+		},
+		{
+			"step": "copy: conflict",
+			"request": "POST /files/demouser/api/copy",
+			"status": 409,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"a.txt\"]}}"
+		},
+		{
+			"step": "copy: skip",
+			"request": "POST /files/demouser/api/copy",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"dest\":\"tmp\\/ctr-pages\\/dst\",\"names\":[]}"
+		},
+		{
+			"step": "copy: rename",
+			"request": "POST /files/demouser/api/copy",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"dest\":\"tmp\\/ctr-pages\\/dst\",\"names\":[\"a (1).txt\"]}"
+		},
+		{
+			"step": "copy: overwrite",
+			"request": "POST /files/demouser/api/copy",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"dest\":\"tmp\\/ctr-pages\\/dst\",\"names\":[\"a.txt\"]}"
+		},
+		{
+			"step": "copy: fail",
+			"request": "POST /files/demouser/api/copy",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The selected on conflict is invalid.\",\"errors\":{\"onConflict\":[\"The selected on conflict is invalid.\"]}}"
+		},
+		{
+			"step": "copy here",
+			"request": "POST /files/demouser/api/copy",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"dest\":\"tmp\\/ctr-pages\",\"names\":[\"a (1).txt\"]}"
+		},
+		{
+			"step": "move",
+			"request": "POST /files/demouser/api/move",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"dest\":\"tmp\\/ctr-pages\\/dst\",\"names\":[\"site\"]}"
+		},
+		{
+			"step": "move into itself",
+			"request": "POST /files/demouser/api/move",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"This file or folder does not exist.\"\n}"
+		},
+		{
+			"step": "move without a folder",
+			"request": "POST /files/demouser/api/move",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The dest field must be present.\",\"errors\":{\"dest\":[\"The dest field must be present.\"]}}"
+		},
+		{
+			"step": "list after",
+			"request": "GET /files/demouser/api/list?path=tmp/ctr-pages/dst",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/dst\",\"dir\":{\"name\":\"dst\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true,\"mime\":\"inode\\/directory\",\"writable\":true},\"total\":3,\"offset\":0,\"entries\":[{\"name\":\"site\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true},{\"name\":\"a (1).txt\",\"type\":\"f\",\"dir\":false,\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true},{\"name\":\"a.txt\",\"type\":\"f\",\"dir\":false,\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true}]}"
+		},
+		{
+			"step": "chmod",
+			"request": "POST /files/demouser/api/chmod",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"changed\":1}"
+		},
+		{
+			"step": "chmod refused",
+			"request": "POST /files/demouser/api/chmod",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The mode field format is invalid.\",\"errors\":{\"mode\":[\"The mode field format is invalid.\"]}}"
+		},
+		{
+			"step": "delete",
+			"request": "POST /files/demouser/api/delete",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"deleted\":2}"
+		},
+		{
+			"step": "delete nothing",
+			"request": "POST /files/demouser/api/delete",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The paths field is required.\",\"errors\":{\"paths\":[\"The paths field is required.\"]}}"
+		},
+		{
+			"step": "delete twice the same",
+			"request": "POST /files/demouser/api/delete",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The paths.0 field has a duplicate value. (and 1 more error)\",\"errors\":{\"paths.0\":[\"The paths.0 field has a duplicate value.\"],\"paths.1\":[\"The paths.1 field has a duplicate value.\"]}}"
+		},
+		{
+			"step": "delete the home",
+			"request": "POST /files/demouser/api/delete",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "delete a missing file",
+			"request": "POST /files/demouser/api/delete",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: \\/home\\/demouser\\/tmp\\/ctr-pages\\/a.txt doesn't exist\"}}"
+		},
+		{
+			"step": "compress",
+			"request": "POST /files/demouser/api/compress",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/all.zip\"}"
+		},
+		{
+			"step": "compress again",
+			"request": "POST /files/demouser/api/compress",
+			"status": 409,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Error: all.zip already exists\"}}"
+		},
+		{
+			"step": "compress to tar",
+			"request": "POST /files/demouser/api/compress",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The name field format is invalid.\",\"errors\":{\"name\":[\"The name field format is invalid.\"]}}"
+		},
+		{
+			"step": "compress two folders",
+			"request": "POST /files/demouser/api/compress",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Select items of one folder.\",\"errors\":{\"paths\":[\"Select items of one folder.\"]}}"
+		},
+		{
+			"step": "extract",
+			"request": "POST /files/demouser/api/extract",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/out\"}"
+		},
+		{
+			"step": "extract here",
+			"request": "POST /files/demouser/api/extract",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\"}"
+		},
+		{
+			"step": "list after",
+			"request": "GET /files/demouser/api/list?path=tmp/ctr-pages/out",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/out\",\"dir\":{\"name\":\"out\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true,\"mime\":\"inode\\/directory\",\"writable\":true},\"total\":2,\"offset\":0,\"entries\":[{\"name\":\"site\",\"type\":\"d\",\"dir\":true,\"size\":4096,\"mode\":\"0755\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true},{\"name\":\"a.txt\",\"type\":\"f\",\"dir\":false,\"size\":0,\"mode\":\"0644\",\"owner\":\"demouser\",\"group\":\"demouser\",\"mtime\":{mtime},\"link\":\"\",\"linkType\":\"\",\"linkInside\":false,\"validName\":true}]}"
+		},
+		{
+			"step": "start",
+			"request": "POST /files/demouser/api/upload",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"token\":{token},\"chunkSize\":8388608,\"received\":[]}"
+		},
+		{
+			"step": "short chunk",
+			"request": "PUT /files/demouser/api/upload/e3a73d817967ff9063ca3c72d72ba4e3/0",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"Invalid upload chunk.\"}}"
+		},
+		{
+			"step": "finish early",
+			"request": "POST /files/demouser/api/upload/e3a73d817967ff9063ca3c72d72ba4e3/finish",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"The upload is not complete.\"}}"
+		},
+		{
+			"step": "chunk",
+			"request": "PUT /files/demouser/api/upload/e3a73d817967ff9063ca3c72d72ba4e3/0",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"received\":[0]}"
+		},
+		{
+			"step": "chunk outside",
+			"request": "PUT /files/demouser/api/upload/e3a73d817967ff9063ca3c72d72ba4e3/1",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"Invalid upload chunk.\"}}"
+		},
+		{
+			"step": "go on",
+			"request": "POST /files/demouser/api/upload",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"token\":{token},\"chunkSize\":8388608,\"received\":[0]}"
+		},
+		{
+			"step": "finish",
+			"request": "POST /files/demouser/api/upload/e3a73d817967ff9063ca3c72d72ba4e3/finish",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/up.txt\",\"name\":\"up.txt\"}"
+		},
+		{
+			"step": "read it back",
+			"request": "GET /files/demouser/api/read?path=tmp/ctr-pages/up.txt",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/up.txt\",\"content\":\"hello\",\"hash\":\"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\",\"size\":5,\"mtime\":{mtime},\"mime\":\"text\\/plain\",\"utf8\":true}"
+		},
+		{
+			"step": "finish again",
+			"request": "POST /files/demouser/api/upload/e3a73d817967ff9063ca3c72d72ba4e3/finish",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"This upload has expired; it starts again.\"}}"
+		},
+		{
+			"step": "conflict: start",
+			"request": "POST /files/demouser/api/upload",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"token\":{token},\"chunkSize\":8388608,\"received\":[]}"
+		},
+		{
+			"step": "conflict: chunk",
+			"request": "PUT /files/demouser/api/upload/098929dd0af8d55d3a17df00c3c5ebfb/0",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"received\":[0]}"
+		},
+		{
+			"step": "conflict: finish",
+			"request": "POST /files/demouser/api/upload/098929dd0af8d55d3a17df00c3c5ebfb/finish",
+			"status": 409,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Some items already exist in the destination.\",\"conflicts\":[\"up.txt\"]}}"
+		},
+		{
+			"step": "conflict: cancel",
+			"request": "DELETE /files/demouser/api/upload/098929dd0af8d55d3a17df00c3c5ebfb",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"cancelled\":true}"
+		},
+		{
+			"step": "skip: start",
+			"request": "POST /files/demouser/api/upload",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"token\":{token},\"chunkSize\":8388608,\"received\":[]}"
+		},
+		{
+			"step": "skip: chunk",
+			"request": "PUT /files/demouser/api/upload/92ff3714713fb3d84b1c69225b016109/0",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"received\":[0]}"
+		},
+		{
+			"step": "skip: finish",
+			"request": "POST /files/demouser/api/upload/92ff3714713fb3d84b1c69225b016109/finish",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/up.txt\",\"name\":\"up.txt\"}"
+		},
+		{
+			"step": "skip: cancel",
+			"request": "DELETE /files/demouser/api/upload/92ff3714713fb3d84b1c69225b016109",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"This upload has expired; it starts again.\"}}"
+		},
+		{
+			"step": "rename: start",
+			"request": "POST /files/demouser/api/upload",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"token\":{token},\"chunkSize\":8388608,\"received\":[]}"
+		},
+		{
+			"step": "rename: chunk",
+			"request": "PUT /files/demouser/api/upload/fdf71fb3b3b7ba28c66817d5c7e0c323/0",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"received\":[0]}"
+		},
+		{
+			"step": "rename: finish",
+			"request": "POST /files/demouser/api/upload/fdf71fb3b3b7ba28c66817d5c7e0c323/finish",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/up (1).txt\",\"name\":\"up (1).txt\"}"
+		},
+		{
+			"step": "rename: cancel",
+			"request": "DELETE /files/demouser/api/upload/fdf71fb3b3b7ba28c66817d5c7e0c323",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"This upload has expired; it starts again.\"}}"
+		},
+		{
+			"step": "overwrite: start",
+			"request": "POST /files/demouser/api/upload",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"token\":{token},\"chunkSize\":8388608,\"received\":[]}"
+		},
+		{
+			"step": "overwrite: chunk",
+			"request": "PUT /files/demouser/api/upload/1c1d32023c8975cf1c70e367b4eda536/0",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"received\":[0]}"
+		},
+		{
+			"step": "overwrite: finish",
+			"request": "POST /files/demouser/api/upload/1c1d32023c8975cf1c70e367b4eda536/finish",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/up.txt\",\"name\":\"up.txt\"}"
+		},
+		{
+			"step": "overwrite: cancel",
+			"request": "DELETE /files/demouser/api/upload/1c1d32023c8975cf1c70e367b4eda536",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"This upload has expired; it starts again.\"}}"
+		},
+		{
+			"step": "in a folder: start",
+			"request": "POST /files/demouser/api/upload",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"token\":{token},\"chunkSize\":8388608,\"received\":[]}"
+		},
+		{
+			"step": "in a folder: chunk",
+			"request": "PUT /files/demouser/api/upload/0a3fc8c3ecc42e03bd7f905aeb66c6bc/0",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache",
+				"x-ratelimit-limit": "600",
+				"x-ratelimit-remaining": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"received\":[0]}"
+		},
+		{
+			"step": "in a folder: finish",
+			"request": "POST /files/demouser/api/upload/0a3fc8c3ecc42e03bd7f905aeb66c6bc/finish",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/deep\\/er\\/up.txt\",\"name\":\"up.txt\"}"
+		},
+		{
+			"step": "too large",
+			"request": "POST /files/demouser/api/upload",
+			"status": 413,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"Files larger than 4 GB cannot be uploaded.\"\n}"
+		},
+		{
+			"step": "no size",
+			"request": "POST /files/demouser/api/upload",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The size field is required.\",\"errors\":{\"size\":[\"The size field is required.\"]}}"
+		},
+		{
+			"step": "bad name",
+			"request": "POST /files/demouser/api/upload",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Enter a valid name.\",\"errors\":{\"name\":[\"Enter a valid name.\"]}}"
+		},
+		{
+			"step": "folders that leave",
+			"request": "POST /files/demouser/api/upload",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"This file or folder does not exist.\"\n}"
+		},
+		{
+			"step": "without a token",
+			"request": "PUT /files/demouser/api/upload/e3a73d817967ff9063ca3c72d72ba4e3/0",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"CSRF token mismatch.\"\n}"
+		},
+		{
+			"step": "read",
+			"request": "GET /files/demouser/api/read?path=tmp/ctr-pages/a.txt",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/a.txt\",\"content\":\"\",\"hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"size\":0,\"mtime\":{mtime},\"mime\":\"inode\\/x-empty\",\"utf8\":true}"
+		},
+		{
+			"step": "save",
+			"request": "PUT /files/demouser/api/save",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/a.txt\",\"hash\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"size\":6,\"mtime\":{mtime}}"
+		},
+		{
+			"step": "ticket",
+			"request": "POST /files/demouser/api/download",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"url\":\"{origin}\\/files\\/demouser\\/download\\/{token}\",\"name\":\"a.txt\",\"size\":6,\"mime\":\"text\\/plain\"}"
+		},
+		{
+			"step": "file",
+			"request": "GET /files/demouser/download/685dc647acc092985d467751345001f5",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-disposition": "attachment; filename=\"a.txt\"; filename*=UTF-8''a.txt",
+				"content-type": "text/plain; charset=utf-8",
+				"etag": "{present}",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"last-modified": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "bytes",
+			"body": "hello\n"
+		},
+		{
+			"step": "file inline",
+			"request": "GET /files/demouser/download/685dc647acc092985d467751345001f5?inline=1",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-disposition": "inline; filename=\"a.txt\"; filename*=UTF-8''a.txt",
+				"content-type": "text/plain; charset=utf-8",
+				"etag": "{present}",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"last-modified": "{present}"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "bytes",
+			"body": "hello\n"
+		},
+		{
+			"step": "ticket of nobody",
+			"request": "GET /files/demouser/download/00000000000000000000000000000000",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 1f7738d948490a49}",
+				""
+			]
+		},
+		{
+			"step": "ticket out of format",
+			"request": "GET /files/demouser/download/x",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "ticket of someone else",
+			"request": "GET /files/demouser/download/685dc647acc092985d467751345001f5",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4150c17e2a97e790}",
+				""
+			]
+		},
+		{
+			"step": "two folders",
+			"request": "POST /files/demouser/api/download",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Select items of one folder.\",\"errors\":{\"paths\":[\"Select items of one folder.\"]}}"
+		},
+		{
+			"step": "missing",
+			"request": "POST /files/demouser/api/download",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: \\/home\\/demouser\\/tmp\\/ctr-pages\\/missing doesn't exist\"}}"
+		},
+		{
+			"step": "nothing",
+			"request": "POST /files/demouser/api/download",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The paths field is required.\",\"errors\":{\"paths\":[\"The paths field is required.\"]}}"
+		},
+		{
+			"step": "none",
+			"request": "GET /files/demouser/api/fetches",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"fetches\":[],\"active\":0}"
+		},
+		{
+			"step": "refused: no mode",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The mode field is required.\",\"errors\":{\"mode\":[\"The mode field is required.\"]}}"
+		},
+		{
+			"step": "refused: unknown mode",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The selected mode is invalid.\",\"errors\":{\"mode\":[\"The selected mode is invalid.\"]}}"
+		},
+		{
+			"step": "refused: no URL",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Enter a URL.\",\"errors\":{\"url\":[\"Enter a URL.\"]}}"
+		},
+		{
+			"step": "refused: file URL",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Only http and https addresses can be downloaded.\",\"errors\":{\"url\":[\"Only http and https addresses can be downloaded.\"]}}"
+		},
+		{
+			"step": "refused: bad name",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Enter a valid name.\",\"errors\":{\"name\":[\"Enter a valid name.\"]}}"
+		},
+		{
+			"step": "refused: private as a user",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Only administrators may download from private addresses.\",\"errors\":{\"allowPrivate\":[\"Only administrators may download from private addresses.\"]}}"
+		},
+		{
+			"step": "refused: curl: post",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The option -d is not supported.\",\"errors\":{\"command\":[\"The option -d is not supported.\"]}}"
+		},
+		{
+			"step": "refused: curl: shell",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Variables, pipes and other shell syntax are not supported; paste a single curl command.\",\"errors\":{\"command\":[\"Variables, pipes and other shell syntax are not supported; paste a single curl command.\"]}}"
+		},
+		{
+			"step": "refused: curl: host",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The header Host cannot be set.\",\"errors\":{\"command.0.name\":[\"The header Host cannot be set.\"]}}"
+		},
+		{
+			"step": "refused: curl: ftp",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Only http and https addresses can be downloaded.\",\"errors\":{\"command\":[\"Only http and https addresses can be downloaded.\"]}}"
+		},
+		{
+			"step": "refused: custom: header",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Enter a valid header name.\",\"errors\":{\"headers.0.name\":[\"Enter a valid header name.\"]}}"
+		},
+		{
+			"step": "refused: custom: auth",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Choose none, basic or bearer.\",\"errors\":{\"auth.type\":[\"Choose none, basic or bearer.\"]}}"
+		},
+		{
+			"step": "refused: outside",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"This file or folder does not exist.\"\n}"
+		},
+		{
+			"step": "a blocked one",
+			"request": "GET /files/demouser/api/fetches",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"fetches\":[{\"id\":\"{id}\",\"url\":\"http:\\/\\/127.0.0.1:1\\/a.bin\",\"path\":\"tmp\\/ctr-pages\",\"name\":\"\",\"status\":\"failed\",\"bytes\":0,\"total\":null,\"percent\":null,\"error\":\"blocked\",\"http\":null,\"created\":\"{time}\",\"started\":\"{time}\",\"ended\":\"{time}\"}],\"active\":0}"
+		},
+		{
+			"step": "remove it",
+			"request": "DELETE /files/demouser/api/fetches/{id 1}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"fetches\":[],\"active\":0}"
+		},
+		{
+			"step": "remove it again",
+			"request": "DELETE /files/demouser/api/fetches/{id 1}",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "out of format",
+			"request": "DELETE /files/demouser/api/fetches/active",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The route files/demouser/api/fetches/active could not be found.\"\n}"
+		},
+		{
+			"step": "list",
+			"request": "GET /files/demouser/api/snapshots/4f8a7c21/list",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "restore",
+			"request": "POST /files/demouser/api/snapshots/4f8a7c21/restore",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "page",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 4a0e867216bb776b}",
+				""
+			]
+		},
+		{
+			"step": "list",
+			"request": "GET /files/demouser/api/list?path=tmp/ctr-pages",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "mkdir",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "administrator: page",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 704997ed2e49098c}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 294155a376f9c45f}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 25aeb2353559c5e4}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <span class=\"eyebrow\">",
+				"                  \"File manager · demouser\"",
+				"                <h1>",
+				"                  \"Files\"",
+				"            <div class=\"ap-alert is-warn\" role=\"status\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-alert\">",
+				"              <div class=\"ap-alert-body\">",
+				"                <b>",
+				"                  \"Browsing the files of demouser\"",
+				"                <p>",
+				"                  \"Owner arcadmin ·\"",
+				"                  <span class=\"mono\">",
+				"                    \"/home/demouser\"",
+				"                  \". Changes run as demouser. The account is suspended.\"",
+				"            {part 0d7b58a7e61753df}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "administrator: mkdir",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 201,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"path\":\"tmp\\/ctr-pages\\/x\"}"
+		},
+		{
+			"step": "language",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/files/demouser?path=tmp/ctr-pages",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a5059cd1d6da3716}",
+				""
+			]
+		},
+		{
+			"step": "language: the page after",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a6168936be6a7dcd}",
+				""
+			]
+		},
+		{
+			"step": "German: page",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a6168936be6a7dcd}",
+				""
+			]
+		},
+		{
+			"step": "German: refused",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"Enter a valid name.\",\"errors\":{\"name\":[\"Enter a valid name.\"]}}"
+		},
+		{
+			"step": "German: read-only",
+			"request": "POST /files/demouser/api/mkdir",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDEN\",\"message\":\"~ is read-only.\"}}"
+		},
+		{
+			"step": "German: curl",
+			"request": "POST /files/demouser/api/fetches",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"message\":\"The option -d is not supported.\",\"errors\":{\"command\":[\"The option -d is not supported.\"]}}"
+		},
+		{
+			"step": "language back",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/files/demouser?path=tmp/ctr-pages",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part a5059cd1d6da3716}",
+				""
+			]
+		},
+		{
+			"step": "language back: the page after",
+			"request": "GET /files/demouser?path=tmp/ctr-pages",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6e2486dae1f824b9}",
+				""
+			]
+		}
+	]
+}

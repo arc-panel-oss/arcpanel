@@ -1,0 +1,689 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "demoadmin: Node account",
+			"request": "GET /api/v2/users/demouser/node",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"enabled\":false,\"default_version\":null,\"allowed_versions\":\"lts\",\"limit\":\"3\",\"room\":true,\"runtimes\":[]}}"
+		},
+		{
+			"step": "demoadmin: installable releases",
+			"request": "GET /api/v2/users/demouser/node/releases?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"major\":\"24\",\"latest\":\"24.24.0\",\"lts\":\"Krypton\",\"status\":\"maintenance\",\"eol\":\"2028-04-30\",\"cached\":true,\"allowed\":true}],\"meta\":{\"total\":7,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demoadmin: installed runtimes",
+			"request": "GET /api/v2/users/demouser/node/versions?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demoadmin: hosting apps",
+			"request": "GET /api/v2/users/demouser/node-apps",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"daemon\":false,\"totals\":{\"online\":0,\"stopped\":0,\"errored\":0,\"suspended\":0},\"limit\":\"3\",\"room\":true}}"
+		},
+		{
+			"step": "demoadmin: cross-user apps",
+			"request": "GET /api/v2/node-apps?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":1,\"offset\":0,\"as_of\":\"{time}\",\"users\":[\"arcadmin\",\"ctr2fa\",\"ctrnote\",\"demoadmin\",\"democustomer\",\"demoreseller\",\"demouser\"],\"changed_users\":[\"arcadmin\",\"ctr2fa\",\"ctrnote\",\"demoadmin\",\"democustomer\",\"demoreseller\",\"demouser\"]}}"
+		},
+		{
+			"step": "demoreseller: Node account",
+			"request": "GET /api/v2/users/demouser/node",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: installable releases",
+			"request": "GET /api/v2/users/demouser/node/releases?limit=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: installed runtimes",
+			"request": "GET /api/v2/users/demouser/node/versions?limit=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: hosting apps",
+			"request": "GET /api/v2/users/demouser/node-apps",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: cross-user apps",
+			"request": "GET /api/v2/node-apps?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":1,\"offset\":0,\"as_of\":\"{time}\",\"users\":[\"democustomer\",\"demoreseller\"],\"changed_users\":[\"democustomer\",\"demoreseller\"]}}"
+		},
+		{
+			"step": "demouser: Node account",
+			"request": "GET /api/v2/users/demouser/node",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"enabled\":false,\"default_version\":null,\"allowed_versions\":\"lts\",\"limit\":\"3\",\"room\":true,\"runtimes\":[]}}"
+		},
+		{
+			"step": "demouser: installable releases",
+			"request": "GET /api/v2/users/demouser/node/releases?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"major\":\"24\",\"latest\":\"24.24.0\",\"lts\":\"Krypton\",\"status\":\"maintenance\",\"eol\":\"2028-04-30\",\"cached\":true,\"allowed\":true}],\"meta\":{\"total\":7,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demouser: installed runtimes",
+			"request": "GET /api/v2/users/demouser/node/versions?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "demouser: hosting apps",
+			"request": "GET /api/v2/users/demouser/node-apps",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"daemon\":false,\"totals\":{\"online\":0,\"stopped\":0,\"errored\":0,\"suspended\":0},\"limit\":\"3\",\"room\":true}}"
+		},
+		{
+			"step": "demouser: cross-user apps",
+			"request": "GET /api/v2/node-apps?limit=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "unknown runtime packages",
+			"request": "GET /api/v2/users/demouser/node/versions/22.0.0/packages",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "disabling an already disabled account",
+			"request": "PUT /api/v2/users/demouser/node?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[]}}"
+		},
+		{
+			"step": "enable field is required",
+			"request": "PUT /api/v2/users/demouser/node",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"enabled\":[\"The enabled field is required.\"]}}}"
+		},
+		{
+			"step": "installation spec is required",
+			"request": "POST /api/v2/users/demouser/node/versions?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"spec\":[\"The spec field is required.\"]}}}"
+		},
+		{
+			"step": "unknown runtime cannot be deleted",
+			"request": "DELETE /api/v2/users/demouser/node/versions/22.0.0?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "unknown runtime package cannot be deleted",
+			"request": "DELETE /api/v2/users/demouser/node/versions/22.0.0/packages/pm2?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "app does not exist",
+			"request": "GET /api/v2/users/demouser/node-apps/ctr-node-missing.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-node-missing.test has no Node.js app\"}}"
+		},
+		{
+			"step": "environment of a missing app",
+			"request": "GET /api/v2/users/demouser/node-apps/ctr-node-missing.test/env",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-node-missing.test has no Node.js app\"}}"
+		},
+		{
+			"step": "logs of a missing app",
+			"request": "GET /api/v2/users/demouser/node-apps/ctr-node-missing.test/logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-node-missing.test has no Node.js app\"}}"
+		},
+		{
+			"step": "stop a missing app",
+			"request": "POST /api/v2/users/demouser/node-apps/ctr-node-missing.test/stop?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-node-missing.test has no Node.js app\"}}"
+		},
+		{
+			"step": "delete a missing app",
+			"request": "DELETE /api/v2/users/demouser/node-apps/ctr-node-missing.test?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-node-missing.test has no Node.js app\"}}"
+		},
+		{
+			"step": "an app needs a domain",
+			"request": "POST /api/v2/users/demouser/node-apps?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field is required.\"]}}}"
+		},
+		{
+			"step": "an app domain has no slash",
+			"request": "POST /api/v2/users/demouser/node-apps?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field format is invalid.\"],\"instances\":[\"The instances field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a new app on a missing domain",
+			"request": "POST /api/v2/users/demouser/node-apps?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"Node.js is not included in your package.\"}}"
+		},
+		{
+			"step": "reserved environment names",
+			"request": "PUT /api/v2/users/demouser/node-apps/ctr-node-missing.test/env?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"entries.0.name\":[\"The selected entries.0.name is invalid.\"],\"entries.1.name\":[\"The entries.1.name field has a duplicate value.\"],\"entries.2.name\":[\"The entries.2.name field has a duplicate value.\"]}}}"
+		},
+		{
+			"step": "an invalid npm script",
+			"request": "POST /api/v2/users/demouser/node-apps/ctr-node-missing.test/build?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"script\":[\"The script field format is invalid.\"]}}}"
+		},
+		{
+			"step": "an invalid scale",
+			"request": "PATCH /api/v2/users/demouser/node-apps/ctr-node-missing.test?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"memory_mb\":[\"The memory mb field is required when instances is present.\"]}}}"
+		},
+		{
+			"step": "install without Node.js in the package",
+			"request": "POST /api/v2/users/demouser/node-apps/ctr-node-missing.test/install?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"Node.js is not included in your package.\"}}"
+		},
+		{
+			"step": "restart without Node.js in the package",
+			"request": "POST /api/v2/users/demouser/node-apps/ctr-node-missing.test/restart?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a read key cannot create an app",
+			"request": "POST /api/v2/users/demouser/node-apps?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"Node.js is not included in your package.\"}}"
+		},
+		{
+			"step": "detect without package.json",
+			"request": "GET /api/v2/users/demouser/node-apps/detect/ctr-node-missing.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"package_json\":false,\"start\":\"server.js\",\"template\":\"nodejs-proxy\",\"scripts\":[]}}"
+		},
+		{
+			"step": "detect refuses a parent path",
+			"request": "GET /api/v2/users/demouser/node-apps/detect/x.test?cwd=../etc",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"cwd\":[\"The cwd field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a log cursor of a missing app",
+			"request": "GET /api/v2/users/demouser/node-apps/ctr-node-missing.test/logs?after=%21",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: ctr-node-missing.test has no Node.js app\"}}"
+		},
+		{
+			"step": "cross-user apps of one user",
+			"request": "GET /api/v2/node-apps?user=demouser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"as_of\":\"{time}\",\"users\":[\"demouser\"],\"changed_users\":[\"demouser\"]}}"
+		},
+		{
+			"step": "cross-user apps of an unknown user",
+			"request": "GET /api/v2/node-apps?user=ctrghost",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

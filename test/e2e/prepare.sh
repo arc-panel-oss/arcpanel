@@ -107,9 +107,8 @@ PLAN=arce2e-plan
 STATE=/root/.arcpanel-e2e-debug-mode
 
 forget_config_cache() {
-	runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" cache:clear > /dev/null
-	# The Rust panel (arcpanel-rust), where it runs, keeps the configuration in memory
-	systemctl try-restart arcpanel-web.service 2> /dev/null || true
+	# The panel service keeps the configuration in memory for a minute
+	systemctl restart arcpanel-web.service
 }
 
 delete_users() {
@@ -657,14 +656,17 @@ case "${1:-}" in
 	files-gc)
 		# An upload session older than 24 h and a ticket older than an hour,
 		# then the scheduler's clean-up; prints what is left of them
-		staging="$ARCPANEL/web-app/storage/app/files"
+		staging=/var/lib/arcpanel-web/files
 		token=e2e0000000000000000000000000beef
 		install -d -o arcpanelweb -g arcpanelweb -m 700 "$staging/uploads/$token" "$staging/uploads/$token/chunks"
 		printf '{"created":%s}' "$(($(date +%s) - 90000))" > "$staging/uploads/$token/meta.json"
 		touch "$staging/downloads/$token" "$staging/downloads/$token.json"
 		chown arcpanelweb:arcpanelweb "$staging/uploads/$token/meta.json" "$staging/downloads/$token" "$staging/downloads/$token.json"
 		touch -d '2 hours ago' "$staging/downloads/$token" "$staging/downloads/$token.json"
-		runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" files:gc > /dev/null
+		# The scheduler clears files at every quarter of an hour: run it at the last one
+		command -v faketime > /dev/null || apt-get install -y -qq faketime > /dev/null 2>&1
+		runuser -u arcpanelweb -- faketime "@$(($(date +%s) / 900 * 900))" \
+			"$ARCPANEL/libexec/arcpanel-web" schedule /etc/arcpanel/arcpanel-web.conf > /dev/null
 		find "$staging" -name "$token*" | wc -l
 		exit 0
 		;;
@@ -712,7 +714,7 @@ if (preg_match('#^/file/(\d+)#', $path, $m)) {
 }
 PHP
 		cd "$dir" || exit 1
-		PHP_CLI_SERVER_WORKERS=8 setsid nohup "$ARCPANEL/php/bin/php" -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
+		PHP_CLI_SERVER_WORKERS=8 setsid nohup php -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
 		# Ready when the port answers as this server: another listener on the
 		# port (a stub of another spec) would serve every download instead
 		for _ in $(seq 1 25); do
@@ -876,7 +878,7 @@ PHP
 		# The reset code of the newest mail in the reset mailbox (empty until it arrives)
 		latest=$(ls -t "$RESET_MAILDIR"/new/* "$RESET_MAILDIR"/cur/* 2> /dev/null | head -n1 || true)
 		if [ -n "$latest" ]; then
-			"$ARCPANEL/php/bin/php" -r 'echo quoted_printable_decode(file_get_contents($argv[1]));' "$latest" \
+			php -r 'echo quoted_printable_decode(file_get_contents($argv[1]));' "$latest" \
 				| grep -oE 'code=[A-Za-z0-9]{12}' | tail -n1 | cut -d= -f2 || true
 		fi
 		exit 0
@@ -897,7 +899,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 echo 'ok';
 PHP
 		cd "$dir" || exit 1
-		setsid nohup "$ARCPANEL/php/bin/php" -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
+		setsid nohup php -S "127.0.0.1:$port" router.php > /dev/null 2>&1 < /dev/null &
 		for _ in $(seq 1 25); do
 			if [ "$(curl -s --noproxy '*' --max-time 2 "http://127.0.0.1:$port/")" = ok ]; then
 				exit 0
@@ -1122,6 +1124,6 @@ forget_config_cache
 dir="$(mktemp -d)"
 openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=e2e-site.example" \
 	-keyout "$dir/key.pem" -out "$dir/crt.pem" > /dev/null 2>&1
-"$ARCPANEL/php/bin/php" -r 'echo json_encode(["certificate" => file_get_contents($argv[1]), "key" => file_get_contents($argv[2])]);' \
+php -r 'echo json_encode(["certificate" => file_get_contents($argv[1]), "key" => file_get_contents($argv[2])]);' \
 	"$dir/crt.pem" "$dir/key.pem"
 rm -rf "$dir"

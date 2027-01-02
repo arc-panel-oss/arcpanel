@@ -7,6 +7,8 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
+
+import { hotp, PERIOD } from './lib/totp.js';
 import { gzipSync } from 'node:zlib';
 
 const SHOWN_ONCE = 'whsec_0123456789abcdef';
@@ -241,4 +243,24 @@ test('the key pool hands out each key once per run, in order, and says when it i
 	// The next app's run starts again from the first key.
 	process.env.CONTRACT_POOL = mkdtempSync(join(tmpdir(), 'contract-pool-'));
 	assert.equal(client.poolKey('bob'), 'AK1:S1');
+});
+
+test('a TOTP code is that of RFC 6238', () => {
+	// Appendix B: the secret 12345678901234567890 at 59 and 1111111109 seconds, last 6 digits
+	const secret = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+	assert.equal(hotp(secret, Math.floor(59 / PERIOD)), '287082');
+	assert.equal(hotp(secret, Math.floor(1111111109 / PERIOD)), '081804');
+});
+
+test('the kept state of a suspended account is not compared', async () => {
+	const { keptUsers } = await import('./lib/client.js');
+	const user = (name, suspended) =>
+		`{\\u0022name\\u0022:\\u0022${name}\\u0022,\\u0022role\\u0022:\\u0022user\\u0022,\\u0022suspended\\u0022:${suspended}}`;
+	const page = (state) =>
+		keptUsers('ann').reduce(
+			(text, [pattern, to]) => text.replace(pattern, to),
+			`[${user('ann', state)},${user('bob', true)}]`,
+		);
+	assert.equal(page(true), page(false));
+	assert.ok(page(true).includes(user('bob', true)));
 });

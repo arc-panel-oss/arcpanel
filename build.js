@@ -1,4 +1,4 @@
-// Build the panel app (web-app/) with esbuild and Lightning CSS
+// Build the files of the panel (panel/) with esbuild and Lightning CSS
 import { createHash } from 'node:crypto';
 import { watch as fsWatch, promises as fs } from 'node:fs';
 import path from 'node:path';
@@ -31,10 +31,11 @@ async function bundleCSS(inputFile) {
 	});
 }
 
-// Panel app (web-app/, docs/design/05 §7): hashed CSS and JS, bundled fonts
-// and public/build/manifest.json, read by the @apAsset Blade directive.
-const panelSource = './web-app/resources';
-const panelOutput = './web-app/public/build';
+// The panel (panel/, docs/design/05 §7): hashed CSS and JS, bundled fonts and
+// public/build/manifest.json, read by arcpanel-web.
+const panelSource = './panel/resources';
+const panelPublic = './panel/public';
+const panelOutput = `${panelPublic}/build`;
 const panelFonts = {
 	inter: [400, 500, 600, 700],
 	'jetbrains-mono': [400, 500, 600],

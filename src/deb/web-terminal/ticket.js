@@ -1,5 +1,5 @@
 // Web terminal tickets (E39 W2 spec §8, D13). The panel signs
-// "<payload>.<signature>" (web-app/app/Services/Terminal/TerminalTickets.php):
+// "<payload>.<signature>" (arcpanel-web):
 // the payload is base64url JSON {u: user, exp: Unix time, n: 32 hex nonce},
 // the signature base64url HMAC-SHA256 of the payload part with the key of
 // $ARCPANEL/data/web-terminal/ticket.key. A ticket is accepted once, before

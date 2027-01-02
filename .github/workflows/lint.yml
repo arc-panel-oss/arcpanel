@@ -82,20 +82,34 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          php-version: "8.4"
-          tools: composer:v2
-          coverage: none
+          node-version: "lts/*"
 
-      - name: Install the panel app with its dev dependencies
-        working-directory: web-app
-        run: composer install --no-interaction --no-progress
+      # arcpanel-rust writes the document from its handlers (E55 D11). RUST_DEPLOY_KEY is a
+      # read-only deploy key of that repository, needed while it is private, as for the packages.
+      - name: Read the pin of arcpanel-rust
+        id: rust
+        run: |
+          set -euo pipefail
+          echo "repository=$(jq -er .repository src/rust.json)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(jq -er .commit src/rust.json)" >> "$GITHUB_OUTPUT"
 
-      - name: Check that docs/api/v2/openapi.json matches the code
-        working-directory: web-app
-        run: php artisan arcpanel:api-docs --check
+      - name: Checkout the contracts of arcpanel-rust
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.rust.outputs.repository }}
+          ref: ${{ steps.rust.outputs.commit }}
+          ssh-key: ${{ secrets.RUST_DEPLOY_KEY }}
+          sparse-checkout: contracts
+          path: rust-src
+          persist-credentials: false
+
+      - name: Check that docs/api/v2/openapi.json is the document of the pinned commit
+        env:
+          RUST_SRC_DIR: rust-src
+        run: node scripts/build-openapi-v2.js --check
 
   # Known advisories of what the packages ship; High and Critical fail (E39 W5 L22)
   dependency-audit:
@@ -110,23 +124,10 @@ jobs:
         with:
           node-version: "lts/*"
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-        with:
-          php-version: "8.4"
-          tools: composer:v2
-          coverage: none
-
       - name: npm audit of the panel assets and the web terminal
         run: |
           npm audit --omit=dev --audit-level=high
           (cd src/deb/web-terminal && npm audit --omit=dev --audit-level=high)
-
-      - name: composer audit of the panel app, lib and Quick Install
-        run: |
-          for dir in web-app lib lib/quickinstall; do
-            (cd "$dir" && composer audit --locked --no-interaction --ignore-severity=low --ignore-severity=medium)
-          done
 
   shellcheck:
     name: ShellCheck
@@ -253,6 +254,9 @@ jobs:
 
       - name: Test the build, installer and APT repository scripts (E47)
         run: test/test_helper/bats-core/bin/bats test/arcpanel-arm64.bats
+
+      - name: Test the packages and installers of a panel without PHP (E55; the build case skips)
+        run: test/test_helper/bats-core/bin/bats test/arcpanel-panel-packages.bats
 
       - name: Test the release branch script
         run: test/test_helper/bats-core/bin/bats test/arcpanel-release-branches.bats

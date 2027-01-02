@@ -38,8 +38,8 @@ check_arcpanel_demo_mode
 #                       Action                             #
 #----------------------------------------------------------#
 
-# The limits live in the panel's cache, owned by the panel user
-runuser -u arcpanelweb -- "$ARCPANEL/php/bin/php" "$ARCPANEL/web-app/artisan" arcpanel:login-limits:clear "$user" > /dev/null
+# The limits live in the panel's database, owned by the panel user
+runuser -u arcpanelweb -- "$ARCPANEL/libexec/arcpanel-web" clear-login-limits "$user" > /dev/null
 check_result $? "Clearing the login limits failed" "$E_UPDATE"
 
 #----------------------------------------------------------#

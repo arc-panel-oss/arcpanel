@@ -1,0 +1,744 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time",
+		"server"
+	],
+	"answers": [
+		{
+			"step": "GET interfaces",
+			"request": "GET /api/v2/system/interfaces",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"eth0\"},{\"name\":\"docker0\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "GET graphs",
+			"request": "GET /api/v2/system/graphs",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"la\",\"title\":\"Load Average\",\"type\":\"la\"},{\"id\":\"mem\",\"title\":\"Memory Usage\",\"type\":\"mem\"},{\"id\":\"net_arcfw0\",\"title\":\"Bandwidth Usage arcfw0\",\"type\":\"net\"},{\"id\":\"net_eth0\",\"title\":\"Bandwidth Usage eth0\",\"type\":\"net\"},{\"id\":\"apache2\",\"title\":\"APACHE2 Usage\",\"type\":\"web\"},{\"id\":\"nginx\",\"title\":\"NGINX Usage\",\"type\":\"web\"},{\"id\":\"mail\",\"title\":\"Exim Usage\",\"type\":\"mail\"},{\"id\":\"mysql_localhost\",\"title\":\"MySQL Usage on localhost\",\"type\":\"db\"},{\"id\":\"ftp\",\"title\":\"FTP Usage\",\"type\":\"ftp\"},{\"id\":\"ssh\",\"title\":\"SSH Usage\",\"type\":\"ssh\"}],\"meta\":{\"total\":10}}"
+		},
+		{
+			"step": "GET packages",
+			"request": "GET /api/v2/system/packages",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"slug\":\"build-tools\",\"name\":\"Build tools\",\"summary\":\"C and C++ compilers, make and pkg-config, to build native Python wheels, Ruby gems and Node modules.\",\"category\":\"tooling\",\"provides\":[],\"packages\":[\"build-essential\",\"pkg-config\"],\"available\":true,\"status\":\"installed\",\"source\":\"system\",\"version\":\"12.10ubuntu1\",\"upgradable\":false,\"domains\":[],\"used_by\":0},{\"slug\":\"ffmpeg\",\"name\":\"FFmpeg\",\"summary\":\"Audio and video conversion, used by media plugins of CMS and by video apps.\",\"category\":\"media\",\"provides\":[],\"packages\":[\"ffmpeg\"],\"available\":true,\"status\":\"missing\",\"source\":null,\"version\":null,\"upgradable\":false,\"domains\":[],\"used_by\":0},{\"slug\":\"go\",\"name\":\"Go\",\"summary\":\"The Go compiler and tools of the distribution, to build Go apps on the server.\",\"category\":\"runtime\",\"provides\":[\"go\"],\"packages\":[\"golang-go\"],\"available\":true,\"status\":\"missing\",\"source\":null,\"version\":null,\"upgradable\":false,\"domains\":[],\"used_by\":0},{\"slug\":\"imagemagick\",\"name\":\"ImageMagick\",\"summary\":\"Image conversion tools (convert, identify), used by CMS and gallery apps.\",\"category\":\"media\",\"provides\":[],\"packages\":[\"imagemagick\"],\"available\":true,\"status\":\"installed\",\"source\":\"system\",\"version\":\"8:6.9.12.98+dfsg1-5.2build2\",\"upgradable\":false,\"domains\":[],\"used_by\":0},{\"slug\":\"python\",\"name\":\"Python 3\",\"summary\":\"Python 3 with venv, the development headers and pipx, for Django, Flask, FastAPI and other Python apps.\",\"category\":\"runtime\",\"provides\":[\"python\"],\"packages\":[\"python3\",\"python3-venv\",\"python3-dev\",\"pipx\"],\"available\":true,\"status\":\"partial\",\"source\":\"system\",\"version\":\"3.12.3\",\"upgradable\":false,\"domains\":[],\"used_by\":0},{\"slug\":\"ruby\",\"name\":\"Ruby\",\"summary\":\"Ruby with the development headers and Bundler, for Rails and other Rack apps.\",\"category\":\"runtime\",\"provides\":[\"ruby\"],\"packages\":[\"ruby\",\"ruby-dev\",\"ruby-bundler\"],\"available\":true,\"status\":\"missing\",\"source\":null,\"version\":null,\"upgradable\":false,\"domains\":[],\"used_by\":0}],\"meta\":{\"total\":6}}"
+		},
+		{
+			"step": "GET docker",
+			"request": "GET /api/v2/system/docker",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"installed\":true,\"running\":true,\"version\":\"29.10.2\",\"compose_version\":\"5.8.1\",\"data_root\":\"\\/var\\/lib\\/docker\",\"disk_used\":{disk_used},\"disk_free\":{disk_free},\"images\":{images},\"containers\":0,\"apps\":0,\"users\":0,\"report\":{\"time\":\"{day}T{time}\",\"findings\":[]}}}"
+		},
+		{
+			"step": "GET ports",
+			"request": "GET /api/v2/system/ports",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"range\":{\"start\":30000,\"end\":39999},\"firewall\":\"nftables\",\"users\":[{\"user\":\"arcadmin\",\"owner\":null,\"role\":\"admin\",\"suspended\":false,\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null},{\"user\":\"ctr2fa\",\"owner\":\"arcadmin\",\"role\":\"user\",\"suspended\":false,\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null},{\"user\":\"ctrnote\",\"owner\":\"arcadmin\",\"role\":\"user\",\"suspended\":false,\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null},{\"user\":\"demoadmin\",\"owner\":null,\"role\":\"admin\",\"suspended\":false,\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null},{\"user\":\"democustomer\",\"owner\":\"demoreseller\",\"role\":\"user\",\"suspended\":false,\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null},{\"user\":\"demoreseller\",\"owner\":\"arcadmin\",\"role\":\"reseller\",\"suspended\":false,\"limit\":\"30\",\"allocated\":30,\"assigned\":0,\"public\":0,\"free\":30,\"tree_total\":30,\"tree_used\":0},{\"user\":\"demouser\",\"owner\":\"arcadmin\",\"role\":\"user\",\"suspended\":false,\"limit\":\"0\",\"allocated\":0,\"assigned\":0,\"public\":0,\"free\":0,\"tree_total\":null,\"tree_used\":null}],\"entries\":[{\"port\":\"30000-30029\",\"start\":30000,\"end\":30029,\"size\":30,\"proto\":\"tcp\",\"owner\":\"demoreseller\",\"app\":null,\"assigned\":false,\"public\":false,\"public_ok\":false,\"rule\":null,\"comment\":null,\"suspended\":false,\"listen\":\"no\",\"created_at\":\"{day}T{time}\"}],\"reserved\":[{\"port\":\"21\",\"start\":21,\"end\":21,\"kind\":\"system\",\"comment\":\"ftp\"},{\"port\":\"22\",\"start\":22,\"end\":22,\"kind\":\"system\",\"comment\":\"ssh\"},{\"port\":\"25\",\"start\":25,\"end\":25,\"kind\":\"system\",\"comment\":\"mail\"},{\"port\":\"53\",\"start\":53,\"end\":53,\"kind\":\"system\",\"comment\":\"dns\"},{\"port\":\"80\",\"start\":80,\"end\":80,\"kind\":\"system\",\"comment\":\"web\"},{\"port\":\"110\",\"start\":110,\"end\":110,\"kind\":\"system\",\"comment\":\"mail\"},{\"port\":\"143\",\"start\":143,\"end\":143,\"kind\":\"system\",\"comment\":\"mail\"},{\"port\":\"443\",\"start\":443,\"end\":443,\"kind\":\"system\",\"comment\":\"web\"},{\"port\":\"465\",\"start\":465,\"end\":465,\"kind\":\"system\",\"comment\":\"mail\"},{\"port\":\"587\",\"start\":587,\"end\":587,\"kind\":\"system\",\"comment\":\"mail\"},{\"port\":\"993\",\"start\":993,\"end\":993,\"kind\":\"system\",\"comment\":\"mail\"},{\"port\":\"995\",\"start\":995,\"end\":995,\"kind\":\"system\",\"comment\":\"mail\"},{\"port\":\"3306\",\"start\":3306,\"end\":3306,\"kind\":\"system\",\"comment\":\"mysql\"},{\"port\":\"5432\",\"start\":5432,\"end\":5432,\"kind\":\"system\",\"comment\":\"postgresql\"},{\"port\":\"8080\",\"start\":8080,\"end\":8080,\"kind\":\"system\",\"comment\":\"web\"},{\"port\":\"8083\",\"start\":8083,\"end\":8083,\"kind\":\"system\",\"comment\":\"panel\"},{\"port\":\"8085\",\"start\":8085,\"end\":8085,\"kind\":\"system\",\"comment\":\"web terminal\"},{\"port\":\"8086\",\"start\":8086,\"end\":8086,\"kind\":\"admin\",\"comment\":\"arcpanel-webmail-port\"},{\"port\":\"8087\",\"start\":8087,\"end\":8087,\"kind\":\"admin\",\"comment\":\"arcpanel-db-admin-port\"},{\"port\":\"8443\",\"start\":8443,\"end\":8443,\"kind\":\"system\",\"comment\":\"web\"},{\"port\":\"12000-12100\",\"start\":12000,\"end\":12100,\"kind\":\"system\",\"comment\":\"ftp passive\"},{\"port\":\"8088\",\"start\":8088,\"end\":8088,\"kind\":\"admin\",\"comment\":\"arcpanel-deploy-port\"}],\"sockets\":[{\"proto\":\"tcp\",\"port\":39950,\"scope\":\"local\",\"uid\":0,\"account\":\"root\"}],\"findings\":[{\"type\":\"orphan-socket\",\"title\":\"Listening without an owner\",\"user\":\"root\",\"port\":\"39950\",\"proto\":\"tcp\",\"rule\":null,\"detail\":\"listening without an entry\"}]}}"
+		},
+		{
+			"step": "GET settings",
+			"request": "GET /api/v2/system/settings",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"general\":{\"hostname\":\"arcpanel-test\",\"timezone\":\"Asia\\/Bangkok\",\"language\":\"en\",\"theme\":\"nocturne\",\"user_theme\":true,\"debug\":false,\"experimental\":false,\"version\":\"3.0.0~alpha\",\"release_branch\":\"release\"},\"web\":{\"web_system\":\"apache2\",\"proxy_system\":\"nginx\",\"backend\":\"php-fpm\",\"php_default\":\"8.5\",\"php_versions\":[{\"version\":\"7.4\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.0\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.1\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.2\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.3\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.4\",\"installed\":true,\"default\":false,\"used_by\":[]},{\"version\":\"8.5\",\"installed\":true,\"default\":true,\"used_by\":[\"arcadmin\\/panel.arcpanel.test\",\"arcadmin\\/arcpanel-test.localdomain\",\"arcadmin\\/s3.ctr.invalid\",\"demoadmin\\/admin.demo.test\",\"demoadmin\\/status.demo.test\",\"democustomer\\/customer.demo.test\",\"democustomer\\/landing.demo.test\",\"demoreseller\\/reseller.demo.test\",\"demoreseller\\/agency.demo.test\",\"demouser\\/shop.demo.test\",\"demouser\\/blog.demo.test\",\"demouser\\/deploy.demo.test\"]}]},\"dns\":{\"dns_system\":\"bind9\",\"dnssec\":true,\"hosts\":[]},\"mail\":{\"mail_system\":\"exim4\",\"imap_system\":\"dovecot\",\"antivirus_system\":null,\"antispam_system\":\"spamd\",\"webmail_system\":\"roundcube\",\"webmail_alias\":\"webmail\",\"webmail_port\":8086,\"webmail_link\":\"port\",\"relay\":false,\"relay_host\":null,\"relay_port\":null,\"relay_user\":null,\"relay_password\":{\"set\":false}},\"databases\":{\"db_system\":\"mysql\",\"pma_alias\":\"phpmyadmin\",\"pga_alias\":null,\"db_admin_port\":8087,\"pma_sso\":false,\"pma_restrict\":false,\"hosts\":[{\"host\":\"localhost\",\"type\":\"mysql\",\"port\":3306,\"max_databases\":500,\"databases\":0,\"suspended\":false}]},\"backups\":{\"directory\":\"\\/backup\",\"local\":true,\"mode\":\"zstd\",\"level\":4,\"remote\":false,\"remote_type\":null,\"host\":null,\"port\":null,\"username\":null,\"path\":null,\"bucket\":null,\"key_id\":null,\"password\":{\"set\":false},\"incremental\":false,\"repo\":{\"set\":false},\"repo_type\":null,\"s3_endpoint\":null,\"s3_bucket\":null,\"s3_region\":null,\"s3_key_id\":null,\"s3_secret\":{\"set\":false},\"snapshots\":30,\"keep_daily\":-1,\"keep_weekly\":-1,\"keep_monthly\":-1,\"keep_yearly\":-1},\"ssl\":{\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIICNDCCAdmgAwIBAgIUO2wD4+ogEVaseKdpuTtgJdCyKOowCgYIKoZIzj0EAwIw\\neDELMAkGA1UEBhMCVVMxEzARBgNVBAgMCkNhbGlmb3JuaWExFjAUBgNVBAcMDVNh\\nbiBGcmFuY2lzY28xETAPBgNVBAoMCEFyY1BhbmVsMQswCQYDVQQLDAJJVDEcMBoG\\nA1UEAwwTcGFuZWwuYXJjcGFuZWwudGVzdDAeFw0yNjEyMTcxMjM3MTBaFw0yNzEy\\nMTcxMjM3MTBaMHgxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYw\\nFAYDVQQHDA1TYW4gRnJhbmNpc2NvMREwDwYDVQQKDAhBcmNQYW5lbDELMAkGA1UE\\nCwwCSVQxHDAaBgNVBAMME3BhbmVsLmFyY3BhbmVsLnRlc3QwWTATBgcqhkjOPQIB\\nBggqhkjOPQMBBwNCAARWRUH\\/ONWX3S0EuoIW6wLCUnmff7w8eDB\\/fO7rnwB7\\/ORx\\n9l\\/qBtetA681VAO+khhk1RGfydzM28etotjugm5Fo0EwPzAeBgNVHREEFzAVghNw\\nYW5lbC5hcmNwYW5lbC50ZXN0MB0GA1UdDgQWBBS+VXT81PzvNs1mZhZ+jvV\\/ZGrF\\nFzAKBggqhkjOPQQDAgNJADBGAiEA7tGUzL4rZLgTFy9S8FO5oO2+Am6T5ksHyfW4\\n5r4T5CYCIQDzTwv6R+\\/U3jmd7SGAEUXSwtrVZRB9V+8kfH4SglYMyQ==\\n-----END CERTIFICATE-----\",\"key\":{\"set\":true},\"subject\":\"panel.arcpanel.test\",\"aliases\":\"panel.arcpanel.test\",\"issuer\":\"C = US, ST = California, L = San Francisco, O = ArcPanel, OU = IT, CN = panel.arcpanel.test\",\"not_before\":\"{certificate from}\",\"not_after\":\"{certificate to}\",\"signature\":\"ecdsa-with-SHA256\",\"public_key\":\"256 bit\"},\"security\":{\"API_SYSTEM\":\"2\",\"API\":\"no\",\"API_V1\":\"no\",\"API_ALLOWED_IP\":\"allow-all\",\"LOGIN_STYLE\":\"default\",\"INACTIVE_SESSION_TIMEOUT\":\"60\",\"POLICY_CSRF_STRICTNESS\":\"1\",\"POLICY_SYSTEM_PASSWORD_RESET\":\"yes\",\"POLICY_SYSTEM_PROTECTED_ADMIN\":\"yes\",\"POLICY_SYSTEM_HIDE_ADMIN\":\"no\",\"POLICY_SYSTEM_HIDE_SERVICES\":\"no\",\"POLICY_USER_EDIT_DETAILS\":\"yes\",\"POLICY_USER_EDIT_WEB_TEMPLATES\":\"yes\",\"POLICY_USER_EDIT_DNS_TEMPLATES\":\"yes\",\"POLICY_USER_VIEW_LOGS\":\"yes\",\"POLICY_USER_DELETE_LOGS\":\"yes\",\"POLICY_USER_VIEW_SUSPENDED\":\"yes\",\"POLICY_BACKUP_SUSPENDED_USERS\":\"no\",\"POLICY_SYNC_ERROR_DOCUMENTS\":\"yes\",\"POLICY_SYNC_SKELETON\":\"yes\",\"ENFORCE_SUBDOMAIN_OWNERSHIP\":\"yes\",\"POLICY_RESELLER_PACKAGE_SHELLS\":\"nologin\",\"FILE_FETCH\":\"yes\",\"AUDIT_RETENTION_DAYS\":\"180\",\"AUDIT_SYSLOG\":\"no\"},\"plugins\":{\"app_installer\":true,\"plugins\":{\"filemanager\":true,\"web-terminal\":false,\"cgroups\":false,\"quota\":false,\"firewall\":true,\"malware-scan\":false,\"silo\":false}},\"white-label\":{\"APP_NAME\":\"ArcPanel\",\"TITLE\":\"{{page}} - {{hostname}} - {{appname}}\",\"SUBJECT_EMAIL\":\"{{subject}}\",\"FROM_NAME\":\"\",\"FROM_EMAIL\":\"\",\"HIDE_DOCS\":\"no\",\"custom_logo\":false}}}"
+		},
+		{
+			"step": "GET graphs/la",
+			"request": "GET /api/v2/system/graphs/la",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"la\",\"title\":\"Load Average\",\"period\":\"daily\",\"unit\":\"Points\",\"start\":0,\"end\":0,\"step\":300,\"series\":[\"Load\",\"Processes\"],\"points\":[]}}"
+		},
+		{
+			"step": "GET graphs/ctr-missing",
+			"request": "GET /api/v2/system/graphs/ctr-missing",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET graphs/ctr-missing?period=hourly",
+			"request": "GET /api/v2/system/graphs/ctr-missing?period=hourly",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"period\":[\"The selected period is invalid.\"]}}}"
+		},
+		{
+			"step": "GET interfaces",
+			"request": "GET /api/v2/system/interfaces",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET graphs",
+			"request": "GET /api/v2/system/graphs",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET packages",
+			"request": "GET /api/v2/system/packages",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET docker",
+			"request": "GET /api/v2/system/docker",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET ports",
+			"request": "GET /api/v2/system/ports",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET settings",
+			"request": "GET /api/v2/system/settings",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET interfaces",
+			"request": "GET /api/v2/system/interfaces",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET graphs",
+			"request": "GET /api/v2/system/graphs",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET packages",
+			"request": "GET /api/v2/system/packages",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET docker",
+			"request": "GET /api/v2/system/docker",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET ports",
+			"request": "GET /api/v2/system/ports",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET settings",
+			"request": "GET /api/v2/system/settings",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET packages?limit=1",
+			"request": "GET /api/v2/system/packages?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"slug\":\"build-tools\",\"name\":\"Build tools\",\"summary\":\"C and C++ compilers, make and pkg-config, to build native Python wheels, Ruby gems and Node modules.\",\"category\":\"tooling\",\"provides\":[],\"packages\":[\"build-essential\",\"pkg-config\"],\"available\":true,\"status\":\"installed\",\"source\":\"system\",\"version\":\"12.10ubuntu1\",\"upgradable\":false,\"domains\":[],\"used_by\":0}],\"meta\":{\"total\":6,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "POST packages/build-tools?dry_run=1",
+			"request": "POST /api/v2/system/packages/build-tools?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Install Build tools\",\"command\":\"v-start-sys-task\",\"args\":[\"package\",\"build-tools\",\"add\"]}]}}"
+		},
+		{
+			"step": "DELETE packages/build-tools?dry_run=1",
+			"request": "DELETE /api/v2/system/packages/build-tools?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Remove Build tools\",\"command\":\"v-start-sys-task\",\"args\":[\"package\",\"build-tools\",\"delete\"]}]}}"
+		},
+		{
+			"step": "POST packages/ctr-missing?dry_run=1",
+			"request": "POST /api/v2/system/packages/ctr-missing?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST docker/install?dry_run=1",
+			"request": "POST /api/v2/system/docker/install?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Install Docker engine\",\"command\":\"v-start-sys-docker-task\",\"args\":[]}]}}"
+		},
+		{
+			"step": "POST docker/install?dry_run=1",
+			"request": "POST /api/v2/system/docker/install?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-start-sys-docker-task.\",\"commands\":[\"v-start-sys-docker-task\"]}}"
+		},
+		{
+			"step": "POST ports/allocate?dry_run=1",
+			"request": "POST /api/v2/system/ports/allocate?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Allocate 2 ports to demouser\",\"command\":\"v-add-user-port-pool\",\"args\":[\"demouser\",\"2\",\"no\"]}]}}"
+		},
+		{
+			"step": "PUT ports/range?dry_run=1",
+			"request": "PUT /api/v2/system/ports/range?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the port range\",\"command\":\"v-change-sys-port-range\",\"args\":[\"30000\",\"39999\"]}]}}"
+		},
+		{
+			"step": "POST ports/reserved?dry_run=1",
+			"request": "POST /api/v2/system/ports/reserved?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Reserve ports 39000-39001\",\"command\":\"v-add-sys-port-reserved\",\"args\":[\"39000-39001\",\"\"]}]}}"
+		},
+		{
+			"step": "DELETE ports/reserved/39000-39001?dry_run=1",
+			"request": "DELETE /api/v2/system/ports/reserved/39000-39001?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST ports/repair?dry_run=1",
+			"request": "POST /api/v2/system/ports/repair?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Repair the registry\",\"command\":\"v-check-sys-ports\",\"args\":[\"repair\"]}]}}"
+		},
+		{
+			"step": "POST ports/register?dry_run=1",
+			"request": "POST /api/v2/system/ports/register?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Allocate ports 39000 to demouser\",\"command\":\"v-add-user-port\",\"args\":[\"demouser\",\"39000\"]},{\"label\":\"Reserve a port\",\"command\":\"v-allocate-user-port\",\"args\":[\"demouser\",\"manual\",\"tcp\",\"39000\"]}]}}"
+		},
+		{
+			"step": "POST ports/adopt?dry_run=1",
+			"request": "POST /api/v2/system/ports/adopt?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"port\":[\"Reserve the port for its user first, then link the rule.\"]}}}"
+		},
+		{
+			"step": "POST ports/close-rule?dry_run=1",
+			"request": "POST /api/v2/system/ports/close-rule?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete firewall rule 9999\",\"command\":\"v-delete-firewall-rule\",\"args\":[\"9999\"]}]}}"
+		},
+		{
+			"step": "GET settings",
+			"request": "GET /api/v2/system/settings",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"general\":{\"hostname\":\"arcpanel-test\",\"timezone\":\"Asia\\/Bangkok\",\"language\":\"en\",\"theme\":\"nocturne\",\"user_theme\":true,\"debug\":false,\"experimental\":false,\"version\":\"3.0.0~alpha\",\"release_branch\":\"release\"},\"web\":{\"web_system\":\"apache2\",\"proxy_system\":\"nginx\",\"backend\":\"php-fpm\",\"php_default\":\"8.5\",\"php_versions\":[{\"version\":\"7.4\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.0\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.1\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.2\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.3\",\"installed\":false,\"default\":false,\"used_by\":[]},{\"version\":\"8.4\",\"installed\":true,\"default\":false,\"used_by\":[]},{\"version\":\"8.5\",\"installed\":true,\"default\":true,\"used_by\":[\"arcadmin\\/panel.arcpanel.test\",\"arcadmin\\/arcpanel-test.localdomain\",\"arcadmin\\/s3.ctr.invalid\",\"demoadmin\\/admin.demo.test\",\"demoadmin\\/status.demo.test\",\"democustomer\\/customer.demo.test\",\"democustomer\\/landing.demo.test\",\"demoreseller\\/reseller.demo.test\",\"demoreseller\\/agency.demo.test\",\"demouser\\/shop.demo.test\",\"demouser\\/blog.demo.test\",\"demouser\\/deploy.demo.test\"]}]},\"dns\":{\"dns_system\":\"bind9\",\"dnssec\":true,\"hosts\":[]},\"mail\":{\"mail_system\":\"exim4\",\"imap_system\":\"dovecot\",\"antivirus_system\":null,\"antispam_system\":\"spamd\",\"webmail_system\":\"roundcube\",\"webmail_alias\":\"webmail\",\"webmail_port\":8086,\"webmail_link\":\"port\",\"relay\":false,\"relay_host\":null,\"relay_port\":null,\"relay_user\":null,\"relay_password\":{\"set\":false}},\"databases\":{\"db_system\":\"mysql\",\"pma_alias\":\"phpmyadmin\",\"pga_alias\":null,\"db_admin_port\":8087,\"pma_sso\":false,\"pma_restrict\":false,\"hosts\":[{\"host\":\"localhost\",\"type\":\"mysql\",\"port\":3306,\"max_databases\":500,\"databases\":0,\"suspended\":false}]},\"backups\":{\"directory\":\"\\/backup\",\"local\":true,\"mode\":\"zstd\",\"level\":4,\"remote\":false,\"remote_type\":null,\"host\":null,\"port\":null,\"username\":null,\"path\":null,\"bucket\":null,\"key_id\":null,\"password\":{\"set\":false},\"incremental\":false,\"repo\":{\"set\":false},\"repo_type\":null,\"s3_endpoint\":null,\"s3_bucket\":null,\"s3_region\":null,\"s3_key_id\":null,\"s3_secret\":{\"set\":false},\"snapshots\":30,\"keep_daily\":-1,\"keep_weekly\":-1,\"keep_monthly\":-1,\"keep_yearly\":-1},\"ssl\":{\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIICNDCCAdmgAwIBAgIUO2wD4+ogEVaseKdpuTtgJdCyKOowCgYIKoZIzj0EAwIw\\neDELMAkGA1UEBhMCVVMxEzARBgNVBAgMCkNhbGlmb3JuaWExFjAUBgNVBAcMDVNh\\nbiBGcmFuY2lzY28xETAPBgNVBAoMCEFyY1BhbmVsMQswCQYDVQQLDAJJVDEcMBoG\\nA1UEAwwTcGFuZWwuYXJjcGFuZWwudGVzdDAeFw0yNjEyMTcxMjM3MTBaFw0yNzEy\\nMTcxMjM3MTBaMHgxCzAJBgNVBAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYw\\nFAYDVQQHDA1TYW4gRnJhbmNpc2NvMREwDwYDVQQKDAhBcmNQYW5lbDELMAkGA1UE\\nCwwCSVQxHDAaBgNVBAMME3BhbmVsLmFyY3BhbmVsLnRlc3QwWTATBgcqhkjOPQIB\\nBggqhkjOPQMBBwNCAARWRUH\\/ONWX3S0EuoIW6wLCUnmff7w8eDB\\/fO7rnwB7\\/ORx\\n9l\\/qBtetA681VAO+khhk1RGfydzM28etotjugm5Fo0EwPzAeBgNVHREEFzAVghNw\\nYW5lbC5hcmNwYW5lbC50ZXN0MB0GA1UdDgQWBBS+VXT81PzvNs1mZhZ+jvV\\/ZGrF\\nFzAKBggqhkjOPQQDAgNJADBGAiEA7tGUzL4rZLgTFy9S8FO5oO2+Am6T5ksHyfW4\\n5r4T5CYCIQDzTwv6R+\\/U3jmd7SGAEUXSwtrVZRB9V+8kfH4SglYMyQ==\\n-----END CERTIFICATE-----\",\"key\":{\"set\":true},\"subject\":\"panel.arcpanel.test\",\"aliases\":\"panel.arcpanel.test\",\"issuer\":\"C = US, ST = California, L = San Francisco, O = ArcPanel, OU = IT, CN = panel.arcpanel.test\",\"not_before\":\"{certificate from}\",\"not_after\":\"{certificate to}\",\"signature\":\"ecdsa-with-SHA256\",\"public_key\":\"256 bit\"},\"security\":{\"API_SYSTEM\":\"2\",\"API\":\"no\",\"API_V1\":\"no\",\"API_ALLOWED_IP\":\"allow-all\",\"LOGIN_STYLE\":\"default\",\"INACTIVE_SESSION_TIMEOUT\":\"60\",\"POLICY_CSRF_STRICTNESS\":\"1\",\"POLICY_SYSTEM_PASSWORD_RESET\":\"yes\",\"POLICY_SYSTEM_PROTECTED_ADMIN\":\"yes\",\"POLICY_SYSTEM_HIDE_ADMIN\":\"no\",\"POLICY_SYSTEM_HIDE_SERVICES\":\"no\",\"POLICY_USER_EDIT_DETAILS\":\"yes\",\"POLICY_USER_EDIT_WEB_TEMPLATES\":\"yes\",\"POLICY_USER_EDIT_DNS_TEMPLATES\":\"yes\",\"POLICY_USER_VIEW_LOGS\":\"yes\",\"POLICY_USER_DELETE_LOGS\":\"yes\",\"POLICY_USER_VIEW_SUSPENDED\":\"yes\",\"POLICY_BACKUP_SUSPENDED_USERS\":\"no\",\"POLICY_SYNC_ERROR_DOCUMENTS\":\"yes\",\"POLICY_SYNC_SKELETON\":\"yes\",\"ENFORCE_SUBDOMAIN_OWNERSHIP\":\"yes\",\"POLICY_RESELLER_PACKAGE_SHELLS\":\"nologin\",\"FILE_FETCH\":\"yes\",\"AUDIT_RETENTION_DAYS\":\"180\",\"AUDIT_SYSLOG\":\"no\"},\"plugins\":{\"app_installer\":true,\"plugins\":{\"filemanager\":true,\"web-terminal\":false,\"cgroups\":false,\"quota\":false,\"firewall\":true,\"malware-scan\":false,\"silo\":false}},\"white-label\":{\"APP_NAME\":\"ArcPanel\",\"TITLE\":\"{{page}} - {{hostname}} - {{appname}}\",\"SUBJECT_EMAIL\":\"{{subject}}\",\"FROM_NAME\":\"\",\"FROM_EMAIL\":\"\",\"HIDE_DOCS\":\"no\",\"custom_logo\":false}}}"
+		},
+		{
+			"step": "PATCH settings/general?dry_run=1",
+			"request": "PATCH /api/v2/system/settings/general?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change DEBUG_MODE\",\"command\":\"v-change-sys-config-value\",\"args\":[\"DEBUG_MODE\",\"true\"]}]}}"
+		},
+		{
+			"step": "PATCH settings/security?dry_run=1",
+			"request": "PATCH /api/v2/system/settings/security?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"API_SYSTEM cannot be changed through the API: a key may not switch the API off or open it to more addresses. Change it on the Security tab of the server settings.\"}}"
+		},
+		{
+			"step": "PATCH settings/general?dry_run=1",
+			"request": "PATCH /api/v2/system/settings/general?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"unsupported\":[\"This field cannot be changed on the general tab.\"]}}}"
+		},
+		{
+			"step": "PATCH settings/ssl?dry_run=1",
+			"request": "PATCH /api/v2/system/settings/ssl?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the panel certificate\",\"command\":\"v-change-sys-arcpanel-ssl\",\"args\":[\"******\"]}]}}"
+		},
+		{
+			"step": "PUT settings/plugins/ctr-unknown?dry_run=1",
+			"request": "PUT /api/v2/system/settings/plugins/ctr-unknown?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "PUT settings/web/php?dry_run=1",
+			"request": "PUT /api/v2/system/settings/web/php?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"versions.0\":[\"The versions.0 field format is invalid.\"]}}}"
+		},
+		{
+			"step": "PUT settings/databases/hosts/mysql/ctr-missing/password?dry_run=1",
+			"request": "PUT /api/v2/system/settings/databases/hosts/mysql/ctr-missing/password?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

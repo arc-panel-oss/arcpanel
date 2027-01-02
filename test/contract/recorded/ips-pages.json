@@ -1,0 +1,2015 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"server"
+	],
+	"answers": [
+		{
+			"step": "GET /server/ips",
+			"request": "GET /server/ips",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0af1b2037dafece2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/create",
+			"request": "GET /server/ips/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 6d95aab67dde9778}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 3fbcb5b3a06afb8f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ shared: true }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-ip\">",
+				"                      <span>",
+				"                        \"IP Address\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-netmask\">",
+				"                      <span>",
+				"                        \"Netmask\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-netmask\" name=\"netmask\" placeholder=\"255.255.255.0\" required=\"\" type=\"text\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-interface\">",
+				"                      <span>",
+				"                        \"Interface\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select class=\"ap-select\" id=\"f-interface\" name=\"interface\" required=\"\">",
+				"                        <option selected=\"\" value=\"eth0\">",
+				"                          \"eth0\"",
+				"                        <option value=\"docker0\">",
+				"                          \"docker0\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                  <div class=\"ap-field ap-field-check\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input checked=\"\" id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                  <div x-show=\"! shared\">",
+				"                    <div class=\"ap-field\">",
+				"                      <label class=\"ap-label\" for=\"f-owner\">",
+				"                        <span>",
+				"                          \"Assigned User\"",
+				"                          <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                            \"*\"",
+				"                      <div class=\"ap-select-wrap\">",
+				"                        <select class=\"ap-select\" id=\"f-owner\" name=\"owner\" required=\"\">",
+				"                          <option value=\"arcadmin\">",
+				"                            \"arcadmin\"",
+				"                          <option value=\"ctr2fa\">",
+				"                            \"ctr2fa\"",
+				"                          <option value=\"ctrnote\">",
+				"                            \"ctrnote\"",
+				"                          <option value=\"demoadmin\">",
+				"                            \"demoadmin\"",
+				"                          <option value=\"democustomer\">",
+				"                            \"democustomer\"",
+				"                          <option value=\"demoreseller\">",
+				"                            \"demoreseller\"",
+				"                          <option value=\"demouser\">",
+				"                            \"demouser\"",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-chevron-down\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-name\">",
+				"                      <span>",
+				"                        \"Assigned Domain\"",
+				"                    <input aria-describedby=\"f-name-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" name=\"name\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-name-hint\">",
+				"                      \"(Optional)\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-nat\">",
+				"                      <span>",
+				"                        \"NAT IP Association\"",
+				"                    <input aria-describedby=\"f-nat-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-nat\" name=\"nat\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-nat-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/{server ip}/edit",
+			"request": "GET /server/ips/{server ip}/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b9730801b6d4f275}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part dcedb3f17cdab9e1}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/192.0.2.99/edit",
+			"request": "GET /server/ips/192.0.2.99/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/2001:db8::99/edit",
+			"request": "GET /server/ips/2001:db8::99/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/not-an-address/edit",
+			"request": "GET /server/ips/not-an-address/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown address",
+			"request": "POST /server/ips/192.0.2.99",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown IPv6 address",
+			"request": "POST /server/ips/2001:db8::99",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "change an unknown address",
+			"request": "POST /server/ips/192.0.2.99/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without items",
+			"request": "POST /server/ips/bulk",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 834b8d930178841d}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without items: the page after",
+			"request": "GET /server/ips",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0af1b2037dafece2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action",
+			"request": "POST /server/ips/bulk",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 834b8d930178841d}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action: the page after",
+			"request": "GET /server/ips",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0af1b2037dafece2}",
+				""
+			]
+		},
+		{
+			"step": "a malformed bulk item",
+			"request": "POST /server/ips/bulk",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 834b8d930178841d}",
+				""
+			]
+		},
+		{
+			"step": "a malformed bulk item: the page after",
+			"request": "GET /server/ips",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0af1b2037dafece2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk item",
+			"request": "POST /server/ips/bulk",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part c1be80d3d90d6214}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips",
+			"request": "GET /server/ips",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/create",
+			"request": "GET /server/ips/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/{server ip}/edit",
+			"request": "GET /server/ips/{server ip}/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/192.0.2.99/edit",
+			"request": "GET /server/ips/192.0.2.99/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/2001:db8::99/edit",
+			"request": "GET /server/ips/2001:db8::99/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/not-an-address/edit",
+			"request": "GET /server/ips/not-an-address/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown address",
+			"request": "POST /server/ips/192.0.2.99",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown IPv6 address",
+			"request": "POST /server/ips/2001:db8::99",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "change an unknown address",
+			"request": "POST /server/ips/192.0.2.99/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without items",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "a malformed bulk item",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk item",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part f4e31c5a04dbe8c2}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips",
+			"request": "GET /server/ips",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/create",
+			"request": "GET /server/ips/create",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/{server ip}/edit",
+			"request": "GET /server/ips/{server ip}/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/192.0.2.99/edit",
+			"request": "GET /server/ips/192.0.2.99/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/2001:db8::99/edit",
+			"request": "GET /server/ips/2001:db8::99/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "GET /server/ips/not-an-address/edit",
+			"request": "GET /server/ips/not-an-address/edit",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown address",
+			"request": "POST /server/ips/192.0.2.99",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "delete an unknown IPv6 address",
+			"request": "POST /server/ips/2001:db8::99",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "change an unknown address",
+			"request": "POST /server/ips/192.0.2.99/edit",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "a bulk action without items",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk action",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "a malformed bulk item",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "an unknown bulk item",
+			"request": "POST /server/ips/bulk",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 822c21458882e6ec}",
+				""
+			]
+		},
+		{
+			"step": "empty",
+			"request": "POST /server/ips",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0e53954e684da97b}",
+				""
+			]
+		},
+		{
+			"step": "empty: the page after",
+			"request": "GET /server/ips/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 6d95aab67dde9778}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 3fbcb5b3a06afb8f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ shared: false }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  {part 38e34b0014b79c6e}",
+				"                  {part 565876d502b0d488}",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-interface\">",
+				"                      <span>",
+				"                        \"Interface\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-interface-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-interface\" name=\"interface\" required=\"\">",
+				"                        <option selected=\"\" value=\"eth0\">",
+				"                          \"eth0\"",
+				"                        <option value=\"docker0\">",
+				"                          \"docker0\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-interface-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"Field \\\"Interface\\\" can not be blank.\"",
+				"                  <div class=\"ap-field ap-field-check\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                  {part c7da7c237d3fd89c}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-name\">",
+				"                      <span>",
+				"                        \"Assigned Domain\"",
+				"                    <input aria-describedby=\"f-name-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" name=\"name\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-name-hint\">",
+				"                      \"(Optional)\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-nat\">",
+				"                      <span>",
+				"                        \"NAT IP Association\"",
+				"                    <input aria-describedby=\"f-nat-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-nat\" name=\"nat\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-nat-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "blank",
+			"request": "POST /server/ips",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0e53954e684da97b}",
+				""
+			]
+		},
+		{
+			"step": "blank: the page after",
+			"request": "GET /server/ips/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 6d95aab67dde9778}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 3fbcb5b3a06afb8f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ shared: false }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  {part 38e34b0014b79c6e}",
+				"                  {part 565876d502b0d488}",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-interface\">",
+				"                      <span>",
+				"                        \"Interface\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-interface-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-interface\" name=\"interface\" required=\"\">",
+				"                        <option value=\"eth0\">",
+				"                          \"eth0\"",
+				"                        <option value=\"docker0\">",
+				"                          \"docker0\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-interface-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"Field \\\"Interface\\\" can not be blank.\"",
+				"                  <div class=\"ap-field ap-field-check\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                  {part c7da7c237d3fd89c}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-name\">",
+				"                      <span>",
+				"                        \"Assigned Domain\"",
+				"                    <input aria-describedby=\"f-name-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" name=\"name\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-name-hint\">",
+				"                      \"(Optional)\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-nat\">",
+				"                      <span>",
+				"                        \"NAT IP Association\"",
+				"                    <input aria-describedby=\"f-nat-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-nat\" name=\"nat\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-nat-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "malformed",
+			"request": "POST /server/ips",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0e53954e684da97b}",
+				""
+			]
+		},
+		{
+			"step": "malformed: the page after",
+			"request": "GET /server/ips/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 6d95aab67dde9778}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 3fbcb5b3a06afb8f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ shared: true }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-ip\">",
+				"                      <span>",
+				"                        \"IP Address\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-ip-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" value=\"x\">",
+				"                    <span class=\"ap-error\" id=\"f-ip-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The IP Address field format is invalid.\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-netmask\">",
+				"                      <span>",
+				"                        \"Netmask\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-netmask-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-netmask\" name=\"netmask\" placeholder=\"255.255.255.0\" required=\"\" type=\"text\" value=\"y z\">",
+				"                    <span class=\"ap-error\" id=\"f-netmask-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The Netmask field format is invalid.\"",
+				"                  {part b49a4f6fcdd5b743}",
+				"                  <div class=\"ap-field ap-field-check is-invalid\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input aria-describedby=\"f-shared-error\" checked=\"\" id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                    <span class=\"ap-error\" id=\"f-shared-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The shared field must be true or false.\"",
+				"                  {part c6781e59f47cca36}",
+				"                  {part 0136e9d3926af153}",
+				"                  {part c8393f5f4a8e9f83}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "unknown interface and owner",
+			"request": "POST /server/ips",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0e53954e684da97b}",
+				""
+			]
+		},
+		{
+			"step": "unknown interface and owner: the page after",
+			"request": "GET /server/ips/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 6d95aab67dde9778}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 3fbcb5b3a06afb8f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ shared: false }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-ip\">",
+				"                      <span>",
+				"                        \"IP Address\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" value=\"192.0.2.50\">",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-netmask\">",
+				"                      <span>",
+				"                        \"Netmask\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-netmask\" name=\"netmask\" placeholder=\"255.255.255.0\" required=\"\" type=\"text\" value=\"255.255.255.0\">",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-interface\">",
+				"                      <span>",
+				"                        \"Interface\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <div class=\"ap-select-wrap\">",
+				"                      <select aria-describedby=\"f-interface-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-interface\" name=\"interface\" required=\"\">",
+				"                        <option selected=\"\" value=\"wlan9\">",
+				"                          \"wlan9\"",
+				"                        <option value=\"eth0\">",
+				"                          \"eth0\"",
+				"                        <option value=\"docker0\">",
+				"                          \"docker0\"",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-chevron-down\">",
+				"                    <span class=\"ap-error\" id=\"f-interface-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The selected Interface is invalid.\"",
+				"                  <div class=\"ap-field ap-field-check\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                  <div x-show=\"! shared\">",
+				"                    <div class=\"ap-field is-invalid\">",
+				"                      <label class=\"ap-label\" for=\"f-owner\">",
+				"                        <span>",
+				"                          \"Assigned User\"",
+				"                          <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                            \"*\"",
+				"                      <div class=\"ap-select-wrap\">",
+				"                        <select aria-describedby=\"f-owner-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-owner\" name=\"owner\" required=\"\">",
+				"                          <option selected=\"\" value=\"nosuchuser\">",
+				"                            \"nosuchuser\"",
+				"                          <option value=\"arcadmin\">",
+				"                            \"arcadmin\"",
+				"                          <option value=\"ctr2fa\">",
+				"                            \"ctr2fa\"",
+				"                          <option value=\"ctrnote\">",
+				"                            \"ctrnote\"",
+				"                          <option value=\"demoadmin\">",
+				"                            \"demoadmin\"",
+				"                          <option value=\"democustomer\">",
+				"                            \"democustomer\"",
+				"                          <option value=\"demoreseller\">",
+				"                            \"demoreseller\"",
+				"                          <option value=\"demouser\">",
+				"                            \"demouser\"",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-chevron-down\">",
+				"                      <span class=\"ap-error\" id=\"f-owner-error\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-x-circle\">",
+				"                        \"The selected Assigned User is invalid.\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-name\">",
+				"                      <span>",
+				"                        \"Assigned Domain\"",
+				"                    <input aria-describedby=\"f-name-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" name=\"name\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-name-hint\">",
+				"                      \"(Optional)\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-nat\">",
+				"                      <span>",
+				"                        \"NAT IP Association\"",
+				"                    <input aria-describedby=\"f-nat-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-nat\" name=\"nat\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-nat-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "long",
+			"request": "POST /server/ips",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/create",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 0e53954e684da97b}",
+				""
+			]
+		},
+		{
+			"step": "long: the page after",
+			"request": "GET /server/ips/create",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 6d95aab67dde9778}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 3fbcb5b3a06afb8f}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            <div class=\"ap-page-head\">",
+				"              <div class=\"ap-page-head-text\">",
+				"                <h1>",
+				"                  \"Add IP Address\"",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips\" class=\"ap-form\" data-focus-first=\"\" method=\"post\" x-data=\"{ shared: false }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-ip\">",
+				"                      <span>",
+				"                        \"IP Address\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-ip-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-ip\" name=\"ip\" required=\"\" type=\"text\" value=\"1111111111111111111111111111111111111111111111\">",
+				"                    <span class=\"ap-error\" id=\"f-ip-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The IP Address field must not be greater than 45 characters.\"",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-netmask\">",
+				"                      <span>",
+				"                        \"Netmask\"",
+				"                        <span aria-hidden=\"true\" class=\"ap-required\">",
+				"                          \"*\"",
+				"                    <input aria-describedby=\"f-netmask-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-netmask\" name=\"netmask\" placeholder=\"255.255.255.0\" required=\"\" type=\"text\" value=\"1111111111111111111111111111111111111111111111\">",
+				"                    <span class=\"ap-error\" id=\"f-netmask-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The Netmask field must not be greater than 45 characters.\"",
+				"                  {part b49a4f6fcdd5b743}",
+				"                  <div class=\"ap-field ap-field-check\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                  {part c6781e59f47cca36}",
+				"                  <div class=\"ap-field is-invalid\">",
+				"                    <label class=\"ap-label\" for=\"f-name\">",
+				"                      <span>",
+				"                        \"Assigned Domain\"",
+				"                    <input aria-describedby=\"f-name-hint f-name-error\" aria-invalid=\"true\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" name=\"name\" type=\"text\" value=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\">",
+				"                    <span class=\"ap-hint\" id=\"f-name-hint\">",
+				"                      \"(Optional)\"",
+				"                    <span class=\"ap-error\" id=\"f-name-error\">",
+				"                      <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                        <use href=\"#i-x-circle\">",
+				"                      \"The name field must not be greater than 255 characters.\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-nat\">",
+				"                      <span>",
+				"                        \"NAT IP Association\"",
+				"                    <input aria-describedby=\"f-nat-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-nat\" name=\"nat\" type=\"text\">",
+				"                    <span class=\"ap-hint\" id=\"f-nat-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "nothing changed",
+			"request": "POST /server/ips/{server ip}/edit",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/{server ip}/edit",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part b3566c0abd699015}",
+				""
+			]
+		},
+		{
+			"step": "nothing changed: the page after",
+			"request": "GET /server/ips/{server ip}/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 11016df2f84c7ebc}",
+				""
+			]
+		},
+		{
+			"step": "malformed",
+			"request": "POST /server/ips/{server ip}/edit",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/{server ip}/edit",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part b3566c0abd699015}",
+				""
+			]
+		},
+		{
+			"step": "malformed: the page after",
+			"request": "GET /server/ips/{server ip}/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b9730801b6d4f275}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 88253b1bcf69ac76}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 2089613d1bc93299}",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips/{server ip}/edit\" class=\"ap-form\" method=\"post\" x-data=\"{ shared: true }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-netmask-view\">",
+				"                      <span>",
+				"                        \"Netmask\"",
+				"                    <input class=\"ap-input ap-input-mono\" disabled=\"disabled\" id=\"f-netmask-view\" name=\"netmask_view\" type=\"text\" value=\"255.255.240.0\">",
+				"                  <div class=\"ap-field ap-field-check\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input checked=\"\" id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                  <div x-show=\"! shared\">",
+				"                    <div class=\"ap-field is-invalid\">",
+				"                      <label class=\"ap-label\" for=\"f-owner\">",
+				"                        <span>",
+				"                          \"Assigned User\"",
+				"                      <div class=\"ap-select-wrap\">",
+				"                        <select aria-describedby=\"f-owner-error\" aria-invalid=\"true\" class=\"ap-select\" id=\"f-owner\" name=\"owner\">",
+				"                          <option selected=\"\" value=\"nosuchuser\">",
+				"                            \"nosuchuser\"",
+				"                          <option value=\"arcadmin\">",
+				"                            \"arcadmin\"",
+				"                          <option value=\"ctr2fa\">",
+				"                            \"ctr2fa\"",
+				"                          <option value=\"ctrnote\">",
+				"                            \"ctrnote\"",
+				"                          <option value=\"demoadmin\">",
+				"                            \"demoadmin\"",
+				"                          <option value=\"democustomer\">",
+				"                            \"democustomer\"",
+				"                          <option value=\"demoreseller\">",
+				"                            \"demoreseller\"",
+				"                          <option value=\"demouser\">",
+				"                            \"demouser\"",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-chevron-down\">",
+				"                      <span class=\"ap-error\" id=\"f-owner-error\">",
+				"                        <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                          <use href=\"#i-x-circle\">",
+				"                        \"The selected owner is invalid.\"",
+				"                  {part 0136e9d3926af153}",
+				"                  {part c8393f5f4a8e9f83}",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a name",
+			"request": "POST /server/ips/{server ip}/edit",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/{server ip}/edit",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part b3566c0abd699015}",
+				""
+			]
+		},
+		{
+			"step": "a name: the page after",
+			"request": "GET /server/ips/{server ip}/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part b9730801b6d4f275}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part badd123733c8d089}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          {part 88253b1bcf69ac76}",
+				"          <main class=\"ap-content\" id=\"main\" tabindex=\"-1\">",
+				"            {part 2089613d1bc93299}",
+				"            <section aria-labelledby=\"card-{id-1}\" class=\"ap-card\">",
+				"              <div class=\"ap-card-head\">",
+				"                <div class=\"ap-card-title\">",
+				"                  <svg aria-hidden=\"true\" class=\"ic\">",
+				"                    <use href=\"#i-hash\">",
+				"                  <h2 id=\"card-{id-1}\">",
+				"                    \"IP Address\"",
+				"              <form action=\"{origin}/server/ips/{server ip}/edit\" class=\"ap-form\" method=\"post\" x-data=\"{ shared: true }\">",
+				"                <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"                <fieldset class=\"ap-fieldset-plain\">",
+				"                  <legend class=\"sr-only\">",
+				"                    \"IP Address\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-netmask-view\">",
+				"                      <span>",
+				"                        \"Netmask\"",
+				"                    <input class=\"ap-input ap-input-mono\" disabled=\"disabled\" id=\"f-netmask-view\" name=\"netmask_view\" type=\"text\" value=\"255.255.240.0\">",
+				"                  <div class=\"ap-field ap-field-check\">",
+				"                    <label class=\"ap-check\" for=\"f-shared\">",
+				"                      <input checked=\"\" id=\"f-shared\" name=\"shared\" type=\"checkbox\" value=\"1\" x-model=\"shared\">",
+				"                      <span>",
+				"                        \"Shared\"",
+				"                  {part 76331e3481b77f61}",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-name\">",
+				"                      <span>",
+				"                        \"Assigned Domain\"",
+				"                    <input aria-describedby=\"f-name-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-name\" name=\"name\" type=\"text\" value=\"ip.contract.test\">",
+				"                    <span class=\"ap-hint\" id=\"f-name-hint\">",
+				"                      \"(Optional)\"",
+				"                  <div class=\"ap-field\">",
+				"                    <label class=\"ap-label\" for=\"f-nat\">",
+				"                      <span>",
+				"                        \"NAT IP Association\"",
+				"                    <input aria-describedby=\"f-nat-hint\" autocomplete=\"off\" class=\"ap-input ap-input-mono\" id=\"f-nat\" name=\"nat\" type=\"text\" value=\"{public ip}\">",
+				"                    <span class=\"ap-hint\" id=\"f-nat-hint\">",
+				"                      \"(Optional)\"",
+				"                <div class=\"ap-form-actions\">",
+				"                  <button class=\"ap-btn ap-btn-primary\" type=\"submit\">",
+				"                    <svg aria-hidden=\"true\" class=\"ic\">",
+				"                      <use href=\"#i-check\">",
+				"                    \"Save\"",
+				"                  <a class=\"ap-btn ap-btn-ghost\" href=\"{origin}/server/ips\">",
+				"                    \"Cancel\"",
+				"      {part 6ca9b8c217f241d0}",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "back",
+			"request": "POST /server/ips/{server ip}/edit",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips/{server ip}/edit",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part b3566c0abd699015}",
+				""
+			]
+		},
+		{
+			"step": "back: the page after",
+			"request": "GET /server/ips/{server ip}/edit",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 11016df2f84c7ebc}",
+				""
+			]
+		},
+		{
+			"step": "refresh",
+			"request": "POST /server/ips/refresh",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/server/ips",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 834b8d930178841d}",
+				""
+			]
+		},
+		{
+			"step": "refresh: the page after",
+			"request": "GET /server/ips",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part c5cc4789d2effc0a}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      {part 2c9ae60566799296}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"        <div class=\"ap-toast is-ok\" role=\"status\" x-data=\"apToast({ sticky: false })\">",
+				"          <svg aria-hidden=\"true\" class=\"ic\">",
+				"            <use href=\"#i-check-circle\">",
+				"          <div class=\"ap-toast-body\">",
+				"            <b>",
+				"              \"IP addresses have been refreshed.\"",
+				"          <button aria-label=\"Dismiss\" class=\"ap-toast-close\" type=\"button\" x-cloak=\"\" x-on:click=\"dismiss()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"              <use href=\"#i-x\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		}
+	]
+}

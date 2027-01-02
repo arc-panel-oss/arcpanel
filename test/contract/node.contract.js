@@ -4,14 +4,13 @@
 // token (419), another tenant (404), a package without Node.js and a suspended owner (403), and
 // validation errors. The owner is `ctrnote` (setup-accounts.sh) on the package developer; the
 // runtime and its packages come from nodejs.org and npm.
-// Follows: web-app/app/Http/Controllers/Node/{NodeController,NodeAppController,NodeAppPageController}.php
 import { execFileSync } from 'node:child_process';
 import { after, before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { Browser, cli, removeJobs, suiteName, volatileKeys } from './lib/client.js';
+import { Browser, cli, keptUsers, removeJobs, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['time'], volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 const DOMAIN = 'ctr-node.invalid';

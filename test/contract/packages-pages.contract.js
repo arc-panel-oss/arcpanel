@@ -2,7 +2,6 @@
 // deletion with every group of the form, refused forms, and the limits of a reseller. Packages are
 // made under names that start with `ctrk`, one name per test: both apps keep the list of users
 // for a minute.
-// Follows: web-app/app/Http/Controllers/Packages/PackageController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

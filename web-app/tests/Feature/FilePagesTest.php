@@ -89,7 +89,7 @@ it('answers 404 when the file manager is off', function () {
 
 it('lists every string the island uses', function () {
     $missing = [];
-    foreach (glob(resource_path('js/islands/file-manager/*.{vue,js}'), GLOB_BRACE) ?: [] as $file) {
+    foreach (glob(base_path('../panel/resources/js/islands/file-manager/*.{vue,js}'), GLOB_BRACE) ?: [] as $file) {
         preg_match_all("/\\bt\\(\\s*'((?:[^'\\\\]|\\\\.)+)'/", (string) file_get_contents($file), $matches);
         foreach ($matches[1] as $key) {
             $key = str_replace("\\'", "'", $key);

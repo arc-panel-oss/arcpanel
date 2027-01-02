@@ -1,6 +1,5 @@
 // Sudo mode (E50 S4, T20): the password form for each role, a wrong and a right password, the
 // login limits, and a guest. A wrong password counts as a failed login of the account.
-// Follows: web-app/app/Http/Controllers/Auth/SudoController.php, app/Auth/SudoMode.php
 import { test } from 'node:test';
 
 import { Browser, password, suiteName } from './lib/client.js';

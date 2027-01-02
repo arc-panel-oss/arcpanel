@@ -3,12 +3,11 @@
 // address rewrites the domains of every account, so it is left to the integration tests. Adding
 // and removing an address change the network of the server, so only their refusals are compared
 // (spec §6.4).
-// Follows: web-app/app/Http/Controllers/Ips/IpController.php
 import { test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server'] });
 
 const PAGE = '/server/ips';
 // The refresh at the end sets the counters of the addresses again: both runs start behind one.

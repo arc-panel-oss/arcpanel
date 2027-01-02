@@ -32,7 +32,6 @@ composer.phar
 # PHPMailer, 2FA and the API (lib/composer.json)
 lib/vendor/
 # Quick install
-lib/quickinstall/vendor/
 .phpunit.result.cache
 
 # Node
@@ -50,6 +49,14 @@ Thumbs.db
 # Local Claude Code files
 .claude/settings.local.json
 .claude/*.lock
+
+# Built by build.js, and the translations built with the package
+/panel/public/build/
+/panel/lang/
+
+# The checkout and binaries of arcpanel-rust in CI (E49 P3)
+/rust-src/
+/rust-bin/
 
 # Playwright output (test/e2e)
 /test-results/

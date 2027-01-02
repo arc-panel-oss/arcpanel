@@ -3,6 +3,9 @@
 // origin, CSRF tokens, request ids and the values each test lists as volatile. JSON and plain
 // text are compared byte for byte, HTML as a normalized DOM (E50 spec D13).
 //
+// With CONTRACT_RECORDED, the folder of the recordings, one run (CONTRACT_REPLAY, its folder in
+// CONTRACT_OUT) is compared with the recorded answers of the last PHP panel (E55 spec §8).
+//
 // Usage: CONTRACT_OUT=<folder> node --test test/contract/compare.js
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -11,8 +14,18 @@ import { test } from 'node:test';
 
 import { csrfToken } from './lib/csrf.js';
 import { normalize } from './lib/dom.js';
+import {
+	moments,
+	placeholders,
+	readRecording,
+	runValues,
+	serverValues,
+	shapeOf,
+	writtenValues,
+} from './lib/recording.js';
 
 const OUT = process.env.CONTRACT_OUT;
+const RECORDED = process.env.CONTRACT_RECORDED;
 
 /** Headers compared by value. */
 const COMPARED = new Set([
@@ -178,7 +191,113 @@ function load(app) {
 	return suites;
 }
 
-if (OUT) {
+/**
+ * What is compared of one exchange: `prepare` with the HTML as its normalized DOM and, for an
+ * answer marked `shape`, the keys and types of its JSON. `steady` writes the values of the run in
+ * a recording as placeholders.
+ */
+export function answer(file, record, steady = (text) => text) {
+	const { status, headers, cookies, type, body } = prepare(file, record);
+	let compared = type === 'html' ? normalize(body) : body;
+	if (record.shape && type === 'json') {
+		compared = shapeOf(body);
+	}
+	return {
+		status,
+		headers: Object.fromEntries(Object.entries(headers).map(([n, v]) => [n, steady(v)])),
+		cookies: cookies.map(steady),
+		once: record.once ?? [],
+		type,
+		...(record.shape && { shape: true }),
+		body: steady(compared),
+	};
+}
+
+/** An archive holds times, random salts and compressed files: its recording names the entries. */
+function recordable(record) {
+	return record.entries
+		? { ...record, body: `${record.entries.join('\n')}\n`, volatile: [] }
+		: record;
+}
+
+/**
+ * The recording of one suite: the answers of `file`, where they come from, and the kinds of values
+ * that the suite says to differ between servers and moments.
+ * @param {object} file
+ * @param {Array} values of `runValues`
+ * @param {object} source
+ * @param {object} [run] `server` of `serverValues` and `written` of `writtenValues`
+ */
+export function recording(file, values, source, run = {}) {
+	const moment = moments({ differs: [], since: file.seeded ?? 0, ...file.moments, ...run });
+	const { differs = [] } = file.moments ?? {};
+	return {
+		source,
+		differs,
+		answers: file.records.map((record) => {
+			const steady = (text) => moment(placeholders(text, values), record.at ?? 0);
+			return {
+				step: steady(record.step),
+				request: `${record.request.method} ${steady(record.request.path)}`,
+				...answer(file, recordable(record), steady),
+			};
+		}),
+	};
+}
+
+function assertSame(got, want) {
+	assert.equal(got.status, want.status, 'status');
+	assert.deepEqual(got.headers, want.headers, 'headers');
+	assert.deepEqual(got.cookies, want.cookies, 'Set-Cookie');
+	assert.equal(onceRule(got, want), '', 'values shown once');
+	assert.equal(got.type, want.type, 'kind of body');
+	assert.equal(got.body, want.body, want.type === 'html' ? 'normalized DOM' : 'body');
+}
+
+/**
+ * Compares the answers `got` of the run `file` of a suite with `answers`: those of the PHP run, or
+ * a recording.
+ * @param {object} t the test of the suite
+ * @param {object} file
+ * @param {object[]} got each with its `step`
+ * @param {object[]} answers
+ */
+async function compareSuite(t, file, got, answers) {
+	assert.deepEqual(
+		got.map((a) => a.step),
+		answers.map((a) => a.step),
+		'both runs made the same exchanges',
+	);
+	for (const [index, want] of answers.entries()) {
+		await t.test(want.step, () => {
+			assert.equal(sessionCookieRule(file.records[index], file.app), '', 'the Rust session cookie');
+			assertSame(got[index], want);
+		});
+	}
+}
+
+if (OUT && RECORDED) {
+	// Replay: one run against the recorded answers of the last PHP panel.
+	const values = runValues(process.env.CONTRACT_LOGINS, process.env.CONTRACT_RUN);
+	const runs = load(process.env.CONTRACT_REPLAY);
+	test('the run recorded something', () => assert.ok(runs.size > 0, `no records in ${OUT}`));
+	for (const [suite, file] of runs) {
+		test(suite, async (t) => {
+			const path = join(RECORDED, `${suite}.json`);
+			assert.ok(existsSync(path), `no recording of ${suite}: run.sh --record ${suite}`);
+			const written = writtenValues(join(import.meta.dirname, `${suite}.contract.js`));
+			const got = recording(
+				file,
+				values,
+				{},
+				{ server: serverValues(process.env.CONTRACT_LOGINS), written },
+			);
+			const want = readRecording(RECORDED, suite);
+			assert.deepEqual(got.differs, want.differs, 'the suite names the same kinds of values');
+			await compareSuite(t, file, got.answers, want.answers);
+		});
+	}
+} else if (OUT) {
 	const php = load('php');
 	const rust = load('rust');
 	test('both runs recorded the same suites', () => {
@@ -191,29 +310,10 @@ if (OUT) {
 			continue;
 		}
 		test(suite, async (t) => {
-			assert.deepEqual(
-				rustFile.records.map((r) => r.step),
-				phpFile.records.map((r) => r.step),
-				'both runs made the same exchanges',
+			const [want, got] = [phpFile, rustFile].map((file) =>
+				file.records.map((record) => ({ step: record.step, ...answer(file, record) })),
 			);
-			for (const [index, phpRecord] of phpFile.records.entries()) {
-				const rustRecord = rustFile.records[index];
-				await t.test(phpRecord.step, () => {
-					const want = prepare(phpFile, phpRecord);
-					const got = prepare(rustFile, rustRecord);
-					assert.equal(got.status, want.status, 'status');
-					assert.deepEqual(got.headers, want.headers, 'headers');
-					assert.deepEqual(got.cookies, want.cookies, 'Set-Cookie');
-					assert.equal(sessionCookieRule(rustRecord, rustFile.app), '', 'the Rust session cookie');
-					assert.equal(onceRule(rustRecord, phpRecord), '', 'values shown once');
-					assert.equal(got.type, want.type, 'kind of body');
-					if (want.type === 'html') {
-						assert.equal(normalize(got.body), normalize(want.body), 'normalized DOM');
-					} else {
-						assert.equal(got.body, want.body, 'body');
-					}
-				});
-			}
+			await compareSuite(t, rustFile, got, want);
 		});
 	}
 }

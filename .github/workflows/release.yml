@@ -83,6 +83,8 @@ jobs:
     name: Build
     needs: check-version
     uses: ./.github/workflows/build-debs.yml
+    secrets:
+      RUST_DEPLOY_KEY: ${{ secrets.RUST_DEPLOY_KEY }}
     with:
       matrix: ${{ needs.check-version.outputs.matrix }}
       channel: ${{ needs.check-version.outputs.channel }}

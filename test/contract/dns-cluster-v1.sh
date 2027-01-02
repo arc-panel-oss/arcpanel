@@ -1,11 +1,11 @@
 #!/bin/bash
 # Exercise the real DNS cluster sender and listener on one disposable Linux panel.
-# Run as root after setup-listener.sh. RUST_PORT defaults to 8093.
+# Run as root on the server of dev-sync.sh. RUST_PORT defaults to 8083, the panel port.
 set -euo pipefail
 
 panel=/usr/local/arcpanel
 export PATH="$panel/bin:$PATH"
-port="${RUST_PORT:-8093}"
+port="${RUST_PORT:-8083}"
 user=ctrv1dns
 zone=ctrv1dns.example.invalid
 address=192.0.2.38

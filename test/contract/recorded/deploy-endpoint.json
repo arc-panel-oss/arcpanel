@@ -1,0 +1,1229 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"id"
+	],
+	"answers": [
+		{
+			"step": "ping",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "29"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "another event",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "28"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"event\"}"
+		},
+		{
+			"step": "another branch",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "27"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"branch\"}"
+		},
+		{
+			"step": "a tag",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "26"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"branch\"}"
+		},
+		{
+			"step": "a deleted branch",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "25"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"event\"}"
+		},
+		{
+			"step": "no JSON",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "24"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"branch\"}"
+		},
+		{
+			"step": "a list",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "23"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"branch\"}"
+		},
+		{
+			"step": "no ref",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "22"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"branch\"}"
+		},
+		{
+			"step": "a wrong signature",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "21"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "a signature without its prefix",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "20"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "an empty signature",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "19"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "no headers",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "18"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "a push",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "17"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\"}"
+		},
+		{
+			"step": "a push as a form",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "16"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\"}"
+		},
+		{
+			"step": "GitLab: another branch",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "29"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"branch\"}"
+		},
+		{
+			"step": "GitLab: a tag",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "28"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"event\"}"
+		},
+		{
+			"step": "GitLab: a wrong token",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "27"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "GitLab: a push",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "26"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\"}"
+		},
+		{
+			"step": "Gitea: another branch",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "25"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"skipped\":\"branch\"}"
+		},
+		{
+			"step": "Gitea: only the signature of GitHub",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "24"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "Gitea: a push",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "23"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\"}"
+		},
+		{
+			"step": "another issuer",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "29"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"issuer\"}"
+		},
+		{
+			"step": "no issuer",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "28"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"issuer\"}"
+		},
+		{
+			"step": "an unknown key",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "27"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "a forged key",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "26"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "the kid of another key",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "25"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "no algorithm",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "24"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "a shared secret",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "23"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "a critical header",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "22"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "a cut signature",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "21"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "two parts",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "20"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "padding",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "19"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "another audience",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "18"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"audience\"}"
+		},
+		{
+			"step": "no audience",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "17"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"audience\"}"
+		},
+		{
+			"step": "expired",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "16"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"expired\"}"
+		},
+		{
+			"step": "exp as text",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "15"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"expired\"}"
+		},
+		{
+			"step": "not yet valid",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "14"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"expired\"}"
+		},
+		{
+			"step": "issued later",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "13"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"expired\"}"
+		},
+		{
+			"step": "another repository",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "12"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"publisher\"}"
+		},
+		{
+			"step": "another ref",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "11"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"publisher\"}"
+		},
+		{
+			"step": "a project path",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "10"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"publisher\"}"
+		},
+		{
+			"step": "no jti",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "9"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"replay\"}"
+		},
+		{
+			"step": "an empty jti",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"replay\"}"
+		},
+		{
+			"step": "without a token",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "7"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "basic",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "6"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "an empty archive",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 400,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "29"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"upload\"}"
+		},
+		{
+			"step": "an archive",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{present}",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "28"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\",\"status_url\":\"https:\\/\\/arcpanel-test:8088\\/status\\/{deploy}\\/{task}\"}"
+		},
+		{
+			"step": "the same token",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "27"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"replay\"}"
+		},
+		{
+			"step": "status",
+			"request": "GET /_deploy/status/dz2d7x3fcwe8/{id 1}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "26"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\",\"status\":\"succeeded\",\"error\":null,\"started_at\":\"{time}\",\"finished_at\":\"{time}\"}"
+		},
+		{
+			"step": "status: another token of the workflow",
+			"request": "GET /_deploy/status/dz2d7x3fcwe8/{id 1}",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "25"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\",\"status\":\"succeeded\",\"error\":null,\"started_at\":\"{time}\",\"finished_at\":\"{time}\"}"
+		},
+		{
+			"step": "status: another subject",
+			"request": "GET /_deploy/status/dz2d7x3fcwe8/{id 1}",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "24"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "status: another task",
+			"request": "GET /_deploy/status/dz2d7x3fcwe8/20200101000000",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "23"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "status: a refused token",
+			"request": "GET /_deploy/status/dz2d7x3fcwe8/{id 1}",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "22"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "status: without a token",
+			"request": "GET /_deploy/status/dz2d7x3fcwe8/{id 1}",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "21"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"signature\"}"
+		},
+		{
+			"step": "ES256, no archive",
+			"request": "POST /_deploy/upload/dz2d7x3fcwe8",
+			"status": 202,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{present}",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "20"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":\"{task}\",\"status_url\":\"https:\\/\\/arcpanel-test:8088\\/status\\/{deploy}\\/{task}\"}"
+		},
+		{
+			"step": "hook: unknown",
+			"request": "POST /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "29"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "hook: a push id",
+			"request": "POST /_deploy/hooks/dz2d7x3fcwe8",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "28"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "upload: unknown",
+			"request": "POST /_deploy/upload/zzzzzzzzzzzz",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "27"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "upload: a pull id",
+			"request": "POST /_deploy/upload/x7qxaosi9laf",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "26"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "status: unknown",
+			"request": "GET /_deploy/status/zzzzzzzzzzzz/20200101000000",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "25"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "hook with GET",
+			"request": "GET /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 405,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "hook with GET as JSON",
+			"request": "GET /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 405,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The GET method is not supported for route _deploy/hooks/{deploy}. Supported methods: POST.\"\n}"
+		},
+		{
+			"step": "upload with PUT",
+			"request": "PUT /_deploy/upload/zzzzzzzzzzzz",
+			"status": 405,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "upload with PUT as JSON",
+			"request": "PUT /_deploy/upload/zzzzzzzzzzzz",
+			"status": 405,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The PUT method is not supported for route _deploy/upload/{deploy}. Supported methods: POST.\"\n}"
+		},
+		{
+			"step": "status with POST",
+			"request": "POST /_deploy/status/zzzzzzzzzzzz/20200101000000",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "status with POST as JSON",
+			"request": "POST /_deploy/status/zzzzzzzzzzzz/20200101000000",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The POST method is not supported for route _deploy/status/{deploy}/{task}. Supported methods: GET, HEAD.\"\n}"
+		},
+		{
+			"step": "options",
+			"request": "OPTIONS /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 200,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "options as JSON",
+			"request": "OPTIONS /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 200,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				""
+			]
+		},
+		{
+			"step": "an id in capitals",
+			"request": "POST /_deploy/hooks/ZZZZZZZZZZZZ",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "an id in capitals as JSON",
+			"request": "POST /_deploy/hooks/ZZZZZZZZZZZZ",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The route _deploy/hooks/ZZZZZZZZZZZZ could not be found.\"\n}"
+		},
+		{
+			"step": "a short id",
+			"request": "POST /_deploy/upload/zzz",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a short id as JSON",
+			"request": "POST /_deploy/upload/zzz",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The route _deploy/upload/zzz could not be found.\"\n}"
+		},
+		{
+			"step": "a short task",
+			"request": "GET /_deploy/status/zzzzzzzzzzzz/1",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a short task as JSON",
+			"request": "GET /_deploy/status/zzzzzzzzzzzz/1",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The route _deploy/status/{deploy}/1 could not be found.\"\n}"
+		},
+		{
+			"step": "the folder",
+			"request": "GET /_deploy",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "the folder as JSON",
+			"request": "GET /_deploy",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"The route _deploy could not be found.\"\n}"
+		},
+		{
+			"step": "hook: a suspended domain",
+			"request": "POST /_deploy/hooks/x7qxaosi9laf",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "24"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		},
+		{
+			"step": "limited",
+			"request": "POST /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 429,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"retry-after": "{present}",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "0",
+				"x-ratelimit-reset": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 6480460f8c4df6df}",
+				""
+			]
+		},
+		{
+			"step": "limited as JSON",
+			"request": "POST /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 429,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"retry-after": "{present}",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "0",
+				"x-ratelimit-reset": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"Too Many Attempts.\"\n}"
+		},
+		{
+			"step": "another address",
+			"request": "POST /_deploy/hooks/zzzzzzzzzzzz",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "30",
+				"x-ratelimit-remaining": "29"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"not found\"}"
+		}
+	]
+}

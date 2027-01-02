@@ -1,7 +1,7 @@
 Source: arcpanel-nginx
 Package: arcpanel-nginx
 Priority: optional
-Version: 1.30.5-4
+Version: 1.30.5-5
 Section: admin
 Maintainer: ArcPanel <support@arcpanel.org>
 Homepage: https://arcpanel.org

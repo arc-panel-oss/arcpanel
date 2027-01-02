@@ -1,11 +1,9 @@
-// Follows: web-app/app/Http/Controllers/SearchController.php,
-// web-app/app/Http/Controllers/Stats/StatsController.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['month'] });
 
 const get = async (browser, name, path, status = 200) => {
 	const page = await browser.send(name, 'GET', path);

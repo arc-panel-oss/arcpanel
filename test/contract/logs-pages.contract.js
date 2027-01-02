@@ -2,7 +2,6 @@
 // refusals, and the deletion of both. The logs of the accounts grow with every run, so the pages
 // of a full log are compared without their rows; the rows are compared on the short logs after a
 // deletion.
-// Follows: web-app/app/Http/Controllers/Logs/LogController.php
 import { test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';

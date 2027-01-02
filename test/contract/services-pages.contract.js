@@ -2,14 +2,13 @@
 // reports for each role, the refusals, the actions on `cron`, and one file saved with and without
 // an error. The restart of the server, a stop, and the panel's own service are compared on their
 // refusals only (spec §6.4).
-// Follows: web-app/app/Http/Controllers/Server/{ServiceController,ServiceConfigController}.php
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { after, test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server', 'time'] });
 
 const PAGE = '/server/services';
 const VSFTPD = `${PAGE}/vsftpd/config`;

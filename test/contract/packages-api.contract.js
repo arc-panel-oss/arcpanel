@@ -1,7 +1,6 @@
 // The Packages group of REST API v2 (E51 T13): the lists, a package from creation to deletion,
 // every field with its refusals, and the limits of a reseller. Packages are made under names that
 // start with `ctrp`, one name per test: both apps keep the list of users for a minute.
-// Follows: web-app/app/Http/Controllers/Api/V2/PackageController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 

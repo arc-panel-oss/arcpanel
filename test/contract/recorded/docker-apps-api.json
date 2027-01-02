@@ -1,0 +1,364 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "demoadmin: Docker apps",
+			"request": "GET /api/v2/users/demouser/docker-apps",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"engine\":true,\"totals\":{\"running\":0,\"stopped\":0,\"failed\":0,\"busy\":0,\"suspended\":0},\"limit\":\"0\",\"room\":false}}"
+		},
+		{
+			"step": "demoadmin: catalog",
+			"request": "GET /api/v2/docker-catalog",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"slug\":\"gitea\",\"name\":\"Gitea\",\"summary\":\"Lightweight Git hosting with issues, pull requests, packages and CI.\",\"category\":\"dev\",\"version\":\"1.27.3\",\"versions\":[\"1.27.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/about.gitea.com\",\"license\":\"MIT\",\"requirements\":{\"memory\":\"256M\",\"disk\":\"2G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzYwOTkyNiIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5HdDwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"miniflux\",\"name\":\"Miniflux\",\"summary\":\"Minimalist feed reader for RSS and Atom, with a PostgreSQL database.\",\"category\":\"other\",\"version\":\"2.3.3\",\"versions\":[\"2.3.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/miniflux.app\",\"license\":\"Apache-2.0\",\"requirements\":{\"memory\":\"128M\",\"disk\":\"1G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzMzYTFjOSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5NZjwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"n8n\",\"name\":\"n8n\",\"summary\":\"Workflow automation that connects your apps and APIs, with a visual editor.\",\"category\":\"automation\",\"version\":\"2.41.7\",\"versions\":[\"2.41.7\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/n8n.io\",\"license\":\"Sustainable Use License\",\"requirements\":{\"memory\":\"512M\",\"disk\":\"2G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI2VhNGI3MSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5uOG48L3RleHQ+Cjwvc3ZnPgo=\"},{\"slug\":\"redis\",\"name\":\"Redis\",\"summary\":\"In-memory data store for caches, queues and sessions of your apps.\",\"category\":\"database\",\"version\":\"8.8.3\",\"versions\":[\"8.8.3\"],\"admin_only\":false,\"web\":false,\"homepage\":\"https:\\/\\/redis.io\",\"license\":\"AGPL-3.0\",\"requirements\":{\"memory\":\"64M\",\"disk\":\"256M\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI2RjMjYyNiIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5SZDwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"uptime-kuma\",\"name\":\"Uptime Kuma\",\"summary\":\"Self-hosted monitoring of websites and services, with status pages and notifications.\",\"category\":\"monitoring\",\"version\":\"2.5.5\",\"versions\":[\"2.5.5\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/github.com\\/louislam\\/uptime-kuma\",\"license\":\"MIT\",\"requirements\":{\"memory\":\"256M\",\"disk\":\"1G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE2YTM0YSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5VSzwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"vaultwarden\",\"name\":\"Vaultwarden\",\"summary\":\"Password manager server compatible with the Bitwarden apps.\",\"category\":\"security\",\"version\":\"1.37.3\",\"versions\":[\"1.37.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/github.com\\/dani-garcia\\/vaultwarden\",\"license\":\"AGPL-3.0\",\"requirements\":{\"memory\":\"64M\",\"disk\":\"512M\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE3NWRkYyIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5WVzwvdGV4dD4KPC9zdmc+Cg==\"}]}"
+		},
+		{
+			"step": "demoreseller: Docker apps",
+			"request": "GET /api/v2/users/demouser/docker-apps",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "demoreseller: catalog",
+			"request": "GET /api/v2/docker-catalog",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"slug\":\"gitea\",\"name\":\"Gitea\",\"summary\":\"Lightweight Git hosting with issues, pull requests, packages and CI.\",\"category\":\"dev\",\"version\":\"1.27.3\",\"versions\":[\"1.27.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/about.gitea.com\",\"license\":\"MIT\",\"requirements\":{\"memory\":\"256M\",\"disk\":\"2G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzYwOTkyNiIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5HdDwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"miniflux\",\"name\":\"Miniflux\",\"summary\":\"Minimalist feed reader for RSS and Atom, with a PostgreSQL database.\",\"category\":\"other\",\"version\":\"2.3.3\",\"versions\":[\"2.3.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/miniflux.app\",\"license\":\"Apache-2.0\",\"requirements\":{\"memory\":\"128M\",\"disk\":\"1G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzMzYTFjOSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5NZjwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"n8n\",\"name\":\"n8n\",\"summary\":\"Workflow automation that connects your apps and APIs, with a visual editor.\",\"category\":\"automation\",\"version\":\"2.41.7\",\"versions\":[\"2.41.7\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/n8n.io\",\"license\":\"Sustainable Use License\",\"requirements\":{\"memory\":\"512M\",\"disk\":\"2G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI2VhNGI3MSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5uOG48L3RleHQ+Cjwvc3ZnPgo=\"},{\"slug\":\"redis\",\"name\":\"Redis\",\"summary\":\"In-memory data store for caches, queues and sessions of your apps.\",\"category\":\"database\",\"version\":\"8.8.3\",\"versions\":[\"8.8.3\"],\"admin_only\":false,\"web\":false,\"homepage\":\"https:\\/\\/redis.io\",\"license\":\"AGPL-3.0\",\"requirements\":{\"memory\":\"64M\",\"disk\":\"256M\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI2RjMjYyNiIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5SZDwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"uptime-kuma\",\"name\":\"Uptime Kuma\",\"summary\":\"Self-hosted monitoring of websites and services, with status pages and notifications.\",\"category\":\"monitoring\",\"version\":\"2.5.5\",\"versions\":[\"2.5.5\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/github.com\\/louislam\\/uptime-kuma\",\"license\":\"MIT\",\"requirements\":{\"memory\":\"256M\",\"disk\":\"1G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE2YTM0YSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5VSzwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"vaultwarden\",\"name\":\"Vaultwarden\",\"summary\":\"Password manager server compatible with the Bitwarden apps.\",\"category\":\"security\",\"version\":\"1.37.3\",\"versions\":[\"1.37.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/github.com\\/dani-garcia\\/vaultwarden\",\"license\":\"AGPL-3.0\",\"requirements\":{\"memory\":\"64M\",\"disk\":\"512M\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE3NWRkYyIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5WVzwvdGV4dD4KPC9zdmc+Cg==\"}]}"
+		},
+		{
+			"step": "demouser: Docker apps",
+			"request": "GET /api/v2/users/demouser/docker-apps",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"engine\":true,\"totals\":{\"running\":0,\"stopped\":0,\"failed\":0,\"busy\":0,\"suspended\":0},\"limit\":\"0\",\"room\":false}}"
+		},
+		{
+			"step": "demouser: catalog",
+			"request": "GET /api/v2/docker-catalog",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"slug\":\"gitea\",\"name\":\"Gitea\",\"summary\":\"Lightweight Git hosting with issues, pull requests, packages and CI.\",\"category\":\"dev\",\"version\":\"1.27.3\",\"versions\":[\"1.27.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/about.gitea.com\",\"license\":\"MIT\",\"requirements\":{\"memory\":\"256M\",\"disk\":\"2G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzYwOTkyNiIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5HdDwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"miniflux\",\"name\":\"Miniflux\",\"summary\":\"Minimalist feed reader for RSS and Atom, with a PostgreSQL database.\",\"category\":\"other\",\"version\":\"2.3.3\",\"versions\":[\"2.3.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/miniflux.app\",\"license\":\"Apache-2.0\",\"requirements\":{\"memory\":\"128M\",\"disk\":\"1G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzMzYTFjOSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5NZjwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"n8n\",\"name\":\"n8n\",\"summary\":\"Workflow automation that connects your apps and APIs, with a visual editor.\",\"category\":\"automation\",\"version\":\"2.41.7\",\"versions\":[\"2.41.7\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/n8n.io\",\"license\":\"Sustainable Use License\",\"requirements\":{\"memory\":\"512M\",\"disk\":\"2G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI2VhNGI3MSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5uOG48L3RleHQ+Cjwvc3ZnPgo=\"},{\"slug\":\"redis\",\"name\":\"Redis\",\"summary\":\"In-memory data store for caches, queues and sessions of your apps.\",\"category\":\"database\",\"version\":\"8.8.3\",\"versions\":[\"8.8.3\"],\"admin_only\":false,\"web\":false,\"homepage\":\"https:\\/\\/redis.io\",\"license\":\"AGPL-3.0\",\"requirements\":{\"memory\":\"64M\",\"disk\":\"256M\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI2RjMjYyNiIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5SZDwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"uptime-kuma\",\"name\":\"Uptime Kuma\",\"summary\":\"Self-hosted monitoring of websites and services, with status pages and notifications.\",\"category\":\"monitoring\",\"version\":\"2.5.5\",\"versions\":[\"2.5.5\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/github.com\\/louislam\\/uptime-kuma\",\"license\":\"MIT\",\"requirements\":{\"memory\":\"256M\",\"disk\":\"1G\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE2YTM0YSIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5VSzwvdGV4dD4KPC9zdmc+Cg==\"},{\"slug\":\"vaultwarden\",\"name\":\"Vaultwarden\",\"summary\":\"Password manager server compatible with the Bitwarden apps.\",\"category\":\"security\",\"version\":\"1.37.3\",\"versions\":[\"1.37.3\"],\"admin_only\":false,\"web\":true,\"homepage\":\"https:\\/\\/github.com\\/dani-garcia\\/vaultwarden\",\"license\":\"AGPL-3.0\",\"requirements\":{\"memory\":\"64M\",\"disk\":\"512M\"},\"icon\":\"data:image\\/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWhpZGRlbj0idHJ1ZSI+Cgk8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE3NWRkYyIvPgoJPHRleHQgeD0iMzIiIHk9IjQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5WVzwvdGV4dD4KPC9zdmc+Cg==\"}]}"
+		},
+		{
+			"step": "a catalog slug that is not one",
+			"request": "GET /api/v2/docker-catalog/Bad_Slug",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a catalog version that is not one",
+			"request": "GET /api/v2/docker-catalog/uptime-kuma?version=..",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"version\":[\"The version field format is invalid.\"]}}}"
+		},
+		{
+			"step": "app does not exist",
+			"request": "GET /api/v2/users/demouser/docker-apps/ctr-missing",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: demouser has no Docker app ctr-missing\"}}"
+		},
+		{
+			"step": "environment of a missing app",
+			"request": "GET /api/v2/users/demouser/docker-apps/ctr-missing/env",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: demouser has no Docker app ctr-missing\"}}"
+		},
+		{
+			"step": "logs of a missing app",
+			"request": "GET /api/v2/users/demouser/docker-apps/ctr-missing/logs",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: demouser has no Docker app ctr-missing\"}}"
+		},
+		{
+			"step": "stop a missing app",
+			"request": "POST /api/v2/users/demouser/docker-apps/ctr-missing/stop?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: demouser has no Docker app ctr-missing\"}}"
+		},
+		{
+			"step": "delete a missing app",
+			"request": "DELETE /api/v2/users/demouser/docker-apps/ctr-missing?dry_run=1&keep_data=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: demouser has no Docker app ctr-missing\"}}"
+		},
+		{
+			"step": "an install needs a slug and a name",
+			"request": "POST /api/v2/users/demouser/docker-apps?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"slug\":[\"The slug field is required.\"],\"name\":[\"The name field is required.\"]}}}"
+		},
+		{
+			"step": "names and versions are checked",
+			"request": "POST /api/v2/users/demouser/docker-apps?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field format is invalid.\"],\"version\":[\"The version field format is invalid.\"],\"vars\":[\"The vars field must be an array.\"]}}}"
+		},
+		{
+			"step": "limits need both values",
+			"request": "PUT /api/v2/users/demouser/docker-apps/ctr-missing/limits?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"cpus\":[\"The cpus field format is invalid.\"],\"memory_mb\":[\"The memory mb field is required.\"]}}}"
+		},
+		{
+			"step": "a domain is required",
+			"request": "PUT /api/v2/users/demouser/docker-apps/ctr-missing/domain?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field is required.\"]}}}"
+		},
+		{
+			"step": "the environment needs vars",
+			"request": "PUT /api/v2/users/demouser/docker-apps/ctr-missing/env?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"vars\":[\"The vars field must be present.\"]}}}"
+		},
+		{
+			"step": "an unknown task",
+			"request": "POST /api/v2/users/demouser/docker-apps/ctr-missing/tasks?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"action\":[\"The selected action is invalid.\"]}}}"
+		},
+		{
+			"step": "a read key cannot install",
+			"request": "POST /api/v2/users/demouser/docker-apps",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"Docker apps are not included in your package.\"}}"
+		},
+		{
+			"step": "a read key and a missing app",
+			"request": "DELETE /api/v2/users/demouser/docker-apps/ctr-missing",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: demouser has no Docker app ctr-missing\"}}"
+		}
+	]
+}

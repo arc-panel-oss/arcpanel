@@ -1,4 +1,4 @@
-# Ubuntu 24.04: the installer takes arcpanel-php and arcpanel-nginx from the beta APT
+# Ubuntu 24.04: the installer takes packages that were not built locally from the APT
 # repository, and pre-releases publish noble only (.github/workflows/release.yml).
 FROM ubuntu:24.04
 

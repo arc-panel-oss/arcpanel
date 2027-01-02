@@ -2,14 +2,13 @@
 // refusals, the wrong forms, a rule changed and put back, and channels from the first form to
 // their deletion. Webhooks go to a stub on this server and the Telegram bot token is refused by
 // the command, so nothing leaves the server.
-// Follows: web-app/app/Http/Controllers/Alerts/AlertController.php
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { after, before, test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const MISSING = '17900000000999';
 const volatile = [

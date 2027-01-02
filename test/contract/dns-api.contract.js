@@ -1,10 +1,9 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/DnsController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'server'] });
 
 const user = 'demouser';
 const domain = 'ctrdns.test';

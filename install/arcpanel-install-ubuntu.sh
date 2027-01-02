@@ -102,8 +102,8 @@ node_v="24"
 # Defining software pack for all distros
 software="7zip acl apache2 apache2.2-common apache2-suexec-custom apache2-utils apparmor-utils at awstats bc bind9 bsdmainutils bsdutils
   clamav-daemon cron curl dnsutils dovecot-imapd dovecot-managesieved dovecot-pop3d dovecot-sieve e2fslibs e2fsprogs
-  exim4 exim4-daemon-heavy expect fail2ban flex ftp git arcpanel=${ARCPANEL_INSTALL_BUILD} arcpanel-nginx arcpanel-php arcpanel-web-terminal
-  idn2 imagemagick nftables jq libapache2-mod-fcgid libapache2-mod-php$fpm_v libapache2-mod-rpaf libonig5 libzip4 lsb-release
+  exim4 exim4-daemon-heavy expect fail2ban flex ftp git arcpanel=${ARCPANEL_INSTALL_BUILD} arcpanel-nginx arcpanel-web-terminal
+  idn2 imagemagick nftables jq libapache2-mod-fcgid libapache2-mod-php$fpm_v libapache2-mod-rpaf lsb-release
   lsof mariadb-client mariadb-common mariadb-server mc mysql-client mysql-common mysql-server nginx nodejs openssh-server
   php$fpm_v php$fpm_v-apcu php$fpm_v-bz2 php$fpm_v-cgi php$fpm_v-cli php$fpm_v-common php$fpm_v-curl php$fpm_v-gd
   php$fpm_v-imagick php$fpm_v-imap php$fpm_v-intl php$fpm_v-ldap php$fpm_v-mbstring php$fpm_v-mysql
@@ -1291,15 +1291,8 @@ if [ "$phpfpm" = 'yes' ]; then
 fi
 if [ -d "$withdebs" ]; then
 	software=$(echo "$software" | sed -e "s/arcpanel-nginx//")
-	software=$(echo "$software" | sed -e "s/arcpanel-php//")
 	software=$(echo "$software" | sed -e "s/arcpanel-web-terminal//")
 	software=$(echo "$software" | sed -e "s/arcpanel=${ARCPANEL_INSTALL_BUILD}//")
-fi
-if [ "$release" = '24.04' ]; then
-	software=$(echo "$software" | sed -e "s/libzip4/libzip4t64/")
-fi
-if [ "$release" = '26.04' ]; then
-	software=$(echo "$software" | sed -e "s/libzip4/libzip5/")
 fi
 
 #----------------------------------------------------------#
@@ -1360,14 +1353,6 @@ if [ -n "$withdebs" ] && [ -d "$withdebs" ]; then
 	echo "[ * ] Installing local package files..."
 	echo "    - arcpanel core package"
 	dpkg -i $withdebs/arcpanel_*.deb > /dev/null 2>&1
-
-	if [ -z $(ls $withdebs/arcpanel-php_*.deb 2> /dev/null) ]; then
-		echo "    - arcpanel-php backend package (from apt)"
-		apt-get -y install arcpanel-php > /dev/null 2>&1
-	else
-		echo "    - arcpanel-php backend package"
-		dpkg -i $withdebs/arcpanel-php_*.deb > /dev/null 2>&1
-	fi
 
 	if [ -z $(ls $withdebs/arcpanel-nginx_*.deb 2> /dev/null) ]; then
 		echo "    - arcpanel-nginx backend package (from apt)"
@@ -1536,8 +1521,7 @@ ln -s /var/log/arcpanel $ARCPANEL/log
 
 # Building directory tree and creating some blank files for ArcPanel
 mkdir -p $ARCPANEL/conf $ARCPANEL/ssl $ARCPANEL/data/ips \
-	$ARCPANEL/data/queue $ARCPANEL/data/users $ARCPANEL/data/firewall \
-	$ARCPANEL/data/sessions
+	$ARCPANEL/data/queue $ARCPANEL/data/users $ARCPANEL/data/firewall
 touch $ARCPANEL/data/queue/backup.pipe $ARCPANEL/data/queue/disk.pipe \
 	$ARCPANEL/data/queue/webstats.pipe $ARCPANEL/data/queue/restart.pipe \
 	$ARCPANEL/data/queue/traffic.pipe $ARCPANEL/data/queue/daily.pipe $ARCPANEL/log/system.log \
@@ -1545,7 +1529,6 @@ touch $ARCPANEL/data/queue/backup.pipe $ARCPANEL/data/queue/disk.pipe \
 chmod 750 $ARCPANEL/conf $ARCPANEL/data/users $ARCPANEL/data/ips $ARCPANEL/log
 chmod -R 750 $ARCPANEL/data/queue
 chmod 660 /var/log/arcpanel/*
-chmod 770 $ARCPANEL/data/sessions
 
 # Generating ArcPanel configuration
 rm -f $ARCPANEL/conf/arcpanel.conf > /dev/null 2>&1
@@ -2020,7 +2003,6 @@ done
 # Cleanup php session files not changed in the last 7 days (60*24*7 minutes)
 echo '#!/bin/sh' > /etc/cron.daily/php-session-cleanup
 echo "find -O3 /home/*/tmp/ -ignore_readdir_race -depth -mindepth 1 -name 'sess_*' -type f -cmin '+10080' -delete > /dev/null 2>&1" >> /etc/cron.daily/php-session-cleanup
-echo "find -O3 $ARCPANEL/data/sessions/ -ignore_readdir_race -depth -mindepth 1 -name 'sess_*' -type f -cmin '+10080' -delete > /dev/null 2>&1" >> /etc/cron.daily/php-session-cleanup
 chmod 755 /etc/cron.daily/php-session-cleanup
 
 #----------------------------------------------------------#
@@ -2591,7 +2573,7 @@ fi
 #                       Configure API                      #
 #----------------------------------------------------------#
 
-# Access keys and REST API v2 with --api; REST API v1 (lib/api) and its
+# Access keys and REST API v2 with --api; REST API v1 and its
 # legacy hash login only with --api-v1 (E39 W4 D9)
 if [ "$api" = "yes" ]; then
 	write_config_value "API" "$api_v1"
@@ -2614,10 +2596,10 @@ echo "[ * ] Configuring File Manager..."
 $ARCPANEL/bin/v-add-sys-filemanager quiet
 
 #----------------------------------------------------------#
-#                  Configure panel app                     #
+#                 Configure panel service                  #
 #----------------------------------------------------------#
 
-echo "[ * ] Configuring the ArcPanel panel app..."
+echo "[ * ] Configuring the ArcPanel panel service..."
 $ARCPANEL/bin/v-add-sys-arcpanel
 # Configuring sudoers to remove unsupported requiretty option on Ubuntu 26.04
 ubuntu_major="${release%%.*}"
@@ -2644,11 +2626,8 @@ else
 fi
 
 #----------------------------------------------------------#
-#                  Configure dependencies                  #
+#                  Configure backup tools                  #
 #----------------------------------------------------------#
-
-echo "[ * ] Configuring PHP dependencies..."
-$ARCPANEL/bin/v-add-sys-dependencies quiet
 
 echo "[ * ] Installing Rclone & Update Restic ..."
 $ARCPANEL/bin/v-add-sys-rclone > /dev/null || echo "[ ! ] rclone was not installed; run v-add-sys-rclone later to use rclone backups"
@@ -2756,7 +2735,7 @@ $ARCPANEL/bin/v-add-sys-port-registry
 $ARCPANEL/bin/v-add-sys-node
 # App processes: run files and the developer package keys (E42)
 $ARCPANEL/bin/v-add-sys-app-processes
-# File manager staging tree and the panel app's scheduler (E3)
+# File manager staging tree and the scheduler of the panel service (E3)
 $ARCPANEL/bin/v-add-sys-panel-files
 # Secret store: the master key (E38); keep a copy of it off the server
 $ARCPANEL/bin/v-add-sys-secret-key
@@ -2815,7 +2794,6 @@ else
 	systemctl start arcpanel
 fi
 check_result $? "arcpanel start failed"
-chown arcpanelweb:arcpanelweb $ARCPANEL/data/sessions
 
 # Create backup folder and set correct permission
 mkdir -p /backup/
@@ -2905,7 +2883,7 @@ The ArcPanel development team
 
 " >> $tmpfile
 
-send_mail="$ARCPANEL/lib/mail-wrapper.php"
+send_mail="$ARCPANEL/func/internal/mail-wrapper"
 sed "s|^\(\s*Password:\s*\).*|\1(not sent by e-mail)|" "$tmpfile" > "$mailfile"
 $send_mail -s "ArcPanel" $email < "$mailfile"
 rm -f "$mailfile"

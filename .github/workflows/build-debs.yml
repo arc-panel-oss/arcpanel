@@ -5,8 +5,8 @@ name: Build packages
 # publish) and arm64-trial.yml (to test only); see E47
 # (docs/features/specs/2026-10-20-003-e47-arm64-packages-design.md §5.2).
 #
-# arcpanel-nginx, arcpanel-php and arcpanel-web-terminal come from the Actions cache while
-# their sources, src/arcpanel-build.sh, src/sources.sha256 and func/download.sh are
+# arcpanel-nginx, arcpanel-php (transitional, without files) and arcpanel-web-terminal come
+# from the Actions cache while their sources, src/arcpanel-build.sh, src/sources.sha256 and func/download.sh are
 # unchanged. A cache is scoped to the ref that saved it, so a release tag reads only its own
 # entries and those of the default branch.
 
@@ -26,6 +26,10 @@ on:
         required: false
         type: boolean
         default: true
+    secrets:
+      RUST_DEPLOY_KEY:
+        description: "Read-only deploy key of arcpanel-rust, while that repository is private"
+        required: false
 
 permissions:
   contents: read
@@ -47,12 +51,13 @@ jobs:
       - name: Install build prerequisites
         run: |
           apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl wget ca-certificates lsb-release sudo
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl wget ca-certificates lsb-release sudo jq openssh-client
 
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # arcpanel-nginx, arcpanel-php and arcpanel-web-terminal are compiled from source and rarely change:
+      # arcpanel-nginx and arcpanel-web-terminal are built from source and, with the empty
+      # arcpanel-php, rarely change:
       # reuse them while their sources (src/deb/<package>/) and the build script (library versions) are unchanged.
       # The build script stamps every package with the pre-release tag (~alpha.4), so each channel has its own
       # cache: a stable release never ships engines labelled with a pre-release.
@@ -63,12 +68,45 @@ jobs:
           path: engines
           key: engines-${{ inputs.channel }}-${{ matrix.image }}-${{ matrix.arch }}-${{ hashFiles('src/arcpanel-build.sh', 'src/sources.sha256', 'func/download.sh', 'src/deb/nginx/**', 'src/deb/php/**', 'src/deb/web-terminal/**') }}
 
+      # The arcpanel package holds the binaries of arcpanel-rust (E49 P3), built at the commit
+      # of src/rust.json. RUST_DEPLOY_KEY is a read-only deploy key of that repository, needed
+      # while it is private; without the key the checkout uses the token of this run.
+      - name: Read the pin of arcpanel-rust
+        id: rust
+        run: |
+          set -euo pipefail
+          echo "repository=$(jq -er .repository src/rust.json)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(jq -er .commit src/rust.json)" >> "$GITHUB_OUTPUT"
+
+      # The binaries fit the C library of the image, so each image and architecture has its own
+      - name: Restore the binaries of arcpanel-rust
+        id: rust-bin
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: rust-bin
+          key: rust-${{ matrix.image }}-${{ matrix.arch }}-${{ hashFiles('src/rust.json') }}
+
+      - name: Checkout arcpanel-rust
+        if: steps.rust-bin.outputs.cache-hit != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.rust.outputs.repository }}
+          ref: ${{ steps.rust.outputs.commit }}
+          ssh-key: ${{ secrets.RUST_DEPLOY_KEY }}
+          path: rust-src
+          persist-credentials: false
+
       - name: Build packages
         working-directory: src
         run: |
           # The build folder must be root's with mode 0700 (E39 W1 D13)
           install -d -m 700 /tmp/arcpanel-src
           export BUILD_DIR=/tmp/arcpanel-src
+          if [ "${{ steps.rust-bin.outputs.cache-hit }}" = "true" ]; then
+            export RUST_BIN_DIR="$GITHUB_WORKSPACE/rust-bin"
+          else
+            export RUST_SRC_DIR="$GITHUB_WORKSPACE/rust-src"
+          fi
           if [ "${{ steps.engines.outputs.cache-hit }}" = "true" ]; then
             bash ./arcpanel-build.sh --arcpanel --noinstall --keepbuild '~localsrc'
           else
@@ -97,6 +135,17 @@ jobs:
         with:
           path: engines
           key: ${{ steps.engines.outputs.cache-primary-key }}
+
+      - name: Collect the binaries of arcpanel-rust
+        if: steps.rust-bin.outputs.cache-hit != 'true' && inputs.save-cache
+        run: cp -r /tmp/arcpanel-src/rust-bin rust-bin
+
+      - name: Save the binaries of arcpanel-rust
+        if: steps.rust-bin.outputs.cache-hit != 'true' && inputs.save-cache
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: rust-bin
+          key: ${{ steps.rust-bin.outputs.cache-primary-key }}
 
       - name: Upload packages
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

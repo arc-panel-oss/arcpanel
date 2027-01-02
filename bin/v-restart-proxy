@@ -98,8 +98,14 @@ if [ -f "$ARCPANEL/web/inc/nginx_proxy" ]; then
 
 		exit
 	fi
-	# Send to background process
-	nohup $BIN/v-restart-proxy 'background' &> /dev/null &
+	# In a unit of its own: a process left behind by a command of the panel ends
+	# with the panel service when that restarts
+	if [ -d /run/systemd/system ]; then
+		systemd-run --quiet --collect --unit="arcpanel-restart-proxy-$(date +%s%N)" \
+			"$BIN/v-restart-proxy" background > /dev/null 2>&1
+	else
+		nohup $BIN/v-restart-proxy 'background' &> /dev/null &
+	fi
 else
 	# Default behaviour
 

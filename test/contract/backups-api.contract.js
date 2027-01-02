@@ -1,5 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/{BackupController,BackupDestinationController,BackupJobController,BackupJobRunController}.php
-//
 // Reads the archives, runs, exclusions, destinations, jobs and job runs of arcpanel-test as they
 // are. Every write is a dry run or a refusal, so no backup, restore, snapshot or run is queued
 // and no destination or job changes. The package of demouser has no incremental backups: every
@@ -8,9 +6,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { Browser, poolKey, suiteName } from './lib/client.js';
+import { Browser, poolKey, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time', 'id'] });
 
 const owner = 'demouser';
 const archives = `/api/v2/users/${owner}/backups`;
@@ -30,7 +28,10 @@ function client(user, kind = 'read') {
 			.send(step, method, path, {
 				headers,
 				// The cross-user lists stamp the time of the request.
-				volatile: [[/"as_of":"[^"\r\n]+"/g, '"as_of":"{time}"']],
+				volatile: [
+					[/"as_of":"[^"\r\n]+"/g, '"as_of":"{time}"'],
+					...volatileKeys('runtime_seconds'),
+				],
 				...(body !== undefined && { body: JSON.stringify(body) }),
 			})
 			.then((response) => {

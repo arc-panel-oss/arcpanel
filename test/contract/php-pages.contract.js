@@ -2,14 +2,13 @@
 // profiles and the refusals of each form. One extension, one directive and one profile change and
 // come back; an install, a removal and another default version are compared on their refusals only
 // (spec §6.4).
-// Follows: web-app/app/Http/Controllers/Server/{PhpController,PhpProfileController}.php
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['time', 'id'] });
 
 const PAGE = '/server/php';
 const NAME = 'contract-e53';

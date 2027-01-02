@@ -69,7 +69,8 @@ if [ -e "/etc/arcpanel/hooks/nginx/post_install.sh" ]; then
 	/etc/arcpanel/hooks/nginx/post_install.sh
 fi
 
-# Restart arcpanel service
+# Restart arcpanel service. Never wait: the panel service stops only after its
+# commands, and this update may be one of them
 if [ -f "/etc/init.d/arcpanel" ]; then
-	systemctl restart arcpanel > /dev/null 2>&1
+	systemctl --no-block restart arcpanel > /dev/null 2>&1
 fi

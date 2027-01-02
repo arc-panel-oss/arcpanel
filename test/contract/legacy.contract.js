@@ -1,6 +1,5 @@
 // Redirects of ArcPanel 1.x bookmarks to the panel routes (E50 S3, T17), as a guest and for
 // each role, with object pages of the demo accounts.
-// Follows: web-app/app/Http/Controllers/LegacyRedirectController.php, app/View/LegacyUrls.php
 import { test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';

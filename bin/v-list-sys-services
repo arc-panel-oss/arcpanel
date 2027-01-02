@@ -351,9 +351,22 @@ if [ -n "$FIREWALL_EXTENSION" ]; then
 	data="$data STATE='$state' CPU='$cpu' MEM='$mem' RTIME='$rtime'"
 fi
 
-# The panel's own unit (its NGINX and PHP-FPM); the panel restarts it but
-# never stops it
+# The panel's own unit: its NGINX, and arcpanel-web behind it. One row, which
+# runs only when both do; the panel restarts it but never stops it
 get_srv_state arcpanel arcpanel-nginx
+if [ "$state" = 'running' ] && command -v systemctl > /dev/null 2>&1; then
+	if [ "$(systemctl is-active arcpanel-web.service 2> /dev/null)" = 'active' ]; then
+		web_pid=$(systemctl show arcpanel-web.service -p MainPID --value)
+		read -r web_cpu web_mem < <(awk -v pid="$web_pid" '$1 == pid { print $2, int($3 / 1024) }' "$tmp_file")
+		cpu=$(awk -v a="$cpu" -v b="${web_cpu:-0}" 'BEGIN { print a + b }')
+		mem=$((mem + ${web_mem:-0}))
+	else
+		state='stopped'
+		mem=0
+		cpu=0
+		rtime="0"
+	fi
+fi
 data="$data\nNAME='arcpanel' SYSTEM='panel web server' STATE='$state'"
 data="$data CPU='$cpu' MEM='$mem' RTIME='$rtime'"
 

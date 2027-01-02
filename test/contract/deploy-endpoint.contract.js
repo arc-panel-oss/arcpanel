@@ -4,8 +4,6 @@
 // The issuer of the tokens is a small HTTPS server of this suite. Its authority is in the
 // certificate store of the server while the suite runs, which both apps read. Nothing leaves the
 // server: pull mode deploys from a repository that does not exist.
-// Follows: web-app/app/Http/Controllers/Deploy/DeployEndpointController.php,
-// web-app/app/Services/Deploy/**, web-app/bootstrap/app.php (`_deploy`)
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHmac, generateKeyPairSync, sign } from 'node:crypto';
@@ -18,7 +16,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 import { Browser, RUN, cli, removeJobs, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const OWNER = 'ctrnote';
 const PULL = 'ctrhook.test';

@@ -1,0 +1,586 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 69be0a768c829e67}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        <aside aria-label=\"Main navigation\" class=\"ap-sidebar\" id=\"sidebar\" x-bind:class=\"{ 'is-open': open }\" x-ref=\"sidebar\">",
+				"          {part 09b98c5af6350966}",
+				"          <nav aria-label=\"Sections\" class=\"ap-nav\">",
+				"            <a href=\"{origin}\" x-bind:title=\"rail && wide ? 'Dashboard' : null\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-grid\">",
+				"              <span>",
+				"                \"Dashboard\"",
+				"            {part f0b716d9abe8b8c0}",
+				"            <div aria-labelledby=\"nav-hosting\" class=\"ap-nav-group\" role=\"group\">",
+				"              <span class=\"ap-nav-label eyebrow\" id=\"nav-hosting\">",
+				"                \"Hosting\"",
+				"              <a href=\"{origin}/web/domains\" x-bind:title=\"rail && wide ? 'Web' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-globe\">",
+				"                <span>",
+				"                  \"Web\"",
+				"              <a href=\"{origin}/dns\" x-bind:title=\"rail && wide ? 'DNS' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-dns\">",
+				"                <span>",
+				"                  \"DNS\"",
+				"              <a href=\"{origin}/mail\" x-bind:title=\"rail && wide ? 'Mail' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-mail\">",
+				"                <span>",
+				"                  \"Mail\"",
+				"              <a href=\"{origin}/db\" x-bind:title=\"rail && wide ? 'Databases' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-db\">",
+				"                <span>",
+				"                  \"Databases\"",
+				"              <a href=\"{origin}/cron\" x-bind:title=\"rail && wide ? 'Cron Jobs' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-clock\">",
+				"                <span>",
+				"                  \"Cron Jobs\"",
+				"              <a href=\"{origin}/backups\" x-bind:title=\"rail && wide ? 'Backups' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-archive\">",
+				"                <span>",
+				"                  \"Backups\"",
+				"              <a aria-current=\"page\" href=\"{origin}/files\" x-bind:title=\"rail && wide ? 'Files' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-folder\">",
+				"                <span>",
+				"                  \"Files\"",
+				"              <a href=\"{origin}/node-apps\" x-bind:title=\"rail && wide ? 'Node apps' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-layers\">",
+				"                <span>",
+				"                  \"Node apps\"",
+				"              <a href=\"{origin}/app-processes\" x-bind:title=\"rail && wide ? 'App processes' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-terminal\">",
+				"                <span>",
+				"                  \"App processes\"",
+				"              <a href=\"{origin}/docker-apps\" x-bind:title=\"rail && wide ? 'Docker apps' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-container\">",
+				"                <span>",
+				"                  \"Docker apps\"",
+				"              <a href=\"{origin}/server/object-storage\" x-bind:title=\"rail && wide ? 'Object storage' : null\">",
+				"                <svg aria-hidden=\"true\" class=\"ic\">",
+				"                  <use href=\"#i-server\">",
+				"                <span>",
+				"                  \"Object storage\"",
+				"            {part b03572e6a290243f}",
+				"            {part 89d5a544eba1a019}",
+				"          <div class=\"ap-sidebar-foot\">",
+				"            <div class=\"ap-server\">",
+				"              <span class=\"mono ap-server-host\">",
+				"                \"arcpanel-test\"",
+				"              <span class=\"subtle ap-server-brand\">",
+				"                \"ArcPanel\"",
+				"          <button aria-controls=\"sidebar\" class=\"ap-sidebar-collapse\" type=\"button\" x-bind:aria-expanded=\"(!rail).toString()\" x-bind:aria-label=\"rail ? 'Expand sidebar' : 'Collapse sidebar'\" x-bind:title=\"rail ? 'Expand sidebar' : null\" x-on:click=\"toggleRail()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ap-icon--dir\">",
+				"              <use href=\"#i-chevron-left\">",
+				"            <span>",
+				"              \"Collapse sidebar\"",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Web terminal\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 9796d81231edb292}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          {part 5ca7c6a1f1072171}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ticket",
+			"request": "POST /terminal/ticket",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ticket\":\"{ticket}\"}"
+		},
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 69be0a768c829e67}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        <aside aria-label=\"Main navigation\" class=\"ap-sidebar\" id=\"sidebar\" x-bind:class=\"{ 'is-open': open }\" x-ref=\"sidebar\">",
+				"          {part 09b98c5af6350966}",
+				"          <nav aria-label=\"Sections\" class=\"ap-nav\">",
+				"            <a href=\"{origin}\" x-bind:title=\"rail && wide ? 'Dashboard' : null\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-grid\">",
+				"              <span>",
+				"                \"Dashboard\"",
+				"            {part 7d876f94d31f2b52}",
+				"            {part b3e540db2484d65d}",
+				"            {part 89d5a544eba1a019}",
+				"          <div class=\"ap-sidebar-foot\">",
+				"            <div class=\"ap-server\">",
+				"              <span class=\"mono ap-server-host\">",
+				"                \"arcpanel-test\"",
+				"              <span class=\"subtle ap-server-brand\">",
+				"                \"ArcPanel\"",
+				"          <button aria-controls=\"sidebar\" class=\"ap-sidebar-collapse\" type=\"button\" x-bind:aria-expanded=\"(!rail).toString()\" x-bind:aria-label=\"rail ? 'Expand sidebar' : 'Collapse sidebar'\" x-bind:title=\"rail ? 'Expand sidebar' : null\" x-on:click=\"toggleRail()\">",
+				"            <svg aria-hidden=\"true\" class=\"ic ap-icon--dir\">",
+				"              <use href=\"#i-chevron-left\">",
+				"            <span>",
+				"              \"Collapse sidebar\"",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Web terminal\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 93a371a18f8ef3bc}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 052d94ed8d5097d5}",
+				"          {part 5ca7c6a1f1072171}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ticket",
+			"request": "POST /terminal/ticket",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ticket\":\"{ticket}\"}"
+		},
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 69be0a768c829e67}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 7fb94e466070dd76}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Web terminal\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 3f6aef6f38855151}",
+				"            {part f682a6181e45ed55}",
+				"          {part 5ca7c6a1f1072171}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ticket",
+			"request": "POST /terminal/ticket",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ticket\":\"{ticket}\"}"
+		},
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 69be0a768c829e67}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 7fb94e466070dd76}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Web terminal\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 747c85b4c790a8f7}",
+				"          {part 5ca7c6a1f1072171}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ticket",
+			"request": "POST /terminal/ticket",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ticket\":\"{ticket}\"}"
+		},
+		{
+			"step": "one to change",
+			"request": "POST /terminal/ticket",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ticket\":\"{ticket}\"}"
+		},
+		{
+			"step": "one to expire",
+			"request": "POST /terminal/ticket",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ticket\":\"{ticket}\"}"
+		},
+		{
+			"step": "act as it",
+			"request": "POST /impersonate/demouser",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 48f2660e7f1a9f77}",
+				""
+			]
+		},
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 69be0a768c829e67}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part 7fb94e466070dd76}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Web terminal\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            <form action=\"{origin}/impersonate/stop\" class=\"ap-imp\" method=\"post\">",
+				"              <input autocomplete=\"off\" name=\"_token\" type=\"hidden\" value=\"{csrf}\">",
+				"              <svg aria-hidden=\"true\" class=\"ic ic-sm\">",
+				"                <use href=\"#i-user\">",
+				"              <span>",
+				"                \"Logged in as\"",
+				"                <b>",
+				"                  \"demouser\"",
+				"              <button type=\"submit\">",
+				"                <svg aria-hidden=\"true\" class=\"ic ic-sm ap-icon--dir\">",
+				"                  <use href=\"#i-return\">",
+				"                \"Return\"",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 14e6d929a05fa3e4}",
+				"          {part 5ca7c6a1f1072171}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ticket",
+			"request": "POST /terminal/ticket",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ticket\":\"{ticket}\"}"
+		},
+		{
+			"step": "act as it",
+			"request": "POST /impersonate/democustomer",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 48f2660e7f1a9f77}",
+				""
+			]
+		},
+		{
+			"step": "the page",
+			"request": "GET /terminal",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"<html data-density=\"comfortable\" data-sidebar=\"full\" data-theme=\"nocturne\" dir=\"ltr\" lang=\"en\">",
+				"  {part 7bf88bc21cb3b8c6}",
+				"  <body>",
+				"    {part ccea7af853ac3200}",
+				"    <div class=\"ap-root\">",
+				"      <a class=\"skip-link\" href=\"#main\">",
+				"        \"Skip to content\"",
+				"      <div class=\"ap-shell\" x-data=\"apSidebar({ rail: false })\">",
+				"        {part bec57bb2bf90e85d}",
+				"        <div aria-hidden=\"true\" class=\"ap-sidebar-backdrop\" x-cloak=\"\" x-on:click=\"close()\" x-show=\"open\">",
+				"        <div class=\"ap-main\">",
+				"          <header class=\"ap-topbar\">",
+				"            <button aria-controls=\"sidebar\" aria-label=\"Open menu\" class=\"ap-btn ap-btn-ghost ap-btn-icon ap-menu-toggle\" type=\"button\" x-bind:aria-expanded=\"expanded().toString()\" x-bind:aria-label=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : 'Open menu'\" x-bind:title=\"wide ? (rail ? 'Expand sidebar' : 'Collapse sidebar') : null\" x-on:click=\"toggle()\" x-ref=\"toggle\">",
+				"              <svg aria-hidden=\"true\" class=\"ic\">",
+				"                <use href=\"#i-menu\">",
+				"            <nav aria-label=\"Breadcrumb\">",
+				"              <ol class=\"ap-crumbs\">",
+				"                <li>",
+				"                  <span aria-current=\"page\">",
+				"                    \"Access denied\"",
+				"            <div class=\"ap-topbar-spacer\">",
+				"            {part 0f09aafe652043b7}",
+				"            {part 8c2c6d8fb5510f3a}",
+				"            {part 3f6aef6f38855151}",
+				"            {part 052d94ed8d5097d5}",
+				"          {part e27a55379db151cc}",
+				"      <div aria-live=\"polite\" class=\"ap-toast-region\" data-toast-region=\"\">",
+				"      {part 39b19df1ffd6bbc9}",
+				""
+			]
+		},
+		{
+			"step": "a ticket",
+			"request": "POST /terminal/ticket",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		}
+	]
+}

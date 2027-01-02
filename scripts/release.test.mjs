@@ -58,6 +58,17 @@ function setMetadata(fields) {
 	write('src/release.json', `${JSON.stringify(metadata, null, '\t')}\n`);
 }
 
+function setRust(fields) {
+	const pin = {
+		repository: 'arc-panel-oss/arcpanel-rust',
+		tag: 'v4.0.0',
+		commit: 'a'.repeat(40),
+		rustup: { version: '1.0.0', sha256: { amd64: 'b'.repeat(64), arm64: 'c'.repeat(64) } },
+		...fields,
+	};
+	write('src/rust.json', `${JSON.stringify(pin, null, '\t')}\n`);
+}
+
 // Runs the tool and returns its exit code and output
 function tool(...argv) {
 	const lines = [];
@@ -84,6 +95,7 @@ beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'arcpanel-release-'));
 	setVersions('2.3.0~alpha');
 	setMetadata();
+	setRust();
 	write('changelog/header.md', '# Changelog\n\nAll notable changes.\n');
 	write('changelog/unreleased/.gitkeep', '');
 	rebuild();
@@ -253,6 +265,25 @@ describe('check', () => {
 		);
 		write('src/release.json', '{');
 		expect(check()[0]).toMatch(/^C3 src\/release.json cannot be read/);
+	});
+
+	it('C11 checks the pin of arcpanel-rust', () => {
+		setRust({ commit: 'main' });
+		expect(check()).toEqual(['C11 src/rust.json commit is not a full commit hash']);
+		setRust({ rustup: { version: '1.0.0', sha256: { amd64: 'b'.repeat(64) } } });
+		expect(check()).toEqual(['C11 src/rust.json has no SHA-256 of rustup for arm64']);
+		setRust({ tag: 'latest' });
+		expect(check()).toEqual(['C11 src/rust.json tag is neither a version tag nor null']);
+		write('src/rust.json', '{');
+		expect(check()[0]).toMatch(/^C11 src\/rust.json cannot be read/);
+	});
+
+	it('C11 needs a tag of arcpanel-rust only for a release', () => {
+		setRust({ tag: null });
+		expect(check()).toEqual([]);
+		expect(check({ tag: 'v2.3.0-alpha' })).toContain(
+			'C11 src/rust.json names no tag; tag arcpanel-rust before a release',
+		);
 	});
 
 	it('C4 checks the version against the branch', () => {

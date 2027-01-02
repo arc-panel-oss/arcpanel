@@ -1,17 +1,20 @@
 // The secret store of REST API v2 (E51 T15): a secret from creation to deletion, its value and
 // versions, the names a path takes, the validation and the refusals of each role. No record holds
 // a value, because no answer does. The secrets of the suite are deleted at the end.
-// Follows: web-app/app/Http/Controllers/Api/V2/SecretController.php
 import { after, before, test } from 'node:test';
 
-import { Browser, cli, poolKey, suiteName } from './lib/client.js';
+import { Browser, cli, poolKey, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const PATH = '/api/v2/users/demouser/secrets';
 /** A text of this file, no secret of anyone. */
 const VALUE = 'contract value';
-const VOLATILE = [[/"(updated_at|created_at)":"[^"]+"/g, '"$1":"{time}"']];
+// Two servers never give one value the same fingerprint
+const VOLATILE = [
+	[/"(updated_at|created_at)":"[^"]+"/g, '"$1":"{time}"'],
+	...volatileKeys('fingerprint'),
+];
 
 function reset() {
 	for (const user of ['demouser', 'demoreseller']) {

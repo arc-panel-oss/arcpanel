@@ -1,7 +1,6 @@
 // The notification tray (E50 S3, T15) with notifications of its own: the throw-away account
 // ctrnote of setup-accounts.sh starts every run with the same two notifications, which the test
 // acknowledges and deletes one by one and then all at once.
-// Follows: web-app/app/Http/Controllers/Shell/NotificationController.php
 import { test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';

@@ -7,7 +7,6 @@
 // Rust tests compare the arguments of the command (E52 spec §7.2).
 // A private key is posted only in forms that succeed: PHP shows a refused one again, the Rust
 // panel does not (E52 spec, as-built notes of T7).
-// Follows: web-app/app/Http/Controllers/WebDomains/{WebDomainController,WebDomainEditController,WebDomainActionController,WebDomainLogController}.php
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -15,9 +14,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 
-import { Browser, cli, suiteName } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server'], volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 const DOMAIN = 'ctrweb.test';

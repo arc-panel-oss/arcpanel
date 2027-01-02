@@ -17,7 +17,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="${REPO_ROOT:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
-ENGINES=(arcpanel-nginx arcpanel-php arcpanel-web-terminal)
+ENGINES=(arcpanel-nginx arcpanel-web-terminal)
 VERSION_RE='^[0-9]+\.[0-9]+\.[0-9]+(~[0-9A-Za-z.]+)?$'
 
 die() {

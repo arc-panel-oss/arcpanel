@@ -264,8 +264,11 @@ auto() {
 	assert_output ""
 	run grep -c "install -y -q .* arcpanel=$PATCH$" "$TMP/apt-get.log"
 	assert_output 1
-	run grep -cE "install -y -q .* arcpanel-(nginx|php)$" "$TMP/apt-get.log"
-	assert_output 2
+	run grep -cE "install -y -q .* arcpanel-nginx$" "$TMP/apt-get.log"
+	assert_output 1
+	# 4.0 has no arcpanel-php (E55 D10)
+	run grep -c arcpanel-php "$TMP/apt-get.log"
+	assert_output 0
 	run key UPDATE_NOTIFIED_VERSION
 	assert_output ""
 }
@@ -376,6 +379,32 @@ new_errors() {
 	assert_output ""
 	run new_notifications
 	assert_output 0
+}
+
+# The loop of the 3.x v-update-sys-arcpanel-all calls the new command with the
+# old name right after it installed 4.0.0 (E55 §4.1)
+@test "updates: arcpanel-php is accepted, says that it is gone and starts no apt-get" {
+	server_setup
+	hide "$APT_SOURCE"
+	run env PATH="$TMP/stubs:$PATH" "$ARCPANEL/bin/v-update-sys-arcpanel" arcpanel-php
+	assert_success
+	assert_output "arcpanel-php is no longer part of ArcPanel; nothing to update"
+	run env PATH="$TMP/stubs:$PATH" "$ARCPANEL/bin/v-update-sys-arcpanel" arcpanel-php 8.5.11-1-1
+	assert_success
+	run cat "$TMP/apt-get.log"
+	assert_output ""
+}
+
+@test "updates: a manual update of everything and the list leave arcpanel-php out" {
+	server_setup
+	run env PATH="$TMP/stubs:$PATH" "$ARCPANEL/bin/v-update-sys-arcpanel-all"
+	assert_success
+	run grep -cE "install -y -q .* arcpanel(-nginx)?$" "$TMP/apt-get.log"
+	assert_output 2
+	run grep -c arcpanel-php "$TMP/apt-get.log"
+	assert_output 0
+	run bash -c "$ARCPANEL/bin/v-list-sys-arcpanel-updates json | jq -r 'keys_unsorted | join(\" \")'"
+	assert_output "arcpanel arcpanel-nginx"
 }
 
 @test "updates: the mode, the package and the version are checked" {

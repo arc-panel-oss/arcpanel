@@ -11,7 +11,7 @@
 # commands a failed sign-in runs after it. A sudoers file lets arcpanelweb run that folder for
 # the length of the test. Nothing here ships in a package.
 #
-# Usage (as root): bash real-sudo.sh [BINARY]   default: the binary of setup-listener.sh
+# Usage (as root): bash real-sudo.sh [BINARY]   default: the binary of the panel
 set -uo pipefail
 
 ARCPANEL="${ARCPANEL:-/usr/local/arcpanel}"

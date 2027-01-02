@@ -1,14 +1,11 @@
 // Notifications, Logs and the Audit log of REST API v2 (E51 T16). The account demouser gets two
 // notifications, three log lines and three logins before its tests; the audit log is read over
 // finished days and through the event of a request the suite just made.
-// Follows: web-app/app/Http/Controllers/Api/V2/NotificationController.php,
-// web-app/app/Http/Controllers/Api/V2/LogController.php,
-// web-app/app/Http/Controllers/Api/V2/AuditController.php
 import { test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day'], daysBack: 40 });
 
 const USER = 'demouser';
 const VOLATILE = [[/"(time|created_at)":"[^"]+"/g, '"$1":"{time}"']];

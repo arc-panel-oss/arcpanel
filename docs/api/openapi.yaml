@@ -3279,12 +3279,13 @@ paths:
       operationId: v-add-sys-arcpanel
       tags:
         - System
-      summary: Set up the ArcPanel panel app (Laravel, web-app/)
+      summary: Set up the ArcPanel panel service (arcpanel-web)
       description: |-
-        This function prepares the panel app that is shipped in the arcpanel
-        package: writable directories, its configuration file with a private key,
-        the command allow-list, the sudo rules of arcpanelweb (v-update-sys-sudoers)
-        and the framework caches. It is safe to run again; an existing key is kept.
+        This function prepares the panel service that is shipped in the arcpanel
+        package: its state directory and configuration file, the permission sets of
+        REST API v2, the sudo rules of arcpanelweb (v-update-sys-sudoers), the
+        command allow-list, the panel's database folder and the systemd units. It is
+        safe to run again.
 
         **Arguments:** none.
       requestBody:
@@ -3380,49 +3381,6 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/v-add-sys-cgroups"
-      responses:
-        "200":
-          description: "The output of the command; `OK` for an empty output with legacy authentication."
-          headers:
-            ArcPanel-Exit-Code:
-              $ref: "#/components/headers/ArcPanel-Exit-Code"
-          content:
-            text/plain:
-              schema:
-                type: string
-        "204":
-          $ref: "#/components/responses/NoContent"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "405":
-          $ref: "#/components/responses/InvalidRequest"
-        "422":
-          $ref: "#/components/responses/Unprocessable"
-  "/api/#v-add-sys-dependencies":
-    post:
-      operationId: v-add-sys-dependencies
-      tags:
-        - System
-      summary: Add PHP dependencies to ArcPanel
-      description: |-
-        This function install PHPMailer and quoteshellarg as via composer
-
-        **Arguments**
-
-        | Field | Option | Required |
-        | --- | --- | --- |
-        | `arg1` | `MODE` | no |
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: "#/components/schemas/v-add-sys-dependencies"
-          application/json:
-            schema:
-              $ref: "#/components/schemas/v-add-sys-dependencies"
       responses:
         "200":
           description: "The output of the command; `OK` for an empty output with legacy authentication."
@@ -3864,13 +3822,13 @@ paths:
       operationId: v-add-sys-panel-files
       tags:
         - System
-      summary: Set up the file transfers of the panel app (E3)
+      summary: Set up the file transfers and the scheduler of the panel
       description: |-
-        This function creates the staging tree of the file manager below the
-        panel app's storage directory (uploads, editor saves and download tickets,
-        owned by arcpanelweb, mode 0700) and adds the panel app's scheduler to the
-        arcpanelweb crontab; the scheduler removes stale uploads and tickets.
-        It is idempotent and runs on every upgrade.
+        This function creates the staging tree of the file manager below the state
+        directory of the panel service (uploads, editor saves and download tickets,
+        owned by arcpanelweb, mode 0700) and adds the scheduler of the service to the
+        arcpanelweb crontab, where it takes the place of the PHP panel's; the
+        scheduler removes stale uploads and tickets. It is safe to run again.
 
         **Arguments:** none.
       requestBody:
@@ -9369,14 +9327,14 @@ paths:
       summary: Enable / Disable API access
       description: |-
         # Enable access keys and REST API v2 (API_SYSTEM)
-        # Enable REST API v1 (lib/api, API_V1)
+        # Enable REST API v1 (API_V1)
         # Enable REST API v1 with the legacy hash and password login (API)
         # All of the above
 
         # Disable every API and clear the allowed addresses
 
-        The switches are configuration keys only; lib/api/index.php ships in the
-        package and reads API_V1 (E39 W4 D9).
+        The switches are configuration keys only; arcpanel-web answers REST API v1
+        and reads API_V1 (E39 W4 D9).
 
         **Arguments**
 
@@ -25621,8 +25579,8 @@ paths:
         - Quick Install
       summary: List the Quick Install applications (E7 batch 2)
       description: |-
-        This function lists the installers of lib/quickinstall/app/WebApp/Installers:
-        NAME, GROUP, VERSION, THUMBNAIL (a file next to the installer),
+        This function lists the applications of Quick Install: NAME, GROUP, VERSION,
+        THUMBNAIL (a file of its folder in lib/quickinstall/app/WebApp/Installers),
         PHP_VERSIONS (supported and installed) and INSTALLABLE (yes when one PHP
         version fits).
 
@@ -26110,13 +26068,6 @@ paths:
                       UPDATED: "yes"
                       DESCR: ArcPanel core package
                       TIME: "21:41:08"
-                      DATE: "2026-10-04"
-                    arcpanel-php:
-                      VERSION: "8.5.11-1+ubuntu24.04"
-                      ARCH: amd64
-                      UPDATED: "no"
-                      DESCR: ArcPanel internal php interpreter
-                      TIME: "21:41:09"
                       DATE: "2026-10-04"
         "204":
           $ref: "#/components/responses/NoContent"
@@ -35866,7 +35817,7 @@ paths:
         This function is started by v-add-fs-fetch (through the queue) and
         downloads the URL of the fetch into its folder as the user: curl runs in a
         transient unit in the user's slice, pinned to an address that
-        func/fetch.php allowed, for at most 6 requests (5 redirects). The file is
+        the address checks allowed, for at most 6 requests (5 redirects). The file is
         written as a hidden partial file and renamed when complete, with the
         conflict rule of the fetch. Then the next queued fetch of the user starts.
         Not meant to be called directly.
@@ -36530,7 +36481,7 @@ paths:
       description: |-
         This function scans the public_html folder of one web domain, or of every
         web domain of the user when DOMAIN is empty, with the malware scanner
-        (func/malware-scan.php) running as the user under nice and ionice. MODE is
+        (arcpanel-tool) running as the user under nice and ionice. MODE is
         full (default) or incremental (only new and changed files since the last
         scan with the same rules). TRIGGER is manual (default) or nightly.
 
@@ -41350,10 +41301,13 @@ paths:
         This function installs the newest version of an ArcPanel package from the
         ArcPanel APT repository, or VERSION when given (the repository keeps every
         version, docs/features/specs/2026-10-20-005-e33-update-center-phase-1-design.md
-        §6). Valid packages: arcpanel, arcpanel-nginx, arcpanel-php and
-        arcpanel-web-terminal. The output of apt-get is printed. It fails when the
-        ArcPanel APT source or its keyring is missing or apt cannot read the
-        repository, rather than report that nothing needs an update.
+        §6). Valid packages: arcpanel, arcpanel-nginx and arcpanel-web-terminal. The
+        output of apt-get is printed. It fails when the ArcPanel APT source or its
+        keyring is missing or apt cannot read the repository, rather than report that
+        nothing needs an update. The name arcpanel-php stays accepted and does
+        nothing: the package is no longer part of ArcPanel, and the 3.x
+        v-update-sys-arcpanel-all calls this command with it right after it installed
+        4.0.0 (docs/features/specs/2026-12-29-001-e55-php-removed-design.md §4.1).
 
         **Arguments**
 
@@ -45115,7 +45069,7 @@ components:
               title: STAGED_FILE
               description: "`STAGED_FILE`"
               examples:
-                - "/usr/local/arcpanel/web-app/storage/app/files/uploads/0123…/file"
+                - "/var/lib/arcpanel-web/files/uploads/0123…/file"
             arg3:
               type: string
               title: DST_PATH
@@ -46314,26 +46268,6 @@ components:
               enum:
                 - v-add-sys-cgroups
               default: v-add-sys-cgroups
-            returncode:
-              $ref: "#/components/schemas/ReturnCode"
-    v-add-sys-dependencies:
-      allOf:
-        - $ref: "#/components/schemas/Credentials"
-        - type: object
-          required:
-            - cmd
-          properties:
-            cmd:
-              type: string
-              enum:
-                - v-add-sys-dependencies
-              default: v-add-sys-dependencies
-            arg1:
-              type: string
-              title: MODE
-              description: "`MODE`, optional"
-              examples:
-                - ""
             returncode:
               $ref: "#/components/schemas/ReturnCode"
     v-add-sys-docker:
@@ -67259,7 +67193,7 @@ components:
               title: STAGED_FILE
               description: "`STAGED_FILE`"
               examples:
-                - "/usr/local/arcpanel/web-app/storage/app/files/uploads/0123…/file"
+                - "/var/lib/arcpanel-web/files/uploads/0123…/file"
             arg3:
               type: string
               title: DST_PATH
@@ -70368,7 +70302,7 @@ components:
               title: PACKAGE
               description: "`PACKAGE`"
               examples:
-                - arcpanel-php
+                - arcpanel-nginx
             arg2:
               type: string
               title: VERSION

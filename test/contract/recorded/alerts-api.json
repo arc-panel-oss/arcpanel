@@ -1,0 +1,1118 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time",
+		"id"
+	],
+	"answers": [
+		{
+			"step": "GET /alerts",
+			"request": "GET /api/v2/alerts",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 1}\",\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"scope\":\"demouser\",\"object\":\"web:shop.demo.test\",\"severity\":\"warning\",\"value\":\"29 days (warning 45 days, critical 7 days)\",\"detail\":\"expires {day+30} {time}\",\"since\":\"{day}T{time}\",\"fired_at\":\"{day}T{time}\",\"last_notified_at\":\"{day}T{time}\",\"count\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "GET /users/demouser/alerts",
+			"request": "GET /api/v2/users/demouser/alerts",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 1}\",\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"scope\":\"demouser\",\"object\":\"web:shop.demo.test\",\"severity\":\"warning\",\"value\":\"29 days (warning 45 days, critical 7 days)\",\"detail\":\"expires {day+30} {time}\",\"since\":\"{day}T{time}\",\"fired_at\":\"{day}T{time}\",\"last_notified_at\":\"{day}T{time}\",\"count\":1}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-rules",
+			"request": "GET /api/v2/users/demouser/alert-rules",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"kind\":\"metric\",\"enabled\":true,\"warning\":45,\"critical\":7,\"unit\":\"days\",\"levels\":\"below\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 2}\"],\"options\":\"\",\"interval\":360,\"custom\":true},{\"rule\":\"quota.disk\",\"title\":\"Disk quota\",\"kind\":\"metric\",\"enabled\":true,\"warning\":70,\"critical\":null,\"unit\":\"%\",\"levels\":\"warning\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 2}\"],\"options\":\"\",\"interval\":60,\"custom\":true},{\"rule\":\"letsencrypt.failed\",\"title\":\"Let's Encrypt failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"backup.failed\",\"title\":\"Backup failed\",\"kind\":\"event\",\"enabled\":true,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":true},{\"rule\":\"job.failed\",\"title\":\"Job failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.failed\",\"title\":\"Doctor check failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.digest\",\"title\":\"Doctor weekly digest\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":10080,\"custom\":false}],\"meta\":{\"total\":7}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-rules?limit=1",
+			"request": "GET /api/v2/users/demouser/alert-rules?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"kind\":\"metric\",\"enabled\":true,\"warning\":45,\"critical\":7,\"unit\":\"days\",\"levels\":\"below\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 2}\"],\"options\":\"\",\"interval\":360,\"custom\":true}],\"meta\":{\"total\":7,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-rules/ssl.expiring",
+			"request": "GET /api/v2/users/demouser/alert-rules/ssl.expiring",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"kind\":\"metric\",\"enabled\":true,\"warning\":45,\"critical\":7,\"unit\":\"days\",\"levels\":\"below\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 2}\"],\"options\":\"\",\"interval\":360,\"custom\":true}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-rules/no.such-rule",
+			"request": "GET /api/v2/users/demouser/alert-rules/no.such-rule",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-channels",
+			"request": "GET /api/v2/users/demouser/alert-channels",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 3}\",\"name\":\"Panel\",\"type\":\"panel\",\"target\":\"\",\"enabled\":true,\"secret_set\":false,\"error\":null,\"failures\":0,\"last_sent_at\":null},{\"id\":\"{id 2}\",\"name\":\"Team chat (demo stub)\",\"type\":\"slack\",\"target\":\"\",\"enabled\":true,\"secret_set\":true,\"error\":null,\"failures\":0,\"last_sent_at\":\"{day}T{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-history",
+			"request": "GET /api/v2/users/demouser/alert-history",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 1}\",\"rule\":\"ssl.expiring\",\"scope\":\"demouser\",\"object\":\"web:shop.demo.test\",\"severity\":\"warning\",\"state\":\"firing\",\"value\":\"29 days (warning 45 days, critical 7 days)\",\"message\":\"[WARNING] Certificate expiring: web:shop.demo.test on arcpanel-test.localdomain\",\"fired_at\":\"{day}T{time}\",\"resolved_at\":null,\"count\":1,\"deliveries\":[{\"time\":\"{day} {time}\",\"event\":\"fired\",\"channel\":\"{id 2}\",\"name\":\"Team chat (demo stub)\",\"type\":\"slack\",\"result\":\"sent\",\"error\":\"\"}]}],\"meta\":{\"total\":1,\"limit\":100,\"offset\":0}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-history?severity=critical&limit=5",
+			"request": "GET /api/v2/users/demouser/alert-history?severity=critical&limit=5",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":5,\"offset\":0}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-history?since=2026-01-01",
+			"request": "GET /api/v2/users/demouser/alert-history?since=2026-01-01",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 1}\",\"rule\":\"ssl.expiring\",\"scope\":\"demouser\",\"object\":\"web:shop.demo.test\",\"severity\":\"warning\",\"state\":\"firing\",\"value\":\"29 days (warning 45 days, critical 7 days)\",\"message\":\"[WARNING] Certificate expiring: web:shop.demo.test on arcpanel-test.localdomain\",\"fired_at\":\"{day}T{time}\",\"resolved_at\":null,\"count\":1,\"deliveries\":[{\"time\":\"{day} {time}\",\"event\":\"fired\",\"channel\":\"{id 2}\",\"name\":\"Team chat (demo stub)\",\"type\":\"slack\",\"result\":\"sent\",\"error\":\"\"}]}],\"meta\":{\"total\":1,\"limit\":100,\"offset\":0}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-history?severity=loud",
+			"request": "GET /api/v2/users/demouser/alert-history?severity=loud",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"severity\":[\"The selected severity is invalid.\"]}}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-history?rule=Bad_Rule",
+			"request": "GET /api/v2/users/demouser/alert-history?rule=Bad_Rule",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"rule\":[\"The rule field format is invalid.\"]}}}"
+		},
+		{
+			"step": "GET /users/democustomer/alerts",
+			"request": "GET /api/v2/users/democustomer/alerts",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET /users/alertsunknown/alert-rules",
+			"request": "GET /api/v2/users/alertsunknown/alert-rules",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-rules",
+			"request": "GET /api/v2/users/demouser/alert-rules",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"kind\":\"metric\",\"enabled\":true,\"warning\":45,\"critical\":7,\"unit\":\"days\",\"levels\":\"below\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 2}\"],\"options\":\"\",\"interval\":360,\"custom\":true},{\"rule\":\"quota.disk\",\"title\":\"Disk quota\",\"kind\":\"metric\",\"enabled\":true,\"warning\":70,\"critical\":null,\"unit\":\"%\",\"levels\":\"warning\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 2}\"],\"options\":\"\",\"interval\":60,\"custom\":true},{\"rule\":\"letsencrypt.failed\",\"title\":\"Let's Encrypt failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"backup.failed\",\"title\":\"Backup failed\",\"kind\":\"event\",\"enabled\":true,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":true},{\"rule\":\"job.failed\",\"title\":\"Job failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.failed\",\"title\":\"Doctor check failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.digest\",\"title\":\"Doctor weekly digest\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 3}\"],\"options\":\"\",\"interval\":10080,\"custom\":false}],\"meta\":{\"total\":7}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change alert rule ssl.expiring\",\"command\":\"v-change-alert-rule\",\"args\":[\"demouser\",\"ssl.expiring\",\"no\",\"45\",\"7\",\"0\",\"\",\"60\",\"{id 2}\",\"\"]}]}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change alert rule ssl.expiring\",\"command\":\"v-change-alert-rule\",\"args\":[\"demouser\",\"ssl.expiring\",\"yes\",\"21\",\"7\",\"0\",\"\",\"1440\",\"\",\"\"]}]}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"cooldown\":[\"The cooldown field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"for\":[\"The for field must not be greater than 1440.\"],\"severity\":[\"The selected severity is invalid.\"]}}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"channels.0\":[\"The channels.0 field format is invalid.\"]}}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/no.such-rule?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/no.such-rule?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-change-alert-rule.\",\"commands\":[\"v-change-alert-rule\"]}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-channels",
+			"request": "GET /api/v2/users/demouser/alert-channels",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 3}\",\"name\":\"Panel\",\"type\":\"panel\",\"target\":\"\",\"enabled\":true,\"secret_set\":false,\"error\":null,\"failures\":0,\"last_sent_at\":null},{\"id\":\"{id 2}\",\"name\":\"Team chat (demo stub)\",\"type\":\"slack\",\"target\":\"\",\"enabled\":true,\"secret_set\":true,\"error\":null,\"failures\":0,\"last_sent_at\":\"{day}T{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add alert channel Contract hook\",\"command\":\"v-add-alert-channel\",\"args\":[\"demouser\",\"Contract hook\",\"slack\",\"\",\"******\"]}]}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add alert channel Contract mail\",\"command\":\"v-add-alert-channel\",\"args\":[\"demouser\",\"Contract mail\",\"email\",\"contract@example.test\"]}]}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"secret\":[\"The secret field is required.\"]}}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field format is invalid.\"]}}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"type\":[\"The selected type is invalid.\"]}}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-channels/{id 2}?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-channels/{id 2}?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change alert channel Team chat (demo stub)\",\"command\":\"v-change-alert-channel\",\"args\":[\"demouser\",\"{id 2}\",\"Renamed\",\"no\"]}]}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-channels/{id 2}?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-channels/{id 2}?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change alert channel Team chat (demo stub)\",\"command\":\"v-change-alert-channel\",\"args\":[\"demouser\",\"{id 2}\",\"Renamed\",\"yes\",\"\",\"******\"]}]}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-channels/{id 2}?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-channels/{id 2}?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"enabled\":[\"The enabled field is required.\"]}}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels/{id 2}/test?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels/{id 2}/test?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Send a test message\",\"command\":\"v-test-alert-channel\",\"args\":[\"demouser\",\"{id 2}\",\"json\"]}]}}"
+		},
+		{
+			"step": "DELETE /users/demouser/alert-channels/{id 2}?dry_run=1",
+			"request": "DELETE /api/v2/users/demouser/alert-channels/{id 2}?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete alert channel Team chat (demo stub)\",\"command\":\"v-delete-alert-channel\",\"args\":[\"demouser\",\"{id 2}\"]}]}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels/{id 2}/test?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels/{id 2}/test?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-test-alert-channel.\",\"commands\":[\"v-test-alert-channel\"]}}"
+		},
+		{
+			"step": "DELETE /users/demouser/alert-channels/{id 3}?dry_run=1",
+			"request": "DELETE /api/v2/users/demouser/alert-channels/{id 3}?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The panel channel cannot be deleted.\"}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-channels/17999999999999?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-channels/17999999999999?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "DELETE /users/demouser/alert-channels/17999999999999?dry_run=1",
+			"request": "DELETE /api/v2/users/demouser/alert-channels/17999999999999?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels/17999999999999/test?dry_run=1",
+			"request": "POST /api/v2/users/demouser/alert-channels/17999999999999/test?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST /users/demouser/alert-channels",
+			"request": "POST /api/v2/users/demouser/alert-channels",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-alert-channel.\",\"commands\":[\"v-add-alert-channel\"]}}"
+		},
+		{
+			"step": "GET /system/alert-rules",
+			"request": "GET /api/v2/system/alert-rules",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"rule\":\"disk.usage\",\"title\":\"Disk usage\",\"kind\":\"metric\",\"enabled\":true,\"warning\":1,\"critical\":99,\"unit\":\"%\",\"levels\":\"both\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 4}\"],\"options\":\"\\/\",\"interval\":1,\"custom\":true},{\"rule\":\"inode.usage\",\"title\":\"Inode usage\",\"kind\":\"metric\",\"enabled\":false,\"warning\":90,\"critical\":95,\"unit\":\"%\",\"levels\":\"both\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"load.average\",\"title\":\"Load average\",\"kind\":\"metric\",\"enabled\":false,\"warning\":2,\"critical\":4,\"unit\":\"per core\",\"levels\":\"both\",\"for\":10,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"memory.usage\",\"title\":\"Memory usage\",\"kind\":\"metric\",\"enabled\":false,\"warning\":90,\"critical\":null,\"unit\":\"%\",\"levels\":\"warning\",\"for\":5,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"service.down\",\"title\":\"Service down\",\"kind\":\"metric\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"ports.orphan\",\"title\":\"Port registry findings\",\"kind\":\"metric\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":60,\"custom\":false},{\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"kind\":\"metric\",\"enabled\":false,\"warning\":14,\"critical\":3,\"unit\":\"days\",\"levels\":\"below\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":360,\"custom\":false},{\"rule\":\"quota.disk\",\"title\":\"Disk quota\",\"kind\":\"metric\",\"enabled\":false,\"warning\":90,\"critical\":null,\"unit\":\"%\",\"levels\":\"warning\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":60,\"custom\":false},{\"rule\":\"letsencrypt.failed\",\"title\":\"Let's Encrypt failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"backup.failed\",\"title\":\"Backup failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"job.failed\",\"title\":\"Job failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"update.result\",\"title\":\"ArcPanel update\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.failed\",\"title\":\"Doctor check failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.digest\",\"title\":\"Doctor weekly digest\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 5}\"],\"options\":\"\",\"interval\":10080,\"custom\":false}],\"meta\":{\"total\":14}}"
+		},
+		{
+			"step": "GET /system/alert-rules/disk.usage",
+			"request": "GET /api/v2/system/alert-rules/disk.usage",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"rule\":\"disk.usage\",\"title\":\"Disk usage\",\"kind\":\"metric\",\"enabled\":true,\"warning\":1,\"critical\":99,\"unit\":\"%\",\"levels\":\"both\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 4}\"],\"options\":\"\\/\",\"interval\":1,\"custom\":true}}"
+		},
+		{
+			"step": "GET /system/alert-channels",
+			"request": "GET /api/v2/system/alert-channels",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 5}\",\"name\":\"Panel\",\"type\":\"panel\",\"target\":\"\",\"enabled\":true,\"secret_set\":false,\"error\":null,\"failures\":0,\"last_sent_at\":null},{\"id\":\"{id 4}\",\"name\":\"Ops room (demo stub)\",\"type\":\"slack\",\"target\":\"\",\"enabled\":true,\"secret_set\":true,\"error\":null,\"failures\":0,\"last_sent_at\":\"{day}T{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "GET /system/alert-history?limit=3",
+			"request": "GET /api/v2/system/alert-history?limit=3",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 6}\",\"rule\":\"disk.usage\",\"scope\":\"system\",\"object\":\"mount:\\/\",\"severity\":\"warning\",\"state\":\"firing\",\"value\":\"2% (warning 1%, critical 99%)\",\"message\":\"[WARNING] Disk usage: mount:\\/ on arcpanel-test.localdomain\",\"fired_at\":\"{day}T{time}\",\"resolved_at\":null,\"count\":1,\"deliveries\":[{\"time\":\"{day} {time}\",\"event\":\"fired\",\"channel\":\"{id 4}\",\"name\":\"Ops room (demo stub)\",\"type\":\"slack\",\"result\":\"sent\",\"error\":\"\"}]}],\"meta\":{\"total\":1,\"limit\":3,\"offset\":0}}"
+		},
+		{
+			"step": "GET /alerts",
+			"request": "GET /api/v2/alerts",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 6}\",\"rule\":\"disk.usage\",\"title\":\"Disk usage\",\"scope\":\"system\",\"object\":\"mount:\\/\",\"severity\":\"warning\",\"value\":\"2% (warning 1%, critical 99%)\",\"detail\":\"\",\"since\":\"{day}T{time}\",\"fired_at\":\"{day}T{time}\",\"last_notified_at\":\"{day}T{time}\",\"count\":1},{\"id\":\"{id 1}\",\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"scope\":\"demouser\",\"object\":\"web:shop.demo.test\",\"severity\":\"warning\",\"value\":\"29 days (warning 45 days, critical 7 days)\",\"detail\":\"expires {day+30} {time}\",\"since\":\"{day}T{time}\",\"fired_at\":\"{day}T{time}\",\"last_notified_at\":\"{day}T{time}\",\"count\":1}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "PUT /system/alert-rules/disk.usage?dry_run=1",
+			"request": "PUT /api/v2/system/alert-rules/disk.usage?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change alert rule disk.usage\",\"command\":\"v-change-alert-rule\",\"args\":[\"system\",\"disk.usage\",\"yes\",\"1\",\"99\",\"0\",\"\",\"1440\",\"{id 4}\",\"\\/\"]}]}}"
+		},
+		{
+			"step": "POST /system/alert-channels?dry_run=1",
+			"request": "POST /api/v2/system/alert-channels?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add alert channel Contract mail\",\"command\":\"v-add-alert-channel\",\"args\":[\"system\",\"Contract mail\",\"email\",\"contract@example.test\"]}]}}"
+		},
+		{
+			"step": "PUT /system/alert-channels/{id 4}?dry_run=1",
+			"request": "PUT /api/v2/system/alert-channels/{id 4}?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change alert channel Ops room (demo stub)\",\"command\":\"v-change-alert-channel\",\"args\":[\"system\",\"{id 4}\",\"Stub\",\"yes\"]}]}}"
+		},
+		{
+			"step": "POST /system/alert-channels/{id 4}/test?dry_run=1",
+			"request": "POST /api/v2/system/alert-channels/{id 4}/test?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Send a test message\",\"command\":\"v-test-alert-channel\",\"args\":[\"system\",\"{id 4}\",\"json\"]}]}}"
+		},
+		{
+			"step": "DELETE /system/alert-channels/{id 4}?dry_run=1",
+			"request": "DELETE /api/v2/system/alert-channels/{id 4}?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete alert channel Ops room (demo stub)\",\"command\":\"v-delete-alert-channel\",\"args\":[\"system\",\"{id 4}\"]}]}}"
+		},
+		{
+			"step": "PUT /system/alert-rules/disk.usage?dry_run=1",
+			"request": "PUT /api/v2/system/alert-rules/disk.usage?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-change-alert-rule.\",\"commands\":[\"v-change-alert-rule\"]}}"
+		},
+		{
+			"step": "GET /system/alert-rules",
+			"request": "GET /api/v2/system/alert-rules",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /system/alert-channels",
+			"request": "GET /api/v2/system/alert-channels",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /system/alert-history",
+			"request": "GET /api/v2/system/alert-history",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "PUT /system/alert-rules/disk.usage?dry_run=1",
+			"request": "PUT /api/v2/system/alert-rules/disk.usage?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /system/alert-rules",
+			"request": "GET /api/v2/system/alert-rules",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /system/alert-channels",
+			"request": "GET /api/v2/system/alert-channels",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /system/alert-history",
+			"request": "GET /api/v2/system/alert-history",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "PUT /system/alert-rules/disk.usage?dry_run=1",
+			"request": "PUT /api/v2/system/alert-rules/disk.usage?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /alerts",
+			"request": "GET /api/v2/alerts",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "GET /users/democustomer/alert-rules",
+			"request": "GET /api/v2/users/democustomer/alert-rules",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"rule\":\"ssl.expiring\",\"title\":\"Certificate expiring\",\"kind\":\"metric\",\"enabled\":true,\"warning\":14,\"critical\":3,\"unit\":\"days\",\"levels\":\"below\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 7}\"],\"options\":\"\",\"interval\":360,\"custom\":true},{\"rule\":\"quota.disk\",\"title\":\"Disk quota\",\"kind\":\"metric\",\"enabled\":false,\"warning\":90,\"critical\":null,\"unit\":\"%\",\"levels\":\"warning\",\"for\":0,\"severity\":null,\"cooldown\":1440,\"channels\":[\"{id 7}\"],\"options\":\"\",\"interval\":60,\"custom\":false},{\"rule\":\"letsencrypt.failed\",\"title\":\"Let's Encrypt failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 7}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"backup.failed\",\"title\":\"Backup failed\",\"kind\":\"event\",\"enabled\":true,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 7}\"],\"options\":\"\",\"interval\":1,\"custom\":true},{\"rule\":\"job.failed\",\"title\":\"Job failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 7}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.failed\",\"title\":\"Doctor check failed\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 7}\"],\"options\":\"\",\"interval\":1,\"custom\":false},{\"rule\":\"doctor.digest\",\"title\":\"Doctor weekly digest\",\"kind\":\"event\",\"enabled\":false,\"warning\":null,\"critical\":null,\"unit\":\"\",\"levels\":\"none\",\"for\":0,\"severity\":\"info\",\"cooldown\":1440,\"channels\":[\"{id 7}\"],\"options\":\"\",\"interval\":10080,\"custom\":false}],\"meta\":{\"total\":7}}"
+		},
+		{
+			"step": "GET /users/democustomer/alert-channels",
+			"request": "GET /api/v2/users/democustomer/alert-channels",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"{id 7}\",\"name\":\"Panel\",\"type\":\"panel\",\"target\":\"\",\"enabled\":true,\"secret_set\":false,\"error\":null,\"failures\":0,\"last_sent_at\":null}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "GET /users/democustomer/alert-history",
+			"request": "GET /api/v2/users/democustomer/alert-history",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":100,\"offset\":0}}"
+		},
+		{
+			"step": "POST /users/democustomer/alert-channels?dry_run=1",
+			"request": "POST /api/v2/users/democustomer/alert-channels?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add alert channel Contract mail\",\"command\":\"v-add-alert-channel\",\"args\":[\"democustomer\",\"Contract mail\",\"email\",\"contract@example.test\"]}]}}"
+		},
+		{
+			"step": "GET /users/demouser/alert-rules",
+			"request": "GET /api/v2/users/demouser/alert-rules",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "PUT /users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"request": "PUT /api/v2/users/demouser/alert-rules/ssl.expiring?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

@@ -109,6 +109,103 @@ get_source() {
 	fi
 }
 
+# A value of src/rust.json, the pin of arcpanel-rust; the commit must be a full hash
+rust_pin() {
+	local value
+	value=$(jq -er ".$1" "$RUST_JSON") || return 1
+	[ "$1" != commit ] || [[ "$value" =~ ^[0-9a-f]{40}$ ]] || return 1
+	echo "$value"
+}
+
+# Prints a folder with the pinned commit of arcpanel-rust: RUST_SRC_DIR, a clean
+# checkout, or a new clone. Git checks the content against the hash (E49 P3).
+rust_source() {
+	local commit src="${RUST_SRC_DIR:-}" home="$BUILD_DIR/git-home"
+	commit=$(rust_pin commit) || return 1
+	# A checkout of CI belongs to another user, which Git refuses without this
+	mkdir -p "$home" && printf '[safe]\n\tdirectory = *\n' > "$home/.gitconfig"
+	if [ -z "$src" ]; then
+		src="$BUILD_DIR/arcpanel-rust"
+		rm -rf -- "$src"
+		git init -q "$src" \
+			&& git -C "$src" fetch -q --depth 1 "https://github.com/$(rust_pin repository).git" "$commit" \
+			&& git -C "$src" checkout -q FETCH_HEAD || return 1
+	fi
+	if [ "$(HOME="$home" git -C "$src" rev-parse HEAD)" != "$commit" ]; then
+		echo "[!] $src is not at $commit, the commit of src/rust.json" >&2
+		return 1
+	fi
+	if [ -n "$(HOME="$home" git -C "$src" status --porcelain)" ]; then
+		echo "[!] $src has changes that are not committed" >&2
+		return 1
+	fi
+	echo "$src"
+}
+
+# Compiles both binaries on this system, so they fit its C library, into FOLDER.
+# The toolchain is the one of rust-toolchain.toml, installed by a pinned rustup.
+compile_rust() {
+	local out="$1" src triple init="$BUILD_DIR/rustup-init"
+	src=$(rust_source) || return 1
+	triple="$(uname -m)-unknown-linux-gnu"
+	fetch_verified "https://static.rust-lang.org/rustup/archive/$(rust_pin rustup.version)/$triple/rustup-init" \
+		"$(rust_pin "rustup.sha256.$BUILD_ARCH")" "$init" || return 1
+	chmod 700 "$init"
+	(
+		export CARGO_HOME="$BUILD_DIR/cargo" RUSTUP_HOME="$BUILD_DIR/rustup"
+		export CARGO_TARGET_DIR="$BUILD_DIR/rust-target" PATH="$BUILD_DIR/cargo/bin:$PATH"
+		"$init" -y --quiet --no-modify-path --profile minimal --default-toolchain none \
+			&& cd "$src" && rustup toolchain install \
+			&& cargo build --release --locked -p arcpanel-web -p arcpanel-tool
+	) || return 1
+	mkdir -p "$out"
+	cp "$BUILD_DIR/rust-target/release/arcpanel-web" "$BUILD_DIR/rust-target/release/arcpanel-tool" "$out/" \
+		&& rust_pin commit > "$out/commit" || return 1
+	rm -rf -- "$BUILD_DIR/rust-target" "$BUILD_DIR/cargo" "$BUILD_DIR/rustup"
+}
+
+# Whether FOLDER holds both binaries of the pinned commit, and they start here
+rust_binaries_ok() {
+	local commit name
+	commit=$(rust_pin commit) || return 1
+	if [ "$(cat "$1/commit" 2> /dev/null)" != "$commit" ]; then
+		echo "[!] The binaries in $1 were not built from $commit, the commit of src/rust.json" >&2
+		return 1
+	fi
+	for name in arcpanel-web arcpanel-tool; do
+		if ! ldd "$1/$name" > /dev/null 2>&1 || ldd "$1/$name" 2>&1 | grep -q 'not found'; then
+			echo "[!] $1/$name is missing or does not run on this system" >&2
+			return 1
+		fi
+	done
+}
+
+# Puts arcpanel-web and arcpanel-tool in FOLDER: from RUST_BIN_DIR, which a build
+# of the same commit filled before, or compiled now into $BUILD_DIR/rust-bin
+install_rust() {
+	local bins="${RUST_BIN_DIR:-}"
+	if [ -z "$bins" ]; then
+		bins="$BUILD_DIR/rust-bin"
+		compile_rust "$bins" || return 1
+	fi
+	rust_binaries_ok "$bins" || return 1
+	install -d -m 755 "$1" && install -m 755 "$bins/arcpanel-web" "$bins/arcpanel-tool" "$1/"
+}
+
+# Writes panel/lang/<language>.json below FOLDER, an installation folder with its
+# binaries and lib/locale in place (E55 spec D12)
+build_panel_lang() {
+	local i18n="$BUILD_DIR/i18n.json" lang
+	install -d -m 755 "$1/panel/lang" || return 1
+	"$1/libexec/arcpanel-tool" i18n --locale-dir="$1/lib/locale" > "$i18n" || return 1
+	for lang in $(jq -r 'keys[]' "$i18n"); do
+		jq --arg l "$lang" '.[$l]' "$i18n" > "$1/panel/lang/$lang.json" || return 1
+		chmod 644 "$1/panel/lang/$lang.json"
+	done
+	rm -f "$i18n"
+	compgen -G "$1/panel/lang/*.json" > /dev/null
+}
+
 usage() {
 	echo "Usage:"
 	echo "    $0 (--all|--arcpanel|--nginx|--php|--web-terminal) [options] [branch] [Y]"
@@ -116,12 +213,11 @@ usage() {
 	echo "    --all           Build all ArcPanel packages."
 	echo "    --arcpanel        Build only the Control Panel package."
 	echo "    --nginx         Build only the backend nginx engine package."
-	echo "    --php           Build only the backend php engine package"
+	echo "    --php           Build only the transitional arcpanel-php package (no files)"
 	echo "    --web-terminal  Build only the backend web terminal websocket package"
 	echo "  Options:"
 	echo "    --install       Install generated packages"
 	echo "    --keepbuild     Don't delete downloaded source and build folders"
-	echo "    --cross         Compile the arcpanel package for both AMD64 and ARM64"
 	echo "    --debug         Debug mode"
 	echo "    --pkgrev <n>    Set the package revision number (default: 1)."
 	echo "                    Replaces the '-1' in the version suffix"
@@ -144,9 +240,13 @@ usage() {
 	echo "This would install an ArcPanel package compiled with the"
 	echo "develop branch code."
 	echo ""
-	echo "To cross-build arcpanel-nginx/arcpanel-php/arcpanel-web-terminal for the other"
+	echo "To build the packages for the other"
 	echo "architecture, or for other OS releases, on the same machine, use"
 	echo "./chroot_build_all.sh instead."
+	echo ""
+	echo "The arcpanel package holds the binaries of arcpanel-rust, at the commit of"
+	echo "src/rust.json. RUST_SRC_DIR names a clean checkout of it, RUST_BIN_DIR a folder"
+	echo "with binaries built before (rust-bin/ of the build folder)."
 }
 
 get_distro_suffix() {
@@ -197,40 +297,6 @@ apply_distro_version() {
 	fi
 
 	sed -i "s/^Version: \(.*\)/Version: ${base_version}${release_suffix}/" "$control_file"
-}
-
-# Detects the package that provides a shared library required by arcpanel-php
-detect_pkg_from_elf() {
-	local bin="$1"
-	local lib_pattern="$2"
-
-	local so_name
-	so_name=$(readelf -d "$bin" 2> /dev/null \
-		| awk '/NEEDED/ {gsub(/\[|\]/,"",$5); print $5}' \
-		| grep "$lib_pattern" \
-		| head -n1)
-
-	[[ -z "$so_name" ]] && return 0
-
-	# Try to resolve the real library path
-	local so_path=""
-	so_path=$(ldconfig -p 2> /dev/null \
-		| awk -v lib="$so_name" '$1 == lib {print $NF; exit}')
-
-	# Fallback if ldconfig does not return a result
-	if [[ -z "$so_path" ]]; then
-		so_path=$(find /lib /usr/lib -name "$so_name" 2> /dev/null | head -n1)
-	fi
-
-	[[ -z "$so_path" ]] && return 0
-
-	# Use basename because dpkg-query expects only the file name, not the full path
-	local pkg
-	pkg=$(dpkg-query -S "$(basename "$so_path")" 2> /dev/null \
-		| cut -d: -f1 \
-		| head -n1)
-
-	echo "$pkg"
 }
 
 # Set compiling directory
@@ -322,6 +388,12 @@ fi
 
 # Clear previous screen output
 clear
+
+# The package holds compiled binaries, which fit one architecture and one C library
+if [ "$CROSS" = 'true' ]; then
+	echo "Error: --cross is gone; build on each system, or with ./chroot_build_all.sh" >&2
+	exit 1
+fi
 
 # Set command variables
 if [ -z $branch ]; then
@@ -423,6 +495,12 @@ if ! declare -F fetch_pinned > /dev/null || [ ! -s "$SOURCES_SHA256" ]; then
 	exit 1
 fi
 
+# The pin of arcpanel-rust (E49 P3)
+RUST_JSON="$BUILD_DIR/rust.json"
+if [ "$ARCPANEL_B" = 'true' ]; then
+	get_branch_file 'src/rust.json' "$RUST_JSON"
+fi
+
 # Define a timestamp function
 timestamp() {
 	date +%s
@@ -431,7 +509,7 @@ timestamp() {
 if [ "$dontinstalldeps" != 'true' ]; then
 	# Install needed software
 	# Set package dependencies for compiling
-	SOFTWARE='wget tar git curl ca-certificates gnupg build-essential libxml2-dev libz-dev libzip-dev libgmp-dev libcurl4-gnutls-dev unzip openssl libssl-dev pkg-config libsqlite3-dev libonig-dev lsb-release'
+	SOFTWARE='wget tar git curl ca-certificates gnupg build-essential unzip openssl lsb-release jq'
 	echo "Updating system APT repositories..."
 	apt-get -qq update
 	echo "Installing dependencies for compilation..."
@@ -482,19 +560,6 @@ if [ "$dontinstalldeps" != 'true' ]; then
 		exit 1
 	fi
 
-	# Composer installs the panel app (web-app/) dependencies; the distro
-	# package and its PHP are enough because no package script runs at build.
-	if [ -z "$(which "composer")" ]; then
-		echo "Installing Composer..."
-		apt-get -qq install -y composer php-cli php-xml php-mbstring php-curl > /dev/null
-	fi
-
-	# Fix for Debian PHP environment
-	if [ $BUILD_ARCH == "amd64" ]; then
-		if [ ! -L /usr/local/include/curl ]; then
-			ln -s /usr/include/x86_64-linux-gnu/curl /usr/local/include/curl
-		fi
-	fi
 fi
 
 # Number of parallel make jobs: the "cpu cores" of /proc/cpuinfo, or the number
@@ -543,12 +608,6 @@ OPENSSL='https://github.com/openssl/openssl/releases/download/openssl-'$OPENSSL_
 PCRE='https://github.com/PCRE2Project/pcre2/releases/download/pcre2-'$PCRE_V'/pcre2-'$PCRE_V'.tar.gz'
 ZLIB='https://github.com/madler/zlib/releases/download/v'$ZLIB_V'/zlib-'$ZLIB_V'.tar.gz'
 
-if [[ $PHP_V =~ - ]]; then
-	PHP='https://www.php.net/distributions/php-'$(echo $PHP_V | cut -d"-" -f1)'.tar.gz'
-else
-	PHP='https://www.php.net/distributions/php-'$(echo $PHP_V | cut -d"~" -f1)'.tar.gz'
-fi
-
 # Forward slashes in branchname are replaced with dashes to match foldername in github archive.
 branch_dash=$(echo "$branch" | sed 's/\//-/g')
 
@@ -561,10 +620,6 @@ branch_dash=$(echo "$branch" | sed 's/\//-/g')
 if [ "$NGINX_B" = true ]; then
 
 	echo "Building arcpanel-nginx package..."
-	if [ "$CROSS" = "true" ]; then
-		echo "Cross compile not supported for arcpanel-nginx, arcpanel-php or arcpanel-web-terminal"
-		exit 1
-	fi
 	# Change to build directory
 	cd $BUILD_DIR
 
@@ -670,6 +725,7 @@ if [ "$NGINX_B" = true ]; then
 	get_branch_file 'src/deb/nginx/nginx.conf' "${BUILD_DIR_ARCPANELNGINX}/usr/local/arcpanel/nginx/conf/nginx.conf"
 	# Security headers (E39 W5); csp.conf and hsts.conf are written on the server
 	get_branch_file 'src/deb/nginx/security-headers.conf' "${BUILD_DIR_ARCPANELNGINX}/usr/local/arcpanel/nginx/conf/security-headers.conf"
+	get_branch_file 'src/deb/nginx/panel-proxy.conf' "${BUILD_DIR_ARCPANELNGINX}/usr/local/arcpanel/nginx/conf/panel-proxy.conf"
 	get_branch_file 'src/deb/nginx/security-headers-files.conf' "${BUILD_DIR_ARCPANELNGINX}/usr/local/arcpanel/nginx/conf/security-headers-files.conf"
 
 	# Build the package
@@ -694,119 +750,29 @@ fi
 #
 #################################################################################
 
+# The panel holds no PHP of its own from 4.0 on. This transitional package has no
+# files and no maintainer scripts: an upgrade from 3.x replaces the PHP with it,
+# and 4.1 removes it (E55 spec D5,
+# docs/features/specs/2026-12-29-001-e55-php-removed-design.md).
 if [ "$PHP_B" = true ]; then
 	echo "Building arcpanel-php package..."
-	if [ "$CROSS" = "true" ]; then
-		echo "Cross compile not supported for arcpanel-nginx, arcpanel-php or arcpanel-web-terminal"
-		exit 1
-	fi
 
 	BUILD_DIR_ARCPANELPHP=$BUILD_DIR/arcpanel-php_$PHP_V
-
-	BUILD_DIR_PHP=$BUILD_DIR/php-$(echo $PHP_V | cut -d"~" -f1)
-
-	if [[ $PHP_V =~ - ]]; then
-		BUILD_DIR_PHP=$BUILD_DIR/php-$(echo $PHP_V | cut -d"-" -f1)
-	else
-		BUILD_DIR_PHP=$BUILD_DIR/php-$(echo $PHP_V | cut -d"~" -f1)
-	fi
-
-	if [ "$KEEPBUILD" != 'true' ] || [ ! -d "$BUILD_DIR_ARCPANELPHP" ] || [ ! -f "$BUILD_DIR_PHP/Makefile" ]; then
-		# Check if target directory exist
-		if [ -d $BUILD_DIR_ARCPANELPHP ]; then
-			rm -r $BUILD_DIR_ARCPANELPHP
-		fi
-
-		# Create directory
-		mkdir -p $BUILD_DIR_ARCPANELPHP
-
-		# Download and unpack source files
-		cd $BUILD_DIR
-		get_source "$PHP"
-
-		# Change to untarred php directory
-		cd $BUILD_DIR_PHP
-
-		# Configure PHP
-		./configure --prefix=/usr/local/arcpanel/php \
-			--with-libdir=lib/$(arch)-linux-gnu \
-			--enable-fpm --with-fpm-user=admin --with-fpm-group=admin \
-			--with-openssl \
-			--with-mysqli \
-			--with-gettext \
-			--with-curl \
-			--with-zip \
-			--with-gmp \
-			--enable-mbstring
-	fi
-
-	cd $BUILD_DIR_PHP
-
-	# Create the files and install them
-	make -j $NUM_CPUS && make INSTALL_ROOT=$BUILD_DIR install
-
-	# Copy local arcpanel source files
-	if [ "$use_src_folder" == 'true' ] && [ -d $SRC_DIR ]; then
-		[ "$ARCPANEL_DEBUG" ] && echo DEBUG: cp -rf "$SRC_DIR/" $BUILD_DIR/arcpanel-$branch_dash
-		cp -rf "$SRC_DIR/" $BUILD_DIR/arcpanel-$branch_dash
-	fi
-	# Move php directory
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: mkdir -p $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel
-	mkdir -p $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel
-
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: rm -r $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php
-	if [ -d $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php ]; then
-		rm -r $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php
-	fi
-
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: mv ${BUILD_DIR}/usr/local/arcpanel/php ${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/
-	mv ${BUILD_DIR}/usr/local/arcpanel/php ${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/
-
-	# copy binary
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: cp $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/php-fpm $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/arcpanel-php
-	cp $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/php-fpm $BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/arcpanel-php
-
-	# Change permissions and build the package
-	chown -R root:root $BUILD_DIR_ARCPANELPHP
-	# Get Debian package files
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: mkdir -p $BUILD_DIR_ARCPANELPHP/DEBIAN
-	mkdir -p $BUILD_DIR_ARCPANELPHP/DEBIAN
+	rm -rf "$BUILD_DIR_ARCPANELPHP"
+	mkdir -p "$BUILD_DIR_ARCPANELPHP/DEBIAN"
 	get_branch_file 'src/deb/php/control' "$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
 	if [ "$BUILD_ARCH" != "amd64" ]; then
 		sed -i "s/amd64/${BUILD_ARCH}/g" "$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
 	fi
 	apply_distro_version "$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
-
-	# Extract correct libs as depends
-	PHP_BIN="$BUILD_DIR_ARCPANELPHP/usr/local/arcpanel/php/sbin/arcpanel-php"
-	LIBZIP_DEP=$(detect_pkg_from_elf "$PHP_BIN" "libzip")
-	ONIG_DEP=$(detect_pkg_from_elf "$PHP_BIN" "libonig")
-	sed -i \
-		-e "s/@LIBZIP_DEP@/${LIBZIP_DEP}/g" \
-		-e "s/@ONIG_DEP@/${ONIG_DEP}/g" \
-		"$BUILD_DIR_ARCPANELPHP/DEBIAN/control"
-
 	get_branch_file 'src/deb/php/copyright' "$BUILD_DIR_ARCPANELPHP/DEBIAN/copyright"
-	get_branch_file 'src/deb/php/postinst' "$BUILD_DIR_ARCPANELPHP/DEBIAN/postinst"
-	chmod +x $BUILD_DIR_ARCPANELPHP/DEBIAN/postinst
-	# Get custom config
-	get_branch_file 'src/deb/php/php-fpm.conf' "${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/php/etc/php-fpm.conf"
-	get_branch_file 'src/deb/php/php.ini' "${BUILD_DIR_ARCPANELPHP}/usr/local/arcpanel/php/lib/php.ini"
+	chown -R root:root "$BUILD_DIR_ARCPANELPHP"
 
-	# Build the package
 	echo Building PHP DEB
-	[ "$ARCPANEL_DEBUG" ] && echo DEBUG: dpkg-deb -Zxz --build $BUILD_DIR_ARCPANELPHP $DEB_DIR
-	dpkg-deb -Zxz --build $BUILD_DIR_ARCPANELPHP $DEB_DIR
+	dpkg-deb -Zxz --build "$BUILD_DIR_ARCPANELPHP" "$DEB_DIR"
 
-	rm -r $BUILD_DIR/usr
-
-	# clear up the source folder
 	if [ "$KEEPBUILD" != 'true' ]; then
-		rm -r "$BUILD_DIR_PHP"
-		rm -r $BUILD_DIR_ARCPANELPHP
-		if [ "$use_src_folder" == 'true' ] && [ -d $BUILD_DIR/arcpanel-$branch_dash ]; then
-			rm -r $BUILD_DIR/arcpanel-$branch_dash
-		fi
+		rm -rf "$BUILD_DIR_ARCPANELPHP"
 	fi
 fi
 
@@ -818,10 +784,6 @@ fi
 
 if [ "$WEB_TERMINAL_B" = true ]; then
 	echo "Building arcpanel-web-terminal package..."
-	if [ "$CROSS" = "true" ]; then
-		echo "Cross compile not supported for arcpanel-nginx, arcpanel-php or arcpanel-web-terminal"
-		exit 1
-	fi
 
 	BUILD_DIR_ARCPANEL_TERMINAL=$BUILD_DIR/arcpanel-web-terminal_$WEB_TERMINAL_V
 
@@ -886,12 +848,8 @@ fi
 arch="$BUILD_ARCH"
 
 if [ "$ARCPANEL_B" = true ]; then
-	if [ "$CROSS" = "true" ]; then
-		arch="amd64 arm64"
-	else
-		arch="$BUILD_ARCH"
-		supported_os=$(get_distro_suffix)
-	fi
+	arch="$BUILD_ARCH"
+	supported_os=$(get_distro_suffix)
 
 	echo "Building ArcPanel package..."
 
@@ -927,30 +885,44 @@ if [ "$ARCPANEL_B" = true ]; then
 	npm ci --ignore-scripts
 	npm run build
 
-	# Panel app (web-app/): production dependencies only. Scripts need PHP 8.5
-	# and run on the server instead (v-add-sys-arcpanel: allow-list,
-	# translations, caches).
-	if ! command -v composer > /dev/null 2>&1; then
-		echo "Composer is required to build the ArcPanel panel app (web-app/)." >&2
-		exit 1
-	fi
-	composer install --working-dir=web-app --no-dev --no-scripts --prefer-dist \
-		--classmap-authoritative --no-interaction --no-progress
-	rm -rf web-app/storage/logs/* web-app/bootstrap/cache/*.php
 	for BUILD_ARCH in $arch; do
 		for os in $supported_os; do
 			mkdir -p $BUILD_DIR_ARCPANEL/usr/local/arcpanel
-			cp -rf bin func install lib web-app $BUILD_DIR_ARCPANEL/usr/local/arcpanel/
+			cp -rf bin func install lib $BUILD_DIR_ARCPANEL/usr/local/arcpanel/
+			# The PHP that the panel had before 4.0 stays out, also from a checkout
+			# that still holds it (E55)
+			rm -rf $BUILD_DIR_ARCPANEL/usr/local/arcpanel/lib/{api,vendor,quoteshellarg} \
+				$BUILD_DIR_ARCPANEL/usr/local/arcpanel/lib/composer.{json,lock}
+			# The files the panel serves; their sources and tests stay out
+			mkdir -p $BUILD_DIR_ARCPANEL/usr/local/arcpanel/panel
+			cp -rf panel/public $BUILD_DIR_ARCPANEL/usr/local/arcpanel/panel/
 
 			# Set permissions
 			find $BUILD_DIR_ARCPANEL/usr/local/arcpanel/ -type f -exec chmod -x {} \;
 
-			# Allow send email via /usr/local/arcpanel/lib/mail-wrapper.php via cli
-			chmod +x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/lib/mail-wrapper.php
+			# Allow send email via /usr/local/arcpanel/func/internal/mail-wrapper via cli
+			chmod +x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/func/internal/mail-wrapper
 			# Allow the executable to be executed
 			chmod +x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/bin/*
 			find $BUILD_DIR_ARCPANEL/usr/local/arcpanel/install/ \( -name '*.sh' \) -exec chmod +x {} \;
 			chmod -x $BUILD_DIR_ARCPANEL/usr/local/arcpanel/install/*.sh
+
+			# The binaries of arcpanel-rust and the units of the panel service, which
+			# v-add-sys-arcpanel enables (E49 P3)
+			if ! install_rust "$BUILD_DIR_ARCPANEL/usr/local/arcpanel/libexec"; then
+				echo "[!] No binaries of arcpanel-rust, stopping the build" >&2
+				exit 1
+			fi
+			# The translations of the panel, from the catalogues of lib/locale (E55 D12)
+			if ! build_panel_lang "$BUILD_DIR_ARCPANEL/usr/local/arcpanel"; then
+				echo "[!] The translations of the panel could not be built, stopping the build" >&2
+				exit 1
+			fi
+			mkdir -p "$BUILD_DIR_ARCPANEL/lib/systemd/system"
+			for unit in arcpanel-web.socket arcpanel-web.service; do
+				get_branch_file "src/deb/arcpanel/$unit" "$BUILD_DIR_ARCPANEL/lib/systemd/system/$unit"
+				chmod 644 "$BUILD_DIR_ARCPANEL/lib/systemd/system/$unit"
+			done
 			chown -R root:root $BUILD_DIR_ARCPANEL
 			# Get Debian package files
 			mkdir -p $BUILD_DIR_ARCPANEL/DEBIAN

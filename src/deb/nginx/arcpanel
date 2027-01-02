@@ -3,13 +3,12 @@
 ### BEGIN INIT INFO
 # Provides:       arcpanel
 #                 internal nginx
-#                 internal php-fpm
 # Required-Start:    $local_fs $remote_fs $network $syslog
 # Required-Stop:     $local_fs $remote_fs $network $syslog
 # Default-Start:     2 3 4 5
 # Default-Stop:      0 1 6
 # Short-Description: starts the arcpanel control panel
-# Description:       starts nginx and php-fpm using start-stop-daemon
+# Description:       starts the nginx of the panel using start-stop-daemon
 ### END INIT INFO
 
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
@@ -18,12 +17,6 @@ NGINX_NAME=arcpanel-nginx
 NGINX_DESC=arcpanel-nginx
 NGINX_PID=/run/arcpanel-nginx.pid
 NGINX_CONF=/usr/local/arcpanel/nginx/conf/nginx.conf
-
-PHP_DAEMON=/usr/local/arcpanel/php/sbin/arcpanel-php
-PHP_NAME=arcpanel-php
-PHP_DESC=arcpanel-php
-PHP_PID=/run/arcpanel-php.pid
-PHP_CONF=/usr/local/arcpanel/php/etc/php-fpm.conf
 
 set -e
 
@@ -36,19 +29,9 @@ start_nginx() {
 		--retry 5 --exec $NGINX_DAEMON --oknodo
 }
 
-start_php() {
-	start-stop-daemon --start --quiet --pidfile $PHP_PID \
-		--retry 5 --exec $PHP_DAEMON --oknodo
-}
-
 stop_nginx() {
 	start-stop-daemon --stop --quiet --pidfile $NGINX_PID \
 		--retry 5 --oknodo --exec $NGINX_DAEMON
-}
-
-stop_php() {
-	start-stop-daemon --stop --quiet --pidfile $PHP_PID \
-		--retry 5 --oknodo --exec $PHP_DAEMON
 }
 
 case "$1" in
@@ -56,35 +39,24 @@ case "$1" in
 		log_daemon_msg "Starting $NGINX_DESC" "$NGINX_NAME"
 		start_nginx
 		log_end_msg $?
-		log_daemon_msg "Starting $PHP_DESC" "$PHP_NAME"
-		start_php
-		log_end_msg $?
 		;;
 
 	stop)
 		log_daemon_msg "Stopping $NGINX_DESC" "$NGINX_NAME"
 		stop_nginx
 		log_end_msg $?
-		log_daemon_msg "Stopping $PHP_DESC" "$PHP_NAME"
-		stop_php
-		log_end_msg $?
 		;;
 
 	restart | force-reload | reload | configtest | testconfig)
 		log_daemon_msg "Restarting $NGINX_DESC" "$NGINX_NAME"
 		stop_nginx
-		stop_php
 		sleep 1
 		start_nginx
-		log_end_msg $?
-		log_daemon_msg "Restarting $PHP_DESC" "$PHP_NAME"
-		start_php
 		log_end_msg $?
 		;;
 
 	status)
 		status_of_proc -p $NGINX_PID "$NGINX_DAEMON" arcpanel-nginx
-		status_of_proc -p $PHP_PID "$PHP_DAEMON" arcpanel-php
 		;;
 
 	*)

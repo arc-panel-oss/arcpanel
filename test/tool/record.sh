@@ -7,9 +7,10 @@
 #   record.sh --compare TOOL [SUITE...]    run generated cases on PHP and on the
 #                                          binary TOOL and print the differences
 #
-# The PHP code comes from the last commit of the checkout SRC (default: the one
-# this script is in), unpacked in a folder of its own: the installed panel gives
-# only its PHP and is not changed.
+# The PHP code comes from the commit PHP_COMMIT of the checkout SRC (default: the
+# last one before H5 deleted it; a later one of a 3.x line has it, too), unpacked
+# in a folder of its own: the installed panel gives only its PHP and is not
+# changed.
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -26,8 +27,11 @@ fi
 work=$(mktemp -d /root/arcpanel-tool-record.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 git=(git -c safe.directory='*' -c core.autocrlf=false -C "$SRC")
-commit=$("${git[@]}" rev-parse HEAD)
+commit=$("${git[@]}" rev-parse "${PHP_COMMIT:-6193b1de}^{commit}")
 "${git[@]}" archive "$commit" bin func lib web-app/app/I18n install/common | tar -x -C "$work"
+# Castopod moved to Codeberg; its old address answers with a web page (E54 T21)
+sed -i "s|https://code.castopod.org/[^\"']*/castopod-1.15.5.zip|https://codeberg.org/adaures/castopod/releases/download/v1.15.5/Castopod%20Package%20%28zip%29|" \
+	"$work/lib/quickinstall/app/WebApp/Installers/Castopod/CastopodSetup.php"
 # The libraries of the lock files of that commit, not those of the installed panel
 for dir in lib lib/quickinstall; do
 	cache=/root/.cache/arcpanel-tool-record/$(sha256sum "$work/$dir/composer.lock" | cut -c1-16)

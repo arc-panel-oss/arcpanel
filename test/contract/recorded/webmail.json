@@ -1,0 +1,365 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "no address",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error email address not provided"
+		},
+		{
+			"step": "no old password",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error old password not provided"
+		},
+		{
+			"step": "no new password",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error new password not provided"
+		},
+		{
+			"step": "not an address",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error email address not valid"
+		},
+		{
+			"step": "unknown domain",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error domain owner not found"
+		},
+		{
+			"step": "wrong old password",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error old password does not match"
+		},
+		{
+			"step": "the change",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "==ok=="
+		},
+		{
+			"step": "the change back",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "==ok=="
+		},
+		{
+			"step": "a GET of the route",
+			"request": "GET /reset/mail",
+			"status": 405,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "a client X-Real-IP",
+			"request": "POST /reset/mail",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "a client X-Forwarded-For",
+			"request": "POST /reset/mail",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "a forged server address",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error domain owner not found"
+		},
+		{
+			"step": "failure 1",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error domain owner not found"
+		},
+		{
+			"step": "failure 2",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error domain owner not found"
+		},
+		{
+			"step": "failure 3",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error domain owner not found"
+		},
+		{
+			"step": "failure 4",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error domain owner not found"
+		},
+		{
+			"step": "failure 5",
+			"request": "POST /reset/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error domain owner not found"
+		},
+		{
+			"step": "sixth attempt answers 429",
+			"request": "POST /reset/mail",
+			"status": 429,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/plain; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": "error too many attempts"
+		},
+		{
+			"step": "a ticket",
+			"request": "POST /sso/mail",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"user\":\"info@ctrmail.invalid\",\"password\":\"{session password}\"}"
+		},
+		{
+			"step": "a short ticket",
+			"request": "POST /sso/mail",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"forbidden\"}"
+		},
+		{
+			"step": "no client address",
+			"request": "POST /sso/mail",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"forbidden\"}"
+		},
+		{
+			"step": "another client address",
+			"request": "POST /sso/mail",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"forbidden\"}"
+		},
+		{
+			"step": "an unknown ticket",
+			"request": "POST /sso/mail",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, private",
+				"content-type": "application/json"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":\"forbidden\"}"
+		},
+		{
+			"step": "a client X-Real-IP",
+			"request": "POST /sso/mail",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a client X-Forwarded-For",
+			"request": "POST /sso/mail",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a GET of the route",
+			"request": "GET /sso/mail",
+			"status": 405,
+			"headers": {
+				"allow": "POST",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		}
+	]
+}

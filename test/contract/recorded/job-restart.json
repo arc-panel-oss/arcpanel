@@ -1,0 +1,62 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"id"
+	],
+	"answers": [
+		{
+			"step": "while it runs",
+			"request": "GET /jobs/{id 1}/status",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id}\",\"type\":\"contract.sleep\",\"kind\":\"contract.sleep\",\"user\":\"system\",\"object\":\"contract\",\"args\":null,\"status\":\"running\",\"finished\":false,\"exit_code\":null,\"error\":null,\"queued_at\":\"{time}\",\"started_at\":\"{time}\",\"finished_at\":null,\"log\":\"first\\n\",\"offset\":6,\"size\":6,\"url\":\"{origin}\\/jobs\\/{id}\"}}"
+		},
+		{
+			"step": "after the restart",
+			"request": "GET /jobs/{id 1}/status",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id}\",\"type\":\"contract.sleep\",\"kind\":\"contract.sleep\",\"user\":\"system\",\"object\":\"contract\",\"args\":null,\"status\":\"running\",\"finished\":false,\"exit_code\":null,\"error\":null,\"queued_at\":\"{time}\",\"started_at\":\"{time}\",\"finished_at\":null,\"log\":\"first\\n\",\"offset\":6,\"size\":6,\"url\":\"{origin}\\/jobs\\/{id}\"}}"
+		},
+		{
+			"step": "at its end",
+			"request": "GET /jobs/{id 1}/status",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-store, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"task\":{\"id\":\"{id}\",\"type\":\"contract.sleep\",\"kind\":\"contract.sleep\",\"user\":\"system\",\"object\":\"contract\",\"args\":null,\"status\":\"succeeded\",\"finished\":true,\"exit_code\":0,\"error\":null,\"queued_at\":\"{time}\",\"started_at\":\"{time}\",\"finished_at\":\"{time}\",\"log\":\"first\\nlast\\n\",\"offset\":11,\"size\":11,\"url\":\"{origin}\\/jobs\\/{id}\"}}"
+		}
+	]
+}

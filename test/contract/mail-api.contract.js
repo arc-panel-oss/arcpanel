@@ -1,4 +1,3 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/{MailDomainController,MailAccountController}.php
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -9,7 +8,7 @@ import { after, before, test } from 'node:test';
 
 import { Browser, cli, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['server'] });
 
 const owner = 'demouser';
 const domain = 'ctrmail.test';

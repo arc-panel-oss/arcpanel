@@ -1,0 +1,519 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time",
+		"server"
+	],
+	"answers": [
+		{
+			"step": "GET /system/doctor",
+			"request": "GET /api/v2/system/doctor",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"checked_at\":\"{day}T{time}\",\"score\":86,\"checks\":[{\"id\":\"server.app-processes\",\"status\":\"skip\",\"title\":\"The app processes run\",\"message\":\"No app process is set up.\",\"value\":\"\",\"docs\":\"\\/docs\\/guides\\/doctor#server-app-processes\",\"link\":\"\",\"fix\":null},{\"id\":\"server.docker\",\"status\":\"ok\",\"title\":\"The Docker apps match their records\",\"message\":\"Every Docker app matches its record.\",\"value\":\"0\",\"docs\":\"\\/docs\\/guides\\/doctor#server-docker\",\"link\":\"\",\"fix\":null},{\"id\":\"server.fail2ban\",\"status\":\"ok\",\"title\":\"Fail2ban protects SSH and the panel\",\"message\":\"Fail2ban runs with the SSH and panel jails.\",\"value\":\"arcpanel-iptables dovecot-iptables exim-iptables phpmyadmin-auth recidive ssh-iptables vsftpd-iptables\",\"docs\":\"\\/docs\\/guides\\/doctor#server-fail2ban\",\"link\":\"\",\"fix\":null},{\"id\":\"server.firewall\",\"status\":\"ok\",\"title\":\"The firewall is on\",\"message\":\"The firewall is on and its rules are loaded.\",\"value\":\"nftables\",\"docs\":\"\\/docs\\/guides\\/doctor#server-firewall\",\"link\":\"\",\"fix\":null},{\"id\":\"server.inodes\",\"status\":\"ok\",\"title\":\"Every file system has free inodes\",\"message\":\"Every file system has at least 90% free inodes.\",\"value\":\"\\/ 90% free\",\"docs\":\"\\/docs\\/guides\\/doctor#server-inodes\",\"link\":\"\",\"fix\":null},{\"id\":\"server.os-updates\",\"status\":\"ok\",\"title\":\"Security updates of the system are installed\",\"message\":\"No security update is pending.\",\"value\":\"0\",\"docs\":\"\\/docs\\/guides\\/doctor#server-os-updates\",\"link\":\"\",\"fix\":null},{\"id\":\"server.panel-port\",\"status\":\"warn\",\"title\":\"The panel does not use the default port\",\"message\":\"The panel listens on the default port 8083, which scanners try first. Change it with v-change-sys-port.\",\"value\":\"8083\",\"docs\":\"\\/docs\\/guides\\/doctor#server-panel-port\",\"link\":\"\",\"fix\":null},{\"id\":\"server.panel-ssl\",\"status\":\"warn\",\"title\":\"The panel certificate is valid\",\"message\":\"The panel uses a self-signed certificate, so browsers warn on every visit. Request a Let's Encrypt certificate in Server \\u203a Settings \\u203a SSL.\",\"value\":\"panel.arcpanel.test\",\"docs\":\"\\/docs\\/guides\\/doctor#server-panel-ssl\",\"link\":\"panel-ssl\",\"fix\":null},{\"id\":\"server.panel-update\",\"status\":\"ok\",\"title\":\"ArcPanel is up to date\",\"message\":\"ArcPanel 3.0.0~alpha is up to date.\",\"value\":\"3.0.0~alpha\",\"docs\":\"\\/docs\\/guides\\/doctor#server-panel-update\",\"link\":\"updates\",\"fix\":null},{\"id\":\"server.php-ini\",\"status\":\"ok\",\"title\":\"The php.ini files are valid\",\"message\":\"The php.ini file of every installed PHP version is valid.\",\"value\":\"0\",\"docs\":\"\\/docs\\/guides\\/doctor#server-php-ini\",\"link\":\"\",\"fix\":null},{\"id\":\"server.ports\",\"status\":\"warn\",\"title\":\"The port registry matches the server\",\"message\":\"The port registry report has 1 finding (orphan-socket).\",\"value\":\"1\",\"docs\":\"\\/docs\\/guides\\/doctor#server-ports\",\"link\":\"ports\",\"fix\":{\"label\":\"Repair the port registry\",\"command\":\"v-check-sys-ports repair\"}},{\"id\":\"server.ptr\",\"status\":\"warn\",\"title\":\"The reverse DNS of the server names its hostname\",\"message\":\"The resolver 192.0.2.1 did not answer, so the DNS checks of the server and its domains were skipped. Allow outgoing DNS or choose another resolver (DOCTOR_RESOLVER).\",\"value\":\"{public ip}\",\"docs\":\"\\/docs\\/guides\\/doctor#server-ptr\",\"link\":\"\",\"fix\":null},{\"id\":\"server.ssh-root-password\",\"status\":\"ok\",\"title\":\"Root cannot sign in over SSH with a password\",\"message\":\"Root cannot sign in over SSH with a password.\",\"value\":\"PermitRootLogin without-password, PasswordAuthentication yes\",\"docs\":\"\\/docs\\/guides\\/doctor#server-ssh-root-password\",\"link\":\"\",\"fix\":null},{\"id\":\"server.swap\",\"status\":\"ok\",\"title\":\"The server has swap or enough memory\",\"message\":\"The server has 8192 MB of memory and 2048 MB of swap.\",\"value\":\"8192 MB, swap 2048 MB\",\"docs\":\"\\/docs\\/guides\\/doctor#server-swap\",\"link\":\"\",\"fix\":null},{\"id\":\"server.time-sync\",\"status\":\"ok\",\"title\":\"The clock is synchronised\",\"message\":\"The clock is synchronised with NTP.\",\"value\":\"yes\",\"docs\":\"\\/docs\\/guides\\/doctor#server-time-sync\",\"link\":\"\",\"fix\":null}]}}"
+		},
+		{
+			"step": "POST /system/doctor/run?dry_run=1",
+			"request": "POST /api/v2/system/doctor/run?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Run the server checks\",\"command\":\"v-run-sys-doctor\",\"args\":[\"system\",\"\",\"api:{key pool/demoadmin.write.14}\"]}]}}"
+		},
+		{
+			"step": "POST /system/doctor/run?dry_run=1",
+			"request": "POST /api/v2/system/doctor/run?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Run the checks of every domain of all\",\"command\":\"v-run-sys-doctor\",\"args\":[\"all\",\"\",\"api:{key pool/demoadmin.write.14}\"]}]}}"
+		},
+		{
+			"step": "POST /system/doctor/run?dry_run=1",
+			"request": "POST /api/v2/system/doctor/run?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"all\":[\"The all field must be true or false.\"]}}}"
+		},
+		{
+			"step": "POST /system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"request": "POST /api/v2/system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Fix server.fail2ban: server.fail2ban\",\"command\":\"v-fix-sys-doctor\",\"args\":[\"system\",\"server.fail2ban\",\"\",\"api:{key pool/demoadmin.write.14}\"]}]}}"
+		},
+		{
+			"step": "POST /system/doctor/checks/web.dns-a/fix?dry_run=1",
+			"request": "POST /api/v2/system/doctor/checks/web.dns-a/fix?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST /system/doctor/run?dry_run=1",
+			"request": "POST /api/v2/system/doctor/run?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-run-sys-doctor.\",\"commands\":[\"v-run-sys-doctor\"]}}"
+		},
+		{
+			"step": "POST /system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"request": "POST /api/v2/system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-fix-sys-doctor.\",\"commands\":[\"v-fix-sys-doctor\"]}}"
+		},
+		{
+			"step": "GET /users/demouser/doctor?limit=1",
+			"request": "GET /api/v2/users/demouser/doctor?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"user\":\"demouser\",\"domain\":\"shop.demo.test\",\"checked_at\":\"{day}T{time}\",\"score\":42,\"fail\":3,\"warn\":1,\"failing\":[\"web.ssl-aliases\",\"web.ssl-valid\",\"mail.ssl\"]}],\"meta\":{\"total\":3,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "GET /users/demouser/doctor/shop.demo.test",
+			"request": "GET /api/v2/users/demouser/doctor/shop.demo.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"checked_at\":\"{day}T{time}\",\"score\":42,\"checks\":[{\"id\":\"web.dns-a\",\"status\":\"skip\",\"title\":\"The domain and its aliases point to this server\",\"message\":\"The resolver 192.0.2.1 did not answer.\",\"value\":\"\",\"docs\":\"\\/docs\\/guides\\/doctor#web-dns-a\",\"link\":\"dns\",\"fix\":null},{\"id\":\"web.dns-aaaa\",\"status\":\"skip\",\"title\":\"The IPv6 record points to this server\",\"message\":\"The domain has no IPv6 address.\",\"value\":\"\",\"docs\":\"\\/docs\\/guides\\/doctor#web-dns-aaaa\",\"link\":\"\",\"fix\":null},{\"id\":\"web.https-redirect\",\"status\":\"warn\",\"title\":\"HTTP redirects to HTTPS\",\"message\":\"http:\\/\\/shop.demo.test answers 200 without redirecting to HTTPS, so visitors can use the site unencrypted.\",\"value\":\"200\",\"docs\":\"\\/docs\\/guides\\/doctor#web-https-redirect\",\"link\":\"\",\"fix\":{\"label\":\"Force HTTPS\",\"command\":\"v-add-web-domain-ssl-force demouser shop.demo.test\"}},{\"id\":\"web.php-eol\",\"status\":\"ok\",\"title\":\"The PHP version is supported\",\"message\":\"PHP 8.5 is supported.\",\"value\":\"8.5\",\"docs\":\"\\/docs\\/guides\\/doctor#web-php-eol\",\"link\":\"php\",\"fix\":null},{\"id\":\"web.ssl-aliases\",\"status\":\"fail\",\"title\":\"The certificate covers every alias\",\"message\":\"www.shop.demo.test is not in the certificate.\",\"value\":\"shop.demo.test\",\"docs\":\"\\/docs\\/guides\\/doctor#web-ssl-aliases\",\"link\":\"\",\"fix\":{\"label\":\"Request a Let's Encrypt certificate\",\"command\":\"v-add-letsencrypt-domain demouser shop.demo.test www.shop.demo.test\"}},{\"id\":\"web.ssl-expiry\",\"status\":\"ok\",\"title\":\"The certificate does not expire soon\",\"message\":\"The certificate of shop.demo.test is valid for 29 more days.\",\"value\":\"{day+30}\",\"docs\":\"\\/docs\\/guides\\/doctor#web-ssl-expiry\",\"link\":\"\",\"fix\":null},{\"id\":\"web.ssl-valid\",\"status\":\"fail\",\"title\":\"The certificate is valid\",\"message\":\"Browsers do not trust the certificate of shop.demo.test: it is self-signed.\",\"value\":\"shop.demo.test\",\"docs\":\"\\/docs\\/guides\\/doctor#web-ssl-valid\",\"link\":\"\",\"fix\":{\"label\":\"Request a Let's Encrypt certificate\",\"command\":\"v-add-letsencrypt-domain demouser shop.demo.test www.shop.demo.test\"}},{\"id\":\"mail.dkim\",\"status\":\"skip\",\"title\":\"DKIM signs the mail of the domain\",\"message\":\"The resolver 192.0.2.1 did not answer.\",\"value\":\"\",\"docs\":\"\\/docs\\/guides\\/doctor#mail-dkim\",\"link\":\"dns\",\"fix\":null},{\"id\":\"mail.dmarc\",\"status\":\"skip\",\"title\":\"The domain has a DMARC policy\",\"message\":\"The resolver 192.0.2.1 did not answer.\",\"value\":\"\",\"docs\":\"\\/docs\\/guides\\/doctor#mail-dmarc\",\"link\":\"dns\",\"fix\":null},{\"id\":\"mail.mx\",\"status\":\"skip\",\"title\":\"The MX record points to this server\",\"message\":\"The resolver 192.0.2.1 did not answer.\",\"value\":\"\",\"docs\":\"\\/docs\\/guides\\/doctor#mail-mx\",\"link\":\"dns\",\"fix\":null},{\"id\":\"mail.spf\",\"status\":\"skip\",\"title\":\"The SPF record allows this server\",\"message\":\"The resolver 192.0.2.1 did not answer.\",\"value\":\"\",\"docs\":\"\\/docs\\/guides\\/doctor#mail-spf\",\"link\":\"dns\",\"fix\":null},{\"id\":\"mail.ssl\",\"status\":\"fail\",\"title\":\"The mail certificate is valid\",\"message\":\"mail.shop.demo.test has no certificate, so mail clients warn or connect unencrypted.\",\"value\":\"mail.shop.demo.test\",\"docs\":\"\\/docs\\/guides\\/doctor#mail-ssl\",\"link\":\"\",\"fix\":{\"label\":\"Request a Let's Encrypt certificate for mail\",\"command\":\"v-add-letsencrypt-domain demouser shop.demo.test '' yes\"}}]}}"
+		},
+		{
+			"step": "GET /users/demouser/doctor/missing.example",
+			"request": "GET /api/v2/users/demouser/doctor/missing.example",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET /users/democustomer/doctor",
+			"request": "GET /api/v2/users/democustomer/doctor",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST /users/demouser/doctor/run?dry_run=1",
+			"request": "POST /api/v2/users/demouser/doctor/run?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Run the checks of every domain of demouser\",\"command\":\"v-run-sys-doctor\",\"args\":[\"demouser\",\"\",\"api:{key pool/demouser.write.19}\"]}]}}"
+		},
+		{
+			"step": "POST /users/demouser/doctor/shop.demo.test/run?dry_run=1",
+			"request": "POST /api/v2/users/demouser/doctor/shop.demo.test/run?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Run the checks of shop.demo.test\",\"command\":\"v-run-sys-doctor\",\"args\":[\"demouser\",\"shop.demo.test\",\"api:{key pool/demouser.write.19}\"]}]}}"
+		},
+		{
+			"step": "POST /users/demouser/doctor/shop.demo.test/checks/web.ssl-aliases/fix?dry_run=1",
+			"request": "POST /api/v2/users/demouser/doctor/shop.demo.test/checks/web.ssl-aliases/fix?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Fix web.ssl-aliases: v-add-letsencrypt-domain demouser shop.demo.test www.shop.demo.test\",\"command\":\"v-fix-sys-doctor\",\"args\":[\"demouser\",\"web.ssl-aliases\",\"shop.demo.test\",\"api:{key pool/demouser.write.19}\"]}]}}"
+		},
+		{
+			"step": "POST /users/demouser/doctor/shop.demo.test/checks/server.fail2ban/fix?dry_run=1",
+			"request": "POST /api/v2/users/demouser/doctor/shop.demo.test/checks/server.fail2ban/fix?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST /users/demouser/doctor/shop.demo.test/run?dry_run=1",
+			"request": "POST /api/v2/users/demouser/doctor/shop.demo.test/run?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-run-sys-doctor.\",\"commands\":[\"v-run-sys-doctor\"]}}"
+		},
+		{
+			"step": "POST /users/demouser/doctor/shop.demo.test/checks/web.ssl-aliases/fix?dry_run=1",
+			"request": "POST /api/v2/users/demouser/doctor/shop.demo.test/checks/web.ssl-aliases/fix?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-fix-sys-doctor.\",\"commands\":[\"v-fix-sys-doctor\"]}}"
+		},
+		{
+			"step": "GET /users/democustomer/doctor",
+			"request": "GET /api/v2/users/democustomer/doctor",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"user\":\"democustomer\",\"domain\":\"customer.demo.test\",\"checked_at\":\"{day}T{time}\",\"score\":50,\"fail\":1,\"warn\":0,\"failing\":[\"mail.ssl\"]},{\"user\":\"democustomer\",\"domain\":\"landing.demo.test\",\"checked_at\":null,\"score\":null,\"fail\":0,\"warn\":0,\"failing\":[]}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "GET /users/doctorunknown/doctor",
+			"request": "GET /api/v2/users/doctorunknown/doctor",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET /users/democustomer/doctor",
+			"request": "GET /api/v2/users/democustomer/doctor",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"user\":\"democustomer\",\"domain\":\"customer.demo.test\",\"checked_at\":\"{day}T{time}\",\"score\":50,\"fail\":1,\"warn\":0,\"failing\":[\"mail.ssl\"]},{\"user\":\"democustomer\",\"domain\":\"landing.demo.test\",\"checked_at\":null,\"score\":null,\"fail\":0,\"warn\":0,\"failing\":[]}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "POST /users/democustomer/doctor/customer.demo.test/run?dry_run=1",
+			"request": "POST /api/v2/users/democustomer/doctor/customer.demo.test/run?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Run the checks of customer.demo.test\",\"command\":\"v-run-sys-doctor\",\"args\":[\"democustomer\",\"customer.demo.test\",\"api:{key pool/demoreseller.write.7}\"]}]}}"
+		},
+		{
+			"step": "GET /users/demouser/doctor",
+			"request": "GET /api/v2/users/demouser/doctor",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "POST /users/demouser/doctor/shop.demo.test/run?dry_run=1",
+			"request": "POST /api/v2/users/demouser/doctor/shop.demo.test/run?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET /system/doctor",
+			"request": "GET /api/v2/system/doctor",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST /system/doctor/run?dry_run=1",
+			"request": "POST /api/v2/system/doctor/run?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST /system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"request": "POST /api/v2/system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /system/doctor",
+			"request": "GET /api/v2/system/doctor",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST /system/doctor/run?dry_run=1",
+			"request": "POST /api/v2/system/doctor/run?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST /system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"request": "POST /api/v2/system/doctor/checks/server.fail2ban/fix?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		}
+	]
+}

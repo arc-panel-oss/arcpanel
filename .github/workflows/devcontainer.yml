@@ -31,4 +31,4 @@ jobs:
         run: docker build -t arcpanel-dev .devcontainer
 
       - name: Check the tools
-        run: docker run --rm arcpanel-dev bash -c 'php -v && composer -V && node -v && npm -v && shellcheck -V'
+        run: docker run --rm arcpanel-dev bash -c 'node -v && npm -v && shellcheck -V'

@@ -4,7 +4,7 @@
 import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const themesDir = new URL('../web-app/resources/css/themes/', import.meta.url);
+const themesDir = new URL('../panel/resources/css/themes/', import.meta.url);
 
 const backgrounds = [
 	'--ap-bg',

@@ -1,0 +1,591 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time",
+		"id"
+	],
+	"answers": [
+		{
+			"step": "a failed job",
+			"request": "GET /api/v2/tasks/job:{id 1}",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"job:{id 1}\",\"kind\":\"doctor.run\",\"status\":\"failed\",\"exit_code\":1,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"server: score 82 (0 failed, 5 warnings)\",\"args\":\"system  cli job\",\"resource\":\"\\/system\\/doctor\",\"object\":\"doctor:system\",\"actor\":\"cli\"}}"
+		},
+		{
+			"step": "its last two lines",
+			"request": "GET /api/v2/tasks/job:{id 1}?lines=2",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"job:{id 1}\",\"kind\":\"doctor.run\",\"status\":\"failed\",\"exit_code\":1,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"server: score 82 (0 failed, 5 warnings)\",\"args\":\"system  cli job\",\"resource\":\"\\/system\\/doctor\",\"object\":\"doctor:system\",\"actor\":\"cli\"}}"
+		},
+		{
+			"step": "a succeeded job",
+			"request": "GET /api/v2/tasks/job:{id 2}",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"id\":\"job:{id 2}\",\"kind\":\"doctor.run\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"server: score 82 (0 failed, 5 warnings)\",\"args\":\"system  cli job\",\"resource\":\"\\/system\\/doctor\",\"object\":\"doctor:system\",\"actor\":\"cli\"}}"
+		},
+		{
+			"step": "another source",
+			"request": "GET /api/v2/tasks/sys:{id 1}",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a gone job",
+			"request": "GET /api/v2/tasks/job:17000000000000",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a malformed id",
+			"request": "GET /api/v2/tasks/job:123",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "an unknown source",
+			"request": "GET /api/v2/tasks/nonsense:{id 1}",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "lines out of range",
+			"request": "GET /api/v2/tasks/job:{id 1}?lines=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"lines\":[\"The lines field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "lines not a number",
+			"request": "GET /api/v2/tasks/job:{id 1}?lines=x",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"lines\":[\"The lines field must be an integer.\"]}}}"
+		},
+		{
+			"step": "failed backup runs",
+			"request": "GET /api/v2/tasks?type=backup.job&status=failed",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "failed backup runs, second page",
+			"request": "GET /api/v2/tasks?type=backup.*&status=failed&limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":1,\"limit\":1,\"offset\":1}}"
+		},
+		{
+			"step": "failed runs since a day",
+			"request": "GET /api/v2/tasks?status=failed&type=backup.job&since=2026-11-30T00:00:00Z",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "jobs of a user",
+			"request": "GET /api/v2/tasks?user=demouser",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"job:{id 3}\",\"kind\":\"backup-download\",\"status\":\"failed\",\"exit_code\":3,\"error\":\"backup file demo-missing-archive.tar doesn\\u2019t exist in \\u2019\\/backup\\u2019 folder\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser demo-missing-archive.tar\",\"resource\":\"\\/users\\/demouser\\/backups\\/demo-missing-archive.tar\",\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 4}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser yes\",\"resource\":null,\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 5}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"},{\"id\":\"job:{id 6}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"}],\"meta\":{\"total\":4}}"
+		},
+		{
+			"step": "invalid filters",
+			"request": "GET /api/v2/tasks?status=lost&type=A&user=a%20b&since=next%20friday&limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"status\":[\"The selected status is invalid.\"],\"type\":[\"The type field format is invalid.\"],\"user\":[\"The user field format is invalid.\"],\"since\":[\"The since field must be a valid date.\"],\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "the tasks of a user",
+			"request": "GET /api/v2/users/demouser/tasks",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"job:{id 3}\",\"kind\":\"backup-download\",\"status\":\"failed\",\"exit_code\":3,\"error\":\"backup file demo-missing-archive.tar doesn\\u2019t exist in \\u2019\\/backup\\u2019 folder\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser demo-missing-archive.tar\",\"resource\":\"\\/users\\/demouser\\/backups\\/demo-missing-archive.tar\",\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 4}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser yes\",\"resource\":null,\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 5}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"},{\"id\":\"job:{id 6}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"}],\"meta\":{\"total\":4}}"
+		},
+		{
+			"step": "an unknown user",
+			"request": "GET /api/v2/users/nosuchuser/tasks",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a page of a user",
+			"request": "GET /api/v2/users/demouser/tasks?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a job of the server",
+			"request": "GET /api/v2/tasks/job:{id 1}",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the system tasks",
+			"request": "GET /api/v2/system/tasks",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the tasks it sees",
+			"request": "GET /api/v2/tasks",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"job:{id 7}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"democustomer yes\",\"resource\":null,\"object\":\"user:democustomer\",\"actor\":\"cli\"},{\"id\":\"job:{id 8}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demoreseller yes\",\"resource\":null,\"object\":\"user:demoreseller\",\"actor\":\"cli\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "its own tasks",
+			"request": "GET /api/v2/users/demoreseller/tasks",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"job:{id 8}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demoreseller yes\",\"resource\":null,\"object\":\"user:demoreseller\",\"actor\":\"cli\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "another tenant",
+			"request": "GET /api/v2/users/demoadmin/tasks",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a job of the server",
+			"request": "GET /api/v2/tasks/job:{id 1}",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the system tasks",
+			"request": "GET /api/v2/system/tasks",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the tasks it sees",
+			"request": "GET /api/v2/tasks",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"job:{id 3}\",\"kind\":\"backup-download\",\"status\":\"failed\",\"exit_code\":3,\"error\":\"backup file demo-missing-archive.tar doesn\\u2019t exist in \\u2019\\/backup\\u2019 folder\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser demo-missing-archive.tar\",\"resource\":\"\\/users\\/demouser\\/backups\\/demo-missing-archive.tar\",\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 4}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser yes\",\"resource\":null,\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 5}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"},{\"id\":\"job:{id 6}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"}],\"meta\":{\"total\":4}}"
+		},
+		{
+			"step": "its own tasks",
+			"request": "GET /api/v2/users/demouser/tasks",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"job:{id 3}\",\"kind\":\"backup-download\",\"status\":\"failed\",\"exit_code\":3,\"error\":\"backup file demo-missing-archive.tar doesn\\u2019t exist in \\u2019\\/backup\\u2019 folder\",\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser demo-missing-archive.tar\",\"resource\":\"\\/users\\/demouser\\/backups\\/demo-missing-archive.tar\",\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 4}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser yes\",\"resource\":null,\"object\":\"user:demouser\",\"actor\":\"cli\"},{\"id\":\"job:{id 5}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"},{\"id\":\"job:{id 6}\",\"kind\":\"deploy\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"demouser deploy.demo.test archive\",\"resource\":\"\\/users\\/demouser\\/web-domains\\/deploy.demo.test\\/deploy\",\"object\":\"deploy:deploy.demo.test\",\"actor\":\"cli\"}],\"meta\":{\"total\":4}}"
+		},
+		{
+			"step": "another tenant",
+			"request": "GET /api/v2/users/demoadmin/tasks",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a customer",
+			"request": "GET /api/v2/users/democustomer/tasks",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"id\":\"job:{id 7}\",\"kind\":\"backup\",\"status\":\"succeeded\",\"exit_code\":0,\"error\":null,\"started_at\":\"{day}T{time}\",\"finished_at\":\"{day}T{time}\",\"queued_at\":\"{day}T{time}\",\"log\":\"\",\"args\":\"democustomer yes\",\"resource\":null,\"object\":\"user:democustomer\",\"actor\":\"cli\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "cancel a finished job",
+			"request": "POST /api/v2/tasks/job:{id 1}/cancel",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"The task is failed and cannot be cancelled.\"}}"
+		},
+		{
+			"step": "retry a succeeded job",
+			"request": "POST /api/v2/tasks/job:{id 2}/retry",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"The task is succeeded and cannot be retried.\"}}"
+		},
+		{
+			"step": "cancel a gone job",
+			"request": "POST /api/v2/tasks/job:17000000000000/cancel",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a reseller cancels a server job",
+			"request": "POST /api/v2/tasks/job:{id 1}/cancel",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a reseller retries a server job",
+			"request": "POST /api/v2/tasks/job:{id 1}/retry",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a read key cancels",
+			"request": "POST /api/v2/tasks/job:{id 1}/cancel",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"The task is failed and cannot be cancelled.\"}}"
+		}
+	]
+}

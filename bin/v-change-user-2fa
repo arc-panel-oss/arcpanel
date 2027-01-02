@@ -67,7 +67,7 @@ if [[ ! "$code" =~ ^[0-9]{6}$ ]]; then
 	exit 9
 fi
 # The secret goes to the helper on stdin, not in argv
-result=$(printf '%s\n%s\n0\n' "$secret" "$code" | $ARCPANEL_PHP $ARCPANEL/lib/2fa/check.php)
+result=$(printf '%s\n%s\n0\n' "$secret" "$code" | "$ARCPANEL_TOOL" totp)
 if [[ ! "$result" =~ ^ok\ ([0-9]+)$ ]]; then
 	echo "Error: Authentication token mismatch."
 	exit 9

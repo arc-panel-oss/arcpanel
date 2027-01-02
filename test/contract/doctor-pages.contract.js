@@ -1,14 +1,13 @@
 // The Doctor (E53 T22) for each role: Server › Doctor, the domains of each account, the checks of
 // one domain, the refusals, and one run of a domain and of the server followed to its end. No fix
 // runs: the server decides which checks have one, and the Rust integration tests cover it.
-// Follows: web-app/app/Http/Controllers/Doctor/DoctorController.php
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'id', 'server'] });
 
 const owner = 'demouser';
 const summary = (scope) => cli('v-list-sys-doctor', [scope, 'json'], true);
@@ -21,8 +20,18 @@ const volatile = [
 	[/20\d\d-\d\d-\d\d \d\d:\d\d:\d\d/g, '{time}'],
 ];
 
-// Fresh results, so that both runs start from the checks of the same moment.
+/** What a run of the page finds on the server: its frame is compared, its findings above. */
+const FOUND = [
+	[/data-doctor-score="\d+"/g, 'data-doctor-score="{score}"'],
+	[/(?<=<span class="dot"><\/span>)Score \d+/g, 'Score {score}'],
+	[/\d+ failed, \d+ warnings?, \d+ passed(?:, \d+ skipped)?/g, '{counts}'],
+	[/<section class="ap-card ap-card-flush" data-doctor-group[\s\S]*<\/section>/g, '{checks}'],
+];
+
+// Fresh results, so that both runs start from the checks of the same moment. The updates, memory and
+// file systems of the server are those of prepare-server.sh.
 before(() => {
+	process.env.DOCTOR_FIXTURES = '/root/demo-doctor';
 	for (const scope of ['system', owner]) {
 		cli('v-run-sys-doctor', [scope, '', 'cron', 'now']);
 	}
@@ -100,8 +109,8 @@ test('a run of the server checks', async () => {
 	const { answer } = await browser.change('run', 'POST', `${page}/run`, {
 		page,
 		volatile,
-		volatileAfter: [...volatile, [/apTask\(.*?\)"/g, 'apTask()"']],
+		volatileAfter: [...volatile, ...FOUND, [/apTask\(.*?\)"/g, 'apTask()"']],
 	});
 	await finished(answer);
-	await browser.send('the page after the run', 'GET', page, { volatile });
+	await browser.send('the page after the run', 'GET', page, { volatile: [...volatile, ...FOUND] });
 });

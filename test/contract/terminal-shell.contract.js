@@ -2,7 +2,6 @@
 // each ticket used on the terminal server behind /_shell/ of the app's own port, where a changed,
 // an expired and a used one are refused, and the shell of an administrator who acts as a user
 // runs as that user. run.sh starts the terminal server for this suite (setup-terminal.sh).
-// Follows: web-app/app/Http/Controllers/TerminalController.php, src/deb/web-terminal/server.js
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { hostname } from 'node:os';
@@ -15,7 +14,7 @@ suiteName(import.meta.url);
 
 const { WebSocket } = createRequire('/root/contract-terminal/')('ws');
 const { config } = cli('v-list-sys-config', ['json'], true);
-// The terminal server takes the origin of the panel only; the test listener sends it itself.
+// The terminal server takes the origin of the panel only, not that of localhost.
 const origin = `https://${hostname()}:${config.BACKEND_PORT}`;
 const redact = [[/"ticket":"[\w-]+\.[\w-]{43}"/g, '"ticket":"{ticket}"']];
 

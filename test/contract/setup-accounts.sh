@@ -9,7 +9,9 @@
 # deletes the accounts and their files.
 #
 # Usage (as root): bash setup-accounts.sh LOGINS_DIR [--remove]
+# Environment: CONTRACT_DIR (the folder of this script, when it runs from standard input), NODE.
 set -euo pipefail
+HERE="${CONTRACT_DIR:-$(cd "$(dirname "$0")" && pwd)}"
 
 ARCPANEL="${ARCPANEL:-/usr/local/arcpanel}"
 BIN="$ARCPANEL/bin"
@@ -35,19 +37,12 @@ for user in ctr2fa ctrnote; do
 	"$BIN/v-add-user" "$user" "$(cat "$DIR/$user.pass")" "$user@example.invalid" default "$name" > /dev/null
 done
 
-# The code of the pending secret, as the 2FA BATS suite computes it (RobThree, never a QR code).
+# The code of the pending secret, without the PHP of the panel (E55 spec §8)
 totp() {
-	"$ARCPANEL/php/bin/php" -r '
-		require "/usr/local/arcpanel/lib/vendor/autoload.php";
-		$qr = new class implements RobThree\Auth\Providers\Qr\IQRCodeProvider {
-			public function getQRCodeImage(string $t, int $s): string { throw new LogicException(); }
-			public function getMimeType(): string { return "image/svg+xml"; }
-		};
-		echo (new RobThree\Auth\TwoFactorAuth($qr, "ArcPanel"))->getCode($argv[1]);
-	' "$1"
+	"${NODE:-node}" "$HERE/lib/totp.js" < "$1"
 }
 "$BIN/v-add-user-2fa" "$USER_NAME" json | jq -r .SECRET > "$DIR/$USER_NAME.totp"
-"$BIN/v-change-user-2fa" "$USER_NAME" "$(totp "$(cat "$DIR/$USER_NAME.totp")")" json > /dev/null
+"$BIN/v-change-user-2fa" "$USER_NAME" "$(totp "$DIR/$USER_NAME.totp")" json > /dev/null
 # The step of the code just used: the tests wait for a later one.
 echo $(($(date +%s) / 30)) > "$DIR/$USER_NAME.step"
 

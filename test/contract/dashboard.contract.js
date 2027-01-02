@@ -1,10 +1,9 @@
-// Follows: web-app/app/Http/Controllers/DashboardController.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { Browser, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time'] });
 
 // Host measurements and the live sign-in history can change between recordings.
 const ADMIN = {

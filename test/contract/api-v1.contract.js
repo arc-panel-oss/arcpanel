@@ -1,5 +1,3 @@
-// Follows: lib/api/index.php, lib/api/helpers.php (E51 spec §9, T36–T37)
-//
 // REST API v1 with access keys. The suite turns API v1 on for its run and makes its own keys
 // (comment contract-v1), removed at the end: an unrestricted key of the administrator, a
 // mail-accounts key of demouser, a phpMyAdmin sign-on key and a legacy administrator's
@@ -21,7 +19,7 @@ import {
 import { after, before, test } from 'node:test';
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time'] });
 
 const KEY_DIR = '/usr/local/arcpanel/data/keys';
 const ROOT_USER = cli('v-list-sys-config', ['json'], true).config.ROOT_USER;

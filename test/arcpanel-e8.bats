@@ -129,23 +129,23 @@ ARCPANEL_DIR="/usr/local/arcpanel"
 
 @test "web/ is gone and lib/ holds the libraries" {
 	assert_not_exists "$ARCPANEL_DIR/web"
-	assert_file_exists "$ARCPANEL_DIR/lib/vendor/autoload.php"
-	assert_file_exists "$ARCPANEL_DIR/lib/quickinstall/vendor/autoload.php"
-	assert_file_executable "$ARCPANEL_DIR/lib/mail-wrapper.php"
+	assert_file_executable "$ARCPANEL_DIR/libexec/arcpanel-web"
+	assert_file_exists "$ARCPANEL_DIR/lib/quickinstall/app/WebApp/Installers/WordPress/wordpress-logo.svg"
+	assert_not_exists "$ARCPANEL_DIR/lib/quickinstall/vendor"
+	assert_file_executable "$ARCPANEL_DIR/func/internal/mail-wrapper"
 	run grep -c "web/rrd\|web/inc\|web/css" "$ARCPANEL_DIR/func/main.sh"
 	assert_output "0"
 }
 
-@test "2FA: v-change-user-2fa and v-check-user-2fa work from lib/2fa" {
+@test "2FA: v-change-user-2fa and v-check-user-2fa work" {
 	run v-add-user-2fa "$E8_USER" json
 	assert_success
 	secret="$(jq -r .SECRET <<< "$output")"
 	assert [ -n "$secret" ]
 	# The enrolment takes the previous step's code, the check the current one (E39 W5 §11.2)
-	totp='require "/usr/local/arcpanel/lib/vendor/autoload.php"; $q = new class implements RobThree\Auth\Providers\Qr\IQRCodeProvider { public function getQRCodeImage(string $t, int $s): string { throw new LogicException(); } public function getMimeType(): string { return "image/svg+xml"; } }; $t = new RobThree\Auth\TwoFactorAuth($q, "ArcPanel"); echo $t->getCode($argv[1], isset($argv[2]) ? (int) $argv[2] * 30 : null);'
-	run v-change-user-2fa "$E8_USER" "$("$ARCPANEL_DIR/php/bin/php" -r "$totp" "$secret" $(($(date +%s) / 30 - 1)))"
+	run v-change-user-2fa "$E8_USER" "$(python3 "$BATS_TEST_DIRNAME/totp.py" "$secret" $(($(date +%s) / 30 - 1)))"
 	assert_success
-	run v-check-user-2fa "$E8_USER" "$("$ARCPANEL_DIR/php/bin/php" -r "$totp" "$secret")"
+	run v-check-user-2fa "$E8_USER" "$(python3 "$BATS_TEST_DIRNAME/totp.py" "$secret")"
 	assert_success
 	run v-check-user-2fa "$E8_USER" 000000
 	assert_failure
@@ -187,11 +187,11 @@ ARCPANEL_DIR="/usr/local/arcpanel"
 	cp "$BATS_FILE_TMPDIR/default-header.svg" "$ARCPANEL_DIR/lib/images/logo-header.svg"
 }
 
-@test "The API script answers from lib/api" {
+@test "REST API v1 answers from arcpanel-web" {
 	run curl -sk -X POST "$PANEL/api/"
 	refute_output --partial "404 Not Found"
 	assert_output --partial "Error"
-	# every /api/ path runs lib/api/index.php: helpers.php never runs or leaks
+	# no path below /api/ runs or leaks a script of the 3.x API
 	run curl -sk "$PANEL/api/helpers.php"
 	refute_output --partial "<?php"
 	refute_output --partial "function tohtml"
@@ -221,8 +221,7 @@ e8_api_call() {
 		"$PANEL/api/index.php"
 }
 
-# Waits until the API answer contains the text. PHP-FPM keeps the compiled
-# lib/api/index.php until OPcache revalidates it (opcache.revalidate_freq).
+# Waits until the API answer contains the text: the panel may keep a setting for a moment.
 e8_api_says() {
 	local i
 	for i in $(seq 1 10); do
@@ -232,7 +231,7 @@ e8_api_says() {
 	return 1
 }
 
-@test "v-change-sys-api enables and disables the API in lib/api" {
+@test "v-change-sys-api enables and disables REST API v1" {
 	local key
 	e8_restore_later "v-change-sys-config-value API '$(e8_sys_config API)'"
 	e8_restore_later "v-change-sys-config-value API_V1 '$(e8_sys_config API_V1)'"
@@ -244,9 +243,7 @@ e8_api_says() {
 	E8_KEY_SECRET="$(echo "$key" | jq -r .SECRET_ACCESS_KEY)"
 	e8_restore_later "v-delete-access-key '$E8_KEY_ID'"
 
-	# The switches are configuration keys; the script is never edited (E39 W4 N14)
-	local before
-	before="$(sha256sum "$ARCPANEL_DIR/lib/api/index.php")"
+	# The switches are configuration keys only (E39 W4 N14)
 	run v-change-sys-api enable api
 	assert_success
 	run v-change-sys-api enable v1
@@ -266,7 +263,6 @@ e8_api_says() {
 	run e8_api_call
 	assert_output --partial "disabled"
 	refute_output --partial '"sysinfo"'
-	assert_equal "$(sha256sum "$ARCPANEL_DIR/lib/api/index.php")" "$before"
 
 	run v-change-sys-api remove
 	assert_failure
@@ -317,8 +313,7 @@ FAKE
 	e8_fake_sendmail
 	app_name="$(v-list-sys-config json | jq -r .config.APP_NAME)"
 	from="$(v-list-sys-config json | jq -r .config.FROM_EMAIL)"
-	printf 'Line one\nLine <b>two</b> & three\n' | "$ARCPANEL_DIR/php/bin/php" -d sendmail_path="$BATS_FILE_TMPDIR/sendmail -t -i" \
-		"$ARCPANEL_DIR/lib/mail-wrapper.php" -s "E8 subject" e8@example.invalid
+	printf 'Line one\nLine <b>two</b> & three\n' | "$ARCPANEL_DIR/libexec/arcpanel-tool" mail --sendmail "$BATS_FILE_TMPDIR/sendmail" -s "E8 subject" e8@example.invalid
 	run cat "$BATS_FILE_TMPDIR/mail/message"
 	assert_output --partial "To: e8@example.invalid"
 	assert_output --partial "Subject: E8 subject"
@@ -332,10 +327,9 @@ FAKE
 
 @test "The mail wrapper skips NOTIFY=no and checks its arguments" {
 	e8_fake_sendmail
-	echo body | "$ARCPANEL_DIR/php/bin/php" -d sendmail_path="$BATS_FILE_TMPDIR/sendmail -t -i" \
-		"$ARCPANEL_DIR/lib/mail-wrapper.php" -s "E8 subject" e8@example.invalid no
+	echo body | "$ARCPANEL_DIR/libexec/arcpanel-tool" mail --sendmail "$BATS_FILE_TMPDIR/sendmail" -s "E8 subject" e8@example.invalid no
 	assert_not_exists "$BATS_FILE_TMPDIR/mail/message"
-	run "$ARCPANEL_DIR/lib/mail-wrapper.php"
+	run "$ARCPANEL_DIR/func/internal/mail-wrapper"
 	assert_equal "$status" 3
 	assert_output --partial "USAGE: mail-wrapper.php -s SUBJECT EMAIL [NOTIFY]"
 }
@@ -361,7 +355,7 @@ FAKE
 	assert_output "403"
 }
 
-@test "Notifications are sanitized with lib/vendor" {
+@test "Notifications are sanitized" {
 	run v-add-user-notification "$E8_USER" "E8 notice" '<p>ok</p><script>alert(1)</script>'
 	assert_success
 	run v-list-user-notifications "$E8_USER" json

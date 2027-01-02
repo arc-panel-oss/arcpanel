@@ -3,12 +3,24 @@
 // and a user, with the refusals: no token (419), another tenant (404), a suspended owner (403),
 // validation errors. Zones are made for `ctrnote` (setup-accounts.sh), which has none before and
 // after each run.
-// Follows: web-app/app/Http/Controllers/Dns/{DnsController,DnsRecordController,DnsActionController}.php
 import { after, beforeEach, test } from 'node:test';
 
-import { Browser, cli, suiteName } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+/** The date the form offers is a year from today in UTC, while the server counts its own days. */
+const nextYear = new Date();
+nextYear.setUTCFullYear(nextYear.getUTCFullYear() + 1);
+const EXPIRY = [
+	[
+		new RegExp(`(id="f-exp"[^>]*value=")${nextYear.toISOString().slice(0, 10)}`, 'g'),
+		'$1{in a year}',
+	],
+];
+
+suiteName(import.meta.url, {
+	differs: ['day', 'server'],
+	volatile: [...EXPIRY, ...keptUsers('ctrnote')],
+});
 
 const OWNER = 'ctrnote';
 const ZONE = 'ctrzone.test';

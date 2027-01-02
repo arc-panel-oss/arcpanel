@@ -51,8 +51,9 @@ qi_task_running() {
 	[ "$(qi_task_get "$1" STATUS)" = 'running' ]
 }
 
-# Installer names: lib/quickinstall/app/WebApp/Installers/<APP>/<APP>Setup.php
+# Installer names: the folders of lib/quickinstall/app/WebApp/Installers, which
+# hold the logo of each application
 qi_app_exists() {
 	[[ "$1" =~ ^[A-Za-z][A-Za-z0-9]{0,63}$ ]] \
-		&& [ -f "$ARCPANEL/lib/quickinstall/app/WebApp/Installers/$1/$1Setup.php" ]
+		&& [ -d "$ARCPANEL/lib/quickinstall/app/WebApp/Installers/$1" ]
 }

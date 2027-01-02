@@ -1,10 +1,9 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/{Graph,Ip,SystemPackage,DockerEngine,PortRegistry,ServerSettings}Controller.php
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { Browser, poolKey, suiteName } from './lib/client.js';
+import { Browser, poolKey, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time', 'server'] });
 
 function client(user = 'demoadmin', kind = 'read') {
 	const browser = new Browser();
@@ -24,10 +23,13 @@ function client(user = 'demoadmin', kind = 'read') {
 	};
 }
 
+const DOCKER = volatileKeys('disk_used', 'disk_free', 'images');
+
 test('system inventories and graph validation', async () => {
 	const admin = client();
 	for (const resource of ['interfaces', 'graphs', 'packages', 'docker', 'ports', 'settings']) {
-		await admin('GET', resource, 200);
+		// The disk and the images are those of the server
+		await admin('GET', resource, 200, undefined, resource === 'docker' ? DOCKER : undefined);
 	}
 	// The live RRD rotates on five-minute boundaries. Compare the graph identity
 	// and validate the shape of the original, unmasked export on each listener.

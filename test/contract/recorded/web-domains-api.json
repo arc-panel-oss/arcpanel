@@ -1,0 +1,2203 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"time",
+		"server"
+	],
+	"answers": [
+		{
+			"step": "every domain",
+			"request": "GET /api/v2/web-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"arcpanel-test.localdomain\",\"user\":\"arcadmin\",\"ip\":\"{public ip}\",\"aliases\":[\"www.arcpanel-test.localdomain\"],\"document_root\":\"\\/home\\/arcadmin\\/web\\/arcpanel-test.localdomain\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"panel.arcpanel.test\",\"user\":\"arcadmin\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/arcadmin\\/web\\/panel.arcpanel.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"s3.ctr.invalid\",\"user\":\"arcadmin\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/arcadmin\\/web\\/s3.ctr.invalid\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"admin.demo.test\",\"user\":\"demoadmin\",\"ip\":\"{public ip}\",\"aliases\":[\"www.admin.demo.test\"],\"document_root\":\"\\/home\\/demoadmin\\/web\\/admin.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"status.demo.test\",\"user\":\"demoadmin\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demoadmin\\/web\\/status.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"customer.demo.test\",\"user\":\"democustomer\",\"ip\":\"{public ip}\",\"aliases\":[\"www.customer.demo.test\"],\"document_root\":\"\\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"landing.demo.test\",\"user\":\"democustomer\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/democustomer\\/web\\/landing.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"agency.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demoreseller\\/web\\/agency.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"reseller.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[\"www.reseller.demo.test\"],\"document_root\":\"\\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"blog.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demouser\\/web\\/blog.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"deploy.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demouser\\/web\\/deploy.demo.test\\/current\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[\"www.shop.demo.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"rsa\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":12,\"as_of\":\"{time}\",\"users\":[\"arcadmin\",\"ctr2fa\",\"ctrnote\",\"demoadmin\",\"democustomer\",\"demoreseller\",\"demouser\"],\"changed_users\":[\"arcadmin\",\"ctr2fa\",\"ctrnote\",\"demoadmin\",\"democustomer\",\"demoreseller\",\"demouser\"]}}"
+		},
+		{
+			"step": "a page of them",
+			"request": "GET /api/v2/web-domains?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"panel.arcpanel.test\",\"user\":\"arcadmin\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/arcadmin\\/web\\/panel.arcpanel.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":12,\"limit\":1,\"offset\":1,\"as_of\":\"{time}\",\"users\":[\"arcadmin\",\"ctr2fa\",\"ctrnote\",\"demoadmin\",\"democustomer\",\"demoreseller\",\"demouser\"],\"changed_users\":[\"arcadmin\",\"ctr2fa\",\"ctrnote\",\"demoadmin\",\"democustomer\",\"demoreseller\",\"demouser\"]}}"
+		},
+		{
+			"step": "since a bad time",
+			"request": "GET /api/v2/web-domains?updated_since=x",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"updated_since\":[\"Use an ISO 8601 time, for example 2026-10-17T08:00:00Z.\"]}}}"
+		},
+		{
+			"step": "the domains of demoadmin",
+			"request": "GET /api/v2/users/demoadmin/web-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"admin.demo.test\",\"user\":\"demoadmin\",\"ip\":\"{public ip}\",\"aliases\":[\"www.admin.demo.test\"],\"document_root\":\"\\/home\\/demoadmin\\/web\\/admin.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"status.demo.test\",\"user\":\"demoadmin\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demoadmin\\/web\\/status.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "the domains of demoreseller",
+			"request": "GET /api/v2/users/demoreseller/web-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"reseller.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[\"www.reseller.demo.test\"],\"document_root\":\"\\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"agency.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demoreseller\\/web\\/agency.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "the domains of demouser",
+			"request": "GET /api/v2/users/demouser/web-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[\"www.shop.demo.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"rsa\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"blog.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demouser\\/web\\/blog.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"deploy.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demouser\\/web\\/deploy.demo.test\\/current\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":3}}"
+		},
+		{
+			"step": "the domains of nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser/web-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demoadmin/web-domains?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a domain",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[\"www.shop.demo.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"rsa\",\"certificate\":{\"subject\":\"shop.demo.test\",\"names\":[\"shop.demo.test\"],\"issuer\":\"CN = shop.demo.test\",\"not_before\":\"{day}T{time}Z\",\"not_after\":\"{day+30}T{time}Z\"}},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "no domain",
+			"request": "GET /api/v2/users/demouser/web-domains/none.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?lines=5",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"lines\":[]},\"meta\":{\"type\":\"error\",\"lines\":5}}"
+		},
+		{
+			"step": "the access log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?type=access",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"lines\":[]},\"meta\":{\"type\":\"access\",\"lines\":200}}"
+		},
+		{
+			"step": "a wrong log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?type=x&lines=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"type\":[\"The selected type is invalid.\"],\"lines\":[]}}}"
+		},
+		{
+			"step": "a write",
+			"request": "POST /api/v2/users/demouser/web-domains/shop.demo.test/suspend",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-suspend-web-domain.\",\"commands\":[\"v-suspend-web-domain\"]}}"
+		},
+		{
+			"step": "every domain",
+			"request": "GET /api/v2/web-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"customer.demo.test\",\"user\":\"democustomer\",\"ip\":\"{public ip}\",\"aliases\":[\"www.customer.demo.test\"],\"document_root\":\"\\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"landing.demo.test\",\"user\":\"democustomer\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/democustomer\\/web\\/landing.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"agency.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demoreseller\\/web\\/agency.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"reseller.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[\"www.reseller.demo.test\"],\"document_root\":\"\\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":4,\"as_of\":\"{time}\",\"users\":[\"democustomer\",\"demoreseller\"],\"changed_users\":[\"democustomer\",\"demoreseller\"]}}"
+		},
+		{
+			"step": "a page of them",
+			"request": "GET /api/v2/web-domains?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"landing.demo.test\",\"user\":\"democustomer\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/democustomer\\/web\\/landing.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":4,\"limit\":1,\"offset\":1,\"as_of\":\"{time}\",\"users\":[\"democustomer\",\"demoreseller\"],\"changed_users\":[\"democustomer\",\"demoreseller\"]}}"
+		},
+		{
+			"step": "since a bad time",
+			"request": "GET /api/v2/web-domains?updated_since=x",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"updated_since\":[\"Use an ISO 8601 time, for example 2026-10-17T08:00:00Z.\"]}}}"
+		},
+		{
+			"step": "the domains of demoadmin",
+			"request": "GET /api/v2/users/demoadmin/web-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the domains of demoreseller",
+			"request": "GET /api/v2/users/demoreseller/web-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"reseller.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[\"www.reseller.demo.test\"],\"document_root\":\"\\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"agency.demo.test\",\"user\":\"demoreseller\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demoreseller\\/web\\/agency.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":2}}"
+		},
+		{
+			"step": "the domains of demouser",
+			"request": "GET /api/v2/users/demouser/web-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the domains of nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser/web-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demoreseller/web-domains?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a domain",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "no domain",
+			"request": "GET /api/v2/users/demouser/web-domains/none.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?lines=5",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the access log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?type=access",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a wrong log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?type=x&lines=0",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a write",
+			"request": "POST /api/v2/users/demouser/web-domains/shop.demo.test/suspend",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "every domain",
+			"request": "GET /api/v2/web-domains",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a page of them",
+			"request": "GET /api/v2/web-domains?limit=1&offset=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "since a bad time",
+			"request": "GET /api/v2/web-domains?updated_since=x",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "the domains of demoadmin",
+			"request": "GET /api/v2/users/demoadmin/web-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the domains of demoreseller",
+			"request": "GET /api/v2/users/demoreseller/web-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the domains of demouser",
+			"request": "GET /api/v2/users/demouser/web-domains",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[\"www.shop.demo.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"rsa\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"blog.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demouser\\/web\\/blog.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"},{\"domain\":\"deploy.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[],\"document_root\":\"\\/home\\/demouser\\/web\\/deploy.demo.test\\/current\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\"},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"created_at\":\"{time}\"}],\"meta\":{\"total\":3}}"
+		},
+		{
+			"step": "the domains of nosuchuser",
+			"request": "GET /api/v2/users/nosuchuser/web-domains",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/users/demouser/web-domains?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "a domain",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"shop.demo.test\",\"user\":\"demouser\",\"ip\":\"{public ip}\",\"aliases\":[\"www.shop.demo.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"rsa\",\"certificate\":{\"subject\":\"shop.demo.test\",\"names\":[\"shop.demo.test\"],\"issuer\":\"CN = shop.demo.test\",\"not_before\":\"{day}T{time}Z\",\"not_after\":\"{day+30}T{time}Z\"}},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "no domain",
+			"request": "GET /api/v2/users/demouser/web-domains/none.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "a log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?lines=5",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"lines\":[]},\"meta\":{\"type\":\"error\",\"lines\":5}}"
+		},
+		{
+			"step": "the access log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?type=access",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"lines\":[]},\"meta\":{\"type\":\"access\",\"lines\":200}}"
+		},
+		{
+			"step": "a wrong log",
+			"request": "GET /api/v2/users/demouser/web-domains/shop.demo.test/logs?type=x&lines=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"type\":[\"The selected type is invalid.\"],\"lines\":[]}}}"
+		},
+		{
+			"step": "a write",
+			"request": "POST /api/v2/users/demouser/web-domains/shop.demo.test/suspend",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-suspend-web-domain.\",\"commands\":[\"v-suspend-web-domain\"]}}"
+		},
+		{
+			"step": "plan it",
+			"request": "POST /api/v2/users/demouser/web-domains?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add web domain ctrwlife.test\",\"command\":\"v-add-web-domain\",\"args\":[\"demouser\",\"ctrwlife.test\",\"{server ip}\",\"yes\",\"m.ctrwlife.test\"]},{\"label\":\"Add the DNS zone\",\"command\":\"v-add-dns-domain\",\"args\":[\"demouser\",\"ctrwlife.test\",\"{public ip}\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"no\"]},{\"label\":\"Add the mail domain\",\"command\":\"v-add-mail-domain\",\"args\":[\"demouser\",\"ctrwlife.test\"]},{\"label\":\"Change the backend template\",\"command\":\"v-change-web-domain-backend-tpl\",\"args\":[\"demouser\",\"ctrwlife.test\",\"no-php\"]},{\"label\":\"Change the proxy template\",\"command\":\"v-change-web-domain-proxy-tpl\",\"args\":[\"demouser\",\"ctrwlife.test\",\"default\",\"css,js\",\"no\"]}]}}"
+		},
+		{
+			"step": "create it",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/web-domains/ctrwlife.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwlife.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"m.ctrwlife.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwlife.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"no-php\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "create it again",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Web domain ctrwlife.test exists.\"}}"
+		},
+		{
+			"step": "suspend it",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwlife.test/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwlife.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"m.ctrwlife.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwlife.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"no-php\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":true,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "suspend it again",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwlife.test/suspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwlife.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"m.ctrwlife.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwlife.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"no-php\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":true,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "unsuspend it",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwlife.test/unsuspend",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwlife.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"m.ctrwlife.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwlife.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"no-php\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "rebuild it",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwlife.test/rebuild",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "purge its cache",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwlife.test/purge-cache",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwlife.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"m.ctrwlife.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwlife.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"no-php\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "plan its deletion",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwlife.test?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete web domain ctrwlife.test\",\"command\":\"v-delete-web-domain\",\"args\":[\"demouser\",\"ctrwlife.test\"]}]}}"
+		},
+		{
+			"step": "delete it",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwlife.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwlife.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "create it",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/web-domains/ctrwm%C3%BCnchen.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwm\\u00fcnchen.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwm\\u00fcnchen.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwm\\u00fcnchen.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "read it",
+			"request": "GET /api/v2/users/demouser/web-domains/ctrwm%C3%BCnchen.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwm\\u00fcnchen.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwm\\u00fcnchen.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwm\\u00fcnchen.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "rebuild it",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwm%C3%BCnchen.test/rebuild",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwm\\u00fcnchen.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwm\\u00fcnchen.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwm\\u00fcnchen.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete it",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwm%C3%BCnchen.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/web-domains/ctrwalias.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwalias.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwalias.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwalias.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "plan an alias",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add alias blog.ctrwalias.test\",\"command\":\"v-add-web-domain-alias\",\"args\":[\"demouser\",\"ctrwalias.test\",\"blog.ctrwalias.test\",\"no\"]},{\"label\":\"Add a DNS record for blog.ctrwalias.test\",\"command\":\"v-add-dns-on-web-alias\",\"args\":[\"demouser\",\"blog.ctrwalias.test\",\"{public ip}\",\"no\"]}]}}"
+		},
+		{
+			"step": "add an alias",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwalias.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwalias.test\",\"blog.ctrwalias.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwalias.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "add it again",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Alias blog.ctrwalias.test exists.\"}}"
+		},
+		{
+			"step": "the domain as an alias",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Alias ctrwalias.test exists.\"}}"
+		},
+		{
+			"step": "a wildcard",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwalias.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwalias.test\",\"blog.ctrwalias.test\",\"*.ctrwalias.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwalias.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "an alias of another domain",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Error: Web alias www.shop.demo.test exists\",\"step\":{\"label\":\"Add alias www.shop.demo.test\",\"command\":\"v-add-web-domain-alias\"},\"applied\":[]}}"
+		},
+		{
+			"step": "no host name",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"alias\":[\"The alias field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a list",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwalias.test/aliases",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"alias\":[\"The alias field must be a string.\",\"The alias field format is invalid.\"]}}}"
+		},
+		{
+			"step": "delete an alias",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwalias.test/aliases/BLOG.ctrwalias.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwalias.test/aliases/blog.ctrwalias.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan the wildcard",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwalias.test/aliases/*.ctrwalias.test?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete alias *.ctrwalias.test\",\"command\":\"v-delete-web-domain-alias\",\"args\":[\"demouser\",\"ctrwalias.test\",\"*.ctrwalias.test\",\"no\"]},{\"label\":\"Delete the DNS record of *.ctrwalias.test\",\"command\":\"v-delete-dns-on-web-alias\",\"args\":[\"demouser\",\"ctrwalias.test\",\"*.ctrwalias.test\",\"no\"]}]}}"
+		},
+		{
+			"step": "delete the domain",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwalias.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/web-domains/ctrwssl.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwssl.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwssl.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwssl.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "force without a certificate",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"certificate\":[\"The domain has no certificate: send one.\"]}}}"
+		},
+		{
+			"step": "a certificate without its key",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"key\":[\"The private key of a new certificate is required.\"]}}}"
+		},
+		{
+			"step": "wrong fields",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"certificate\":[\"The certificate field must be a string.\"],\"key\":[\"The key field must be a string.\"],\"force\":[\"The force field must be true or false.\"],\"hsts\":[\"The hsts field must be true or false.\"]}}}"
+		},
+		{
+			"step": "plan a certificate",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Install the SSL certificate\",\"command\":\"v-add-web-domain-ssl\",\"args\":[\"demouser\",\"ctrwssl.test\",\"******\",\"same\",\"no\"]},{\"label\":\"Enable automatic HTTPS redirection\",\"command\":\"v-add-web-domain-ssl-force\",\"args\":[\"demouser\",\"ctrwssl.test\"]}]}}"
+		},
+		{
+			"step": "install a certificate",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwssl.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwssl.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwssl.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"force\":true,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"rsa\",\"certificate\":{\"subject\":\"ctrwssl.test\",\"names\":[\"ctrwssl.test\",\"www.ctrwssl.test\"],\"issuer\":\"O = Contract, CN = ctrwssl.test\",\"not_before\":\"{day}T{time}Z\",\"not_after\":\"{day+30}T{time}Z\"}},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "HSTS alone",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwssl.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwssl.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwssl.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":true,\"letsencrypt\":false,\"force\":true,\"hsts\":true,\"home\":\"same\",\"key_algorithm\":\"rsa\",\"certificate\":{\"subject\":\"ctrwssl.test\",\"names\":[\"ctrwssl.test\",\"www.ctrwssl.test\"],\"issuer\":\"O = Contract, CN = ctrwssl.test\",\"not_before\":\"{day}T{time}Z\",\"not_after\":\"{day+30}T{time}Z\"}},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "plan another with the same key",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[]}}"
+		},
+		{
+			"step": "no certificate at all",
+			"request": "PUT /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_INVALID\",\"message\":\"Error: SSL Key is not valid\",\"step\":{\"label\":\"Change the SSL certificate\",\"command\":\"v-change-web-domain-sslcert\"},\"applied\":[]}}"
+		},
+		{
+			"step": "plan Let's Encrypt",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwssl.test/letsencrypt?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Queue a Let\\u2019s Encrypt certificate\",\"command\":\"v-schedule-letsencrypt-domain\",\"args\":[\"demouser\",\"ctrwssl.test\",\"www.ctrwssl.test\",\"rsa\"]}]}}"
+		},
+		{
+			"step": "plan Let's Encrypt with a key",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwssl.test/letsencrypt?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Queue a Let\\u2019s Encrypt certificate\",\"command\":\"v-schedule-letsencrypt-domain\",\"args\":[\"demouser\",\"ctrwssl.test\",\"www.ctrwssl.test\",\"ecdsa-384\"]}]}}"
+		},
+		{
+			"step": "a wrong key",
+			"request": "POST /api/v2/users/demouser/web-domains/ctrwssl.test/letsencrypt",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"key_algorithm\":[\"The selected key algorithm is invalid.\"]}}}"
+		},
+		{
+			"step": "plan SSL off",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwssl.test/ssl?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Disable SSL\",\"command\":\"v-delete-web-domain-ssl\",\"args\":[\"demouser\",\"ctrwssl.test\",\"no\"]}]}}"
+		},
+		{
+			"step": "SSL off",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "SSL off again",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwssl.test/ssl",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwssl.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/web-domains/ctrwset.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "nothing",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the same IP",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "another IP",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"ip\":[\"Please select a valid IP address.\"]}}}"
+		},
+		{
+			"step": "the folder of another domain",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/\",\"custom_document_root\":{\"domain\":\"shop.demo.test\",\"folder\":\"\"},\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "no such folder",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Error: Directory nosuchfolder does not exist under \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/.\",\"step\":{\"label\":\"Change the document root\",\"command\":\"v-change-web-domain-docroot\"},\"applied\":[]}}"
+		},
+		{
+			"step": "a domain of another user",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"custom_document_root.domain\":[\"Please select one of your domains.\"]}}}"
+		},
+		{
+			"step": "its own folder",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "no proxy",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":null},\"proxy_extensions\":[],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the proxy again",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "no PHP",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"no-php\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "no such templates",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"templates.web\":[\"Please select a valid template.\"]}}}"
+		},
+		{
+			"step": "the FastCGI cache",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"fastcgi_cache\":[\"The FastCGI cache needs NGINX with PHP-FPM.\"]}}}"
+		},
+		{
+			"step": "a port of no template",
+			"request": "PATCH /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwset.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwset.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwset.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"no-php\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"js\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/users/demouser/web-domains/ctrwset.test",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "nothing",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field is required.\"]}}}"
+		},
+		{
+			"step": "a number",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field must be a string.\",\"The domain field format is invalid.\"]}}}"
+		},
+		{
+			"step": "no dots",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a long name",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field must not be greater than 253 characters.\"]}}}"
+		},
+		{
+			"step": "a bad address",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"ip\":[\"The ip field must be a valid IP address.\"]}}}"
+		},
+		{
+			"step": "an address of nobody",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"ip\":[\"Please select a valid IP address.\"]}}}"
+		},
+		{
+			"step": "wrong aliases",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"aliases.0\":[\"The aliases.0 field format is invalid.\"],\"aliases.1\":[\"The aliases.1 field must be a string.\"],\"aliases.2\":[\"The aliases.2 field must not be greater than 253 characters.\"]}}}"
+		},
+		{
+			"step": "aliases as text",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"aliases\":[\"The aliases field must be an array.\"]}}}"
+		},
+		{
+			"step": "wrong switches",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"dns\":[\"The dns field must be true or false.\"],\"mail\":[\"The mail field must be true or false.\"],\"proxy\":[\"The proxy field must be true or false.\"]}}}"
+		},
+		{
+			"step": "wrong templates",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"templates.web\":[\"The templates.web field format is invalid.\"],\"templates.backend\":[\"The templates.backend field must be a string.\"],\"templates.proxy\":[\"The templates.proxy field must be a string.\",\"The templates.proxy field format is invalid.\"]}}}"
+		},
+		{
+			"step": "unknown templates",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"templates.web\":[\"Please select a valid template.\"]}}}"
+		},
+		{
+			"step": "wrong extensions",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"proxy_extensions.0\":[\"The proxy_extensions.0 field format is invalid.\"],\"proxy_extensions.1\":[\"The proxy_extensions.1 field must be a string.\"]}}}"
+		},
+		{
+			"step": "wrong cache",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"fastcgi_cache.enabled\":[\"The fastcgi cache.enabled field is required when fastcgi cache is present.\"],\"fastcgi_cache.duration\":[\"The fastcgi cache.duration field format is invalid.\"]}}}"
+		},
+		{
+			"step": "an empty cache",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"fastcgi_cache\":[\"The FastCGI cache needs NGINX with PHP-FPM.\"]}}}"
+		},
+		{
+			"step": "wrong ports",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "45",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"backend_port\":[\"The backend port field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a port of no template",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/users/demouser/web-domains/ctrwbad.test",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "44",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"domain\":\"ctrwbad.test\",\"user\":\"demouser\",\"ip\":\"{server ip}\",\"aliases\":[\"www.ctrwbad.test\"],\"document_root\":\"\\/home\\/demouser\\/web\\/ctrwbad.test\\/public_html\\/\",\"custom_document_root\":null,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\"},\"proxy_extensions\":[\"css\",\"htm\",\"html\",\"js\",\"mjs\",\"json\",\"xml\",\"apng\",\"avif\",\"bmp\",\"cur\",\"gif\",\"ico\",\"jfif\",\"jpg\",\"jpeg\",\"pjp\",\"pjpeg\",\"png\",\"svg\",\"tif\",\"tiff\",\"webp\",\"aac\",\"caf\",\"flac\",\"m4a\",\"midi\",\"mp3\",\"ogg\",\"opus\",\"wav\",\"3gp\",\"av1\",\"avi\",\"m4v\",\"mkv\",\"mov\",\"mpg\",\"mpeg\",\"mp4\",\"mp4v\",\"webm\",\"otf\",\"ttf\",\"woff\",\"woff2\",\"doc\",\"docx\",\"odf\",\"odp\",\"ods\",\"odt\",\"pdf\",\"ppt\",\"pptx\",\"rtf\",\"txt\",\"xls\",\"xlsx\",\"7z\",\"bz2\",\"gz\",\"rar\",\"tar\",\"tgz\",\"zip\",\"apk\",\"appx\",\"bin\",\"dmg\",\"exe\",\"img\",\"iso\",\"jar\",\"msi\",\"webmanifest\"],\"fastcgi_cache\":{\"enabled\":false,\"duration\":null},\"ssl\":{\"enabled\":false,\"letsencrypt\":false,\"force\":false,\"hsts\":false,\"home\":\"same\",\"key_algorithm\":\"ecdsa-256\",\"certificate\":null},\"redirect\":null,\"stats\":null,\"ftp_accounts\":[],\"suspended\":false,\"disk_mb\":0,\"bandwidth_mb\":0,\"backend_port\":null,\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "broken JSON",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "43",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"domain\":[\"The domain field is required.\"]}}}"
+		},
+		{
+			"step": "the domain of another user",
+			"request": "POST /api/v2/users/demouser/web-domains",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "42",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"Error: Web domain admin.demo.test exists\",\"step\":{\"label\":\"Add web domain admin.demo.test\",\"command\":\"v-add-web-domain\"},\"applied\":[]}}"
+		},
+		{
+			"step": "reseller: plan for demoadmin",
+			"request": "POST /api/v2/users/demoadmin/web-domains?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "user: plan for demoadmin",
+			"request": "POST /api/v2/users/demoadmin/web-domains?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reseller: plan for demoreseller",
+			"request": "POST /api/v2/users/demoreseller/web-domains?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add web domain ctrwother.test\",\"command\":\"v-add-web-domain\",\"args\":[\"demoreseller\",\"ctrwother.test\",\"{server ip}\",\"yes\"]}]}}"
+		},
+		{
+			"step": "user: plan for demoreseller",
+			"request": "POST /api/v2/users/demoreseller/web-domains?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reseller: plan for demouser",
+			"request": "POST /api/v2/users/demouser/web-domains?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "user: plan for demouser",
+			"request": "POST /api/v2/users/demouser/web-domains?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add web domain ctrwother.test\",\"command\":\"v-add-web-domain\",\"args\":[\"demouser\",\"ctrwother.test\",\"{server ip}\",\"yes\"]}]}}"
+		},
+		{
+			"step": "reseller: rebuild",
+			"request": "POST /api/v2/users/demouser/web-domains/shop.demo.test/rebuild?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "user: rebuild",
+			"request": "POST /api/v2/users/demouser/web-domains/shop.demo.test/rebuild?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "reseller: suspend",
+			"request": "POST /api/v2/users/demouser/web-domains/shop.demo.test/suspend?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "reseller: the domain of the administrator",
+			"request": "DELETE /api/v2/users/demoadmin/web-domains/admin.demo.test?dry_run=1",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		}
+	]
+}

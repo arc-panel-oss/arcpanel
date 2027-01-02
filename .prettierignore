@@ -28,10 +28,26 @@
 # Quick Install library (PSR-12, see phpcs.xml)
 lib/quickinstall/
 
+# Answers of the commands, as they print them (BATS and scripts/build-openapi.js)
+/test/fixtures/commands/
+
+# Recorded answers of the PHP panel, written by test/contract/run.sh --record
+/test/contract/recorded/
+
 # Panel app (handled by Laravel Pint)
 web-app/
 
-# OpenAPI document of API v2, written by `php artisan arcpanel:api-docs` (E34)
+# Front-end sources and tests of the panel, never formatted by Prettier while they were in
+# web-app/ (Biome checks them)
+/panel/resources/
+/panel/tests/
+/panel/vitest.config.js
+
+# Built files of the panel
+/panel/public/build/
+/panel/lang/
+
+# OpenAPI document of API v2, a copy of the file arcpanel-rust writes (npm run docs:api:v2)
 /docs/api/v2/openapi.json
 
 # Patch files

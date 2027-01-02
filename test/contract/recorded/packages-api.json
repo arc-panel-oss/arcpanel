@@ -1,0 +1,1800 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [],
+	"answers": [
+		{
+			"step": "the list",
+			"request": "GET /api/v2/packages",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"arcbatsqt-inc\",\"label\":\"arcbatsqt-inc\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":true,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"default\",\"label\":\"default\",\"owner\":null,\"users\":6,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"demo-reseller\",\"label\":\"demo-reseller\",\"owner\":null,\"users\":1,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":10,\"packages\":[\"default\"],\"visible\":false},\"ports\":30,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"developer\",\"label\":\"developer\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"bash\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":10,\"node\":{\"enabled\":true,\"versions\":3,\"allowed\":\"lts\",\"apps\":10},\"docker\":{\"enabled\":true,\"apps\":3,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":true,\"max\":10,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"reseller\",\"label\":\"reseller\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":100,\"web_aliases\":null,\"dns_domains\":100,\"dns_records\":null,\"mail_domains\":100,\"mail_accounts\":1000,\"databases\":100,\"cron_jobs\":200,\"disk_mb\":102400,\"bandwidth_mb\":1024000,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":25,\"packages\":[\"*\"],\"visible\":false},\"ports\":100,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}],\"meta\":{\"total\":5}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/packages?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"default\",\"label\":\"default\",\"owner\":null,\"users\":6,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}],\"meta\":{\"total\":5,\"limit\":1,\"offset\":1}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/packages?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "the package default",
+			"request": "GET /api/v2/packages/default",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"default\",\"label\":\"default\",\"owner\":null,\"users\":6,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the package system",
+			"request": "GET /api/v2/packages/system",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package nosuchpackage",
+			"request": "GET /api/v2/packages/nosuchpackage",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package -bad-",
+			"request": "GET /api/v2/packages/-bad-",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package a%2Fb",
+			"request": "GET /api/v2/packages/a%2Fb",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the list",
+			"request": "GET /api/v2/packages",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"default\",\"label\":\"default\",\"owner\":null,\"users\":6,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}],\"meta\":{\"total\":1}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/packages?limit=1&offset=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":1,\"limit\":1,\"offset\":1}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/packages?limit=0",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limit\":[\"The limit field must be at least 1.\"]}}}"
+		},
+		{
+			"step": "the package default",
+			"request": "GET /api/v2/packages/default",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"default\",\"label\":\"default\",\"owner\":null,\"users\":6,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the package system",
+			"request": "GET /api/v2/packages/system",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package nosuchpackage",
+			"request": "GET /api/v2/packages/nosuchpackage",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package -bad-",
+			"request": "GET /api/v2/packages/-bad-",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package a%2Fb",
+			"request": "GET /api/v2/packages/a%2Fb",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the list",
+			"request": "GET /api/v2/packages",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a page",
+			"request": "GET /api/v2/packages?limit=1&offset=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a limit of 0",
+			"request": "GET /api/v2/packages?limit=0",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "the package default",
+			"request": "GET /api/v2/packages/default",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "the package system",
+			"request": "GET /api/v2/packages/system",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "the package nosuchpackage",
+			"request": "GET /api/v2/packages/nosuchpackage",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "the package -bad-",
+			"request": "GET /api/v2/packages/-bad-",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "the package a%2Fb",
+			"request": "GET /api/v2/packages/a%2Fb",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a create",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add package ctrpfull\",\"command\":\"v-add-user-package\",\"args\":[\"******\",\"ctrpfull\"]},{\"label\":\"Set USERS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"USERS\",\"10\"]},{\"label\":\"Set RESELLER_PACKAGES\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"RESELLER_PACKAGES\",\"default,reseller\"]},{\"label\":\"Set RESELLER_VISIBLE\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"RESELLER_VISIBLE\",\"yes\"]},{\"label\":\"Set PORTS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"PORTS\",\"5\"]},{\"label\":\"Set NODE_VERSIONS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"NODE_VERSIONS\",\"1\"]},{\"label\":\"Set NODE_APPS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"NODE_APPS\",\"unlimited\"]},{\"label\":\"Set NODE_ALLOWED\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"NODE_ALLOWED\",\"20,22\"]},{\"label\":\"Set NODE\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"NODE\",\"yes\"]},{\"label\":\"Set DOCKER_APPS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"DOCKER_APPS\",\"2\"]},{\"label\":\"Set DOCKER_CPUS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"DOCKER_CPUS\",\"1.5\"]},{\"label\":\"Set DOCKER_MEMORY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"DOCKER_MEMORY\",\"512M\"]},{\"label\":\"Set DOCKER\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"DOCKER\",\"yes\"]},{\"label\":\"Set APP_PROCESSES_MAX\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"APP_PROCESSES_MAX\",\"4\"]},{\"label\":\"Set APP_PROCESSES_MEMORY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"APP_PROCESSES_MEMORY\",\"1G\"]},{\"label\":\"Set APP_PROCESSES_CPUS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"APP_PROCESSES_CPUS\",\"unlimited\"]},{\"label\":\"Set APP_PROCESSES\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"APP_PROCESSES\",\"yes\"]},{\"label\":\"Set OBJECT_STORAGE_BUCKETS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"OBJECT_STORAGE_BUCKETS\",\"unlimited\"]},{\"label\":\"Set OBJECT_STORAGE_QUOTA\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"OBJECT_STORAGE_QUOTA\",\"50G\"]},{\"label\":\"Set OBJECT_STORAGE_BACKUP\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"OBJECT_STORAGE_BACKUP\",\"yes\"]},{\"label\":\"Set OBJECT_STORAGE\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"OBJECT_STORAGE\",\"yes\"]},{\"label\":\"Set BACKUP_FREQUENCY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"BACKUP_FREQUENCY\",\"weekly\"]},{\"label\":\"Set GIT_DEPLOY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"GIT_DEPLOY\",\"no\"]},{\"label\":\"Set PHP_MAX_MEMORY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"PHP_MAX_MEMORY\",\"1G\"]},{\"label\":\"Set PHP_MAX_UPLOAD\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"PHP_MAX_UPLOAD\",\"unlimited\"]},{\"label\":\"Set PHP_MAX_EXECUTION_TIME\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpfull\",\"PHP_MAX_EXECUTION_TIME\",\"600\"]}]}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/packages",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/packages/ctrpfull",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpfull\",\"label\":\"ctrpfull\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":3,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":null,\"databases\":7,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":50,\"backups\":2},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"weekly\",\"reseller\":{\"users\":10,\"packages\":[\"default\",\"reseller\"],\"visible\":true},\"ports\":5,\"node\":{\"enabled\":true,\"versions\":1,\"allowed\":\"20,22\",\"apps\":null},\"docker\":{\"enabled\":true,\"apps\":2,\"cpus\":\"1.5\",\"memory\":\"512M\"},\"app_processes\":{\"enabled\":true,\"max\":4,\"memory\":\"1G\",\"cpus\":null},\"object_storage\":{\"enabled\":true,\"buckets\":null,\"quota\":\"50G\",\"backup\":true},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"1G\",\"max_upload\":null,\"max_execution_time\":600,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "create it again",
+			"request": "POST /api/v2/packages",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"A package with this name exists.\"}}"
+		},
+		{
+			"step": "read it",
+			"request": "GET /api/v2/packages/ctrpfull",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpfull\",\"label\":\"ctrpfull\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":3,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":null,\"databases\":7,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":50,\"backups\":2},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"weekly\",\"reseller\":{\"users\":10,\"packages\":[\"default\",\"reseller\"],\"visible\":true},\"ports\":5,\"node\":{\"enabled\":true,\"versions\":1,\"allowed\":\"20,22\",\"apps\":null},\"docker\":{\"enabled\":true,\"apps\":2,\"cpus\":\"1.5\",\"memory\":\"512M\"},\"app_processes\":{\"enabled\":true,\"max\":4,\"memory\":\"1G\",\"cpus\":null},\"object_storage\":{\"enabled\":true,\"buckets\":null,\"quota\":\"50G\",\"backup\":true},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"1G\",\"max_upload\":null,\"max_execution_time\":600,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "change nothing",
+			"request": "PATCH /api/v2/packages/ctrpfull?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Save the package\",\"command\":\"v-add-user-package\",\"args\":[\"******\",\"ctrpfull\",\"yes\"]},{\"label\":\"Apply the package to its users\",\"command\":\"v-update-user-package\",\"args\":[\"ctrpfull\"]}]}}"
+		},
+		{
+			"step": "plan a copy",
+			"request": "POST /api/v2/packages/ctrpfull/copy?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Copy package ctrpfull\",\"command\":\"v-copy-user-package\",\"args\":[\"ctrpfull\",\"ctrpcopy\"]},{\"label\":\"Set USERS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"USERS\",\"10\"]},{\"label\":\"Set RESELLER_PACKAGES\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"RESELLER_PACKAGES\",\"default,reseller\"]},{\"label\":\"Set RESELLER_VISIBLE\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"RESELLER_VISIBLE\",\"yes\"]},{\"label\":\"Set PORTS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"PORTS\",\"5\"]},{\"label\":\"Set NODE_VERSIONS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"NODE_VERSIONS\",\"1\"]},{\"label\":\"Set NODE_APPS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"NODE_APPS\",\"unlimited\"]},{\"label\":\"Set NODE_ALLOWED\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"NODE_ALLOWED\",\"20,22\"]},{\"label\":\"Set NODE\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"NODE\",\"yes\"]},{\"label\":\"Set DOCKER_APPS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"DOCKER_APPS\",\"2\"]},{\"label\":\"Set DOCKER_CPUS\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"DOCKER_CPUS\",\"1.5\"]},{\"label\":\"Set DOCKER_MEMORY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"DOCKER_MEMORY\",\"512M\"]},{\"label\":\"Set DOCKER\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"DOCKER\",\"yes\"]},{\"label\":\"Set GIT_DEPLOY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"GIT_DEPLOY\",\"no\"]},{\"label\":\"Set PHP_MAX_MEMORY\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"PHP_MAX_MEMORY\",\"1G\"]},{\"label\":\"Set PHP_MAX_UPLOAD\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"PHP_MAX_UPLOAD\",\"unlimited\"]},{\"label\":\"Set PHP_MAX_EXECUTION_TIME\",\"command\":\"v-change-package-tenancy\",\"args\":[\"ctrpcopy\",\"PHP_MAX_EXECUTION_TIME\",\"600\"]}]}}"
+		},
+		{
+			"step": "copy",
+			"request": "POST /api/v2/packages/ctrpfull/copy",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/packages/ctrpcopy",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpcopy\",\"label\":\"ctrpcopy\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":3,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":null,\"databases\":7,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":50,\"backups\":2},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":10,\"packages\":[\"default\",\"reseller\"],\"visible\":true},\"ports\":5,\"node\":{\"enabled\":true,\"versions\":1,\"allowed\":\"20,22\",\"apps\":null},\"docker\":{\"enabled\":true,\"apps\":2,\"cpus\":\"1.5\",\"memory\":\"512M\"},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"1G\",\"max_upload\":null,\"max_execution_time\":600,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "copy onto a name",
+			"request": "POST /api/v2/packages/ctrpfull/copy",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"A package with this name exists.\"}}"
+		},
+		{
+			"step": "copy without a name",
+			"request": "POST /api/v2/packages/ctrpfull/copy",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field is required.\"]}}}"
+		},
+		{
+			"step": "copy no package",
+			"request": "POST /api/v2/packages/ctrpnone/copy",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "plan a rename",
+			"request": "PATCH /api/v2/packages/ctrpcopy?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Save the package\",\"command\":\"v-add-user-package\",\"args\":[\"******\",\"ctrpcopy\",\"yes\"]},{\"label\":\"Apply the package to its users\",\"command\":\"v-update-user-package\",\"args\":[\"ctrpcopy\"]},{\"label\":\"Rename the package\",\"command\":\"v-rename-user-package\",\"args\":[\"ctrpcopy\",\"ctrpnew\"]},{\"label\":\"Rename the reseller settings\",\"command\":\"v-rename-package-tenancy\",\"args\":[\"ctrpcopy\",\"ctrpnew\"]}]}}"
+		},
+		{
+			"step": "rename",
+			"request": "PATCH /api/v2/packages/ctrpcopy",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpnew\",\"label\":\"ctrpnew\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":4,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":null,\"databases\":7,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":50,\"backups\":2},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":10,\"packages\":[\"default\",\"reseller\"],\"visible\":true},\"ports\":5,\"node\":{\"enabled\":true,\"versions\":1,\"allowed\":\"20,22\",\"apps\":null},\"docker\":{\"enabled\":true,\"apps\":2,\"cpus\":\"1.5\",\"memory\":\"512M\"},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"1G\",\"max_upload\":null,\"max_execution_time\":600,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the old name",
+			"request": "GET /api/v2/packages/ctrpcopy",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "rename to a name",
+			"request": "PATCH /api/v2/packages/ctrpnew",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"A package with this name exists.\"]}}}"
+		},
+		{
+			"step": "plan a deletion",
+			"request": "DELETE /api/v2/packages/ctrpnew?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete package ctrpnew\",\"command\":\"v-delete-user-package\",\"args\":[\"ctrpnew\"]},{\"label\":\"Delete the reseller settings\",\"command\":\"v-delete-package-tenancy\",\"args\":[\"ctrpnew\"]}]}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/packages/ctrpnew",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "delete it again",
+			"request": "DELETE /api/v2/packages/ctrpnew",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "delete the default",
+			"request": "DELETE /api/v2/packages/default",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/packages",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/packages/ctrpedit",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":1,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "limits",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":1,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "limits under other names",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "resources",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "reseller",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":null,\"packages\":[],\"visible\":true},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "name servers as an object",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns3.contract.example\",\"ns4.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":null,\"packages\":[],\"visible\":true},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "an empty php",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns3.contract.example\",\"ns4.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":null,\"packages\":[],\"visible\":true},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "php limits",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns3.contract.example\",\"ns4.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":null,\"packages\":[],\"visible\":true},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"64M\",\"max_execution_time\":300,\"max_input_vars\":null},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "node and docker off",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"docker.enabled\":[\"The docker.enabled field must be true or false.\"]}}}"
+		},
+		{
+			"step": "git deploy",
+			"request": "PATCH /api/v2/packages/ctrpedit?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"git_deploy\":[\"The git deploy field must be true or false.\"]}}}"
+		},
+		{
+			"step": "git deploy off",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns3.contract.example\",\"ns4.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":null,\"packages\":[],\"visible\":true},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"64M\",\"max_execution_time\":300,\"max_input_vars\":null},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "the shell",
+			"request": "PATCH /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"bash\",\"nameservers\":[\"ns3.contract.example\",\"ns4.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":null,\"packages\":[],\"visible\":true},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"64M\",\"max_execution_time\":300,\"max_input_vars\":null},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "read it",
+			"request": "GET /api/v2/packages/ctrpedit",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "47",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"ctrpedit\",\"label\":\"ctrpedit\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":10,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":null,\"bandwidth_mb\":0,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"bash\",\"nameservers\":[\"ns3.contract.example\",\"ns4.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":null,\"packages\":[],\"visible\":true},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"64M\",\"max_execution_time\":300,\"max_input_vars\":null},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/packages/ctrpedit",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "46",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "no name",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field is required.\"]}}}"
+		},
+		{
+			"step": "a name with a space",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a name with a line break",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"Line breaks and NUL bytes are not allowed here.\"]}}}"
+		},
+		{
+			"step": "a long name",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"name\":[\"The name field must not be greater than 60 characters.\"]}}}"
+		},
+		{
+			"step": "one name server",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers\":[\"The nameservers field must have at least 2 items.\"]}}}"
+		},
+		{
+			"step": "no name servers",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers\":[\"The nameservers field must have at least 2 items.\"]}}}"
+		},
+		{
+			"step": "the same name server twice",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers\":[\"Enter at least two name servers.\"]}}}"
+		},
+		{
+			"step": "name servers of other types",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers.0\":[\"The nameservers.0 field must be a string.\",\"The nameservers.0 field format is invalid.\"],\"nameservers.1\":[\"The nameservers.1 field must be a string.\",\"The nameservers.1 field format is invalid.\"],\"nameservers.2\":[\"The nameservers.2 field must be a string.\",\"The nameservers.2 field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a text as name servers",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"nameservers\":[\"The nameservers field must be an array.\",\"The nameservers field must not have more than 10 items.\"]}}}"
+		},
+		{
+			"step": "an unknown template",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"templates.web\":[\"Please select a valid value.\"],\"templates.dns\":[\"Please select a valid value.\"]}}}"
+		},
+		{
+			"step": "templates that are no names",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"templates.web\":[\"The templates.web field format is invalid.\"],\"templates.backend\":[\"The templates.backend field must be a string.\"]}}}"
+		},
+		{
+			"step": "an unknown shell",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"shell\":[\"Please select a valid value.\"]}}}"
+		},
+		{
+			"step": "limits out of range",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limits.rate_limit\":[\"The limits.rate limit field must not be greater than 1000000.\"],\"limits.backups\":[\"The limits.backups field must be an integer.\"],\"limits.web_domains\":[\"The limits.web domains field must be at least 0.\"],\"limits.databases\":[\"The limits.databases field must be an integer.\"]}}}"
+		},
+		{
+			"step": "resources",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"resources.cpu_quota\":[\"The resources.cpu quota field format is invalid.\"],\"resources.memory_limit\":[\"The resources.memory limit field must be a string.\"]}}}"
+		},
+		{
+			"step": "node",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"node.enabled\":[\"The node.enabled field must be true or false.\"],\"node.versions\":[\"The node.versions field must not be greater than 999.\"],\"node.allowed\":[\"The node.allowed field format is invalid.\"]}}}"
+		},
+		{
+			"step": "docker",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"docker.apps\":[\"The docker.apps field must be at least 0.\"],\"docker.cpus\":[\"The docker.cpus field format is invalid.\"],\"docker.memory\":[\"The docker.memory field format is invalid.\"]}}}"
+		},
+		{
+			"step": "app processes",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"app_processes.max\":[\"The app processes.max field must be an integer.\"],\"app_processes.memory\":[\"The app processes.memory field format is invalid.\"],\"app_processes.cpus\":[\"The app processes.cpus field format is invalid.\"]}}}"
+		},
+		{
+			"step": "object storage",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"object_storage.buckets\":[\"The object storage.buckets field must not be greater than 999.\"],\"object_storage.quota\":[\"The object storage.quota field format is invalid.\"]}}}"
+		},
+		{
+			"step": "the frequency of backups",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"backup_frequency\":[\"The selected backup frequency is invalid.\"]}}}"
+		},
+		{
+			"step": "reseller",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"reseller.users\":[\"The reseller.users field must be at least 0.\"],\"reseller.visible\":[\"The reseller.visible field must be true or false.\"],\"reseller.packages.0\":[\"The reseller.packages.0 field format is invalid.\"]}}}"
+		},
+		{
+			"step": "php",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"php.versions\":[\"The php.versions field format is invalid.\"],\"php.profiles\":[\"The php.profiles field format is invalid.\"],\"php.default_profile\":[\"The php.default profile field format is invalid.\"],\"php.max_memory\":[\"The php.max memory field format is invalid.\"]}}}"
+		},
+		{
+			"step": "a default profile that is not allowed",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"php.default_profile\":[\"The default profile must be one of the allowed profiles.\"]}}}"
+		},
+		{
+			"step": "groups that are no objects",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limits\":[\"The limits field must be an array.\"],\"node\":[\"The node field must be an array.\"],\"php\":[\"The php field must be an array.\"]}}}"
+		},
+		{
+			"step": "plan a create",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Add package ctrpown\",\"command\":\"v-add-reseller-package\",\"args\":[\"demoreseller\",\"******\",\"ctrpown\"]}]}}"
+		},
+		{
+			"step": "beyond the limits",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"limits.rate_limit\":[\"At most 200 on your plan.\"],\"limits.backups\":[\"At most 1 on your plan.\"],\"backups_incremental\":[\"Incremental backups are not included in your plan.\"]}}}"
+		},
+		{
+			"step": "a shell of the server",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"shell\":[\"Your plan does not allow this value.\"]}}}"
+		},
+		{
+			"step": "another template",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"templates.web\":[\"Please select a valid value.\"]}}}"
+		},
+		{
+			"step": "ports",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"ports\":[\"At most 30 on your plan.\"]}}}"
+		},
+		{
+			"step": "node",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"node.enabled\":[\"Node.js is not included in your plan.\"],\"node.versions\":[\"At most 3 on your plan.\"],\"node.apps\":[\"At most 3 on your plan.\"],\"node.allowed\":[\"Your plan allows only lts.\"]}}}"
+		},
+		{
+			"step": "docker",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"docker.enabled\":[\"Docker apps are not included in your plan.\"],\"docker.apps\":[\"At most 0 on your plan.\"]}}}"
+		},
+		{
+			"step": "php",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"php.profiles\":[\"Your plan allows only default.\"],\"php.max_memory\":[\"At most 512M on your plan.\"]}}}"
+		},
+		{
+			"step": "app processes",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"app_processes.enabled\":[\"App processes are not included in your plan.\"],\"app_processes.max\":[\"At most 3 on your plan.\"]}}}"
+		},
+		{
+			"step": "object storage",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"object_storage.enabled\":[\"Object storage is not included in your plan.\"],\"object_storage.quota\":[\"At most 1G on your plan.\"]}}}"
+		},
+		{
+			"step": "backups every hour",
+			"request": "POST /api/v2/packages?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"backup_frequency\":[\"At most daily on your plan.\"]}}}"
+		},
+		{
+			"step": "create",
+			"request": "POST /api/v2/packages",
+			"status": 201,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"location": "{origin}/api/v2/packages/demoreseller_ctrpown",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"demoreseller_ctrpown\",\"label\":\"ctrpown\",\"owner\":\"demoreseller\",\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":1,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "create it again",
+			"request": "POST /api/v2/packages",
+			"status": 409,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_EXISTS\",\"message\":\"A package with this name exists.\"}}"
+		},
+		{
+			"step": "read it",
+			"request": "GET /api/v2/packages/demoreseller_ctrpown",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"demoreseller_ctrpown\",\"label\":\"ctrpown\",\"owner\":\"demoreseller\",\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":1,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":1,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "change it",
+			"request": "PATCH /api/v2/packages/demoreseller_ctrpown",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "53",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"name\":\"demoreseller_ctrpown\",\"label\":\"ctrpown\",\"owner\":\"demoreseller\",\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":1,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":5,\"databases\":0,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}}"
+		},
+		{
+			"step": "copy it",
+			"request": "POST /api/v2/packages/demoreseller_ctrpown/copy",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "52",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "change the default",
+			"request": "PATCH /api/v2/packages/default",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "51",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "delete the default",
+			"request": "DELETE /api/v2/packages/default",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "50",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "plan a deletion",
+			"request": "DELETE /api/v2/packages/demoreseller_ctrpown?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "49",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Delete package demoreseller_ctrpown\",\"command\":\"v-delete-reseller-package\",\"args\":[\"demoreseller\",\"demoreseller_ctrpown\"]}]}}"
+		},
+		{
+			"step": "delete",
+			"request": "DELETE /api/v2/packages/demoreseller_ctrpown",
+			"status": 204,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "48",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "bytes",
+			"body": ""
+		},
+		{
+			"step": "a user creates",
+			"request": "POST /api/v2/packages",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a user changes",
+			"request": "PATCH /api/v2/packages/default",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a user deletes",
+			"request": "DELETE /api/v2/packages/default",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "a read key creates",
+			"request": "POST /api/v2/packages",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-user-package, v-change-package-tenancy.\",\"commands\":[\"v-add-user-package\",\"v-change-package-tenancy\"]}}"
+		},
+		{
+			"step": "a read key changes",
+			"request": "PATCH /api/v2/packages/default",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-add-user-package, v-update-user-package, v-change-package-tenancy.\",\"commands\":[\"v-add-user-package\",\"v-update-user-package\",\"v-change-package-tenancy\"]}}"
+		},
+		{
+			"step": "a read key copies",
+			"request": "POST /api/v2/packages/default/copy",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-copy-user-package.\",\"commands\":[\"v-copy-user-package\"]}}"
+		},
+		{
+			"step": "a key of another area",
+			"request": "GET /api/v2/packages",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"arcbatsqt-inc\",\"label\":\"arcbatsqt-inc\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":true,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"ctrpfull\",\"label\":\"ctrpfull\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":3,\"web_aliases\":5,\"dns_domains\":1,\"dns_records\":null,\"mail_domains\":1,\"mail_accounts\":null,\"databases\":7,\"cron_jobs\":1,\"disk_mb\":1000,\"bandwidth_mb\":1000,\"rate_limit\":50,\"backups\":2},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.contract.example\",\"ns2.contract.example\"],\"backups_incremental\":false,\"backup_frequency\":\"weekly\",\"reseller\":{\"users\":10,\"packages\":[\"default\",\"reseller\"],\"visible\":true},\"ports\":5,\"node\":{\"enabled\":true,\"versions\":1,\"allowed\":\"20,22\",\"apps\":null},\"docker\":{\"enabled\":true,\"apps\":2,\"cpus\":\"1.5\",\"memory\":\"512M\"},\"app_processes\":{\"enabled\":true,\"max\":4,\"memory\":\"1G\",\"cpus\":null},\"object_storage\":{\"enabled\":true,\"buckets\":null,\"quota\":\"50G\",\"backup\":true},\"git_deploy\":false,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"1G\",\"max_upload\":null,\"max_execution_time\":600,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"default\",\"label\":\"default\",\"owner\":null,\"users\":6,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":0,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"demo-reseller\",\"label\":\"demo-reseller\",\"owner\":null,\"users\":1,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":10,\"packages\":[\"default\"],\"visible\":false},\"ports\":30,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"developer\",\"label\":\"developer\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":null,\"web_aliases\":null,\"dns_domains\":null,\"dns_records\":null,\"mail_domains\":null,\"mail_accounts\":null,\"databases\":null,\"cron_jobs\":null,\"disk_mb\":null,\"bandwidth_mb\":null,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"bash\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":0,\"packages\":[],\"visible\":false},\"ports\":10,\"node\":{\"enabled\":true,\"versions\":3,\"allowed\":\"lts\",\"apps\":10},\"docker\":{\"enabled\":true,\"apps\":3,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":true,\"max\":10,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"},{\"name\":\"reseller\",\"label\":\"reseller\",\"owner\":null,\"users\":0,\"templates\":{\"web\":\"default\",\"backend\":\"default\",\"proxy\":\"default\",\"dns\":\"default\"},\"limits\":{\"web_domains\":100,\"web_aliases\":null,\"dns_domains\":100,\"dns_records\":null,\"mail_domains\":100,\"mail_accounts\":1000,\"databases\":100,\"cron_jobs\":200,\"disk_mb\":102400,\"bandwidth_mb\":1024000,\"rate_limit\":200,\"backups\":1},\"resources\":{\"cpu_quota\":null,\"cpu_quota_period\":null,\"memory_limit\":null,\"swap_limit\":null},\"shell\":\"nologin\",\"nameservers\":[\"ns1.arcpanel.test\",\"ns2.arcpanel.test\"],\"backups_incremental\":false,\"backup_frequency\":\"daily\",\"reseller\":{\"users\":25,\"packages\":[\"*\"],\"visible\":false},\"ports\":100,\"node\":{\"enabled\":false,\"versions\":3,\"allowed\":\"lts\",\"apps\":3},\"docker\":{\"enabled\":false,\"apps\":0,\"cpus\":null,\"memory\":null},\"app_processes\":{\"enabled\":false,\"max\":3,\"memory\":null,\"cpus\":\"1\"},\"object_storage\":{\"enabled\":false,\"buckets\":3,\"quota\":\"1G\",\"backup\":false},\"git_deploy\":true,\"php\":{\"versions\":\"*\",\"profiles\":\"default\",\"default_profile\":\"default\",\"max_memory\":\"512M\",\"max_upload\":\"256M\",\"max_execution_time\":300,\"max_input_vars\":10000},\"created_at\":\"{time}\"}],\"meta\":{\"total\":6}}"
+		}
+	]
+}

@@ -1,11 +1,15 @@
 [Unit]
-Description=ArcPanel (panel web server and PHP-FPM)
+Description=ArcPanel (panel web server)
 Documentation=https://arcpanel.org/docs
 After=network-online.target remote-fs.target nss-lookup.target
 Wants=network-online.target
+# The panel service behind it; PartOf= there makes a restart of this unit restart
+# both. No order between them: a stop of the service waits for its commands, and
+# one of these may be what restarts this unit
+Wants=arcpanel-web.socket arcpanel-web.service
 
 [Service]
-# Runs the panel start script (nginx and PHP-FPM of the panel). A native unit
+# Runs the panel start script (the nginx of the panel). A native unit
 # wins over the unit that systemd would generate from /etc/init.d/arcpanel.
 Type=forking
 RemainAfterExit=yes

@@ -562,7 +562,7 @@ r' "key"
     done
 }
 
-# Cron fields (E39 W5 §6.1); the same cases as web-app/tests/Unit/CronFieldTest.php
+# Cron fields (E39 W5 §6.1); arcpanel-rust checks the same cases in its cron forms
 
 @test "is_cron_format_valid builder, import and padded values (Pass)" {
     local pair

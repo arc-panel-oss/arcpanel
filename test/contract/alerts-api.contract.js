@@ -1,12 +1,10 @@
-// Follows: web-app/app/Http/Controllers/Api/V2/AlertController.php
-//
 // Reads the alerts, rules, channels and history of the demo accounts as they are. Every write is
 // a dry run or a refusal, so no rule, channel or secret changes and no test message is sent.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Browser, poolKey, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['day', 'time', 'id'] });
 
 function client(user, kind = 'read') {
 	const browser = new Browser();

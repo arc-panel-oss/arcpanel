@@ -1,13 +1,12 @@
 // The secret store pages (E53 T6): the lists for each role, a secret from creation to deletion with
 // its value, versions, reference and description, refused forms, and the refusals. No record holds
 // a value, because no page shows one. The secrets of the suite are deleted at the end.
-// Follows: web-app/app/Http/Controllers/Keys/SecretController.php
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 
 import { Browser, cli, suiteName } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { differs: ['id'] });
 
 const LIST = '/secrets/demouser';
 /** A text of this file, no secret of anyone. */
@@ -15,6 +14,8 @@ const VALUE = 'contract value';
 const VOLATILE = [
 	[/\b20\d\d-\d\d-\d\d\b/g, '{day}'],
 	[/\b\d\d:\d\d:\d\d\b/g, '{time}'],
+	// Two servers never give one value the same fingerprint
+	[/(?<=>)[0-9a-f]{8}(?=<\/)/g, '{fingerprint}'],
 ];
 
 function reset() {

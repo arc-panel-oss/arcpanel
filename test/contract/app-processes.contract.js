@@ -3,13 +3,12 @@
 // administrator, a reseller and a user, with the refusals: no token (419), another tenant (404), a
 // package without the grant and a suspended owner (403), and validation errors. The owner is
 // `ctrnote` (setup-accounts.sh) on the package developer, with a worker that sleeps.
-// Follows: web-app/app/Http/Controllers/AppProcesses/{AppProcessController,AppProcessPageController}.php
 import { after, before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { Browser, cli, removeJobs, suiteName, volatileKeys } from './lib/client.js';
+import { Browser, cli, keptUsers, removeJobs, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, { volatile: keptUsers('ctrnote') });
 
 const OWNER = 'ctrnote';
 const DOMAIN = 'ctr-proc.invalid';

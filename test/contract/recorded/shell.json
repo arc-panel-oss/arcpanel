@@ -1,0 +1,1051 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time"
+	],
+	"answers": [
+		{
+			"step": "palette",
+			"request": "GET /_palette?q=demo",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "palette as JSON",
+			"request": "GET /_palette?q=demo",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_AUTH\",\"message\":\"Unauthenticated\"}}"
+		},
+		{
+			"step": "notifications as JSON",
+			"request": "GET /_notifications",
+			"status": 401,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "application/json"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_AUTH\",\"message\":\"Unauthenticated\"}}"
+		},
+		{
+			"step": "graphs",
+			"request": "GET /_rrd",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "style guide",
+			"request": "GET /_styleguide",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"location": "{origin}/login"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part fc4bee5303219363}",
+				""
+			]
+		},
+		{
+			"step": "language",
+			"request": "POST /_language",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "palette without a query",
+			"request": "GET /_palette",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[]}"
+		},
+		{
+			"step": "palette for demo",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"admin.demo.test\",\"meta\":\"demoadmin\",\"url\":\"{origin}\\/web\\/domains\\/demoadmin\\/admin.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"status.demo.test\",\"meta\":\"demoadmin\",\"url\":\"{origin}\\/web\\/domains\\/demoadmin\\/status.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/reseller.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"agency.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/agency.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/customer.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"landing.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/landing.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/shop.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"blog.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/blog.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"admin.demo.test\",\"meta\":\"demoadmin\",\"url\":\"{origin}\\/dns\\/demoadmin\\/admin.demo.test\\/records\",\"icon\":\"dns\"},{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/dns\\/demoreseller\\/reseller.demo.test\\/records\",\"icon\":\"dns\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/dns\\/democustomer\\/customer.demo.test\\/records\",\"icon\":\"dns\"},{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/dns\\/demouser\\/shop.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"admin.demo.test\",\"meta\":\"demoadmin\",\"url\":\"{origin}\\/mail\\/demoadmin\\/admin.demo.test\\/accounts\",\"icon\":\"mail\"},{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/mail\\/demoreseller\\/reseller.demo.test\\/accounts\",\"icon\":\"mail\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/mail\\/democustomer\\/customer.demo.test\\/accounts\",\"icon\":\"mail\"},{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/mail\\/demouser\\/shop.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"demoadmin_app\",\"meta\":\"demoadmin\",\"url\":\"{origin}\\/db\\/demoadmin\\/demoadmin_app\\/edit\",\"icon\":\"db\"},{\"label\":\"demoreseller_app\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/db\\/demoreseller\\/demoreseller_app\\/edit\",\"icon\":\"db\"},{\"label\":\"democustomer_app\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/db\\/democustomer\\/democustomer_app\\/edit\",\"icon\":\"db\"},{\"label\":\"demouser_app\",\"meta\":\"demouser\",\"url\":\"{origin}\\/db\\/demouser\\/demouser_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demoadmin\\/web\\/admin.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demoadmin\",\"url\":\"{origin}\\/cron\\/demoadmin\\/1\\/edit\",\"icon\":\"clock\"},{\"label\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/cron\\/demoreseller\\/1\\/edit\",\"icon\":\"clock\"},{\"label\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/cron\\/democustomer\\/1\\/edit\",\"icon\":\"clock\"},{\"label\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demouser\",\"url\":\"{origin}\\/cron\\/demouser\\/1\\/edit\",\"icon\":\"clock\"}]},{\"label\":\"Users\",\"items\":[{\"label\":\"democustomer\",\"meta\":\"Demo Customer\",\"url\":\"{origin}\\/users\\/democustomer\",\"icon\":\"user\"},{\"label\":\"demoreseller\",\"meta\":\"Demo Reseller\",\"url\":\"{origin}\\/users\\/demoreseller\",\"icon\":\"user\"},{\"label\":\"demouser\",\"meta\":\"Demo User\",\"url\":\"{origin}\\/users\\/demouser\",\"icon\":\"user\"}]}]}"
+		},
+		{
+			"step": "palette for a domain",
+			"request": "GET /_palette?q=shop.demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/shop.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/dns\\/demouser\\/shop.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/mail\\/demouser\\/shop.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demouser\",\"url\":\"{origin}\\/cron\\/demouser\\/1\\/edit\",\"icon\":\"clock\"}]}]}"
+		},
+		{
+			"step": "palette for nothing",
+			"request": "GET /_palette?q=zzzz-no-match",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[]}"
+		},
+		{
+			"step": "notifications",
+			"request": "GET /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"notifications\":[{\"id\":\"1\",\"title\":\"Backup created successfully\",\"body\":\"Archive: demoadmin.{day}_{time of a file}.tar\",\"parts\":[{\"text\":\"Archive: demoadmin.{day}_{time of a file}.tar\",\"url\":null,\"external\":false}],\"acknowledged\":false,\"date\":\"{day}\",\"time\":\"{time}\"}]}"
+		},
+		{
+			"step": "acknowledge an unknown notification",
+			"request": "POST /_notifications/999999/acknowledge",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "delete an unknown notification",
+			"request": "DELETE /_notifications/999999",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "graphs of an unknown service",
+			"request": "GET /_rrd?service=nope",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "graphs of the load",
+			"request": "GET /_rrd?service=la&period=daily",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"about\":\"RRDtool graph JSON output\",\"meta\":{\"start\":{n},\"end\":{n},\"step\":{n},\"legend\":[\"Load\",\"Processes\"]},\"data\":{samples},\"service\":\"la\",\"unit\":\"Points\"}"
+		},
+		{
+			"step": "graphs with an invalid period",
+			"request": "GET /_rrd?period=century",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"about\":\"RRDtool graph JSON output\",\"meta\":{\"start\":{n},\"end\":{n},\"step\":{n},\"legend\":[\"Load\",\"Processes\"]},\"data\":{samples},\"service\":\"la\",\"unit\":\"Points\"}"
+		},
+		{
+			"step": "language: the same language",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "language: unknown",
+			"request": "POST /_language",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3c5fb4d50dd3706c}",
+				""
+			]
+		},
+		{
+			"step": "language: as JSON",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "style guide",
+			"request": "GET /_styleguide",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 13d67e20d0635cb2}",
+				""
+			]
+		},
+		{
+			"step": "a post without the CSRF token",
+			"request": "POST /_language",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a method the route does not take",
+			"request": "PUT /_palette",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "palette without a query",
+			"request": "GET /_palette",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[]}"
+		},
+		{
+			"step": "palette for demo",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/reseller.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"agency.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/web\\/domains\\/demoreseller\\/agency.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/customer.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"landing.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/web\\/domains\\/democustomer\\/landing.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/dns\\/demoreseller\\/reseller.demo.test\\/records\",\"icon\":\"dns\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/dns\\/democustomer\\/customer.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"reseller.demo.test\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/mail\\/demoreseller\\/reseller.demo.test\\/accounts\",\"icon\":\"mail\"},{\"label\":\"customer.demo.test\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/mail\\/democustomer\\/customer.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"demoreseller_app\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/db\\/demoreseller\\/demoreseller_app\\/edit\",\"icon\":\"db\"},{\"label\":\"democustomer_app\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/db\\/democustomer\\/democustomer_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demoreseller\\/web\\/reseller.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demoreseller\",\"url\":\"{origin}\\/cron\\/demoreseller\\/1\\/edit\",\"icon\":\"clock\"},{\"label\":\"php \\/home\\/democustomer\\/web\\/customer.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"democustomer\",\"url\":\"{origin}\\/cron\\/democustomer\\/1\\/edit\",\"icon\":\"clock\"}]},{\"label\":\"Users\",\"items\":[{\"label\":\"democustomer\",\"meta\":\"Demo Customer\",\"url\":\"{origin}\\/users\\/democustomer\",\"icon\":\"user\"}]}]}"
+		},
+		{
+			"step": "palette for a domain",
+			"request": "GET /_palette?q=shop.demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[]}"
+		},
+		{
+			"step": "palette for nothing",
+			"request": "GET /_palette?q=zzzz-no-match",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[]}"
+		},
+		{
+			"step": "notifications",
+			"request": "GET /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"notifications\":[{\"id\":\"1\",\"title\":\"Backup created successfully\",\"body\":\"Archive: demoreseller.{day}_{time of a file}.tar\",\"parts\":[{\"text\":\"Archive: demoreseller.{day}_{time of a file}.tar\",\"url\":null,\"external\":false}],\"acknowledged\":false,\"date\":\"{day}\",\"time\":\"{time}\"}]}"
+		},
+		{
+			"step": "acknowledge an unknown notification",
+			"request": "POST /_notifications/999999/acknowledge",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "delete an unknown notification",
+			"request": "DELETE /_notifications/999999",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "graphs of an unknown service",
+			"request": "GET /_rrd?service=nope",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "graphs of the load",
+			"request": "GET /_rrd?service=la&period=daily",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "graphs with an invalid period",
+			"request": "GET /_rrd?period=century",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "language: the same language",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "language: unknown",
+			"request": "POST /_language",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3c5fb4d50dd3706c}",
+				""
+			]
+		},
+		{
+			"step": "language: as JSON",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "style guide",
+			"request": "GET /_styleguide",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3d1268fa90ed8455}",
+				""
+			]
+		},
+		{
+			"step": "a post without the CSRF token",
+			"request": "POST /_language",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a method the route does not take",
+			"request": "PUT /_palette",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		},
+		{
+			"step": "palette without a query",
+			"request": "GET /_palette",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[]}"
+		},
+		{
+			"step": "palette for demo",
+			"request": "GET /_palette?q=demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/shop.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"blog.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/blog.demo.test\\/edit\",\"icon\":\"globe\"},{\"label\":\"deploy.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/deploy.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/dns\\/demouser\\/shop.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/mail\\/demouser\\/shop.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Databases\",\"items\":[{\"label\":\"demouser_app\",\"meta\":\"demouser\",\"url\":\"{origin}\\/db\\/demouser\\/demouser_app\\/edit\",\"icon\":\"db\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demouser\",\"url\":\"{origin}\\/cron\\/demouser\\/1\\/edit\",\"icon\":\"clock\"}]}]}"
+		},
+		{
+			"step": "palette for a domain",
+			"request": "GET /_palette?q=shop.demo",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[{\"label\":\"Web domains\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/web\\/domains\\/demouser\\/shop.demo.test\\/edit\",\"icon\":\"globe\"}]},{\"label\":\"DNS\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/dns\\/demouser\\/shop.demo.test\\/records\",\"icon\":\"dns\"}]},{\"label\":\"Mail\",\"items\":[{\"label\":\"shop.demo.test\",\"meta\":\"demouser\",\"url\":\"{origin}\\/mail\\/demouser\\/shop.demo.test\\/accounts\",\"icon\":\"mail\"}]},{\"label\":\"Cron Jobs\",\"items\":[{\"label\":\"php \\/home\\/demouser\\/web\\/shop.demo.test\\/public_html\\/index.php > \\/dev\\/null\",\"meta\":\"demouser\",\"url\":\"{origin}\\/cron\\/demouser\\/1\\/edit\",\"icon\":\"clock\"}]}]}"
+		},
+		{
+			"step": "palette for nothing",
+			"request": "GET /_palette?q=zzzz-no-match",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"groups\":[]}"
+		},
+		{
+			"step": "notifications",
+			"request": "GET /_notifications",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"notifications\":[{\"id\":\"2\",\"title\":\"Download of demo-missing-archive.tar failed for demouser\",\"body\":\"Unable to retrieve backup file from remote server. Error: demo-missing-archive.tar file doesn't exist in '\\/backup' directory.\",\"parts\":[{\"text\":\"Unable to retrieve backup file from remote server. Error: demo-missing-archive.tar file doesn't exist in '\\/backup' directory.\",\"url\":null,\"external\":false}],\"acknowledged\":false,\"date\":\"{day}\",\"time\":\"{time}\"},{\"id\":\"1\",\"title\":\"Backup created successfully\",\"body\":\"Archive: demouser.{day}_{time of a file}.tar\",\"parts\":[{\"text\":\"Archive: demouser.{day}_{time of a file}.tar\",\"url\":null,\"external\":false}],\"acknowledged\":false,\"date\":\"{day}\",\"time\":\"{time}\"}]}"
+		},
+		{
+			"step": "acknowledge an unknown notification",
+			"request": "POST /_notifications/999999/acknowledge",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "delete an unknown notification",
+			"request": "DELETE /_notifications/999999",
+			"status": 200,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\"ok\":true}"
+		},
+		{
+			"step": "graphs of an unknown service",
+			"request": "GET /_rrd?service=nope",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "graphs of the load",
+			"request": "GET /_rrd?service=la&period=daily",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "graphs with an invalid period",
+			"request": "GET /_rrd?period=century",
+			"status": 403,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "application/json",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "json",
+			"body": "{\n    \"message\": \"\"\n}"
+		},
+		{
+			"step": "language: the same language",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "language: unknown",
+			"request": "POST /_language",
+			"status": 422,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 3c5fb4d50dd3706c}",
+				""
+			]
+		},
+		{
+			"step": "language: as JSON",
+			"request": "POST /_language",
+			"status": 302,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"location": "{origin}/_styleguide",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7886a7a1949d8869}",
+				""
+			]
+		},
+		{
+			"step": "style guide",
+			"request": "GET /_styleguide",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-store, no-cache, must-revalidate, no-cache, private",
+				"content-type": "text/html; charset=utf-8",
+				"expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+				"pragma": "no-cache"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 99f0d40b484f350b}",
+				""
+			]
+		},
+		{
+			"step": "a post without the CSRF token",
+			"request": "POST /_language",
+			"status": 419,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [
+				"arcpanel_session={value}; expires; httponly; max-age=7200; path=/; secure"
+			],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 78d3edfdd99011bc}",
+				""
+			]
+		},
+		{
+			"step": "a page that does not exist",
+			"request": "GET /no-such-page",
+			"status": 404,
+			"headers": {
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part cc1eb334cb451c8d}",
+				""
+			]
+		},
+		{
+			"step": "a method the route does not take",
+			"request": "PUT /_palette",
+			"status": 405,
+			"headers": {
+				"allow": "GET, HEAD",
+				"cache-control": "no-cache, private",
+				"content-type": "text/html; charset=utf-8"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "html",
+			"body": [
+				"<!DOCTYPE html>",
+				"{part 7f10dd41318e6e7a}",
+				""
+			]
+		}
+	]
+}

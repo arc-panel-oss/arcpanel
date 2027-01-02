@@ -1,0 +1,487 @@
+{
+	"source": {
+		"commit": "6850c375",
+		"version": "3.0.0~alpha"
+	},
+	"differs": [
+		"day",
+		"time",
+		"id"
+	],
+	"answers": [
+		{
+			"step": "GET ",
+			"request": "GET /api/v2/system/updates",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[{\"name\":\"arcpanel\",\"version\":\"3.0.0-1+ubuntu24.04~alpha\",\"arch\":\"amd64\",\"description\":\"ArcPanel core package\",\"up_to_date\":true,\"built_at\":{built_at}},{\"name\":\"arcpanel-nginx\",\"version\":\"1.30.5-3-1+ubuntu24.04\",\"arch\":\"amd64\",\"description\":\"ArcPanel internal web server\",\"up_to_date\":true,\"built_at\":{built_at}}],\"meta\":{\"auto_update\":true,\"send_email\":true,\"send_log\":false}}"
+		},
+		{
+			"step": "POST ?dry_run=1",
+			"request": "POST /api/v2/system/updates?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-start-sys-task.\",\"commands\":[\"v-start-sys-task\"]}}"
+		},
+		{
+			"step": "POST ?dry_run=1",
+			"request": "POST /api/v2/system/updates?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Update arcpanel\",\"command\":\"v-start-sys-task\",\"args\":[\"arcpanel-update\",\"arcpanel\"]}]}}"
+		},
+		{
+			"step": "POST ?dry_run=1",
+			"request": "POST /api/v2/system/updates?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Update every package\",\"command\":\"v-start-sys-task\",\"args\":[\"arcpanel-update\"]}]}}"
+		},
+		{
+			"step": "POST ?dry_run=1",
+			"request": "POST /api/v2/system/updates?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"The selected package is invalid.\"]}}}"
+		},
+		{
+			"step": "POST ?dry_run=1",
+			"request": "POST /api/v2/system/updates?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"package\":[\"The package field prohibits version from being present.\"]}}}"
+		},
+		{
+			"step": "PUT /settings?dry_run=1",
+			"request": "PUT /api/v2/system/updates/settings?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Turn off automatic updates\",\"command\":\"v-change-sys-update-policy\",\"args\":[\"notify\"]},{\"label\":\"Change UPGRADE_SEND_EMAIL\",\"command\":\"v-change-sys-config-value\",\"args\":[\"UPGRADE_SEND_EMAIL\",\"false\"]},{\"label\":\"Change UPGRADE_SEND_EMAIL_LOG\",\"command\":\"v-change-sys-config-value\",\"args\":[\"UPGRADE_SEND_EMAIL_LOG\",\"true\"]}]}}"
+		},
+		{
+			"step": "PUT /settings?dry_run=1",
+			"request": "PUT /api/v2/system/updates/settings?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "54",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"send_email\":[\"The send email field must be true or false.\"]}}}"
+		},
+		{
+			"step": "GET /policy",
+			"request": "GET /api/v2/system/updates/policy",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"policy\":\"patch\",\"window_days\":[\"mon\",\"tue\",\"wed\",\"thu\",\"fri\",\"sat\",\"sun\"],\"window_hours\":\"03-05\",\"delay_days\":2,\"paused\":false,\"paused_reason\":null,\"next_window\":\"{next}T03:00:00\",\"installed\":{\"version\":\"3.0.0~alpha\",\"line\":\"3.0\"},\"manifest\":{\"channel\":\"stable\",\"checked_at\":\"{manifest-checked-at}\",\"generated_at\":\"{manifest-generated-at}\",\"error\":null}}}"
+		},
+		{
+			"step": "GET /history?limit=1",
+			"request": "GET /api/v2/system/updates/history?limit=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0,\"limit\":1,\"offset\":0}}"
+		},
+		{
+			"step": "PATCH /policy?dry_run=1",
+			"request": "PATCH /api/v2/system/updates/policy?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Change the update policy\",\"command\":\"v-change-sys-update-policy\",\"args\":[\"patch\",\"mon,wed\",\"00-24\",\"13\"]}]}}"
+		},
+		{
+			"step": "PATCH /policy?dry_run=1",
+			"request": "PATCH /api/v2/system/updates/policy?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"window_hours\":[\"The window must not start and end at the same hour.\"]}}}"
+		},
+		{
+			"step": "PATCH /policy?dry_run=1",
+			"request": "PATCH /api/v2/system/updates/policy?dry_run=1",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"window_days.0\":[\"The window_days.0 field has a duplicate value.\"],\"window_days.1\":[\"The window_days.1 field has a duplicate value.\"]}}}"
+		},
+		{
+			"step": "POST /resume?dry_run=1",
+			"request": "POST /api/v2/system/updates/resume?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "56",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Resume automatic updates\",\"command\":\"v-resume-sys-arcpanel-autoupdate\",\"args\":[]}]}}"
+		},
+		{
+			"step": "POST /history/1/rollback?dry_run=1",
+			"request": "POST /api/v2/system/updates/history/1/rollback?dry_run=1",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "55",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"dry_run\":true,\"steps\":[{\"label\":\"Roll back update run 1\",\"command\":\"v-start-sys-task\",\"args\":[\"arcpanel-rollback\",\"1\"]}]}}"
+		},
+		{
+			"step": "POST /resume?dry_run=1",
+			"request": "POST /api/v2/system/updates/resume?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"The permission sets of the access key do not allow v-resume-sys-arcpanel-autoupdate.\",\"commands\":[\"v-resume-sys-arcpanel-autoupdate\"]}}"
+		},
+		{
+			"step": "GET /releases?refresh=truthy",
+			"request": "GET /api/v2/system/updates/releases?refresh=truthy",
+			"status": 422,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_VALIDATION\",\"message\":\"The given data was invalid.\",\"fields\":{\"refresh\":[\"The selected refresh is invalid.\"]}}}"
+		},
+		{
+			"step": "GET /releases?refresh=false",
+			"request": "GET /api/v2/system/updates/releases?refresh=false",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":[],\"meta\":{\"total\":0}}"
+		},
+		{
+			"step": "GET /releases/99.99.99/preflight",
+			"request": "GET /api/v2/system/updates/releases/99.99.99/preflight",
+			"status": 200,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "57",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"data\":{\"version\":\"99.99.99\",\"ready\":false,\"checks\":[{\"check\":\"manifest\",\"status\":\"fail\",\"message\":\"ArcPanel 99.99.99 is not in the release manifest\"},{\"check\":\"version\",\"status\":\"ok\",\"message\":\"3.0.0~alpha to 99.99.99\"},{\"check\":\"disk\",\"status\":\"ok\",\"message\":\"{free-mib} MiB free for \\/usr\\/local\\/arcpanel\"},{\"check\":\"disk\",\"status\":\"ok\",\"message\":\"{free-mib} MiB free for \\/var\\/cache\\/apt\"},{\"check\":\"packages\",\"status\":\"fail\",\"message\":\"APT does not offer arcpanel 99.99.99\"},{\"check\":\"activity\",\"status\":\"ok\",\"message\":\"no system task or backup is running\"},{\"check\":\"attention\",\"status\":\"warn\",\"message\":\"ArcPanel 99.99.99 is a major release; read the release notes first.\"}]}}"
+		},
+		{
+			"step": "GET /releases/invalid/preflight",
+			"request": "GET /api/v2/system/updates/releases/invalid/preflight",
+			"status": 404,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_NOTEXIST\",\"message\":\"Not found.\"}}"
+		},
+		{
+			"step": "GET ",
+			"request": "GET /api/v2/system/updates",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /policy",
+			"request": "GET /api/v2/system/updates/policy",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST ?dry_run=1",
+			"request": "POST /api/v2/system/updates?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST /history/1/rollback?dry_run=1",
+			"request": "POST /api/v2/system/updates/history/1/rollback?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET ",
+			"request": "GET /api/v2/system/updates",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "GET /policy",
+			"request": "GET /api/v2/system/updates/policy",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST ?dry_run=1",
+			"request": "POST /api/v2/system/updates?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "59",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		},
+		{
+			"step": "POST /history/1/rollback?dry_run=1",
+			"request": "POST /api/v2/system/updates/history/1/rollback?dry_run=1",
+			"status": 403,
+			"headers": {
+				"arcpanel-version": "3.0.0~alpha",
+				"cache-control": "no-cache, private",
+				"content-type": "application/json",
+				"x-ratelimit-limit": "60",
+				"x-ratelimit-remaining": "58",
+				"x-request-id": "{present}"
+			},
+			"cookies": [],
+			"once": [],
+			"type": "json",
+			"body": "{\"error\":{\"code\":\"E_FORBIDDEN\",\"message\":\"This action is not allowed.\"}}"
+		}
+	]
+}

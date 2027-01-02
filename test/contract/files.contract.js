@@ -3,17 +3,17 @@
 // upload in chunks, a download by ticket through nginx, downloads from URLs and the refusals of
 // snapshot mode, for the administrator, a reseller and a user. The changes stay in the folder
 // `tmp/ctr-pages` of `demouser`, made again before each test and removed at the end.
-// Follows: web-app/app/Http/Controllers/Files/{FilePageController,FileController}.php,
-// web-app/app/Http/Controllers/Files/{FileTransferController,FileFetchController}.php,
-// web-app/app/Http/Controllers/Files/SnapshotFileController.php
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { after, beforeEach, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-import { Browser, cli, suiteName, volatileKeys } from './lib/client.js';
+import { Browser, cli, keptUsers, suiteName, volatileKeys } from './lib/client.js';
 
-suiteName(import.meta.url);
+suiteName(import.meta.url, {
+	differs: ['id'],
+	volatile: [...keptUsers('ctrnote'), ...keptUsers('demouser')],
+});
 
 const OWNER = 'demouser';
 const HOME = `/home/${OWNER}`;

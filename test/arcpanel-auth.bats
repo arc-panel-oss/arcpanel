@@ -28,11 +28,7 @@ teardown_file() {
 
 # The TOTP code of SECRET for the time step STEP (default: now).
 totp() {
-    "$ARCPANEL/php/bin/php" -r '
-        require "/usr/local/arcpanel/lib/vendor/autoload.php";
-        $t = new RobThree\Auth\TwoFactorAuth(new RobThree\Auth\Providers\Qr\QRServerProvider(), "ArcPanel");
-        echo $t->getCode($argv[1], isset($argv[2]) ? (int) $argv[2] * 30 : null);
-    ' "$@"
+    python3 "$BATS_TEST_DIRNAME/totp.py" "$@"
 }
 
 user_value() {
@@ -231,6 +227,7 @@ first_line() {
 @test "v-delete-user-login-limits runs for an existing user and refuses an unknown one" {
     run v-delete-user-login-limits "$AUTHUSER"
     assert_success
+    assert_output ''
     run v-delete-user-login-limits nosuchuserw2
     assert_failure
 }
